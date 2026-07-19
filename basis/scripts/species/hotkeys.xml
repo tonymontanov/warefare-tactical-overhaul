@@ -1,0 +1,311 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Coder</Author>
+  <LastAuthor>AG</LastAuthor>
+  <Created>2006-06-28T09:11:00Z</Created>
+  <LastSaved>2008-03-06T08:04:49Z</LastSaved>
+  <Company>MiST land - South</Company>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9090</WindowHeight>
+  <WindowWidth>10380</WindowWidth>
+  <WindowTopX>360</WindowTopX>
+  <WindowTopY>30</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Interior ss:Color="#C5D9F1" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Interior ss:Color="#C5D9F1" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s67">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s69">
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Interior ss:Color="#92D050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Interior ss:Color="#92D050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Interior ss:Color="#92D050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Interior ss:Color="#92D050" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Лист1">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="34" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:Width="161.25"/>
+   <Column ss:Index="3" ss:StyleID="s62" ss:AutoFitWidth="0"/>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">key</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">pressed</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_attack</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">w</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_stop</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">r</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_move</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">e</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_landing</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">a</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_cover</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">c</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_unload</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">z</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell><Data ss:Type="String">Button_behavior</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">s</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Button_pack</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">a</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Button_unpack</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">a</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15.75">
+    <Cell><Data ss:Type="String">Button_unload_crew</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">v</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15.75">
+    <Cell><Data ss:Type="String">Button_attack_with_move</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">d</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_self_repairing</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">c</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Button_fight</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">q</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell><Data ss:Type="String">Button_flare</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">x</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Button_close_hatches</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">f</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Button_open_hatches</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">f</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell><Data ss:Type="String">Button_rotate</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">q</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15.75">
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Button_mine</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">z</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">infantry_mine</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">q</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tank_mine</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">w</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tnt</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">e</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Mine_quit</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">z</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Button_airstrike</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">z</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">rocket_strike</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">q</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">bomb_strike</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">w</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">missile_strike</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">e</Data></Cell>
+    <Cell><Data ss:Type="String">true</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Airstrike_quit</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">z</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Button_formation</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">f</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">line</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">q</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">line_extended</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">w</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">mixed</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">a</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">mixed_extended</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">s</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Formation_quit</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">f</Data></Cell>
+    <Cell><Data ss:Type="String">false</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>0</VerticalResolution>
+   </Print>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>15</ActiveRow>
+     <ActiveCol>4</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Лист2">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="1" x:FullColumns="1"
+   x:FullRows="1">
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Лист3">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="1" x:FullColumns="1"
+   x:FullRows="1">
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

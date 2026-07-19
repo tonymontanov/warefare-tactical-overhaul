@@ -1,0 +1,1277 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>ZFail</Author>
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-08-19T09:46:44Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>6030</WindowHeight>
+  <WindowWidth>17400</WindowWidth>
+  <WindowTopX>-15</WindowTopX>
+  <WindowTopY>-15</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFF00"/>
+   <Interior ss:Color="#181818" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#A5A5A5" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFF00"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+  </Style>
+  <Style ss:ID="s77">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFF00"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s78">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFF00"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s80">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="Fixed"/>
+  </Style>
+  <Style ss:ID="s81">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s83">
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s84">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s85">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s86">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#BFBFBF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s87">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#B7B7B7" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="items">
+  <Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="153" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s62" ss:Width="150.75"/>
+   <Column ss:StyleID="s63" ss:Width="116.25"/>
+   <Column ss:Width="99.75"/>
+   <Column ss:Width="96.75" ss:Span="1"/>
+   <Row ss:StyleID="s64">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">front</Data></Cell>
+    <Cell><Data ss:Type="String">sides</Data></Cell>
+    <Cell><Data ss:Type="String">top</Data></Cell>
+    <Cell><Data ss:Type="String">back</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">&lt;100;105,РПГ;&gt;105</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_guidsys</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">&lt;100;105,РПГ;&gt;105</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_arm</Data></Cell>
+    <Cell><Data ss:Type="String">100,РПГ;105,ПТУР;&gt;105</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">23;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_muss</Data></Cell>
+    <Cell><Data ss:Type="String">100,РПГ;105,ПТУР;&gt;105</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">23;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_t72_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">&lt;100;100,РПГ;&gt;100</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">23;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tank_t72_smoke</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">&lt;100;100,РПГ;&gt;100</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">23;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_t72_arm</Data></Cell>
+    <Cell><Data ss:Type="String">100,РПГ;105,ПТУР;&gt;105</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">25;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">12.7;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_t55</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">&lt;73;100 ОФС;100,РПГ</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_challenger2</Data></Cell>
+    <Cell><Data ss:Type="String">100,РПГ;125,ПТУР;-</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_leclerc</Data></Cell>
+    <Cell><Data ss:Type="String">100,РПГ;105,ПТУР;&gt;105</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">12.7;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">20;25;&gt;25,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_bmp1_base</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_bmp1_ptur</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_bmp3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">7.62;20;&gt;20,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_bradley_base</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_warrior</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_warrior_ptur</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_bradley_arm</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">25;30,ПТУР;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">23;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">12.7;25,РПГ;&gt;25</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_bradley_muss</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">25;30,ПТУР;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">23;30,РПГ;&gt;30</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">12.7;25,РПГ;&gt;25</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_m240</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_m240_arm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_m240_arm2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_40mm_base</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_40mm_arm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_40mm_arm2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="s76"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_base</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">tank_m113_missile</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_arm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m113_arm2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m163_base</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m163_arm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m163_stinger</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_m163_arm2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_mlrs</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_crusader</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_gvozdika</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_shilka_base</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tank_shilka_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_tunguska</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_40mm_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_40mm_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_40mm_muss</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_muss</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_gun</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_gun_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_arv_gun_muss</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">14.5;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23,РПГ;&gt;23</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_brdm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;-;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_brdm_missile</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;-;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_btr70</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;-;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_btr80_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_btr80_arm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_btr80_gun</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7,РПГ;&gt;12.7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_40mm</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_40mm_arm</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_40mm_arm2</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_m240</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_m240_arm</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_m240_arm2</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_pulemet</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_pulemet_arm</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_pulemet_arm2</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_hummer_h2</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_hummer_medical</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;7.62;&gt;7.62,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_ptur</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_stinger</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_hummer_truck</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_gun</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_40mm</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_ambulancecar</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_baggage</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_baggagetrolley</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_bus_01</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_bus_02</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_bus_03</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_c75</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_concretemixer</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_crane</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_dpv</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_fiat</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_firetanker</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_grad</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_honda</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m817_gun</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m817_passenger</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m817_tanker</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m817_truck</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m978_passenger</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_m978_pricepnoy</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m978_tanker</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_m978_truck</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_mazda</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_minivan</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_mitsubishi</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_nissan</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_patriot</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_plymouth</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_police_01</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_police_02</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_renault</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_scud</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_streetsweeper</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_stinger</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_dzhigit</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_toyota_detpak</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_shahid</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_track</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_toyota_guntruck</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_tractor</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_tractor02</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_tractor03</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_trap</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_truck_01</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_truck_02</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_truck_03</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_uragan</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_ural</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_ural_cabin</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_ural_demopack</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_ural_shahid</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_ural_tanker</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">car_ural_truck</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_ural_trailer</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_willis</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">hawker800</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String" x:Ticked="1">-;-;5.45,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_apache_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_apache_nurs</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;multi-role</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_apache_nurs_scene</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_apache_ptur</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;close-support</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_apache_stinger</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;Combat</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_blackhawk_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">vertolet_blackhawk_grenade</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_blackhawk_nurs</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_blackhawk_ptur</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_blackhawk_base_script</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_chinook</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_kiowa_base</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_kiowa_nurs</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi24_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi24_bombs</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi24_nurs</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi24_ptur</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;12.7;&gt;12.7,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;20;&gt;20,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi26</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi8_base</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi8_gun</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_mi8_nurs</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">vertolet_supercobra</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">vertolet_apache_longbow_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">vertolet_apache_longbow_nurs</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">vertolet_apache_longbow_ptur</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">vertolet_apache_longbow_stinger</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">7.62;14.5;&gt;14.5,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">vertolet_uh1v</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>118</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+     <ActiveRow>1</ActiveRow>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>147</ActiveRow>
+     <ActiveCol>4</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

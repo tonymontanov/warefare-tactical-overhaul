@@ -1,0 +1,462 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2007-03-03T13:40:45Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Alignment ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Vertical="Bottom"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Vertical="Bottom"/>
+   <Interior ss:Color="#00FF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior ss:Color="#999933" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="tanks">
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="47" x:FullColumns="1"
+   x:FullRows="1" ss:StyleID="s62">
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
+   <Column ss:StyleID="s62" ss:Width="129"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="168.75"/>
+   <Column ss:StyleID="s62" ss:Width="82.5"/>
+   <Column ss:StyleID="s62" ss:Width="61.5"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="258"/>
+   <Column ss:StyleID="s62" ss:Width="31.5"/>
+   <Column ss:StyleID="s62" ss:Width="193.5"/>
+   <Column ss:StyleID="s62" ss:Width="56.25"/>
+   <Column ss:Index="11" ss:StyleID="s62" ss:Width="170.25"/>
+   <Column ss:StyleID="s62" ss:Width="66"/>
+   <Column ss:StyleID="s62" ss:Width="72"/>
+   <Column ss:StyleID="s62" ss:Width="55.5"/>
+   <Column ss:StyleID="s62" ss:Width="69"/>
+   <Row ss:StyleID="s64">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">content</Data></Cell>
+    <Cell><Data ss:Type="String">description</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_artillery_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Артиллеристы</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_vehicle_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Талибы</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mercenary_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Наёмники</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_commando_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Коммандос</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_light_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_medium_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_heavy_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_pk</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_rpg_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_rpg_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_merc_ptur_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pzrk_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_merc_pzrk_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_small_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_sniper_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pk</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_coucil</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Шейх</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s66">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">saudi_coucil_02</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Шейх</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_sniper</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">uk_infantry</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Союзная пехота</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ar_black_said</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">&quot;Чёрный Саид&quot;</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_sheih</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Король</Data></Cell>
+    <Cell><Data ss:Type="String">Король Саудовской Аравии, VIP-персона №1</Data></Cell>
+    <Cell><Data ss:Type="String">The King of Saudi Arabia - VIP #1</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж танков и бронетехники, рассчитанной на ведение огня из тяжёлого артиллерийского вооружения. Состоит их трёх человек: командира, механика-водителя и стрелка.  При необходимости экипаж может использовать автомобили и лёгкую технику. Личное вооружение - пистолеты-пулемёты HK MP-5.</Data></Cell>
+    <Cell><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles. Its personal firearms are HK MP-5 sub-machine guns.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж автомобилей и лёгкой бронетехники. Обучены управлению разными типами техники, не несущей тяжёлого вооружения. В состав экипажа входят два человека: водитель и стрелок. Личное вооружение - пистолеты-пулемёты HK MP-5.</Data></Cell>
+    <Cell><Data ss:Type="String">Crew of trucks and light armored vehicles. It is trained to drive various types of vehicles that does not carry heavy weapons. The crew consists of two men: driver and gunner. Their personal firearms are HK MP-5 sub-machine guns.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пилоты авиации Саудовской Аравии, обученные управлению любыми типами современных ударных и транспортных вертолётов. Могут также управлять при необходимости лёгкой наземной техникой. Личное вооружение - пистолеты-пулемёты HK MP-5.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">saudi_bodyguard_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Телохранители</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Личные охранники короля, лучшая гражданская спецслужба государства. Вооружены слабо, поэтому в бою пользы от них немного - только в качестве водителей.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">The King's personal guards, the best civil secret service of the country. They are poorly armed, that is why they are not much of a use in combat - they can be used only as drivers.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">saudi_guard_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Гвардейцы</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Элитные бойцы Национальной королевской гвардии Саудовской Аравии. Полноценное отделение, вооружённое автоматическим оружием, пулемётом, 40-мм гранатомётом и крупнокалиберной винтовкой, что позволяет им отлично сражаться в условиях городского боя.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">The elite troops of National Royal Guard. A full-manned unit armed with automatic weapons, machine gun, 40mm grenade launcher and high-caliber rifle is an excellent fighting force in close-quarter combat.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">saudi_guard_small</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Группа гвардейцев</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Малая тактическая группа гвардейцев Саудовской Аравии. Служат в качестве прикрытия снайперов или выполняют функции охраны. Могут использовать лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Small tactical group of Saudi Arabia Guard. They are used to cover snipers or carry out defense orders. They can drive light vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">saudi_guard_sniper</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Гвардейские снайперы</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская группа Национальной гвардии Саудовской Аравии. Вооружены снайперской винтовкой 50-го калибра, что позволяет успешно действовать против противников в зданиях и легкобронированной техники. Могут использовать лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Sniper group of Saudi Arabia Guard. They are armed with 50th caliber sniper rifle, which allows them to be used effectively against enemies in buildings and light armored vehicles. They can drive light vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">saudi_police</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Полиция</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отделение патрульной полиции - вооружены только личным оружием калибра 9 мм - преданные, но слабые бойцы. Могут использовать лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Police patrol squad is armed only with personal weapons of 9mm caliber. They are devoted but weak fighters. They can drive light vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_sniper_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США. Вооружены снайперскими винтовками калибра 7,62х51 мм, могут использовать в качестве дополнительного оружия и крупнокалиберный &quot;Баррет&quot;. Для ближнего боя вооружены дополнительно автоматическими карабинами М4А1. Крайне уязвимы к атакам вражеской пехоты и техники, особенно в ближнем бою. Обладают повышенной маскировкой. Могут управлять лёгкой наземной техникой. Могут вызывать воздушную поддержку.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Sniper duet of US Marine Corps. They are armed with sniper rifles of 7,62x51mm caliber; they also can use high-caliber 'Barret' as extra weapon. They are extremely vulnerable to attacks of enemy infantry and vehicles, especially in close-quarter combat. They have high level of disguise. They can drive light ground vehicles. They can request air support.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Рейнджеры</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Основа экспедиционного корпуса - спецподразделения рейнджеров армии США. Их специализация - борьба с пехотой врага в любых условиях, в том числе при штурме зданий. Отделение имеет в своем составе снайпера и гранатомётчика с автоматическим 40-мм противопехотным гранатомётом. Могут вызывать воздушную поддержку.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">This is the base of expedition corps - task force of US Army rangers. Their specialty is fighting enemy infantry in all conditions, including building assaults. The unit includes a sniper and a grenadier with 40mm anti-personnel grenade machine gun. They can request air support.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_delta_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд «Дельта»</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд &quot;Дельта&quot; - элита спецназа. Каждый оперативник &quot;Дельты&quot; квалифицированно владеет всеми видами стрелкового оружия - в отделении есть и автоматический револьверный гранатомёт, пулемёт и винтовка 50-го калибра, радиоуправляемая взрывчатка для диверсионных мероприятий. Бойцы отряда &quot;Дельта&quot; крайне эффективны при штурме зданий. Могут обнаруживать и обезвреживать мины.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Delta force is an elite task force unit. Every specialist of Delta is qualified to handle all kinds of firearms - the unit carries revolver grenade machine gun, machine gun, 50th caliber rifle and remotely detonated explosives for sabotage actions. The fighters of Delta are extremely effective on building assault. They can detect and disarm mines.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Морпехи</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Морпехи - это костяк пехоты. Основная особенность - универсальность: если вам нужна пехота, а цели пока еще не ясны – доверьтесь морпехам. Они могут справиться как с пехотой, так и с наземной техникой противника,  в том числе с тяжелобронированной. Разумеется, не так эффективно, как специализированная пехота. Помимо автоматических винтовок, в отделении есть 1 пулемёт и 1 многоцелевой штурмовой гранатомёт (SMAW). При необходимости могут использовать ПТУР вместо гранатомёта. Могут вызывать воздушную поддержку.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Marines are backbone of infantry. Their main feature is universality: if you need infantry and the objectives are not yet clear, trust in Marines. They can handle enemy infantry as well as enemy ground vehicles, even heavily armored ones. Of course, they are not as effective as specialized infantry. Besides automatic rifles, the unit carries 1 machine gun and 1 multi-purpose assault grenade launcher (5MAW). If required, they can use ATGM instead of the grenade launcher. They can request air support.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_ptur_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковый отряд - расчёт бойцов, целью которых является уничтожение вражеской наземной техники всех типов. Вооружены переносным противотанковым ракетным комплексом &quot;Джевелин&quot; класса &quot;выстрелил-забыл&quot;. Из-за ограниченного боезапаса и значительного времени подготовки выстрела предпочтительно вести огонь из укрытия и обеспечивать отряд поддержкой других подразделений. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Anti-tank unit is a force of soldiers with the objective to destroy enemy ground vehicles of all kinds. They are armed with portable 'Javelin' ATGM launcher of 'fire and forget' class. Because of its limited ammo and long time of attack preparation it is recommended to attack from covers and support them with other troops. They can drive light ground vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_pzrk_squad_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Расчёт ПВО, вооружённый переносным зенитно-ракетным комплексом типа &quot;Стингер&quot;. Современные вертолёты сбить с его помощью уже труднее, поэтому огонь лучше вести из укрытий и в случае промаха - быстро менять позицию. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">AA unit is armed with portable 'Stinger' flak missile systems. It is hard to take down a modern helicopter with these, that us why it is recommended to attack from cover and change the position fast if missed. They can drive light ground vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_engineer</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Сапёры</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Полевые инженеры, сапёрный взвод. Главная сила - в обнаружении и обезвреживании вражеских минных заграждений, а также в установке собственных. Несут не только противопехотные и противотанковые мины, но и несколько зарядов Си-4 с радиодетонатором. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Field engineers make a sapper unit. It is the main force spotting and disarming enemy minefields, and also placing their own. Besides anti-personnel and anti-tank mines, they carry a number of C4 charges with remote detonator. They can drive light ground vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s66">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">us_delta_01_engineer</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Сапёры</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Полевые инженеры, сапёрный взвод. Главная сила - в обнаружении и обезвреживании вражеских минных заграждений, а также в установке собственных. Несут не только противопехотные и противотанковые мины, но и несколько зарядов Си-4 с радиодетонатором. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Field engineers make a sapper unit. It is the main force spotting and disarming enemy minefields, and also placing their own. Besides anti-personnel and anti-tank mines, they carry a number of C4 charges with remote detonator. They can drive light ground vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж автомобилей и лёгкой бронетехники. Обучены управлению разными типами техники, не несущей тяжёлого вооружения. В состав экипажа входят два человека: водитель и стрелок. Личное стрелковое вооружение - карабин М4А1.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of trucks and light armored vehicles. It is trained to drive various types of vehicles that does not carry heavy weapons. The crew consists of two men: driver and gunner. Their personal firearms are M4A1 rifles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж танков и бронетехники, рассчитанной на ведение огня из тяжёлого артиллерийского вооружения. Состоит их трех человек: командира, механика-водителя и стрелка.  При необходимости экипаж может использовать автомобили и лёгкую технику. Личное вооружение - карабины М4А1.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles. Its personal firearms are M4A1 rifles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пилоты авиации США, обученные управлению любыми типами современных ударных и транспортных вертолётов. Могут также управлять при необходимости лёгкой наземной техникой. Личное вооружение - карабины М4А1.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Air Force pilots are trained to control all kinds of modern attack and transport helicopters. If needed, they can also drive light ground vehicles. Their personal weapons are M4A1 rifles.</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>1</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>49</ActiveRow>
+     <ActiveCol>2</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

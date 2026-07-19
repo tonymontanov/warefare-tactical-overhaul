@@ -1,0 +1,734 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-07-29T09:22:48Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62" ss:Name="Normal 4">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="s69" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s70" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s75" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s78">
+   <Alignment ss:Vertical="Bottom"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s80">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s81" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s82">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s83" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s84" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s85" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s86" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s87">
+   <Alignment ss:Vertical="Bottom"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s88" ss:Parent="s62">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="tanks">
+  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="91" x:FullColumns="1"
+   x:FullRows="1" ss:StyleID="s63">
+   <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="252"/>
+   <Column ss:StyleID="s63" ss:Width="130.5"/>
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="138"/>
+   <Column ss:StyleID="s63" ss:Width="61.5"/>
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="258"/>
+   <Column ss:StyleID="s63" ss:Width="31.5"/>
+   <Column ss:StyleID="s63" ss:Width="193.5"/>
+   <Column ss:StyleID="s63" ss:Width="56.25"/>
+   <Column ss:Index="10" ss:StyleID="s63" ss:Width="170.25"/>
+   <Column ss:StyleID="s63" ss:Width="66"/>
+   <Column ss:StyleID="s63" ss:Width="72"/>
+   <Column ss:StyleID="s63" ss:Width="55.5"/>
+   <Column ss:StyleID="s63" ss:Width="69"/>
+   <Row ss:StyleID="s65">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">content</Data></Cell>
+    <Cell><Data ss:Type="String">description</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_base</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер» (КП)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Бригады &quot;Страйкеров&quot; должны были стать основой американских сил вторжения в любой точке земного шара в кратчайшие сроки - всё семейство машин проектировалось с расчётом на высокую аэромобильность. В итоге машина получилась слишком заметной, слабозащищённой и тяжёлой для своих габаритов - и не оправдала возложенных задач. Армия по-прежнему больше доверяет &quot;Брэдли&quot;, а &quot;Страйкеры&quot; приходится дорабатывать непосредственно в боевых частях подручными средствами.&#10;Базовая модификация вооружена телеуправляемым модулем с крупнокалиберным пулемётом.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер», Мк.1 (КП)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Бригады &quot;Страйкеров&quot; должны были стать основой американских сил вторжения в любой точке земного шара в кратчайшие сроки - всё семейство машин проектировалось с расчётом на высокую аэромобильность. Данная модификация с противокумулятивной сеткой была создана, чтобы хоть как-то обезопасить машину размером с автобус от РПГ противника. К сожалению, это повлекло существенное увеличение общей массы. Это сказалось даже на езде по асфальту, не говоря уже про бездорожье.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_muss</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер», Мк.2 (КП)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Бригады &quot;Страйкеров&quot; должны были стать основой американских сил вторжения в любой точке земного шара в кратчайшие сроки - всё семейство машин проектировалось с расчётом на высокую аэромобильность. Данная модификация с противокумулятивной сеткой была создана, чтобы хоть как-то обезопасить машину размеров с автобус от РПГ противника. К сожалению, это повлекло существенное увеличение общей массы. В добавок ко всему на машину был установлен комплекс активной защиты, многократно повысивший живучесть в городских условиях. Теперь обстрелы с крыш не являются 100% смертельными. Правда, о подвижности и проходимости машины придётся забыть. </Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_40mm_base</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер» (АГ)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Бригады &quot;Страйкеров&quot; должны были стать основой американских сил вторжения в любой точке земного шара в кратчайшие сроки - всё семейство машин проектировалось с расчётом на высокую аэромобильность. В итоге машина получилась слишком заметной, слабозащищённой и тяжёлой для своих габаритов - и не оправдала возложенных задач. &#10;Достоинства проекта &quot;Страйкер&quot; в том, что это фактически универсальное шасси для самого разнообразного вооружения, устанавливаемого на общую базу. В данной модификации это 40-мм автоматический противопехотный гранатомёт, позволяющий успешно сдерживать противника, пока десант покидает машину.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_40mm_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер», Мк.1 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Попытки улучшить &quot;Страйкер&quot; и использовать его как базу для различного вооружения привели к появлению данной модификации. 40-мм автоматический гранатомёт вкупе с навесной противокумулятивной сеткой позволяют сделать из базовой неудачной модели хоть что-то относительно стоящее в городском бою. К сожалению, установка дополнительной брони повлекла за собой существенное увеличение общей массы. Это сказалось даже на езде по асфальту, не говоря уже про бездорожье.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_40mm_muss</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер», Мк.2 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Комплексы активной защиты - одна из основных надежд поклонников &quot;Страйкера&quot; в оборонном ведомстве. Вкупе с противокумулятивным бронированием и относительно мощным противопехотным вооружением в виде 40-мм автоматического гранатомёта данная модификация действительно может неплохо поддерживать пехотные отделения во время уличных боев. Но не стоит быть самонадеянным, КАЗ увеличивает шансы выжить, но не делает их 100%. Да и о подвижности и проходимости машины в связи с сильно возросшей массой придётся забыть. </Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_gun</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер» MGS</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">&quot;Артиллерийская система будущего&quot;. До недавнего времени американцы считали именно так. Один из компонентов системы &quot;future combat system” - самоходная артиллерийская установка, созданная на универсальном шасси БТР &quot;Страйкер&quot;. Однако уже война в Ираке показала всю слабость конструкции, приведя к тому, что &quot;Страйкеры&quot; были вытеснены с передовой. Тем не менее, программа свёрнута не была, так как слабость брони предполагалось компенсировать хорошей управляемостью и тактикой бесконтактного боя.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_gun_arm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер» MGS, Мк.1</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">&quot;Артиллерийская система будущего&quot;. До недавнего времени американцы считали именно так. Один из компонентов системы &quot;future combat system” - самоходная артиллерийская установка, созданная на универсальном шасси БТР &quot;Страйкер&quot;. Повсеместные атаки партизан и необходимость часто подтягивать артиллерийские системы на передний край заставили более внимательно отнестись к защите данных систем. Навесная протикумулятивная сетка дает относительно большую безопасность экипажу и позволяет с меньшим риском выводить артиллерию на передний край. Но это повлекло за собой существенное увеличение общей массы, и так немаленькой на фоне остальных моделей, что значительно сказалось даже на езде по асфальту, не говоря уже про бездорожье.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_arv_gun_muss</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Страйкер» MGS, Мк.2</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">&quot;Артиллерийская система будущего&quot;. До недавнего времени американцы считали именно так. Один из компонентов системы &quot;future combat system” - самоходная артиллерийская установка, созданная на универсальном шасси БТР &quot;Страйкер&quot;. Повсеместные атаки партизан и необходимость часто подтягивать артиллерийские системы на передний край заставили более внимательно отнестись к защите данных систем. Комплекс активной защиты, установленный вкупе с противокумулятивным бронированием на данную &quot;артиллерийскую&quot; модификацию &quot;Страйкера&quot;, дают возможность использовать его непосредственно для поддержки действий пехоты во время уличных боев. Но эта модификация оказалась самой тяжёлой из всего семейства, на асфальте её обгонит даже старый советский БТР, а с дороги лучше вообще не съезжать.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_brdm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">БРДМ-2</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">В своё время это был настоящий прорыв в области дозорно-разведывательных машин, однако к моменту начала боевых действий в Саудовской Аравии БРДМ уже безнадёжно устарели. Основным пользователем данной техники последние годы является Талибан, которому подобные машины достались ещё со времен вывода советских войск из Афганистана, а также от разных режимов в Африке, куда подобные машины поставлялись СССР безвозмездно. Вооружённая двумя пулеметами, машина может противостоять только пехоте и слабобронированной технике, да и то недолго.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_brdm_missile</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">БРДМ-2 (ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Относительно редкая модификация советских БРДМ-2, эти машины поставлялись в Египет, откуда, судя по всему, и попали вместе с другим советским старьём в руки Талибана. Несмотря на древность конструкции, смертельно опасна для танков и других машин, но совершенно беззащитна перед пехотой; помните об этой особенности и используйте её с умом!</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr70</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">БТР-70</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Старый колёсный БТР, в целом повторяющий компоновку своего предшественника БТР-60ПБ. Вооружён спаренными пулемётами калибра 14,5 мм и 7,62 мм.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr80_base</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">БТР-80</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Продолжение эволюции колёсных БТР, созданных в СССР на опыте афганской войны. Получив новый двигатель и переработанный корпус, БТР-80 стал быстрее, надёжнее и мобильнее. Новая трансмиссия лучше переносит попадания пуль и осколков, а десант может быстрее покидать машину через двустворчатые двери в бортах. Впрочем, старые проблемы с защитой остались: броня уверенно держит с любого расстояния только пули калибра 5.45, а реактивные гранаты при попадании её просто проламывают.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr80_arm</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">БТР-80, Мк.1</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Продолжение эволюции колёсных БТР, созданных в СССР на опыте афганской войны. Получив новый двигатель и переработанный корпус, БТР-80 стал быстрее, надёжнее и мобильнее. Новая трансмиссия лучше переносит попадания пуль и осколков, а десант может быстрее покидать машину через двустворчатые двери в бортах. Чтобы устранить проблемы защиты, борта машины были усилены навесной противокумулятивной сеткой, которая повысила живучесть не только от гранат РПГ, но и от пуль калибра 7.62 и 12.7 мм. Правда, при этом немного пострадали скоростные характеристики, но на проходимости увеличение массы практически не сказалось.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr80_gun</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">БТР-80A</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Самая современная и самая тяжёлая модификация старого БТР-80 советского производства. &quot;Лучшая защита - это нападение&quot;, подумали конструкторы, и помимо защиты усилили вооружение. Автоматическая 30-мм пушка в башне - неплохой аргумент при общении с пехотой противника, засевшей в доме. Но увеличение массы почти на две тонны не прошло бесследно: максимальная скорость машины заметно снизилась.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_grad</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Град» РСЗО</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Дивизионная система залпового огня &quot;Град&quot; так же эффективна, как и проста. По сути, она отличается от легендарной &quot;Катюши&quot; только новыми боеприпасами и прицельными приборами, принцип поражения врага на большой площади огромной огневой мощью остался прежним. &quot;Град&quot; с 60-х годов прошлого века массово распространялся по миру. Он никогда не был аргументом убеждения или точным инструментом - это всегда было последнее слово в споре. После залпов 122-мм снарядов на площади в несколько гектаров разговаривать уже было не с кем...</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_pulemet</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» (КП)</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. Гигантская база джипа не давала ему перевернуться на больших уклонах, а автоматическая коробка передач (самое слабое место в обслуживании) позволяла не тратить время на переобучение водителей. Десятки тысяч &quot;Хамви&quot; давят своими широкими покрышками пыль и грязь от Европы до Африки - везде, где звёздно-полосатый флаг видит свои интересы.&#10;Данная модификация вооружена крупнокалиберным пулемётом.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_pulemet_arm</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.1 (КП)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. Изначально хамви был достаточно слабобронированной машиной, поэтому первое, что сделали инженеры в ходе Иракской войны - усилили бронирование базового варианта.&#10;Данная модификация вооружена крупнокалиберным пулемётом и оснащена дополнительной броней.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_pulemet_arm2</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.2 (КП)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. &#10;Теперь крупнокалиберный пулемёт будет стрелять в бою дольше, ведь стрелок защищён бронированной башней!</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_40mm</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви» (АГ)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. &#10;Модификация старого доброго &quot;Хамви&quot; с популярным 40-мм автоматическим гранатомётом во вращающейся турели. Партизан должен трижды подумать, прежде чем нападать на конвой, сопровождаемый этой машиной!</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_40mm_arm</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.1 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. &#10;Модификация старого доброго &quot;Хамви&quot; с популярным 40-мм автоматическим гранатомётом во вращающейся турели. Чтобы повысить живучесть, на двери были установлены дополнительные бронепластины, а стрелок прикрыт спереди бронещитком.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_40mm_arm2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви», Мк.2 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. &#10;&quot;Хамви&quot; с дополнительным бронированием и автоматическим противопехотным гранатомётом в защищённой турели. Хорошая машина.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m240</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» (П)</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль. Гигантская база джипа не давала ему перевернуться на больших уклонах, а автоматическая коробка передач (самое слабое место в обслуживании) позволяла не тратить время на переобучение водителей. Десятки тысяч &quot;Хамви&quot; давят своими широкими покрышками пыль и грязь от Европы до Африки - везде, где звёздно-полосатый флаг видит свои интересы.&#10;Данная модификация вооружена ротным пулемётом калибра 7,62 мм вместо старого крупнокалиберного &quot;Браунинга&quot;.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m240_arm</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.1 (П)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль.&#10;Данная модификация имеет пехотный пулемёт калибра 7,62 мм во вращающейся турели и дополнительное бронирование. Неплоха для патрулей и лёгких конвоев.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m240_arm2</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.2 (П)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Хамви&quot; стал лицом рекламной кампании первой войны в Персидском Заливе - войне нужны были герои не только среди людей, но и среди машин. Простой, словно вырубленный топором, облик нового четырехколёсного трудяги лучше всего подходил на эту роль.&#10;Бронированная башня - вот о чём мечтал любой, кто сидел за пулемётом в открытой турели &quot;Хамви&quot;. Мечта этих парней сбылась: данная модификация - &quot;Хамви&quot; с дополнительным бронированием и пехотным пулемётом калибра 7,62 мм в защищённой турели.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_ptur</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» (ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Необходимость быстрой переброски противотанковых средств на различные участки обороны и наступления привели к массовому появлению в частях данной модификации &quot;Хамви&quot; с установкой ПТУР во вращающейся турели.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_stinger</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Эвенджер» (КП, ЗРК) </Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Машина &quot;Эвенджер&quot; - составная часть системы общевойскового ПВО. Предназначена для защиты колон на марше, создания подвижных противовоздушных рубежей обороны, прикрытия тактических групп. Основными целями для &quot;Эвенджеров&quot; являются вертолёты, однако при определённом везении он может поразить и штурмовик, проходящий на малой высоте. Однако главный недостаток системы – ракеты типа &quot;Стингер&quot;. Фактически &quot;Эвенджеры&quot; могут атаковать только «уходящую цель», т.е. имеют крайне низкую эффективность атаки &quot;в лоб&quot;.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_truck</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» транспорт</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Грузовая модификация &quot;Хамви&quot;. Если вы - водитель такой машины, то при встрече с противником единственным вашим оружием будет личный карабин М4, ну или быстрая работа рулём и педалями.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m817_passenger</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M813 транспорт</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Стандартный пятитонный грузовик, главное средство доставки солдат. Отделение в кузове, как и водитель в кабине, ничем не защищены от огня противника, поэтому грузовики традиционно становятся главной мишенью при обстрелах или минировании дорог.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m817_gun</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M813 транспорт (П)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Стандартный пятитонный грузовик, главное средство доставки солдат.&#10;Когда солдаты не хотят просто сидеть в кузове и ждать подрыва, они делают люк в кабине, ставят там пулемёт и надеются, что это поможет.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m817_tanker</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M49A2 топливозаправщик</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Стандартный пятитонный грузовик. Данная модель предназначена для перевозки топлива в цистерне и является мобильной заправочной станцией.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m817_truck</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M813 машина снабжения</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Стандартный пятитонный грузовик. Данная модель доставляет на передний край не солдат, а боеприпасы для них и для техники.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m978_passenger</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M977 транспорт</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Новый тягач, призванный заменить устаревшую модель грузовика в армии. Модульная конструкция (от 3 до 5 осей), увеличенная грузоподъёмность платформы, новый двигатель - всё это способствует широкому распространению комплекса HEMTT (Heavy Expanded Mobility Tactical Truck) в войсках. Данная модель предназначена для перевозки солдат.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m978_tanker</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M978 топливозаправщик</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Новый тягач, призванный заменить устаревшую модель грузовика в армии. Модульная конструкция (от 3 до 5 осей), увеличенная грузоподъёмность платформы, новый двигатель - всё это способствует широкому распространению комплекса HEMTT в войсках. Данная модель предназначена для перевозки топлива, может служить мобильной заправочной станцией.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_m978_truck</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">M1075 машина снабжения</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">Новый тягач, призванный заменить устаревшую модель грузовика в армии. Модульная конструкция (от 3 до 5 осей), увеличенная грузоподъёмность платформы, новый двигатель - всё это способствует широкому распространению комплекса HEMTT в войсках. Данная модель предназначена для перевозки амуниции.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_toyota_gun</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Такома» (КП)</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">&quot;Рабочая лошадка&quot; пастуха, крестьянина или мелкого торговца - полноприводный пикап. Благодаря мощному двигателю и усиленной раме неожиданно стал заменой полноценным боевым машинам. В кузове восточные и африканские умельцы монтировали любое оружие, которое не под силу переносить пехотному взводу - от пулемёта до реактивных миномётов.&#10;Данная модель предназначена для разведки и прикрытия пехоты, вооружена крупнокалиберным пулемётом в бронированной турели.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_toyota_40mm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Такома» (АГ)</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">&quot;Рабочая лошадка&quot; пастуха, крестьянина или мелкого торговца - полноприводный пикап. Благодаря мощному двигателю и усиленной раме неожиданно стал заменой полноценным боевым машинам. В кузове восточные и африканские умельцы монтировали любое оружие, которое не под силу переносить пехотному взводу - от пулемёта до реактивных миномётов.&#10;Данная модель предназначена для разведки и прикрытия пехоты, вооружена 40-мм автоматическим гранатомётом в бронированной турели.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_toyota_stinger</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Такома» (КП, ЗРК)</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Рабочая лошадка&quot; пастуха, крестьянина или мелкого торговца - полноприводный пикап. Благодаря мощному двигателю и усиленной раме неожиданно стал заменой полноценным боевым машинам. В кузове восточные и африканские умельцы монтировали любое оружие, которое не под силу переносить пехотному взводу - от пулемёта до реактивных миномётов.&#10;Данная модель предназначена для мобильной противовоздушной обороны, вооружена установкой пуска зенитных ракет &quot;Стингер&quot; американского производства, снятой с трофейных «Эвенджеров».</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_toyota_track</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Такома» транспорт</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Рабочая лошадка&quot; пастуха, крестьянина или мелкого торговца - полноприводный пикап. Благодаря мощному двигателю и усиленной раме неожиданно стал заменой полноценным боевым машинам. В кузове восточные и африканские умельцы монтировали любое оружие, которое не под силу переносить пехотному взводу - от пулемёта до реактивных миномётов.&#10;Данная модель предназначена для перевозки десанта в закрытом кузове, поэтому не несет дополнительного вооружения.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_toyota_dzhigit</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Такома» (ЗРК) </Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Рабочая лошадка&quot; пастуха, крестьянина или мелкого торговца - полноприводный пикап. Благодаря мощному двигателю и усиленной раме неожиданно стал заменой полноценным боевым машинам. В кузове восточные и африканские умельцы монтировали любое оружие, которое не под силу переносить пехотному взводу - от пулемёта до реактивных миномётов.&#10;Данная модель предназначена для мобильной противовоздушной обороны, вооружена установкой пуска зенитных ракет &quot;Джигит&quot; советского производства.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_toyota_guntruck</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Такома» (РСЗО) </Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Рабочая лошадка&quot; пастуха, крестьянина или мелкого торговца - полноприводный пикап. Благодаря мощному двигателю и усиленной раме неожиданно стал заменой полноценным боевым машинам, преимущественно в странах Азии и Африки. В кузове местные умельцы монтировали любое оружие, которое не под силу переносить пехотному взводу - от пулемёта до реактивных миномётов.&#10;Данная модель вооружена установкой залпового огня, состоящей из реактивных 107-мм миномётов китайского производства. Дальность залпа и его точность принесены в жертву большей мощности и области поражения.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_uragan</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Ураган» РСЗО</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">&quot;Ураган&quot; был призван заменить систему залпового огня &quot;Град&quot;, чья точность не всегда удовлетворяла нужным требованиям. Увеличенный до 220 мм калибр снарядов и выросшая почти вдвое дальность эффективного огня не повлияли на надёжность схемы и простоту обслуживания. Большая четырехосная машина по-прежнему может доставляться по воздуху большими транспортниками и готова к бою через несколько минут после развёртывания.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_ural</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Урал» транспорт</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Семейство грузовиков &quot;Урал-375&quot; сразу создавалось с прицелом на широкую унификацию в армейских подразделениях, хотя его главной задачей была и остается перевозка грузов и солдат. Пятитонный грузовик отлично справлялся с этим в самых трудных условиях - от морозов Крайнего Севера до палящей жары Афганистана. &#10;Данная модификация перевозит людей в тентованном кузове.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_ural_cabin</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Урал» транспорт</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Семейство грузовиков &quot;Урал-375&quot; сразу создавалось с прицелом на широкую унификацию в армейских подразделениях, хотя его главной задачей была и остается перевозка грузов и солдат. Пятитонный грузовик отлично справлялся с этим в самых трудных условиях - от морозов Крайнего Севера до палящей жары Афганистана. &#10;Данная модификация перевозит людей в закрытом кунге, который, однако, не защищает от стрелкового оружия.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_ural_tanker</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Урал» топливозаправщик</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Семейство грузовиков &quot;Урал-375&quot; сразу создавалось с прицелом на широкую унификацию в армейских подразделениях, хотя его главной задачей была и остается перевозка грузов и солдат. Пятитонный грузовик отлично справлялся с этим в самых трудных условиях - от морозов Крайнего Севера до палящей жары Афганистана. &#10;Данная модель перевозит топливо в цистерне и может служить мобильной заправочной станцией.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5" ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_ural_truck</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Урал» машина снабжения</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Семейство грузовиков &quot;Урал-375&quot; сразу создавалось с прицелом на широкую унификацию в армейских подразделениях, хотя его главной задачей была и остается перевозка грузов и солдат. Пятитонный грузовик отлично справлялся с этим в самых трудных условиях - от морозов Крайнего Севера до палящей жары Афганистана. &#10;Данная модель перевозит амуницию для пехоты и техники.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">car_ambulancecar</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Скорая помощь</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Скорая помощь</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_bus_01</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_bus_02</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_bus_03</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_c75</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">C75</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">C75</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_concretemixer</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Бетономешалка</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Бетономешалка</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_crane</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Кран</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Кран</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_dpv</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Багги</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Багги</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_fiat</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_firetanker</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Пожарная машина</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Пожарная машина</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_honda</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_hummer_h2</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_landrover110</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_m198</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">М198</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">М198</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_mazda</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_minivan</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Микроавтобус</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Микроавтобус</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_mitsubishi</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_nissan</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_patriot</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Patriot Launcher</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Patriot Launcher</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_plymouth</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_police_01</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_police_02</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_renault</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_scud</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">«СКАД»</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">«СКАД»</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_streetsweeper</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5" ss:StyleID="s80">
+    <Cell ss:StyleID="s86"><Data ss:Type="String">car_willis</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_tractor</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_tractor02</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_tractor03</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_trap</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трап</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Трап</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_truck_01</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Грузовик</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Грузовик</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_truck_02</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_truck_03</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_baggage</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_baggagetrolley</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_toyota_detpak</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_toyota_shahid</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_ural_shahid</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">«Урал»</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Урал-375Д</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_ural_trailer</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Прицеп</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Прицеп</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_ural_demopack</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">«Урал»</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Урал-375Д</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_hummer_gun</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">«Хамви» M998</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">«Хамви» M998</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_hummer_medical</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">«Хамви» медицинский</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">«Хамви» M1035 медицинский</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s80">
+    <Cell ss:StyleID="s83"><Data ss:Type="String">car_m978_pricepnoy</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">HEMTT M983 PL</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">HEMTT M983 PL</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">hawker800</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">Самолет</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">Самолет</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>1</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>14</ActiveRow>
+     <ActiveCol>4</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

@@ -1,0 +1,26 @@
+/*************************************************************************************
+ar_guardian_01_high
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/ar_guardian_01_high.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+ar_guardian_01_high	simple/tex_only
+Texture = people/ar_guardian_01_high
+
+.
+
+#ar_guardian_01_high
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}

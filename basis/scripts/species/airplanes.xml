@@ -1,0 +1,1137 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-04-21T14:54:35Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>13125</WindowHeight>
+  <WindowWidth>9540</WindowWidth>
+  <WindowTopX>9570</WindowTopX>
+  <WindowTopY>30</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Borders/>
+  </Style>
+  <Style ss:ID="s63">
+   <Borders/>
+   <Font ss:FontName="Arial" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Borders/>
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s70">
+   <Interior ss:Color="#FF00FF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Borders/>
+   <Interior ss:Color="#FF00FF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+   <Font ss:FontName="Arial Unicode MS" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Borders/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s75">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="airplanes">
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="37" x:FullColumns="1"
+   x:FullRows="1" ss:StyleID="s62">
+   <Column ss:StyleID="s63" ss:Width="129"/>
+   <Column ss:StyleID="s62" ss:Width="29.25"/>
+   <Column ss:StyleID="s62" ss:Width="63"/>
+   <Column ss:StyleID="s62" ss:Width="82.5" ss:Span="1"/>
+   <Column ss:Index="6" ss:StyleID="s62" ss:Width="61.5"/>
+   <Column ss:StyleID="s62" ss:Width="103.5" ss:Span="1"/>
+   <Column ss:Index="9" ss:StyleID="s62" ss:Width="82.5"/>
+   <Column ss:StyleID="s62" ss:Width="73.5"/>
+   <Column ss:StyleID="s62" ss:Width="76.5"/>
+   <Column ss:StyleID="s62" ss:Width="87"/>
+   <Column ss:StyleID="s62" ss:Width="81.75"/>
+   <Column ss:StyleID="s62" ss:Width="38.25"/>
+   <Column ss:StyleID="s62" ss:Width="29.25"/>
+   <Column ss:StyleID="s62" ss:Width="39"/>
+   <Column ss:StyleID="s62" ss:Width="26.25"/>
+   <Column ss:StyleID="s62" ss:Width="60.75"/>
+   <Column ss:StyleID="s62" ss:Width="49.5"/>
+   <Column ss:StyleID="s62" ss:Width="229.5"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="388.5"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="113.25" ss:Span="1"/>
+   <Column ss:Index="24" ss:StyleID="s62" ss:Width="171"/>
+   <Column ss:StyleID="s62" ss:Width="56.25"/>
+   <Column ss:StyleID="s62" ss:Width="63"/>
+   <Column ss:StyleID="s62" ss:Width="88.5"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="225.75"/>
+   <Column ss:StyleID="s62" ss:Width="72.75"/>
+   <Column ss:StyleID="s62" ss:Width="52.5"/>
+   <Column ss:StyleID="s62" ss:Width="89.25" ss:Span="1"/>
+   <Column ss:Index="33" ss:StyleID="s62" ss:Width="99"/>
+   <Column ss:StyleID="s62" ss:Width="101.25"/>
+   <Column ss:StyleID="s62" ss:Width="86.25"/>
+   <Column ss:StyleID="s62" ss:Width="105.75"/>
+   <Column ss:StyleID="s62" ss:Width="55.5"/>
+   <Column ss:Index="39" ss:StyleID="s62" ss:Width="102.75" ss:Span="3"/>
+   <Column ss:Index="43" ss:StyleID="s62" ss:Width="81.75"/>
+   <Column ss:StyleID="s62" ss:Width="106.5"/>
+   <Column ss:StyleID="s62" ss:Width="96"/>
+   <Column ss:StyleID="s62" ss:Width="104.25"/>
+   <Row ss:StyleID="s64">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">mass</Data></Cell>
+    <Cell><Data ss:Type="String">cruise_height</Data></Cell>
+    <Cell><Data ss:Type="String">max_acceleration</Data></Cell>
+    <Cell><Data ss:Type="String">max_deceleration</Data></Cell>
+    <Cell><Data ss:Type="String">max_velocity</Data></Cell>
+    <Cell><Data ss:Type="String">max_vert_acceleration</Data></Cell>
+    <Cell><Data ss:Type="String">max_vert_deceleration</Data></Cell>
+    <Cell><Data ss:Type="String">max_vert_velocity</Data></Cell>
+    <Cell><Data ss:Type="String">max_vert_angle</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">people_capacity</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">fuel_tank_capacity</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">fuel_consumption</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">abilities</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">perks</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">defence</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">hide </Data></Cell>
+    <Cell><Data ss:Type="String">vision_radius</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">unit_class</Data></Cell>
+    <Cell><Data ss:Type="String">gun_mounts</Data></Cell>
+    <Cell><Data ss:Type="String">ammunition</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">modules</Data></Cell>
+    <Cell><Data ss:Type="String">category</Data></Cell>
+    <Cell><Data ss:Type="String">mesh</Data></Cell>
+    <Cell><Data ss:Type="String">voices</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">destroy_flash</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">destroy_effect</Data></Cell>
+    <Cell><Data ss:Type="String">exhaust_points</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">exhaust_effect</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">animations</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">special_animation1</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">special_animation2</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">open_door_animation</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">close_door_animation</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">explode_damage</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">explode_splash_radius</Data></Cell>
+    <Cell><Data ss:Type="String">hit_damage</Data></Cell>
+    <Cell ss:Index="39"><Data ss:Type="String">destroy_sound</Data></Cell>
+    <Cell><Data ss:Type="String">destroy_spot_texture</Data></Cell>
+    <Cell><Data ss:Type="String">destroy_spot_radius</Data></Cell>
+    <Cell><Data ss:Type="String">destroy_spot_lifetime</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">hit_splash_radius</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">destroy_flash_intensity</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">destroy_flash_radius</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">destroy_flash_duration</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">pl_a10_nurs</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;нурс</Font></ss:Data></Comment></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">65</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">a10_machine_gun,a10_nurs,a10_flare</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">shell_30hei:200, shell_30du:200,missile_ffar:25,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_a10_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_a10_ptur.mld</Data></Cell>
+    <Cell><Data ss:Type="String">a10_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">tracer_ptur</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">blast/destroy_sound/4</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">spots/Plague_spot</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">500</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">pl_f16_ptur</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;птур</Font></ss:Data></Comment></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">65</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">f16_missile,f16_flare</Data></Cell>
+    <Cell><Data ss:Type="String">missile_maverick:8,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_f16_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_f16.mld</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">f16_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tracer_bazooka</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">blast/destroy_sound/3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">spots/Plague_spot</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">500</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">pl_f117_bombs</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;бомбы</Font></ss:Data></Comment></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">65</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">f117_bombs,f117_flare</Data></Cell>
+    <Cell><Data ss:Type="String">bomb_mk82:2,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_f117_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_f117_bombs.mld</Data></Cell>
+    <Cell><Data ss:Type="String">f117_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">blast/destroy_sound/4</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">spots/Plague_spot</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">500</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_a10_base</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">70</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">a10_machine_gun</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30hei:200, shell_30du:200, shell_30hedp:200</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_a10_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_a10_base.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_a10_bombs</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">70</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">a10_machine_gun,a10_bombs</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30hei:200, shell_30du:200, shell_30hedp:200,bomb_mk82:16</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_a10_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_a10_bombs.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_awacs</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_awacs_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_awacs.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02,korpus.exhaustsmoke03,korpus.exhaustsmoke04</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_b52</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">b52_bombs</Data></Cell>
+    <Cell><Data ss:Type="String">bomb_cbu71:80</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_b52_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_b52.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02,korpus.exhaustsmoke03,korpus.exhaustsmoke04,korpus.exhaustsmoke05,korpus.exhaustsmoke06,korpus.exhaustsmoke07,korpus.exhaustsmoke08</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_c130</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_c130_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_c130.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_f117_base</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_f117_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_f117_base.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_f117_ptur</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">f117_bombs,f117_missile</Data></Cell>
+    <Cell><Data ss:Type="String">bomb_gbu12:1,missile_agm158:1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_f117_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_f117_ptur.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_mig29_base</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">mig29_machine_gun</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30api:200</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_mig29_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_mig29_base.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_mig29_bombs</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">mig29_machine_gun,mig29_bombs</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30api:200,bomb_mk82:200</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_mig29_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_mig29_bombs.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_mig29_ptur</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">mig29_machine_gun,mig29_bombs,mig29_missile</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30api:200,bomb_mk82:200,missile_h29:8</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_mig29_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_mig29_ptur.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_predator</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">predator_bombs</Data></Cell>
+    <Cell><Data ss:Type="String">bomb_gbu39:2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_predator_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_predator.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_su25_base</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">su25_machine_gun</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30api:200</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_su25_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_su25_base.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_su25_bombs</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">su25_machine_gun,su25_bombs</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30api:200,bomb_bl755:2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_su25_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_su25_bomb.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_su25_nurs</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">130</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">70</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">su25_machine_gun,su25_missile,su25_bombs</Data></Cell>
+    <Cell><Data ss:Type="String">shell_30api:200,bomb_bl755:2,missile_h29:8</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_su25_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_su25_nurs.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_boing747</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">45</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_boing747_base</Data></Cell>
+    <Cell><Data ss:Type="String">military</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_boing747.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02,korpus.exhaustsmoke03,korpus.exhaustsmoke04</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_hawker800</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">45</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_hawker800_base</Data></Cell>
+    <Cell><Data ss:Type="String">military</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_hawker800.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="37" ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>1</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>20</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+     <ActiveCol>1</ActiveCol>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

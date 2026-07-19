@@ -1,0 +1,3384 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-08-25T15:13:32Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>6030</WindowHeight>
+  <WindowWidth>19260</WindowWidth>
+  <WindowTopX>-15</WindowTopX>
+  <WindowTopY>-15</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s63">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s78">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s79">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s80">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s81">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s82">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s83">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s84">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s85">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s86">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s87">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s88">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s89">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s90">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s91">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s92">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s93">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s94">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s95">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s96">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s97">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s98">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s99">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s100">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s101">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s102">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s103">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s104">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s105">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s106">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#003366" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s107">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+   <Interior ss:Color="#808000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s108">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s109">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s110">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"
+    ss:Bold="1"/>
+   <Interior ss:Color="#808000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s111">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Bold="1"/>
+   <Interior ss:Color="#808000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s112">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s113">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s114">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s115">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s116">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s117">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s118">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s119">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="tanks">
+  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="603" x:FullColumns="1"
+   x:FullRows="1" ss:StyleID="s62">
+   <Column ss:StyleID="s63" ss:Width="184.5"/>
+   <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="820.5"/>
+   <Column ss:StyleID="s62" ss:Width="82.5" ss:Span="1"/>
+   <Column ss:Index="5" ss:StyleID="s62" ss:Width="61.5"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="258"/>
+   <Column ss:StyleID="s62" ss:Width="31.5"/>
+   <Column ss:StyleID="s62" ss:Width="193.5"/>
+   <Column ss:StyleID="s62" ss:Width="56.25"/>
+   <Column ss:Index="11" ss:StyleID="s62" ss:Width="170.25"/>
+   <Column ss:StyleID="s62" ss:Width="66"/>
+   <Column ss:StyleID="s62" ss:Width="72"/>
+   <Column ss:StyleID="s62" ss:Width="55.5"/>
+   <Column ss:StyleID="s62" ss:Width="69"/>
+   <Row ss:StyleID="s65">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">content</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_direction</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Направление:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_gun</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Орудие:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_fuel</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Топливо:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_speed</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Скорость:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_camo</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Маскировка:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_ammo</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боеприпасы:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_capacity</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Десант</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_squad</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_crew</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Экипаж</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_recharge</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боеприпасы:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ParametersTitle_spares</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Запчасти:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">liters</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">литр.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">kph</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">NA</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">-</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">N/A</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">-</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#Options</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_video</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Графика</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_audio</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Звук</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_game</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Игра</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#GameOptions</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_mouseSpeed</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Скорость курсора</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_scrollSpeed</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Скорость камеры</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_difficulty</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Сложность</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_difficulty_easy</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Нормальная</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_difficulty_normal</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Реалистичная</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_invertScroll</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Инвертировать перемещение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_invertRotateY</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Инвертировать вращение по Y</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_invertRotateX</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Инвертировать вращение по X</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_off</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отключено</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_ultralow</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Очень низкое</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_low</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Низкое</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_medium</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Среднее</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_high</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Высокое</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_ultrahigh</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Очень высокое</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_user</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пользовательское</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_default</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">По умолчанию</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#VideoOptions</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_bloom</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Bloom</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_refreshRate</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Частота обновления</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_resolution</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Разрешение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_grass</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Качество травы</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_shadows</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Качестово теней</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_fsaa</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Качество антиалиаcинга</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_gamma</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Гамма</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_video_quality</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Качество графики</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_textures</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Качество текстур</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_vsync</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Верт. синхронизация</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_ape</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Улучшенные эффекты</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_particle_shadows</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Тени от эффектов</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_physics</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Качество физики</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_0_percent</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0%</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_50_percent</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">50%</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_100_percent</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">100%</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_force_low_lod</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Низкая детализация</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_fullscreen</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">На весь экран</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">options_restart_level_msg</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Некоторые изменения вступят в силу только после перезапуска миссии.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_range_fog</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Затуманивание</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#AudioOptions</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_musicVolume</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Громкость музыки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_ambientVolume</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Громкость окружения</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_soundVolume</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Громкость звуков</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">options_speechVolume</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Громкость речи</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#GlobalMapShop</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reserve_text</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Резерв</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">garrison_text</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Гарнизон</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">vanguard_text</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боевая группа</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">no_crew</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Нет экипажа</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">all_units</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Все</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">qualified_units</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Разрешённые</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">command_points</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Командные очки:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#Statistic</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_title</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Результат операции</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_col_name</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Статистика</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_col_value</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Значение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_col_earned</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Полученные КО</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_col_lost</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Потерянные КО</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_duration</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Длительность операции:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_task</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Второстепенных задач выполнено:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_killed_units</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Убито вражеской пехоты:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_killed_vehicles</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Уничтожено вражеской техники:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_lost_units</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Потеряно человек:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_lost_vehicles</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Потеряно техники:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_cp</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Командные очки:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_ocp</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Всего командных очков:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_button_ok</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">ОК</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_button_restart</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Переиграть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_button_load</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Загрузить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_title_victory</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Победа</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_title_failed</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Поражение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_none</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">-</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">awards_points</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AWARD POINT:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">awards_button_accept</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">ПРИНЯТЬ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">awards_unit_list</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">QUALIFIED UNITS</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#SquadLevelName</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_level_0</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Новобранец</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_level_1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Способный</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_level_2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Опытный</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_level_3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Эксперт</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_level_4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Ветеран</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_level_5</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Элита</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">exit_game</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Хотите покинуть зону боевых действий? Подтвердите, командир.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">GS_UM_vehicles</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Техника в гарнизоне</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">GS_UM_crew</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Назначенный экипаж</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">GS_UM_troops</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Назначенный десант</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">GS_UM_infantry</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Доступные отряды</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">objectives_str</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Задачи</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">briefing_str</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Брифинг</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#InGameMenu</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_resume_game</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вернуться в игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_restart_level</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Перезапустить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_load</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Загрузить игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_save</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Сохранить игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_options</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Настройки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_return_to_global_map</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отменить операцию</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_back_to_menu</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Главное меню</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_restart_message</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вы хотите перезапустить операцию?</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ingame_return_to_global_map_message</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вы хотите отменить операцию?</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"/>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#SaveLoadMenu</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_save</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Сохранить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_load</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Загрузить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_cancel</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отменить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_delete</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Удалить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_overwrite_message</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вы хотите перезаписать '%s'?</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_delete_message</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вы хотите удалить '%s'?</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">autosave_global</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Автосохранение - %s завершено</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">autosave_tactical</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Автосохранение - %s</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_quicksave</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Быстрое сохранение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">saveload_save_msg</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Игра сохранена</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">current_profile</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Введите имя профиля:</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ammunition_str</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">АМУНИЦИЯ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">current_save_str</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Текущее сохранение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">save_list_str</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Выберите сохранение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">new_save_str</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Новое сохранение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#TOOLTIPS</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">gamemenu_back</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вернуться</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">gamemenu_back_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вернуться к предыдущему уровню меню</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">gamemenu_back_add</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_atgm</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Управляемые противотанковые ракеты (E)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_atgm_desc</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Вызвать Ф-16, снаряжённый ракетами класса &quot;воздух-земля&quot;.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_atgm_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Управляемые ракеты особенно эффективны против тяжёлой техники.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_bomb</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Бомбы (W)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_bomb_desc</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Вызвать Ф-117, снаряжённый неуправляемыми бомбами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_bomb_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Бомбы особенно эффективны против зданий.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_nurs</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Неуправляемые ракеты (Q)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_nurs_desc</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Вызывает А-10, снаряжённый неуправляемыми ракетами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_nurs_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Неуправляемые ракеты эффективны против скоплений пехоты и слабобронированной техники.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_ap_mine</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противопехотные мины (Q)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_ap_mine_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд установит мины в обозначенных на ландшафте позициях.&#10;Противопехотные мины особенно эффективны против пехоты. Но срабатывают и при наезде любой техники.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_ap_mine_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Кликните по этой кнопке, укажите ЛКМ начало полосы минного поля, вторым кликом мыши укажите конец. Сапёры приступят к установке.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_assault</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Захватить это здание! (Q)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_assault_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд начнёт штурм указанного вражеского здания и постарается захватить его, устранив врагов в ближнем бою.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_assault_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Успех зависит от следующих условий:&#10;1. Количества ваших и вражеских солдат.&#10;2. Состояния отрядов.&#10;3. Эффективности отрядов в ближнем бою.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_at_mine</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковые мины (W)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_at_mine_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд установит мины в обозначенных на ландшафте позициях.&#10;Противотанковые мины срабатывают только на технику.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_at_mine_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Кликните по этой кнопке, укажите ЛКМ начало полосы минного поля, вторым кликом мыши укажите конец. Сапёры приступят к установке.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_c4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Взрывчатка с радиодетонатором (E)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_c4_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд устанавит взрывчатку в указанном месте. Эффективна против лёгких и средних строений, пехоты и техники.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_c4_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Кликните по этой кнопке, укажите ЛКМ место установки взрывчатки.&#10;Взрывчатка не взорвётся, пока вы не активируете детонатор кликом по кнопке, расположенной над установленной взрывчаткой.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_close_hatch</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Закрыть люки! (F)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_close_hatch_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Стрелок закроет люк. Стрельба из установленного снаружи оружия при этом будет невозможна.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_close_hatch_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Помимо ведения огня стрелок осуществляет дополнительный обзор за полем боя, но слишком уязвим для врага.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_formation_line</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">В шеренгу! (Q)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_line_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Солдаты построятся в шеренгу и будут стремиться сохранять это построение.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_line_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это построение наилучшим образом подходит для наступлений и зачисток, а также для обороны определённого направления.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_formation_wide_line</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Широкая шеренга! (W)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_wide_line_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вариант обычной шеренги с увеличенным расстояниям между членами отряда.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_wide_line_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это построение обеспечивает больший охват при зачистках, а также более широкий фронт атаки/обороны. Рассредоточенность позволяет уменьшить потери от артиллерийского огня.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_formation_wide_scatter</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Рассредоточиться! (S)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_wide_scatter_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Солдаты будут держаться далеко друг от друга в удобных для них позициях.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_wide_scatter_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это наилучшее построение для круговой обороны. Рассредоточенность позволяет уменьшить потери от артиллерийского огня.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_formation_scatter</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Плотной группой! (A)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_scatter_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Солдаты будут держаться рядом друг с другом.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_scatter_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это стандартное походное построение. Наилучшим образом подходит для перемещения в условиях плотной застройки.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_moving_fire</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Режим стрельбы с остановкой (D)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_moving_fire_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">По умолчанию: перемещающийся юнит будет делать короткие остановки для стрельбы и продолжать движение, если из оружия можно стрелять только с места. &#10;Если запрещено: в движении юнит не будет стрелять из оружия, требующего остановки для стрельбы.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_moving_fire_add</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Полезно запрещать приостанавливаться для стрельбы, если нужно проскочить опасный участок на максимальной скорости </Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_open_hatch</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Открыть люки! (F)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_open_hatch_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Стрелок откроет люк, чтобы вести стрельбу из установленного снаружи оружия и обеспечивать наблюдение за полем боя.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_open_hatch_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Для танков: если внутри башни никого из членов экипажа не остается, то стрельба из основного орудия вестись не будет.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_rotate</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Изменить направление фронта (Q)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_rotate_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Солдаты внутри здания поменяют свои позиции, чтобы контролировать указанное направление.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_rotate_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Когда солдаты видят врага, они сами выбирают наилучшие позиции для стрельбы.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_move</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Двигаться до контакта (E)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_move_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боевая единица будет двигаться в указанное место. При обнаружении противника остановится и будет действовать согласно текущему режиму поведения.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_move_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Приказ полезно использовать для осуществления разведки и осторожного перемещения по неразведанной местности.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_attack</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Атаковать всем, что есть! (W)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_attack_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Юнит будет атаковать цель всем имеющимся вооружением, не оценивая эффективность применительно к указанной цели.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_attack_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Приказ также используется для стрельбы по ландшафту.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_stop</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Стоп! (R)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_stop_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боевая единица остановится и отменит все выполняемые действия.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_stop_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Кликните по этой кнопке, чтобы отдать приказ.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_build</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Построить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_cover</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">В укрытие! (C)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_cover_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд начнёт искать поблизости укрытия, если их нет - заляжет на месте.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_cover_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Кликните по этой кнопке, чтобы отдать приказ.&#10;Двойной клик по этой кнопке прикажет отряду сразу залечь на месте.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_formation</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Изменить построение (F)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Открывает меню построений.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_formation_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Иконка кнопки показывает текущее построение.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_landing</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Приземлиться! (A)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_landing_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пилот посадит вертолёт в указаном месте.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_landing_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Курсор красный, когда на участке под курсором есть помехи для приземления. </Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_pack</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Походный режим (A)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_pack_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Переключает грузовик в походный режим.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_pack_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Грузовик не может никого снабжать в этом режиме.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unpack</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Режим снабжения (A)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unpack_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Переключает грузовик в режим снабжения, позволяя рядом стоящим боевым единицам пополнять свою амуницию или топливо.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unpack_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Снабжение происходит в отображаемом вокруг грузовика радиусе. Перемещение в этом режиме невозможно.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_patrol</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Патрулировать</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_reload</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пополнить амуницию</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_refuel</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Заправить топливом</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_self_repairing</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Починить! (C)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_self_repairing_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Экипаж покинет машину и приступит к устранению повреждений отсеков. Ремонт брони в полевых условиях не осуществляется.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_self_repairing_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Чтобы отменить ремонт, просто отдайте экипажу любой другой приказ.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unload</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Высадить десант! (Z)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">order_unload_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Все отряды, находящиеся в десантном отсеке, высадятся в указанном месте (приказ может быть отдан применительно к зданию: транспорт подъедет ко входу для высадки, а вертолёт высадит на крышу).</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">order_unload_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Кликните по этой кнопке, наведите курсор на желаемое место высадки и нажмите левую кнопку мыши.&#10;Если место находится вне появившегося радиуса, то транспорт подъедет для высадки, в противном случае десант высадится сразу.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unload_crew</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Всем покинуть машину! (V)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unload_crew_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Экипаж и десант (если имеется) покинут технику.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_unload_crew_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Покинутая техника не переносится в гарнизон после окончания операции. Экипаж может самостоятельно покинуть технику при возгорании.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_smoke</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Дымовая граната! (X)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_smoke_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Отряд произведёт установку дымовой завесы. Через задымлённый участок существенно снижается эффективность стрельбы.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_smoke_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота может кинуть гранату только в пределах отображаемого радиуса броска, техника подъедет для установки дымовой завесы, если указанная цель находится вне отображаемого радиуса.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_mine</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Установить мины! (Z)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_mine_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Открывает меню мин.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_mine_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Меню доступно только для сапёров и отряда &quot;Дельта&quot;.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Запрос авиаподдержки (Z)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Открывает меню авиаподдержки.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это кнопка доступна только для определённых отрядов пехоты, и только если командование обеспечивает поддержку с воздуха для этой операции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_behavior</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Изменить поведение (S)</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_behavior_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Жёлтый - стандартный режим. Атакует врага в зоне видимости, но не меняет свою позицию.&#10;Зелёный - «засадный» режим. Подпускает врага максимально близко и затем атакует его. Если юнит демаскировал себя, поведение становится аналогичным стандартному режиму, пока не восстановится маскировка.&#10;Красный - агрессивный режим. Атакует врага в зоне видимости, сближается для поиска линии огня.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">order_behavior_add</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">behavior_aws</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Если техника не может вести огонь на ходу, она сделает короткую остановку для произведения выстрела, после чего продолжит движение.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammunition_tip</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Доступная амуниция</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammunition_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Кликните по этой кнопке, чтобы запретить использовать эту амуницию. Запрещённая для стрельбы амуниция подзаряжается в последнюю очередь.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammunition_tip_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Иногда полезно запрещать использовать ту или иную амуницию для экономии, или если это слишком опасно в конкретной ситуации.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">fuel_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Запас топлива</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">fuel_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Показывает текущий уровень топлива в баках. Если топливо закончится, техника не сможет ехать и поворачиваться. Хотя она сможет вести огонь из своих орудий.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">fuel_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если у вас есть заправщик, вы сможете заправить вашу технику, когда потребуется.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">spares_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Запас запчастей</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">spares_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Показывает количество оставшихся в машине запчастей. Если запчасти закончатся, экипаж не сможет производить ремонт на поле боя - со всеми вытекающими последствиями.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">spares_tip_add</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Запчасти нельзя пополнить в ходе выполнения миссии.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">statistics_button_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Уровень опытности</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">statistics_button_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Иконка соответствует уровню опытности отряда/экипажа. Всего есть 5 уровней опытности, самый высокий: Элита.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">statistics_button_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">При нажатии открывается окно со статистикой.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">supplies_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Запас амуниции</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">supplies_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Показывает количество (условный вес) имеющейся амуниции для снабжения других боевых единиц.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">supplies_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Есть два типа техники, которые могут пополнить амуницию:&#10;1. Любой транспорт может пополнить амуницию своему десанту.&#10;2. Грузовик снабжения может пополнить амуницию всем нуждающимся в радиусе действия режима снабжения.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">camo_tip</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Маскировка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">camo_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Выражена в относительных единицах: минимальная маскировка в игре у стреляющего вертолёта, максимальная – у лежащего в траве снайпера.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">camo_tip_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Основные демаскирующие факторы: движение, ведение огня.&#10;Дополнительную маскировку могут обеспечивать: нахождение отряда внутри дома, в траве, сидячая и лежачая поза членов отряда.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">speed_tip</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Скорость</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">speed_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Показывает текущую скорость транспортного средства (км/ч).</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">speed_tip_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Максимальная скорость достижима при движении по дорогам. Скорость вне дорог зависит от проходимости техники.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_name_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Имя</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_name_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это имя командира и позывной отряда или экипажа. Позывные уникальны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_name_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><ss:Data ss:Type="String"
+      xmlns="http://www.w3.org/TR/REC-html40">Если командир отряда или экипажа погибает, его место занимает следующий по званию. Имя отряда в этом случае изменяется, но позывной остается прежним<Font
+       html:Color="#FF0000">.</Font></ss:Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_type_icon_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Эмблема отряда</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_type_icon_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Эмблема уникальна для каждого типа отрядов пехоты и экипажей. Экипажи различаются по способности управлять разными типами техники: лёгкой (автомобили, БТР), тяжёлой (танки, БМП, артиллерия) и вертолётами. Водители могут управлять лишь лёгкой техникой, танкисты - тяжёлой  и лёгкой, пилоты - вертолётами и лёгкой техникой.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_type_icon_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Любой отряд пехоты, в котором изначально не более 3 солдат, может управлять лёгкой техникой.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_type_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Тип</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_type_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это тип отряда или название машины.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">unit_type_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">members_number_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Размер отряда</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">members_number_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Показывает, сколько осталось и сколько было солдат в отряде или экипаже.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">members_number_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если в составе экипажа остался один человек, то при исправной ходовой части техники он сядет на место водителя: вести огонь будет некому.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">troops_number_tip</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Количество мест</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">troops_number_tip_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Показывает занятые места и их общее количество в десантном отсеке или здании.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">troops_number_tip_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Для осущесвления посадки мест должно хватать на всех членов отряда.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_inflamation_status</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Индикатор возгорания</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_inflamation_status_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если внутри машины начнётся пожар, экипаж и десант (если имеется) покинут машину. Этот индикатор загорится красным.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_inflamation_status_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Экипаж не может сесть обратно в машину, пока этот индикатор красный. Необходимо дождаться затухания огня.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_inflamation</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Возгорание</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_inflamation_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Внутри машины пожар.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_inflamation_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Экипаж не может сесть обратно в машину, пока этот индикатор красный. Необходимо дождаться затухания огня.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_status</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Состояние огневой системы</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">tooltip_weapons_status_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отображает текущее состояние огневой системы.&#10;Этот индикатор загорается жёлтым, когда огневая система повреждена.&#10;Этот индикатор загорается красным, когда огневая система выведена из строя или закончились патроны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_status_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если этот индикатор загорается красным, экипаж не может вести огонь.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_yellow</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Огневая система повреждена!</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_yellow_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Огневая система была повреждена. Можно и дальше вести огонь, но эффективность стрельбы снижена.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_yellow_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если в машине достаточно запчастей, экипаж может устранить повреждения и восстановить эффективность огневой системы.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_red</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Огневая система выведена из строя!</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_red_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Огневая система выведена из строя или закончилась амуниция. Невозможно вести огонь.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_weapons_red_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Необходимо произвести ремонт или пополнить амуницию, чтобы вернуть способность вести огонь.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_status</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Состояние ходовой части</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">tooltip_mobility_status_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отображает текущее состояние ходовой части машины.&#10;Этот индикатор загорается жёлтым, когда двигатель или движитель были повреждены.&#10;Этот индикатор загорается красным, если: двигатель или движитель выведены из строя; убит водитель; закончилось топливо.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_status_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если этот индикатор загорается красным, это означает, что машина обездвижена, т.е. не может ехать и поворачиваться.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_yellow</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Ходовая часть повреждена</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_yellow_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Двигатель или движитель были повреждены. Машина всё ещё может ехать, но максимальная скорость снижена.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_yellow_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Если в машине достаточно запчастей, экипаж может устранить повреждения и вернуть машине полную подвижность.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_red</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Обездвижен!</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">tooltip_mobility_red_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Это могло произойти по следующим причинам: двигатель или движитель выведены из строя, убит водитель или кончилось топливо. В этом состоянии машина не может ехать и поворачиваться.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_mobility_red_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Необходимо произвести ремонт или заправиться, чтобы вернуть подвижность.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">physx_not_found</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Не найден дравер AGEIA PhysX</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">physx_bad_version</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">У вас устаревшая версия дравера PhysX</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">d3dx_bad_version</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">У вас устаревшая версия DirectX</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_all_units_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Показать все доступные юниты</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_briefing_cancel_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отмена</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_briefing_start_button</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Приступить к выполнению операции</Data></Cell>
+    <Cell><Data ss:Type="String">Перейти к формированию ударной группы</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_dialog_skip_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Пропустить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_game_menu_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Меню</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_abort_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Прервать операцию и вернуться на глобальную карту</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_load_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Загрузить сохранённую игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_options_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Игровые настройки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_quit_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Завершить игру и вернуться в главное меню</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_restart_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Начать операцию сначала</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_resume_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Вернуться в игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_gamemenu_save_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Сохранить прогресс игры</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_manage_cancel_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Закрыть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_manage_ok_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Принять изменения и закрыть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_minimap_game_menu_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Меню</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_minimap_pause_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Пауза</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_minimap_rotate_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Переключить режим миникарты</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_apply_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Применить изменения</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_audio_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Настройки звука</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_cancel_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отмена</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_default_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Выставить изначальные настройки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_game_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Игровые настройки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_video_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Настройки изображения</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_profile_cancel_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Закрыть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_profile_delete_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Удалить выбранный профиль</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_profile_editbox</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Введите название профиля и нажмите клавишу ВВОД или кнопку справа</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_profile_load_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Использовать выбранный профиль</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_profile_new_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Создать новый профиль с указанным названием</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_qualified_units_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Показать только те юниты, которые могут быть добавлены в боевую группу</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_saveload_cancel_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Закрыть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_saveload_delete_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Удалить выбранное сохранение игры</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_saveload_editbox</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Введите название для сохранённой игры и нажмите клавишу ВВОД или кнопку Сохранить.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_saveload_load_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Загрузить выбранную сохранённую игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_saveload_save_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Сохранить игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">tooltip_shop_artillery_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху была артиллерия</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_apc_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху были бронетранспортеры и легкие машины, созданные на их базе</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_cancel_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Закрыть и вернуться на глобальную карту</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_car_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху были автомобили</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_heli_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху были вертолёты</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_ifc_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху были боевые машины пехоты и другая тяжелая техника</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_infantry_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху была пехота</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_manage_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Перейти на экран снаряжения техники</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_start_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Начать операцию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_tank_button</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Отсортировать юниты так, чтобы сверху были танки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_reinforcements_button</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Доступны подкрепления</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_reinforcements_button_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Командование решило предоставить дополнительные силы. Если вы считаете, что это весьма кстати - нажмите эту кнопку.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">tooltip_reinforcements_button_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Подкрепления прибудут в сектор в определённую командованием зону.&#10;Вы можете сформировать подкрепления в любой момент операции, после того как они стали доступны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf_freeslot_warning</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">В боевой группе еще есть вакантные места. Начать операцию с неполным составом?</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf_nocrew</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">Нельзя брать технику, в которой отстутствует экипаж.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf_noslot</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Лимит боевых единиц данного типа превышен, либо этот тип не определён на выполнение текущей операции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf_nocommandpoints</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">У вас недостаточно командных очков.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">loading_press_any_key</Data></Cell>
+    <Cell><Data ss:Type="String">Нажмите любую клавишу…</Data></Cell>
+   </Row>
+   <Row ss:Index="373" ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s68"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_intro_flag_king</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Резиденция короля</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_intro_flag_king_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Единственный вход во дворец.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">mission_intro_flag_king_add</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Точка встречи</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5"/>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_camp_flag_village</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Деревня</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_camp_flag_village_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить и удерживать деревню от возможных контратак.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_camp_flag_village_add</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_camp_flag_oil_plant</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Нефтезавод</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_camp_flag_oil_plant_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить завод и очистить прилегающую территорию от противника.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">mission_camp_flag_oil_plant_add</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s86"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_a3region_flag_cross1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Перекрёсток</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_a3region_flag_cross1_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить и удерживать перекрёсток, обеспечивая безопасное прохождение конвоя.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">mission_a3region_flag_cross1_add</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_a3region_flag_road1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Южная дорога</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_a3region_flag_road1_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Разведать и удерживать выход из сектора, до которого нужно сопровождать движение первых конвоев.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">mission_a3region_flag_road1_add</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_a3region_flag_cross2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Город</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_a3region_flag_cross2_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Небольшой городок на северном повороте. Удерживать контроль над перекрёстком и окрестностями города вплоть до прохождения последнего конвоя.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_a3region_flag_cross2_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5"/>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_a3region_flag_road2</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Дорога из города</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_a3region_flag_road2_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Разведать и удерживать дорогу, по которой пойдет конвой.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">mission_a3region_flag_road2_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s91"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3a_flag_school</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">Школа</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3a_flag_school_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить и удерживать здание школы от контратак противника, контролировать прилегающую территорию.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_3a_flag_school_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая точка. Танковое подкрепление прибудет после получения контроля над зданием.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3a_flag_courthouse</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Городской суд</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3a_flag_courthouse_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Здание городского суда на центральной площади - ключевой пункт в обороне города; захватить и удерживать от контратак.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s96"><Data ss:Type="String">mission_3a_flag_courthouse_add</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Ключевая точка. Захват суда и площади перед ним откроют дорогу подкреплениям.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3a_flag_police</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Полиция</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_3a_flag_police_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Полицейский участок на окрание города; захватить здание и удерживать до подхода подкрепления.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_3a_flag_police_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая точка. Танковое подкрепление прибудет после получения контроля над зданием.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_region1_flag_sheikh</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Шейх</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_region1_flag_sheikh_desc</Data></Cell>
+    <Cell ss:StyleID="s98"><Data ss:Type="String">VIP-персона, которую нужно защитить и сопроводить к месту посадки вертолёта (координаты - после встречи с шейхом).</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_region1_flag_sheikh_add</Data></Cell>
+    <Cell ss:StyleID="s99"><Data ss:Type="String">Вертолёт доставит к месту встречи подкрепление.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_region1_flag_oil_plant</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Нефтезавод</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_region1_flag_oil_plant_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить и удерживать на протяжении всего боя.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_region1_flag_oil_plant_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_region1_flag_harbor</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Порт</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_region1_flag_harbor_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить контроль над портом, удерживать на протяжении всего боя. Здесь расположены позиции артиллерии противника.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_region1_flag_harbor_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_region1_flag_admin</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Администрация порта</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_region1_flag_admin_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Комплекс высотных зданий. Захватить и удерживать здания, контролируя прилегающую территорию.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_region1_flag_admin_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_region1_flag_chinook</Data></Cell>
+    <Cell><Data ss:Type="String">Вертолёт</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_region1_flag_chinook_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Необходимо доставить шейха. Вертолёт не должен быть уничтожен врагом.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_region1_flag_chinook_add</Data></Cell>
+    <Cell ss:StyleID="s100"><Data ss:Type="String">Пункт эвакуации</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_11a_flag_truck</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="String">Склад боеприпасов</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_11a_flag_truck_desc</Data></Cell>
+    <Cell ss:StyleID="s102"><Data ss:Type="String">Грузовики и полуприцепы со снарядами и амуницией. Уничтожить как можно быстрее, не обращая внимания на сопутствующие цели.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_11a_flag_truck_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевой объект</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_11a_flag_outzone</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Место подбора</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_11a_flag_outzone_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Тут вас будет ожидать вертолёт для эвакуации.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_11a_flag_outzone_add</Data></Cell>
+    <Cell ss:StyleID="s100"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_11a_flag_hill</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Высота</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_11a_flag_hill_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Позиции батареи залпового огня противника. Захватить, подавив любое сопротивление, удерживать от контратак противника до подхода подкрепления.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_11a_flag_hill_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_11a_flag_frontline</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="String">Линия обороны</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_11a_flag_frontline_desc</Data></Cell>
+    <Cell ss:StyleID="s102"><Data ss:Type="String">Линия обороны противника на подходе к городу. Захватить и удерживать до подхода подкрепления.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_11a_flag_frontline_add</Data></Cell>
+    <Cell ss:StyleID="s103"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_11a_flag_city</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="String">Объект пропаганды талибов</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_11a_flag_city_desc</Data></Cell>
+    <Cell ss:StyleID="s102"><Data ss:Type="String">Здание, в котором талибы оборудовали типографию или радиостанцию. Захватить, уничтожив врага на прилегающей к точке территории, и осмотреть.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_11a_flag_city_add</Data></Cell>
+    <Cell ss:StyleID="s104"><Data ss:Type="String">Ключевая точка. Подкрепление прибудет после захвата первых 2-х объектов.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n2_flag_meet</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Встреча со связным</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_n2_flag_meet_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Место встречи со связным ЦРУ, офицером гвардии. Необходимо получить информацию о местонахождении короля.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_n2_flag_meet_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Точка встречи. Спецназ вылетит сразу, как только будут получены координаты.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n2_flag_king_hideout</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Возможное убежище короля</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_n2_flag_king_hideout_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить и обыскать здание, чтобы найти короля.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_n2_flag_king_hideout_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Точка встречи</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n2_flag_king_outzone</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Зона подбора</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_n2_flag_king_outzone_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Сюда нужно вывезти короля как можно скорее. Прилегающую территорию необходимо оборонять от контратак талибов и повстанцев.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_n2_flag_king_outzone_add</Data></Cell>
+    <Cell ss:StyleID="s100"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n2_flag_outzone2</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Зона подбора</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_n2_flag_outzone2_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Все подразделения из города должны быть выведены к любой из зон подбора.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_n2_flag_outzone2_add</Data></Cell>
+    <Cell ss:StyleID="s100"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s91"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_airport_flag_frontline</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Линия обороны</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_airport_flag_frontline_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Часть линии обороны, проходящей вдоль трассы на аэропорт. Удерживать любым способом, не давая врагу пройти к аэропорту.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_airport_flag_frontline_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая позиция. Подкрепление прибудет после успешного выполнения задания.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_airport_flag_radar</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Радар</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_airport_flag_radar_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Радарная станция. Важен не сам радар, сколько высота, на которой противник может расположить свои орудия и обстреливать аэропорт и взлетную полосу. Удерживать до последнего солдата, в случае потери высоты - отбить в кратчайшие сроки.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_airport_flag_radar_add</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="String">Ключевая позиция</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_airport_flag_artillery</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Артиллерия</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_airport_flag_artillery_desc</Data></Cell>
+    <Cell ss:StyleID="s98"><Data ss:Type="String">Вражеские батареи, обстреливающие наши позиции. Уничтожить машины и расчеты.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_airport_flag_artillery_add</Data></Cell>
+    <Cell ss:StyleID="s103"><Data ss:Type="String">Ключевая цель</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_kingplane</Data></Cell>
+    <Cell ss:StyleID="s107"><Data ss:Type="String">Самолёт</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_kingplane_desc</Data></Cell>
+    <Cell ss:StyleID="s107"><Data ss:Type="String">Необходимо дождаться отлёта короля. Самолёт не должен быть уничтожен.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_kingplane_add</Data></Cell>
+    <Cell ss:StyleID="s108"><Data ss:Type="String">Ключевой объект</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_king_none</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Въед в аэропорт</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_king_none_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Необходимо доставить короля к аэропорту и прикрывать его вылет.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_king_none_add</Data></Cell>
+    <Cell ss:StyleID="s108"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_evac_usa</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Зона отхода</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_evac_usa_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Подготовленные позиции для отхода наших войск.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">airport_about_flag_evac_usa_add</Data></Cell>
+    <Cell ss:StyleID="s109"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n3_flag_coastcamp</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Прибрежный лагерь</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_n3_flag_coastcamp_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Место высадки десанта. Необходимо захватить лагерь, уничтожив находящихся в нём талибов, и дождаться высадки основной группы.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_n3_flag_coastcamp_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая точка. Основной десант прибудет после захвата лагеря.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n3_flag_gas_station</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">АЗС</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_n3_flag_gas_station_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Автозаправка и прилегающий участок дороги. Захватить и удерживать от контратак врага на протяжении всей операции для возможности подводить подкрепления в сектор.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_n3_flag_gas_station_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n3_flag_village</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Деревня</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_n3_flag_village_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Захватить и удерживать от контратак врага, чтобы обезопасить фланг при наступлении на город.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_n3_flag_village_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_n3_flag_city</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Город</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_n3_flag_city_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Центр города и ж/д станция. Захватить, уничтожив все силы врага на прилегающей территории.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_n3_flag_city_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s110"><Data ss:Type="String">mission_3c_flag_heli</Data></Cell>
+    <Cell ss:StyleID="s111"><Data ss:Type="String">Вертолёт</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s110"><Data ss:Type="String">mission_3c_flag_heli_desc</Data></Cell>
+    <Cell ss:StyleID="s111"><Data ss:Type="String">Необходимо дождаться отлёта &quot;Дельты&quot;. Вертолёт не должен быть уничтожен.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s110"><Data ss:Type="String">mission_3c_flag_heli_add</Data></Cell>
+    <Cell ss:StyleID="s111"><Data ss:Type="String">Ключевой объект</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3c_flag_road</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Дорога</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_3c_flag_road_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Участок просёлочной дороги, по которой должно прийти подкрепление, блокирована врагом. Захватить и удерживать от  возможных контратак противника.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_3c_flag_road_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3c_flag_camp1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Западный лагерь</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_3c_flag_camp1_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Территория базирования техники ПВО противника. Захватить, подавив любое сопротивление врага.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_3c_flag_camp1_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3c_flag_camp_2</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">Южный лагерь</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_3c_flag_camp_2_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Территория базирования техники ПВО противника. Захватить, подавив любое сопротивление врага.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_3c_flag_camp_2_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s63"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3c_flag_aa</Data></Cell>
+    <Cell ss:StyleID="s112"><Data ss:Type="String">ПВО</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_3c_flag_aa_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Вражеское средство ПВО. Необходимо уничтожить.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_3c_flag_aa_add</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Ключевая цель</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3c2_flag_jeep</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Автомобиль повстанцев</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3c2_flag_jeep_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Автомобиль, в которой находится один из генералов. Уничтожить до того, как машина успеет въехать в город или покинуть сектор.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_3c2_flag_jeep_add</Data></Cell>
+    <Cell><Data ss:Type="String">Ключевая цель</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5"/>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3c2_flag_city</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Город</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3c2_flag_city_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Небольшой город, занятый талибами. Захватить, уничтожив противника в городе и прилегающих районах.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s96"><Data ss:Type="String">mission_3c2_flag_city_add</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3c2_flag_camp</Data></Cell>
+    <Cell ss:StyleID="s113"><Data ss:Type="String">Лагерь</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_3c2_flag_camp_desc</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">Тренировочный лагерь талибов. Захватить, уничтожив врага в лагере и на прилегающей территории.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_3c2_flag_camp_add</Data></Cell>
+    <Cell ss:StyleID="s103"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_3c2_flag_sheih</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Вражеский генерал</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_3c2_flag_sheih_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Необходимо уничтожить любыми способами. Не дать войти в город или покинуть сектор.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_3c2_flag_sheih_add</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="String">Ключевая цель</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_xxx_flag_artillery</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">Артиллерия</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_xxx_flag_artillery_desc</Data></Cell>
+    <Cell ss:StyleID="s98"><Data ss:Type="String">Вражеские батареи, обстреливающие наши позиции и подходы к городу. Уничтожить машины и расчёты.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="26.25">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_xxx_flag_artillery_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Ключевая цель. Основной отряд прибудет после устранения артиллерии.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_xxx_flag_tradecenter</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Бизнес-центр</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_xxx_flag_tradecenter_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Одно из возможных укрытий генерала повстанцев и его штаба. Захватить и удерживать от контратак противника.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_xxx_flag_tradecenter_add</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s88"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_xxx_flag_police</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">Управление полиции</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">mission_xxx_flag_police_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Офис полиции, захваченный повстанцами. Одно из возможных укрытий генерала повстанцев и его штаба. Захватить и удерживать от контратак противника.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">mission_xxx_flag_police_add</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Ключевая точка</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:Index="2" ss:StyleID="s115"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">mission_xxx_flag_antiair</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">ПВО</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">mission_xxx_flag_antiair_desc</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Уничтожить, чтобы в город можно было вызвать штурмовые вертолёты.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s94"><Data ss:Type="String">mission_xxx_flag_antiair_add</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Дополнительная цель</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:Index="2" ss:StyleID="s97"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">#OPTIONS TOOLTIPS</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_ambientVolume</Data></Cell>
+    <Cell><Data ss:Type="String">Настройка громкости фоновых звуков.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_ape</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Вкл./Выкл. применение дополнительных шейдеров.&#10;Включите для улучшения качества картинки.&#10;Выключите для улучшения производительности.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_difficulty</Data></Cell>
+    <Cell><Data ss:Type="String">Настройка сложности игры.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_force_low_lod</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Игра будет всегда использовать низкополигональные версии моделей людей&#10;для повышения производительности.&#10;Выключите для улучшения качества картинки.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_fsaa</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настройка качества сглаживания.&#10;Выключите для повышения производительности.&#10;Выберите самое высокое для улучшения качества картинки.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_fullscreen</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Переключает игру в полноэкранный или оконный режимы.&#10;Не рекомендуется играть в оконном режиме.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_grass</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настройка дальности отображения травы.&#10;Выключите для улучшения производительности.&#10;Установите в позицию &quot;Высокое&quot;, чтобы трава отображалась на больших расстояниях.&#10;Может понизить производительность на слабых компьютерах.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_invertRotateX</Data></Cell>
+    <Cell><Data ss:Type="String">Инвертирует вращение камеры вокруг оси Х.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_invertRotateY</Data></Cell>
+    <Cell><Data ss:Type="String">Инвертирует вращение камеры вокруг оси Y.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_invertScroll</Data></Cell>
+    <Cell><Data ss:Type="String">Инвертирует перемещение камеры средней кнопкой мыши при зажатой клавише Shift.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_mouseSpeed</Data></Cell>
+    <Cell><Data ss:Type="String">Настраивает скорость мышки.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_musicVolume</Data></Cell>
+    <Cell><Data ss:Type="String">Настраивает громкость музыки.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_particle_shadows</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Вкл./Выкл. тени от эффектов.&#10;Выключите для повышения производительности.&#10;Включите для улучшения качества картинки.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_range_fog</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Вкл./Выкл. туман, постепенно скрывающий далекие объекты.&#10;</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_refreshRate</Data></Cell>
+    <Cell><Data ss:Type="String">Настраивает частоту обновления экрана.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_resolution</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настраивает разрешение экрана.&#10;Высокие разрешения требуют больше видеопамяти и могут понизить производительность.&#10;Выберите самое высокое разрешение для улучшения качества картинки.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_scrollSpeed</Data></Cell>
+    <Cell><Data ss:Type="String">Настраивает скорость камеры.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_shadows</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настраивает качество теней.&#10;Выключите, чтобы повысить производительность.&#10;Выставьте в позицию &quot;Высокое&quot; для улучшения качества картинки.&#10;Критичный параметр для видеокарт с объемом памяти меньше 256 Мб.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_soundVolume</Data></Cell>
+    <Cell><Data ss:Type="String">Настраивает громкость эффектов.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_speechVolume</Data></Cell>
+    <Cell><Data ss:Type="String">Настраивает громкость речи.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_textures</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настраивает качество текстур.&#10;Выставьте в позицию &quot;Низкое&quot; для повышения производительности.&#10;Выставьте в позицию &quot;Высокое&quot; для улучшения качества картинки.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="Default"><Data ss:Type="String">tooltip_options_video_quality</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настраивает качество картинки.&#10;Влияет на все настройки качества картинки, находящиеся ниже.&#10;Более высокие уровни качества требуют более производительных компьютеров.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_options_vsync</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Вкл./Выкл. вертикальную синхронизацию.&#10;Ограничивает FPS для устранения &quot;рваных&quot; кадров.&#10;Может понизить производительность на некоторых компьютерах.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_options_physics</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="String">Настраивает количество физически активных кусков, выбиваемых из зданий и объектов при их разрушении.&#10;Выставите в крайнюю левую позицию для повышения производительности.&#10;Выставите в крайнюю правую позицию для повышения качества отображения разрушений.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_open_browser_button</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">Открыть браузер</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_results_ok_button</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Закончить текущую операцию</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_results_restart_button</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Перезапустить операцию</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_results_load_button</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Загрузить сохранённую игру</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stat_button_finish</Data></Cell>
+    <Cell><Data ss:Type="String">Завершить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tooltip_close_button</Data></Cell>
+    <Cell><Data ss:Type="String">Закрыть</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">tooltip_globalshop_reserve</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">Резерв – это силы, которыми располагает командование для данной операции. Состав резерва обновляется перед каждой операцией.&#10;Для получения боевой единицы из резерва требуется затратить соответствующее количество &quot;Командных очков&quot;.&#10;Отправка боевой единицы в резерв приводит к начислению КО.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">tooltip_globalshop_garrison</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">Гарнизон – это ваши собственные силы, расположенные на базе.&#10;Из них вы можете сформировать боевую группу, или же отправить часть сил в резерв, чтобы получить дополнительные &quot;Командные очки&quot;.&#10;(Внимание: отправленные в резерв боевые единицы будут недоступны после его обновления.)&#10;Операции по замене экипажей, посадке десанта возможны только для сил гарнизона.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">tooltip_globalshop_vanguard</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">Боевая группа - это те силы, которые вы назначите для выполнения операции.&#10;Состав и количество членов боевой группы ограничены директивами командования. &#10;В процессе операции командование может давать указание на формирование дополнительных боевых групп.&#10;После завершения операции силы боевых групп возвратятся в гарнизон.</Data></Cell>
+   </Row>
+   <Row ss:Index="597">
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_health</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Живучесть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_fight</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Ближний бой</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_vision</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Радиус видимости</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_camo</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Маскировка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_velocity</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Скорость</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_deceleration</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Проходимость</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_supply</Data></Cell>
+    <Cell ss:StyleID="s118"><Data ss:Type="String">Боеприпасы</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>321</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+     <ActiveRow>1</ActiveRow>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>334</ActiveRow>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

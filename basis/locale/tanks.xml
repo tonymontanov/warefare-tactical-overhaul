@@ -1,0 +1,615 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-07-30T09:40:20Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Alignment ss:Vertical="Bottom"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#999933" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior ss:Color="#999933" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s78">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#999933" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s79">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s80">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s82">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s83">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#969696" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s84">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="tanks">
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="41" x:FullColumns="1"
+   x:FullRows="1" ss:StyleID="s62">
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="138"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="196.5"/>
+   <Column ss:StyleID="s62" ss:Width="82.5"/>
+   <Column ss:StyleID="s62" ss:Width="61.5"/>
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="258"/>
+   <Column ss:StyleID="s62" ss:Width="31.5"/>
+   <Column ss:StyleID="s62" ss:Width="193.5"/>
+   <Column ss:StyleID="s62" ss:Width="56.25"/>
+   <Column ss:Index="11" ss:StyleID="s62" ss:Width="170.25"/>
+   <Column ss:StyleID="s62" ss:Width="66"/>
+   <Column ss:StyleID="s62" ss:Width="72"/>
+   <Column ss:StyleID="s62" ss:Width="55.5"/>
+   <Column ss:StyleID="s62" ss:Width="69"/>
+   <Row ss:StyleID="s64">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">content</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">description</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Абрамс»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Основной танк &quot;Абрамс&quot; - симбиоз точного немецкого орудия, английской брони и американского газотурбинного двигателя. На поле боя у него мало врагов... кроме собственной турбины, слишком часто приходящей в негодность из-за пыли. Композитная броня с применением обеднённого урана, несмотря на высокую стоимость, всё ещё может пробиваться даже устаревшими гранатомётами.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">tank_abrams_guidsys</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;не отличается от базовой модификации. Оставлен на случай, если уже имеется в спаунах</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">«Абрамс»</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Основной танк &quot;Абрамс&quot; - симбиоз точного немецкого орудия, английской брони и американского газотурбинного двигателя. На поле боя у него мало врагов... кроме собственной турбины, слишком часто приходящей в негодность из-за пыли. Композитная броня с применением обедненного урана, несмотря на высокую стоимость, всё ещё может пробиваться даже устаревшими гранатомётами.</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Абрамс», Мк.1</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Основной танк &quot;Абрамс&quot; - симбиоз точного немецкого орудия, английской брони и американского газотурбинного двигателя. На поле боя у него мало врагов... кроме собственной турбины, слишком часто приходящей в негодность из-за пыли. &#10;Уже опыт боёв в Ираке показал недостаточность базовой брони, однако тотальное переоснащение всех танков - слишком дорогостоящая штука даже для оборонного бюджета США. Тем не менее, постепенно в части поступает всё большее количество новых танков с усиленным общим бронированием и навесными блоками динамической защиты на уязвимых для огня РПГ местах.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_abrams_muss</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Абрамс», Мк.2</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Основной танк &quot;Абрамс&quot; - симбиоз точного немецкого орудия, английской брони и американского газотурбинного двигателя. На поле боя у него мало врагов... кроме собственной турбины, слишком часто приходящей в негодность из-за пыли. &#10;Последняя из серийных модификаций &quot;Абрамсов&quot;, отличается от базовой версии усиленным общим бронированием, навесными блоками динамической защиты  и комплексом активной защиты, устанавливаемым на башне в виде дополнительного модуля. КАЗ может сбивать подлетающие к танку гранаты от РПГ и ракеты ПТРК; делает он это с помощью выстреливаемой дроби. Против быстро летящих снарядов от вражеских танковых пушек КАЗ не эффективен.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_bmp1_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">БМП-1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Для своего времени БМП-1 была настоящей революцией. Снаряд её 60-мм пушки пробивал броню любого известного на момент её появления танка. Однако сейчас данная машина считается и морально и физически устаревшей. Она уже снята с вооружения в России и используется только в странах третьего мира. Некоторая часть старых БМП-1 досталась Талибану ещё после вывода советских войск из Афганистана, а часть попала в Саудовскую Аравию из Ирака.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row ss:Height="293.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_bmp1_ptur</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">БМП-1 (ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Для своего времени БМП-1 была настоящей революцией. Снаряд её 60-мм пушки пробивал броню любого известного на момент её появления танка. Однако сейчас данная машина считается и морально и физически устаревшей. Она уже снята с вооружения в России и используется только в странах третьего мира. Некоторая часть старых БМП-1 досталась Талибану ещё после вывода советских войск из Афганистана, а часть попала в Саудовскую Аравию из Ирака.&#10;&#10;Слабая, по современным меркам, пробивная способность кумулятивного снаряда пушки БМП-1 в этой модели уравновешивается установкой пусковой установки ПТУР на башне, что резко увеличивает опасность, представляемую данной разновидностью БМП-1 для наших танков.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_bmp3</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">БМП-3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вооруженная &quot;до зубов&quot;, БМП-3 представляет собой отличный инструмент современного боя. 100-мм основное орудие спарено с 30-мм автоматической пушкой - этот дуэт хорошо дополняют несколько пулемётов и противотанковые ракеты. Опасный противник и для пехоты, и для танков. Недаром Саудовская армия закупила партию таких машин в России, предварительно заказав установку кондиционеров для экипажа и десанта!</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_bradley_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Брэдли»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Главная задача, с учётом которой разрабатывалась &quot;Брэдли&quot; - помощь танкам и пехоте в атакующих действиях. Поэтому эта БМП создана лёгкой, но достаточно защищённой и хорошо вооружённой машиной. Броня выдерживает огонь крупнокалиберных пулемётов, а 25-мм пушка и пусковая установка противотанковых управляемых ракет позволяют дать адекватный и точный ответ.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_bradley_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Брэдли», Мк.1</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Главная задача, с учётом которой разрабатывалась &quot;Брэдли&quot; - помощь танкам и пехоте в атакующих действиях. Поэтому эта БМП создана лёгкой, но достаточно защищённой и хорошо вооружённой машиной. Броня выдерживает огонь крупнокалиберных пулемётов, а 25-мм пушка и пусковая установка противотанковых управляемых ракет позволяют дать адекватный и точный ответ.&#10;&#10;Существенный недостаток базовой брони &quot;Брэдли&quot; в том, что она слишком слаба даже для стареньких РПГ. Данная модель представляет собой модернизированную машину с навесными блоками динамической защиты, наличие которых значительно повышает живучесть машины на поле боя.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_bradley_muss</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Брэдли», Мк.2</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Главная задача, с учётом которой разрабатывалась &quot;Брэдли&quot; - помощь танкам и пехоте в атакующих действиях. Поэтому эта БМП создана лёгкой, но достаточно защищённой и хорошо вооружённой машиной. Броня выдерживает огонь крупнокалиберных пулемётов, а 25-мм пушка и пусковая установка противотанковых управляемых ракет позволяют дать адекватный и точный ответ.&#10;&#10;Существенный недостаток базовой брони &quot;Брэдли&quot; в том, что она слишком слаба даже для стареньких РПГ, не говоря уже про современные ПТУР. Данная модель представляет собой модернизированную машину с навесными блоками динамической защиты и установленным комплексом активной защиты, который будет сбивать подлетающие ракеты, выпуская им навстречу тучу металлических шариков. На данный момент это лучшее, что могли придумать инженеры, чтобы повысить живучесть машины на поле боя.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_crusader</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Крусейдер»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Вокруг данной машины не утихают споры: эффективна ли она настолько, насколько заявлена, стоит ли тех денег, которые платит за неё военное ведомство, так ли она нужна армии? Проект неоднократно замораживали и даже полностью сворачивали. Но производители и лоббисты данной самоходки не сдаются. Эта война - их последний шанс доказать Пентагону, насколько их самоходная гаубица эффективна и востребована на поле боя.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_gvozdika</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Гвоздика»</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;Gvozdika</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">&quot;Гвоздика&quot; - старинная советская гаубица. Фактически, это мощная пушка, установленная на шасси лёгкого гусеничного тягача, что, тем не менее, не умаляет её боевых достоинств. Вряд ли она долго выдержит лобовое столкновение даже с незначительным противником, но, ведя огонь с закрытых позиций, &quot;Гвоздики&quot; весьма смертоносны и опасны. Время и способ появления данных самоходок у генералов нами пока не выяснены, но разведка считает, что поставлены они были в Саудовскую Аравию уже после начала войны из Египта по железной дороге через Иорданию под видом сельских тракторов.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_m240</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113 (П)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Лёгкий алюминиевый корпус, слабое вооружение и невысокая скорость гусеничного шасси делают БТР М113 простой мишенью для врага. На любом фронте экипаж как мог, старался усилить бронирование подручными средствами без существенной потери скорости. Удавалось редко и не всем. Зато относительная надежность механизмов и дешевизна производства позволили М113 стать одним из самых массовых гусеничных БТР.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_m240_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.1 (П)</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;MG- machine gun</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старичок М113, списанный многими со счетов ещё в 80-х, неожиданно вернулся во время войны в Ираке, когда части массово стали отказываться от продвигаемых оборонщиками &quot;Страйкеров&quot; в пользу любимых М113. Однако изначально броня оных была слабой, а потому не прекращались попытки увеличить их защищённость. В результате чего, как один из вариантов, появилась данная модификация с дополнительными бронелистами и защищённой турелью.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_m240_arm2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.2 (П)</Data><Comment
+      ss:Author="Sergej Zagursky"><ss:Data
+       xmlns="http://www.w3.org/TR/REC-html40"><B><Font html:Face="Tahoma"
+         html:Size="8" html:Color="#000000">Sergej Zagursky:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;противокумулятивную сетку можно заменить на решетчатые экраны</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старичок М113, списанный многими со счетов ещё в 80-х, неожиданно вернулся во время войны в Ираке, когда части массово стали отказываться от продвигаемых оборонщиками &quot;Страйкеров&quot; в пользу любимых М113. Однако изначально броня оных была слабой, а потому не прекращались попытки увеличить их защищенность. В результате чего, как один из вариантов, появилась данная модификация с защищённой турелью, дополнительными бронелистамии и навесной противокумулятивной сеткой. И даже практически без потери маневренности!</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_40mm_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Лёгкий алюминиевый корпус и невысокая скорость гусеничного шасси делают БТР М113 простой мишенью для врага. Да и старый добрый &quot;Браунинг&quot; эффективен не во всяком бою.  Автоматические гранатомёты первыми стали применять русские, американский 40-мм автоматический гранатомёт - практически копия их АГС-17. Среди прочих вариантов установки появился и такой - на базе М-113. Как итог - достаточно эффективная противопехотная машина!</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_40mm_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.1 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старичок М113, списанный многими со счетов ещё в 80-х, неожиданно вернулся во время войны в Ираке, когда части массово стали отказываться от продвигаемых оборонщиками &quot;Страйкеров&quot; в пользу любимых М113. Но старый добрый &quot;Браунинг&quot;, установленный на большинстве машин, эффективен не во всяком бою. На данной модификации установлен противопехотный 40-мм автоматический гранатомёт в защищенной турели, а также дополнительные бронелисты на корпусе. Теперь стрелок получил реальный шанс дожить до конца боя!</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_40mm_arm2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.2 (АГ)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старичок М113, списанный многими со счетов ещё в 80-х, неожиданно вернулся во время войны в Ираке, когда части массово стали отказываться от продвигаемых оборонщиками &quot;Страйкеров&quot; в пользу любимых М113. Но старый добрый &quot;Браунинг&quot;, установленный на большинстве машин, эффективен не во всяком бою. Противопехотный автоматический гранатомёт в защищённой турели, дополнительные бронелисты и навесная противокумулятивная сетка - вот отличный коктейль для машины, которая поддерживает пехоту в городских боях!</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113 (КП)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старый добрый М113 в первоначальном виде, с пулемётом &quot;Браунинг&quot; в открытой турели. Сейчас, когда войска на передовой нуждаются в любой технике, множество таких снимается с консервации и направляется в Саудовскую Аравию, в конце концов, &quot;довести до ума&quot; защиту подобной техники можно и на месте.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.1 (КП)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старый добрый М113 с пулемётом &quot;Браунинг&quot;, но уже с защищённой турелью и с дополнительной бронезащитой корпуса. Сейчас, когда войска на передовой нуждаются в любой технике, множество таких снимается с консервации и направляется в Саудовскую Аравию, доводят же до ума защиту подобной техники чаще всего уже на месте.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_arm2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.2 (КП)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Снятая с консервации старая М113 с пулемётом &quot;Браунинг&quot;, но с полностью обновлённой броней, включающей дополнительные броневые листы, защиту турели и навесную противокумулятивную сетку.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_missile</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113 (КП, ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Множество танков у противника и наши проблемы с применением авиации для их уничтожения привели к необходимости усиления пехотных соединений противотанковыми средствами. Это один из вариантов - стандартная М113 с пулемётом &quot;Браунинг&quot; и пусковой установкой противотанковых ракет в открытой турели.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m163_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M163 «Вулкан»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Слабая попытка создать эффективный мобильный комплекс ПВО вылилась в установку авиационного минигана &quot;Вулкан&quot; на корпус лёгкого транспортера М113. Машина неожиданно оказалась востребованной в первую очередь в наземных боях, где &quot;Вулкан&quot; являлся очень убедительным противопехотным аргументом.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m163_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M163 «Вулкан», Мк.1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Может, М163 - и не лучшее противовоздушное средство в мире, но несомненно одно из самых эффективных противопехотных, вот только броня слишком уязвима для огня противника. Дополнительные бронелисты увеличивают шансы данной машины на выживание, а шестиствольная пушка быстро разберёт по кирпичику укрытие, из которого вёлся огонь, и достанет стрелка.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m163_stinger</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M163 «Вулкан», Мк.1 (ЗРК)</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Слабая попытка создать эффективный мобильный комплекс ПВО вылилась в установку авиационного минигана &quot;Вулкан&quot; на корпус лёгкого транспортёра М113. В целях развития противовоздушной направленности в качестве дополнительного вооружения были использованы пусковые установки &quot;Стингер&quot;. Действуя из засад, подобные машины стали смертельно опасными для вражеских вертолётов!&#10;Помимо ракет на машину были установлены дополнительные бронелисты.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m163_arm2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M163 «Вулкан», Мк.2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Может, М163 - и не лучшее противовоздушное средство в мире, но несомненно одно из самых эффективных противопехотных, вот только броня слишком уязвима для огня противника. &quot;Броня никогда не бывает лишней&quot; - подумали инженеры, работающие на Пентагон, и вот перед нами старая добрая М163 с дополнительными бронелистами и навесной противокумулятивной сеткой, резко снижающей эффективность гранат РПГ противника. </Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_mlrs</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">M270 РСЗО</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Эффективность советских систем залпового огня, проявленная в многочисленных войнах на Ближнем Востоке, заставила США внимательнее присмотреться к этому простому, но разрушительному виду вооружения. Созданная международным консорциумом, система MLRS обладает меньшим количеством направляющих при большем калибре, чем её аналоги. Это привело к тому, что стоимость одного выстрела MLRS гораздо дороже, чем у &quot;Града&quot; или &quot;Урагана&quot;, однако современные системы наведения позволили повысить эффективность каждого залпа.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_shilka_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Шилка»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">4 орудия &quot;Шилки&quot; создают настолько плотный шквал огня, что он буквально в клочья разрывает любой летательный аппарат, попавший под обстрел. В Афганистане эта гусеничная машина применялась строго в качестве лёгкой огневой поддержки, поскольку целей в воздухе для неё не было. Сейчас Талибан притащил неизвестное нам количество &quot;Шилок&quot; в Саудовскую Аравию, чем страшно напуганы вертолётчики и пехота. Впрочем, если вы ездите в Абрамсе, Шилка вам почти не страшна.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">tank_shilka_arm</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">«Шилка»</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">4 орудия &quot;Шилки&quot; создают настолько плотный шквал огня, что он буквально в клочья разрывает любой летательный аппарат, попавший под обстрел. В Афганистане эта гусеничная машина применялась строго в качестве лёгкой огневой поддержки, поскольку целей в воздухе для неё не было. Сейчас Талибан притащил неизвестное нам количество &quot;Шилок&quot; в Саудовскую Аравию, чем страшно напуганы вертолётчики и пехота. Впрочем, если вы ездите в Абрамсе, Шилка вам почти не страшна.</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_t72_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">T-72M</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Основной танк Т-72 производства &quot;Уралвагонзавода&quot; достаточно активно экспортировался и использовался по всему миру, в течение долгого времени оставаясь непревзойденным королём поля боя. Время идёт, и на смену устаревающему Т-72 пришли более продвинутые машины. Однако множество возможных технических улучшений позволяют весьма эффективно использовать Т-72 и в настоящее время. Чем, конечно же, не преминул воспользоваться Талибан, получив целую партию подобных танков из Ирака, где они состояли на вооружении ещё во времена Саддама Хусейна, а после перевооружения иракской армии оказались на складах, неучтенные и никому не нужные.</Data></Cell>
+    <Cell ss:StyleID="s78"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">tank_t72_smoke</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;не отличается от базовой модификации. Оставлен на случай, если уже имеется в спаунах</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">T-72M</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Основной танк Т-72 производства &quot;Уралвагонзавода&quot; достаточно активно экспортировался и использовался по всему миру, в течение долгого времени оставаясь непревзойдённым королём поля боя. Время идет, и на смену устаревающему Т-72 пришли более продвинутые машины. Однако множество возможных технических улучшений позволяют весьма эффективно использовать Т-72 и в настоящее время. Чем, конечно же, не преминул воспользоваться Талибан, получив целую партию подобных танков из Ирака, где они состояли на вооружении ещё во времена Саддама Хусейна, а после перевооружения иракской армии оказались на складах, неучтенные и никому не нужные.</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_t72_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">T-72МП</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Одна из лучших модификаций Т-72, являющаяся совместной разработкой Украины, Чехии и Франции. Увеличенная мощность двигателя с расширенным моторесурсом, встроенная динамическая защита последнего поколения и броневые накладки, тепловая защита, система взрывопожароподавления - это лишь неполный список отличий данного танка от базовой модификации. А значительно улучшенная система управления огнём, фактически целиком заимствованная у французского танка &quot;Леклерк&quot;, делает эту машину смертельно опасной и в открытом бою, и тем более при действии из засад.</Data></Cell>
+    <Cell ss:StyleID="s78"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_tunguska</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Тунгуска»</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">&quot;Тунгуска&quot; - одна из мощнейших современных систем ПВО ближнего радиуса действия. Смешанное пушечно-ракетное вооружение и собственный радар позволяет работать по любым типам целей на малой высоте. Худший из врагов для вертолётов и штурмовиков. Особенно в поздней модификации, когда недостатки вроде легко выводимых из строя систем охлаждения стволов или недостаточно «гибкого» компьютерного наведения были устранены. Вооружена двумя скорострельными орудиями калибра 30 мм и ракетами &quot;земля-воздух&quot;.</Data></Cell>
+    <Cell ss:StyleID="s78"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_t55</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">T-55</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старый советский танк, произведённый в гигантских количествах и потому всё ещё стоящий на вооружении в десятках стран. Точность 100-мм орудия и качество бронирования не удовлетворяют никаким современным требованиям, и поэтому в бою он эффективен только против заведомого более слабого противника и из засады. Впрочем, танкисты Талибана это, вероятно, знают, но для них эта &quot;шайтан-машина&quot; предоставляет уникальный шанс расправиться с парой-тройкой янки, а затем умереть мученической смертью, благо относительно слабое бронирование Т-55 предоставляет такой шанс.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_challenger2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Челленджер-2»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Британский основной танк &quot;Челленджер&quot; разрабатывался в одно время с будущим американским &quot;Абрамсом&quot;, поэтому в их облике много общего - в частности, конструкция башни и схема бронирования. Однако даже ко второй модификации &quot;Челленджер&quot; не избавился от многочисленных проблем, связанных с надёжностью двигателя, в отличие от &quot;Абрамса&quot;, набравшего к тому времени большой опыт &quot;полевой работы&quot;. К положительным особенностям &quot;Челленджера&quot; можно отнести то, что он обладает самым большим боекомплектом и считается самым защищённым танком НАТО. А в целом - тяжёлый, тихоходный и неповоротливый, что полностью соответствует духу английских традиций в танкостроении. &quot;Челленджеры&quot; поставлялись королевским войскам Саудовской Аравии, и по иронии судьбы танки-близнецы теперь сражаются по разные стороны баррикад.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_leclerc</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Леклерк»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Самый быстрый и скорострельный из современных основных танков - он же самый невостребованный на поле боя. Французы создали превосходную прицельную систему, элементы которой целиком или частично используются в других, более распространенных, танках. Пушка «Леклерка» оценивается как самая мощная из сегодняшних танковых артсистем. Правда, перенасыщенность электроникой и новейшими системами приводит к тому, что по части надёжности и ремонтопригодности французский танк отстает от своих конкурентов. Данная война - первый по настоящему большой военный конфликт, где &quot;Леклерк&quot; может блеснуть своим боевым превосходством. К сожалению, из-за того, что в своё время французы поставили множество этих танков для армии Саудовской Аравии, &quot;блистать&quot; он будет на стороне противника.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_warrior</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Десерт Уорриор»</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Британский аналог БМП &quot;Брэдли&quot;, оснащённый той же 25-мм стабилизированной пушкой и спаренным пулемётом. Как и заокеанский аналог, предназначен для доставки и поддержки мотострелкового десанта на переднем крае боя. Саудовская модификация имеет дополнительный кондиционер для десантного отделения и приспособлена для боя в условиях пустыни.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">tank_warrior_ptur</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">«Десерт Уорриор» (ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Саудовская модификация британского аналога БМП &quot;Брэдли&quot;, оснащённая той же 25-мм стабилизированной пушкой и спаренным пулемётом. Как и заокеанский аналог, &quot;Уорриор&quot; предназначен для доставки и поддержки мотострелкового десанта на переднем крае боя. В отличие от &quot;Брэдли&quot;, у которого пусковая установка ПТУР есть во всех модификациях, для &quot;Уорриора&quot; подобные установки ставились лишь на некоторые машины, поставляемые Саудовской Армии.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row ss:StyleID="s82">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">tank_brem88</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">M88A1</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Recovery Vehicle</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+   </Row>
+   <Row ss:StyleID="s82">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">tank_bremt72</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">БРЭМ-1</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Recovery Vehicle</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>7</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+     <ActiveRow>1</ActiveRow>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>14</ActiveRow>
+     <ActiveCol>5</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

@@ -1,0 +1,2706 @@
+<Root>
+    <Variable name="1" type="int" default="0" />
+    <Variable name="consul" type="int" default="0" />
+    <Variable name="consullive" type="int" default="0" />
+    <Variable name="flag1" type="int" default="0" />
+    <Variable name="flag2" type="int" default="0" />
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1683">
+        <Name>po_inhouse</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1663">
+            <Name>c_killedUnit</Name>
+            <Param>consul</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="1671">
+            <Name>a_setCameraForZone</Name>
+            <Param>startpoint</Param>
+            <Param>500</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1682">
+            <Name>a_moveGroupToBuilding</Name>
+            <Param>quard1</Param>
+            <Param>policehouse</Param>
+        </Action>
+        <Action guid="15">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police1</Param>
+            <Param>policehouse</Param>
+        </Action>
+        <Action guid="16">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police2</Param>
+            <Param>policehouse</Param>
+        </Action>
+        <Action guid="761">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>consul</Param>
+            <Param>sheihshouse</Param>
+        </Action>
+        <Action guid="762">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>cquard</Param>
+            <Param>sheihshouse</Param>
+        </Action>
+        <Action guid="17">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police3</Param>
+            <Param>policehouse</Param>
+        </Action>
+        <Action guid="71">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police7t2</Param>
+            <Param>tower2</Param>
+        </Action>
+        <Action guid="72">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police8t3</Param>
+            <Param>tower3</Param>
+        </Action>
+        <Action guid="73">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police9t4</Param>
+            <Param>tower4</Param>
+        </Action>
+        <Action guid="74">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>police9t5</Param>
+            <Param>tower5</Param>
+        </Action>
+        <Action guid="1667">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1686</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1686">
+        <Name>start</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1624">
+            <Name>c_killedUnit</Name>
+            <Param>consul</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="1684">
+            <Name>a_startScriptScene</Name>
+        </Action>
+        <Action guid="1685">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="859">
+            <Name>a_showUnitIcon</Name>
+            <Param>ui\pictures\tech_pic\unittypeicon\cia_preselected</Param>
+            <Param>consul</Param>
+            <Param>mission_region1_flag_sheikh</Param>
+        </Action>
+        <Action guid="1218">
+            <Name>a_showBuildingIcon</Name>
+            <Param>ui\pictures\trigger_pic\taliban_flag</Param>
+            <Param>houseflag1</Param>
+            <Param>mission_region1_flag_admin</Param>
+        </Action>
+        <Action guid="1649">
+            <Name>a_setCameraForUnit</Name>
+            <Param>consul</Param>
+            <Param>500</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1334">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog</Param>
+        </Action>
+        <Action guid="1677">
+            <Name>a_setCameraForZone</Name>
+            <Param>point1</Param>
+            <Param>650</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1335">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog2</Param>
+        </Action>
+        <Action guid="1678">
+            <Name>a_setCameraForZone</Name>
+            <Param>point2</Param>
+            <Param>650</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1336">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog3</Param>
+        </Action>
+        <Action guid="1652">
+            <Name>a_setCameraForZone</Name>
+            <Param>point3</Param>
+            <Param>650</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1337">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog4</Param>
+        </Action>
+        <Action guid="1653">
+            <Name>a_setCameraForZone</Name>
+            <Param>startpoint</Param>
+            <Param>500</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1381">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog5</Param>
+        </Action>
+        <Action guid="1338">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="1332">
+            <Name>a_endScriptScene</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1637">
+        <Name>us_incars</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1635">
+            <Name>c_killedUnit</Name>
+            <Param>consul</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="992">
+            <Name>a_smoke</Name>
+            <Param>heavy_sg</Param>
+            <Param>smoke1</Param>
+        </Action>
+        <Action guid="1430">
+            <Name>a_loadCrewToTransport</Name>
+            <Param>polbtr1crew</Param>
+            <Param>polbtr1</Param>
+        </Action>
+        <Action guid="1431">
+            <Name>a_loadCrewToTransport</Name>
+            <Param>polbtr2crew</Param>
+            <Param>polbtr2</Param>
+        </Action>
+        <Action guid="1432">
+            <Name>a_loadCrewToTransport</Name>
+            <Param>polbtr3crew</Param>
+            <Param>polbtr3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="976">
+        <Name>startscript</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="348">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="812">
+            <Name>a_waitTime</Name>
+            <Param>25</Param>
+        </Action>
+        <Action guid="347">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack_group1</Param>
+            <Param>zone_attack</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1372">
+        <Name>ar_inhouse</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1">
+            <Name>c_triggerTimeOut</Name>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="2">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house1</Param>
+            <Param>house1</Param>
+        </Action>
+        <Action guid="3">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house2</Param>
+            <Param>house2</Param>
+        </Action>
+        <Action guid="4">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house3</Param>
+            <Param>house3</Param>
+        </Action>
+        <Action guid="9">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house4</Param>
+            <Param>house4</Param>
+        </Action>
+        <Action guid="10">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house5</Param>
+            <Param>house5</Param>
+        </Action>
+        <Action guid="7">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house6</Param>
+            <Param>house6</Param>
+        </Action>
+        <Action guid="8">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house7</Param>
+            <Param>house7</Param>
+        </Action>
+        <Action guid="64">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house8</Param>
+            <Param>house8</Param>
+        </Action>
+        <Action guid="65">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_okop1</Param>
+            <Param>okop1</Param>
+        </Action>
+        <Action guid="66">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_okop2</Param>
+            <Param>okop2</Param>
+        </Action>
+        <Action guid="116">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house9</Param>
+            <Param>house9</Param>
+        </Action>
+        <Action guid="117">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house10</Param>
+            <Param>house10</Param>
+        </Action>
+        <Action guid="119">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house12</Param>
+            <Param>house12</Param>
+        </Action>
+        <Action guid="120">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house13</Param>
+            <Param>house13</Param>
+        </Action>
+        <Action guid="121">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house15</Param>
+            <Param>house15</Param>
+        </Action>
+        <Action guid="122">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house18</Param>
+            <Param>house18</Param>
+        </Action>
+        <Action guid="123">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house19</Param>
+            <Param>house19</Param>
+        </Action>
+        <Action guid="276">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house20</Param>
+            <Param>house20</Param>
+        </Action>
+        <Action guid="277">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house21</Param>
+            <Param>house21</Param>
+        </Action>
+        <Action guid="278">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house23</Param>
+            <Param>house23</Param>
+        </Action>
+        <Action guid="280">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house25</Param>
+            <Param>house25</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1249">
+        <Name>ar_inhouse2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="289">
+            <Name>c_triggerTimeOut</Name>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="290">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house30</Param>
+            <Param>house30</Param>
+        </Action>
+        <Action guid="292">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house32cinema</Param>
+            <Param>house32cinema</Param>
+        </Action>
+        <Action guid="293">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house33</Param>
+            <Param>house33</Param>
+        </Action>
+        <Action guid="294">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house34</Param>
+            <Param>house34</Param>
+        </Action>
+        <Action guid="295">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house35</Param>
+            <Param>house35</Param>
+        </Action>
+        <Action guid="296">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house36</Param>
+            <Param>house36</Param>
+        </Action>
+        <Action guid="297">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house37</Param>
+            <Param>house37</Param>
+        </Action>
+        <Action guid="298">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house38</Param>
+            <Param>house38</Param>
+        </Action>
+        <Action guid="299">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house39</Param>
+            <Param>house39</Param>
+        </Action>
+        <Action guid="300">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house40</Param>
+            <Param>house40</Param>
+        </Action>
+        <Action guid="301">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house42</Param>
+            <Param>house42</Param>
+        </Action>
+        <Action guid="302">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house44</Param>
+            <Param>house44</Param>
+        </Action>
+        <Action guid="303">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house45</Param>
+            <Param>house45</Param>
+        </Action>
+        <Action guid="309">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house46</Param>
+            <Param>house46</Param>
+        </Action>
+        <Action guid="320">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house47</Param>
+            <Param>house47</Param>
+        </Action>
+        <Action guid="311">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house48</Param>
+            <Param>house48</Param>
+        </Action>
+        <Action guid="312">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house49</Param>
+            <Param>house49</Param>
+        </Action>
+        <Action guid="313">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house50</Param>
+            <Param>house50</Param>
+        </Action>
+        <Action guid="314">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house51</Param>
+            <Param>house51</Param>
+        </Action>
+        <Action guid="315">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house52</Param>
+            <Param>house52</Param>
+        </Action>
+        <Action guid="316">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house53</Param>
+            <Param>house53</Param>
+        </Action>
+        <Action guid="317">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house54</Param>
+            <Param>house54</Param>
+        </Action>
+        <Action guid="729">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>policeattack3</Param>
+            <Param>house17</Param>
+        </Action>
+        <Action guid="731">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>policeattack31</Param>
+            <Param>house22</Param>
+        </Action>
+        <Action guid="1189">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_flagsquad1</Param>
+            <Param>houseflag1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1401">
+        <Name>helifuel</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1377">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1200</Param>
+        </Condition>
+        <Action guid="1379">
+            <Name>a_showMessage</Name>
+            <Param>region1_miss1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="210">
+        <Name>helidead</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="33">
+            <Name>c_killedUnit</Name>
+            <Param>heli</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="34">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1401</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="811">
+        <Name>way1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="330">
+            <Name>c_teamInZone</Name>
+            <Param>way1</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="803">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack2</Param>
+            <Param>way1</Param>
+        </Action>
+        <Action guid="810">
+            <Name>a_waitTime</Name>
+            <Param>15</Param>
+        </Action>
+        <Action guid="331">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack1</Param>
+            <Param>way1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="867">
+        <Name>way2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="334">
+            <Name>c_teamInZone</Name>
+            <Param>way2</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="335">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack2</Param>
+            <Param>atk3</Param>
+        </Action>
+        <Action guid="866">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack21</Param>
+            <Param>atk31</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1383">
+        <Name>policestation</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="724">
+            <Name>c_unitInZone</Name>
+            <Param>zone_police</Param>
+            <Param>heli</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="368">
+            <Name>c_teamInZone</Name>
+            <Param>zone_police</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1038">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1408</Param>
+        </Action>
+        <Action guid="754">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>753</Param>
+        </Action>
+        <Action guid="1033">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1030</Param>
+        </Action>
+        <Action guid="758">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>atk6</Param>
+        </Action>
+        <Action guid="759">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>atk7</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1643">
+        <Name>bigpolice</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="901">
+            <Name>c_triggerTimeOut</Name>
+            <Param>4</Param>
+        </Condition>
+        <Action guid="215">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police1</Param>
+        </Action>
+        <Action guid="216">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police2</Param>
+        </Action>
+        <Action guid="217">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police3</Param>
+        </Action>
+        <Action guid="1392">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="221">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police7t2</Param>
+        </Action>
+        <Action guid="222">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police8t3</Param>
+        </Action>
+        <Action guid="223">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police9t4</Param>
+        </Action>
+        <Action guid="224">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>police9t5</Param>
+        </Action>
+        <Action guid="225">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>quard1</Param>
+        </Action>
+        <Action guid="1629">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>polbtr1crew</Param>
+        </Action>
+        <Action guid="1631">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>polbtr2crew</Param>
+        </Action>
+        <Action guid="1630">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>polbtr3crew</Param>
+        </Action>
+        <Action guid="779">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1363</Param>
+        </Action>
+        <Action guid="780">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1366</Param>
+        </Action>
+        <Action guid="781">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1369</Param>
+        </Action>
+        <Action guid="1393">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="464">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1605</Param>
+        </Action>
+        <Action guid="465">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1606</Param>
+        </Action>
+        <Action guid="1178">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1177</Param>
+        </Action>
+        <Action guid="1565">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1688</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1021">
+        <Name>startattack</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="441">
+            <Name>c_triggerTimeOut</Name>
+            <Param>40</Param>
+        </Condition>
+        <Action guid="448">
+            <Name>a_moveGroupToZone</Name>
+            <Param>policeattack2</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="449">
+            <Name>a_waitTime</Name>
+            <Param>40</Param>
+        </Action>
+        <Action guid="453">
+            <Name>a_moveGroupToZone</Name>
+            <Param>policeattack1</Param>
+            <Param>zone_policebig</Param>
+        </Action>
+        <Action guid="450">
+            <Name>a_waitTime</Name>
+            <Param>30</Param>
+        </Action>
+        <Action guid="457">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1606</Param>
+        </Action>
+        <Action guid="920">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack2group</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="999">
+            <Name>a_waitTime</Name>
+            <Param>20</Param>
+        </Action>
+        <Action guid="456">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1605</Param>
+        </Action>
+        <Action guid="918">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack1group</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="1020">
+            <Name>a_waitTime</Name>
+            <Param>40</Param>
+        </Action>
+        <Action guid="995">
+            <Name>a_smoke</Name>
+            <Param>heavy_sg</Param>
+            <Param>smoke2</Param>
+        </Action>
+        <Action guid="1019">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1030</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="1605">
+        <Name>spawnattack1</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="403">
+            <Name>c_killedUnitGroup</Name>
+            <Param>attack1group</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="404">
+            <Name>c_killedUnitGroup</Name>
+            <Param>attack1groupn</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="396">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack1groupn</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="398">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack1groupn</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="890">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack1groupn</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="421">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>attack1groupn</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="422">
+            <Name>a_changeGroupAiType</Name>
+            <Param>mobile</Param>
+            <Param>attack1groupn</Param>
+        </Action>
+        <Action guid="1139">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="922">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack1groupn</Param>
+            <Param>zone_police</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="1606">
+        <Name>spawnattack2</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="407">
+            <Name>c_killedUnitGroup</Name>
+            <Param>attack2group</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="408">
+            <Name>c_killedUnitGroup</Name>
+            <Param>attack2groupn</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="411">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack2groupn</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="412">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack2groupn</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="419">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack2groupn</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="429">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>attack2groupn</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="430">
+            <Name>a_changeGroupAiType</Name>
+            <Param>mobile</Param>
+            <Param>attack2groupn</Param>
+        </Action>
+        <Action guid="1141">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="432">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attack2groupn</Param>
+            <Param>zone_policebig</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1030">
+        <Name>spawnattack3</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1029">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1500</Param>
+        </Condition>
+        <Action guid="1004">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>incinema</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1005">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>incinema</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1006">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>incinema</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1008">
+            <Name>a_moveGroupToBuilding</Name>
+            <Param>incinema</Param>
+            <Param>house32cinema</Param>
+        </Action>
+        <Action guid="1009">
+            <Name>a_waitTime</Name>
+            <Param>25</Param>
+        </Action>
+        <Action guid="1010">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>incinema</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1026">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="1027">
+            <Name>a_smoke</Name>
+            <Param>heavy_sg</Param>
+            <Param>smoke3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1177">
+        <Name>spawnattack4</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1166">
+            <Name>c_triggerTimeOut</Name>
+            <Param>5</Param>
+        </Condition>
+        <Action guid="1167">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1605</Param>
+        </Action>
+        <Action guid="1168">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1606</Param>
+        </Action>
+        <Action guid="1161">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1162">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1169">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1160">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack2</Param>
+            <Param>tank</Param>
+            <Param>tank_bmp1_ptur</Param>
+            <Param>zone_spawn2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1170">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="1175">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>usaattack2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1171">
+            <Name>a_moveGroupToZone</Name>
+            <Param>usaattack2</Param>
+            <Param>zone_policebig</Param>
+        </Action>
+        <Action guid="1172">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1157">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack1</Param>
+            <Param>car</Param>
+            <Param>car_btr80_arm</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1158">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1159">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1165">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack1</Param>
+            <Param>tank</Param>
+            <Param>tank_bmp1_base</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1163">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>usaattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>zone_spawn1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1176">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="1174">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>usaattack1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1173">
+            <Name>a_moveGroupToZone</Name>
+            <Param>usaattack1</Param>
+            <Param>zone_police</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1441">
+        <Name>flag1_us</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="38">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag1</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="39">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag1</Param>
+            <Param>terrorists</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="43">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1441</Param>
+        </Action>
+        <Action guid="1074">
+            <Name>a_hideZoneIcon</Name>
+            <Param>point1</Param>
+        </Action>
+        <Action guid="1073">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\usa_flag</Param>
+            <Param>point1</Param>
+            <Param>mission_region1_flag_oil_plant</Param>
+        </Action>
+        <Action guid="1440">
+            <Name>a_setVariable</Name>
+            <Param>flag1</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="41">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1443</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1443">
+        <Name>flag1_ar</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="48">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag1</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="47">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag1</Param>
+            <Param>terrorists</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="53">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1443</Param>
+        </Action>
+        <Action guid="1076">
+            <Name>a_hideZoneIcon</Name>
+            <Param>point1</Param>
+        </Action>
+        <Action guid="1077">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\taliban_flag</Param>
+            <Param>point1</Param>
+            <Param>mission_region1_flag_oil_plant</Param>
+        </Action>
+        <Action guid="1442">
+            <Name>a_setVariable</Name>
+            <Param>flag1</Param>
+            <Param>set</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="51">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1441</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1437">
+        <Name>flag1_none</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="57">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag1</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="56">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag1</Param>
+            <Param>terrorists</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="62">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1437</Param>
+        </Action>
+        <Action guid="1079">
+            <Name>a_hideZoneIcon</Name>
+            <Param>point1</Param>
+        </Action>
+        <Action guid="1080">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\none_flag</Param>
+            <Param>point1</Param>
+            <Param>mission_region1_flag_oil_plant</Param>
+        </Action>
+        <Action guid="60">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1441</Param>
+        </Action>
+        <Action guid="61">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1443</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1446">
+        <Name>flag2_us</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="471">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="473">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>terrorists</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="503">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1446</Param>
+        </Action>
+        <Action guid="1082">
+            <Name>a_hideZoneIcon</Name>
+            <Param>point2</Param>
+        </Action>
+        <Action guid="1083">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\usa_flag</Param>
+            <Param>point2</Param>
+            <Param>mission_region1_flag_harbor</Param>
+        </Action>
+        <Action guid="1445">
+            <Name>a_setVariable</Name>
+            <Param>flag2</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="501">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1448</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1448">
+        <Name>flag2_ar</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="477">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="478">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>terrorists</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="509">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1448</Param>
+        </Action>
+        <Action guid="1085">
+            <Name>a_hideZoneIcon</Name>
+            <Param>point2</Param>
+        </Action>
+        <Action guid="1086">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\taliban_flag</Param>
+            <Param>point2</Param>
+            <Param>mission_region1_flag_harbor</Param>
+        </Action>
+        <Action guid="1447">
+            <Name>a_setVariable</Name>
+            <Param>flag2</Param>
+            <Param>set</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="507">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1446</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1434">
+        <Name>flag2_none</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="480">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="481">
+            <Name>c_teamInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>terrorists</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="515">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1434</Param>
+        </Action>
+        <Action guid="1088">
+            <Name>a_hideZoneIcon</Name>
+            <Param>point2</Param>
+        </Action>
+        <Action guid="1089">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\none_flag</Param>
+            <Param>point2</Param>
+            <Param>mission_region1_flag_harbor</Param>
+        </Action>
+        <Action guid="513">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1446</Param>
+        </Action>
+        <Action guid="514">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1448</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1208">
+        <Name>flag3</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1191">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ar_flagsquad1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1192">
+            <Name>a_hideBuildingIcon</Name>
+            <Param>houseflag1</Param>
+        </Action>
+        <Action guid="1193">
+            <Name>a_showBuildingIcon</Name>
+            <Param>ui\pictures\trigger_pic\usa_flag</Param>
+            <Param>houseflag1</Param>
+            <Param>mission_region1_flag_admin</Param>
+        </Action>
+        <Action guid="1207">
+            <Name>a_setVariable</Name>
+            <Param>1</Param>
+            <Param>increase</Param>
+            <Param>1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1408">
+        <Name>spawnchinook</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1040">
+            <Name>c_triggerTimeOut</Name>
+            <Param>2</Param>
+        </Condition>
+        <Condition guid="1312">
+            <Name>c_variableOperations</Name>
+            <Param>consullive</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="569">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>chinook</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_chinook</Param>
+            <Param>zonehelidel</Param>
+            <Param>royal_family</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1147">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>chinookdes</Param>
+            <Param>squad</Param>
+            <Param>us_infantry_ptur_squad_01</Param>
+            <Param>zonehelidel</Param>
+            <Param>royal_family</Param>
+            <Param>garrison</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1148">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>chinookdes</Param>
+            <Param>squad</Param>
+            <Param>us_rangers_01</Param>
+            <Param>zonehelidel</Param>
+            <Param>royal_family</Param>
+            <Param>garrison</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1150">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>chinookdes</Param>
+            <Param>squad</Param>
+            <Param>us_infantry_01</Param>
+            <Param>zonehelidel</Param>
+            <Param>royal_family</Param>
+            <Param>garrison</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1149">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>chinookdes</Param>
+            <Param>squad</Param>
+            <Param>us_infantry_01</Param>
+            <Param>zonehelidel</Param>
+            <Param>royal_family</Param>
+            <Param>garrison</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1151">
+            <Name>a_enterGroupToTech</Name>
+            <Param>chinookdes</Param>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="1407">
+            <Name>a_moveUnitToZone</Name>
+            <Param>chinook</Param>
+            <Param>chinookgo</Param>
+        </Action>
+        <Action guid="575">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1634</Param>
+        </Action>
+        <Action guid="1295">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1406</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1634">
+        <Name>chinookdes</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="572">
+            <Name>c_unitInZone</Name>
+            <Param>zonehelides</Param>
+            <Param>chinook</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="573">
+            <Name>a_unloadFromTransport</Name>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="586">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1703</Param>
+        </Action>
+        <Action guid="1633">
+            <Name>a_waitTime</Name>
+            <Param>12</Param>
+        </Action>
+        <Action guid="1153">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>chinookdes</Param>
+        </Action>
+        <Action guid="1049">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1662</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1662">
+        <Name>aboutchinook</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1310">
+            <Name>c_variableOperations</Name>
+            <Param>consullive</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="1660">
+            <Name>a_showUnitIcon</Name>
+            <Param>ui\pictures\trigger_pic\none_flag</Param>
+            <Param>chinook</Param>
+            <Param>mission_region1_flag_chinook</Param>
+        </Action>
+        <Action guid="1398">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="1256">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="1655">
+            <Name>a_setCameraForUnit</Name>
+            <Param>consul</Param>
+            <Param>450</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1346">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog6</Param>
+        </Action>
+        <Action guid="1658">
+            <Name>a_setCameraForUnit</Name>
+            <Param>chinook</Param>
+            <Param>500</Param>
+            <Param>50</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="1610">
+            <Name>a_showDialog</Name>
+            <Param>region1_dialog7</Param>
+        </Action>
+        <Action guid="1257">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="1399">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="1385">
+            <Name>a_hideUnitIcon</Name>
+            <Param>consul</Param>
+        </Action>
+        <Action guid="1386">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>consul</Param>
+        </Action>
+        <Action guid="1390">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>cquard</Param>
+        </Action>
+        <Action guid="1388">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1643</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1703">
+        <Name>10</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="895">
+            <Name>c_unitInZone</Name>
+            <Param>zonehelides</Param>
+            <Param>consul</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1320">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1455</Param>
+        </Action>
+        <Action guid="1702">
+            <Name>a_hideUnitIcon</Name>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="599">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>consul</Param>
+        </Action>
+        <Action guid="600">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>consul</Param>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="1182">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="1180">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>consul</Param>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="1328">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1325</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1455">
+        <Name>11</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1301">
+            <Name>c_unitLoadToTransport</Name>
+            <Param>consul</Param>
+            <Param>chinook</Param>
+        </Condition>
+        <Action guid="1316">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1406</Param>
+        </Action>
+        <Action guid="1326">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1325</Param>
+        </Action>
+        <Action guid="1303">
+            <Name>a_setVariable</Name>
+            <Param>consul</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="1305">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="1314">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1701</Param>
+        </Action>
+        <Action guid="1454">
+            <Name>a_moveUnitToZone</Name>
+            <Param>chinook</Param>
+            <Param>heligo</Param>
+        </Action>
+        <Action guid="1395">
+            <Name>a_showMessage</Name>
+            <Param>region1_miss2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1325">
+        <Name>12</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="1322">
+            <Name>c_triggerTimeOut</Name>
+            <Param>5</Param>
+        </Condition>
+        <Condition guid="1323">
+            <Name>c_variableOperations</Name>
+            <Param>consul</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="1324">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>consul</Param>
+            <Param>chinook</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1701">
+        <Name>chinookdel</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="606">
+            <Name>c_unitInZone</Name>
+            <Param>zonehelidel</Param>
+            <Param>chinook</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1131">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1403</Param>
+        </Action>
+        <Action guid="607">
+            <Name>a_deleteUnit</Name>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="1215">
+            <Name>a_setVariable</Name>
+            <Param>1</Param>
+            <Param>increase</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="639">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="899">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1623</Param>
+        </Action>
+        <Action guid="1529">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1713</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1623">
+        <Name>reinforcment</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="695">
+            <Name>c_triggerTimeOut</Name>
+            <Param>20</Param>
+        </Condition>
+        <Action guid="1268">
+            <Name>a_showText</Name>
+            <Param>reinforcement</Param>
+        </Action>
+        <Action guid="1272">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>spawn</Param>
+        </Action>
+        <Action guid="1270">
+            <Name>a_callReinforcement</Name>
+            <Param>region1_reinf</Param>
+            <Param>spawn</Param>
+        </Action>
+        <Action guid="1622">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1621</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="753">
+        <Name>heliout</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="748">
+            <Name>c_unitInZone</Name>
+            <Param>zone_police</Param>
+            <Param>heli</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="749">
+            <Name>a_moveUnitToZone</Name>
+            <Param>heli</Param>
+            <Param>atk7</Param>
+        </Action>
+        <Action guid="750">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>753</Param>
+        </Action>
+        <Action guid="752">
+            <Name>a_waitTime</Name>
+            <Param>25</Param>
+        </Action>
+        <Action guid="751">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>753</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1363">
+        <Name>polbtr1test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1362">
+            <Name>c_unitTeam</Name>
+            <Param>polbtr1</Param>
+            <Param>royal_family</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="877">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>polbtr1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1366">
+        <Name>polbtr2test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1365">
+            <Name>c_unitTeam</Name>
+            <Param>polbtr2</Param>
+            <Param>royal_family</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="881">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>polbtr2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1369">
+        <Name>polbtr3test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1368">
+            <Name>c_unitTeam</Name>
+            <Param>polbtr3</Param>
+            <Param>royal_family</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="884">
+            <Name>a_changeUnitTeam</Name>
+            <Param>usa</Param>
+            <Param>polbtr3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1264">
+        <Name>failed</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="562">
+            <Name>c_killedAllUnitsForTeam</Name>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="997">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="565">
+            <Name>a_showText</Name>
+            <Param>failed</Param>
+        </Action>
+        <Action guid="1263">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1035">
+            <Name>a_endMission</Name>
+            <Param>failed</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1403">
+        <Name>sheihdead</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="964">
+            <Name>c_killedUnit</Name>
+            <Param>consul</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1308">
+            <Name>a_setVariable</Name>
+            <Param>consullive</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="1299">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1406</Param>
+        </Action>
+        <Action guid="1044">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1634</Param>
+        </Action>
+        <Action guid="1280">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1408</Param>
+        </Action>
+        <Action guid="1402">
+            <Name>a_showMessage</Name>
+            <Param>region1_miss4</Param>
+        </Action>
+        <Action guid="1265">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1128">
+            <Name>a_showText</Name>
+            <Param>failed</Param>
+        </Action>
+        <Action guid="1129">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1126">
+            <Name>a_endMission</Name>
+            <Param>failed</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1699">
+        <Name>prewin</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1696">
+            <Name>c_variableOperations</Name>
+            <Param>1</Param>
+            <Param>equal</Param>
+            <Param>2</Param>
+        </Condition>
+        <Action guid="1698">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1700</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1700">
+        <Name>win</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1449">
+            <Name>c_variableOperations</Name>
+            <Param>flag1</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
+        <Condition guid="1450">
+            <Name>c_variableOperations</Name>
+            <Param>flag2</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="1260">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="559">
+            <Name>a_showText</Name>
+            <Param>win</Param>
+        </Action>
+        <Action guid="1261">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="560">
+            <Name>a_endMission</Name>
+            <Param>victory</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1406">
+        <Name>chinookdead</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1282">
+            <Name>c_killedUnit</Name>
+            <Param>chinook</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1404">
+            <Name>a_showMessage</Name>
+            <Param>region1_miss3</Param>
+        </Action>
+        <Action guid="1405">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1292">
+            <Name>a_showText</Name>
+            <Param>failed</Param>
+        </Action>
+        <Action guid="1293">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1290">
+            <Name>a_endMission</Name>
+            <Param>failed</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1418">
+        <Name>polbtr1changeteam</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1414">
+            <Name>c_unitTeam</Name>
+            <Param>polbtr1</Param>
+            <Param>civilian</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1415">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="1416">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>polbtr1</Param>
+        </Action>
+        <Action guid="1417">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>polbtr1crew</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1423">
+        <Name>polbtr2changeteam</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1419">
+            <Name>c_unitTeam</Name>
+            <Param>polbtr2</Param>
+            <Param>civilian</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1420">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="1421">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>polbtr2</Param>
+        </Action>
+        <Action guid="1422">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>polbtr2crew</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1429">
+        <Name>polbtr3changeteam</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1425">
+            <Name>c_unitTeam</Name>
+            <Param>polbtr3</Param>
+            <Param>civilian</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1426">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="1427">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>polbtr3</Param>
+        </Action>
+        <Action guid="1428">
+            <Name>a_changeUnitTeam</Name>
+            <Param>royal_family</Param>
+            <Param>polbtr3crew</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1713">
+        <Name>counterattack1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1704">
+            <Name>c_variableOperations</Name>
+            <Param>flag2</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
+        <Condition guid="1459">
+            <Name>c_variableOperations</Name>
+            <Param>1</Param>
+            <Param>less</Param>
+            <Param>2</Param>
+        </Condition>
+        <Action guid="1498">
+            <Name>a_waitTime</Name>
+            <Param>140</Param>
+        </Action>
+        <Action guid="1462">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1463">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1464">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1502">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1465">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca1tank</Param>
+            <Param>tank</Param>
+            <Param>tank_t72_smoke</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_tank_crew_01</Param>
+        </Action>
+        <Action guid="1468">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ca1</Param>
+            <Param>zoneflag1</Param>
+        </Action>
+        <Action guid="1469">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca1tank</Param>
+            <Param>ca1tankzone</Param>
+        </Action>
+        <Action guid="1472">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>ca1tank</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1467">
+            <Name>a_waitTime</Name>
+            <Param>20</Param>
+        </Action>
+        <Action guid="1473">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1474">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1475">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1503">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1504">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca2tank</Param>
+            <Param>tank</Param>
+            <Param>tank_shilka_base</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_btr_crew_01</Param>
+        </Action>
+        <Action guid="1506">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>ca2tank</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1505">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca2tank</Param>
+            <Param>ca2tankzone</Param>
+        </Action>
+        <Action guid="1501">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ca2</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="1478">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="1476">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>cabtr1</Param>
+            <Param>car</Param>
+            <Param>car_btr80_arm</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1482">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>cabtr1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1483">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>cabtr1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1484">
+            <Name>a_enterGroupToTech</Name>
+            <Param>cabtr1team</Param>
+            <Param>cabtr1</Param>
+        </Action>
+        <Action guid="1493">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cabtr1</Param>
+            <Param>cabtr1go</Param>
+        </Action>
+        <Action guid="1481">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="1477">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>cacar1</Param>
+            <Param>car</Param>
+            <Param>car_brdm_missile</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_btr_crew_01</Param>
+        </Action>
+        <Action guid="1480">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>cacar2</Param>
+            <Param>car</Param>
+            <Param>car_toyota_40mm</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_btr_crew_01</Param>
+        </Action>
+        <Action guid="1496">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cacar1</Param>
+            <Param>zoneflag1</Param>
+        </Action>
+        <Action guid="1497">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cacar2</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="1536">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1534</Param>
+        </Action>
+        <Action guid="1712">
+            <Name>a_waitTime</Name>
+            <Param>16</Param>
+        </Action>
+        <Action guid="1495">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>cacar2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1494">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>cacar1</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1604">
+        <Name>cabtr1desant</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1486">
+            <Name>c_unitInZone</Name>
+            <Param>cabtr1des</Param>
+            <Param>cabtr1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="1603">
+            <Name>c_unitTeam</Name>
+            <Param>cabtr1</Param>
+            <Param>terrorists</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1487">
+            <Name>a_stopUnit</Name>
+            <Param>cabtr1</Param>
+        </Action>
+        <Action guid="1488">
+            <Name>a_unloadFromTransport</Name>
+            <Param>cabtr1</Param>
+        </Action>
+        <Action guid="1491">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>cabtr1team</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1489">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="1490">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>cabtr1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1508">
+            <Name>a_moveGroupToZone</Name>
+            <Param>cabtr1team</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="0" guid="1707">
+        <Name>ca1loop</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="1510">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="1511">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca1n</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1706">
+            <Name>a_waitTime</Name>
+            <Param>55</Param>
+        </Action>
+        <Action guid="1513">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1514">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1n</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1515">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca1n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1518">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>ca1n</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1516">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ca1n</Param>
+            <Param>zoneflag1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="0" guid="1711">
+        <Name>ca2loop</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="1520">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="1521">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca2n</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1710">
+            <Name>a_waitTime</Name>
+            <Param>45</Param>
+        </Action>
+        <Action guid="1523">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1524">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2n</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1525">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca2n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1527">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>ca2n</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1526">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ca2n</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1534">
+        <Name>deactivateloopca</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1531">
+            <Name>c_variableOperations</Name>
+            <Param>1</Param>
+            <Param>equal</Param>
+            <Param>2</Param>
+        </Condition>
+        <Action guid="1532">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1707</Param>
+        </Action>
+        <Action guid="1533">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>1711</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1688">
+        <Name>counteraftersafe</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1539">
+            <Name>c_triggerTimeOut</Name>
+            <Param>45</Param>
+        </Condition>
+        <Action guid="1541">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca3tank1</Param>
+            <Param>tank</Param>
+            <Param>tank_warrior</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_tank_crew_01</Param>
+        </Action>
+        <Action guid="1543">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca3tank1sq</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1547">
+            <Name>a_enterGroupToTech</Name>
+            <Param>ca3tank1sq</Param>
+            <Param>ca3tank1</Param>
+        </Action>
+        <Action guid="1550">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca3tank1</Param>
+            <Param>spawn</Param>
+        </Action>
+        <Action guid="1598">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1639</Param>
+        </Action>
+        <Action guid="1549">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1540">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca3tank2</Param>
+            <Param>tank</Param>
+            <Param>tank_warrior_ptur</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_tank_crew_01</Param>
+        </Action>
+        <Action guid="1544">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ca3tank2sq</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1548">
+            <Name>a_enterGroupToTech</Name>
+            <Param>ca3tank2sq</Param>
+            <Param>ca3tank2</Param>
+        </Action>
+        <Action guid="1687">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca3tank2</Param>
+            <Param>atk6</Param>
+        </Action>
+        <Action guid="1599">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>1690</Param>
+        </Action>
+        <Action guid="1552">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="1553">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca3car1</Param>
+            <Param>car</Param>
+            <Param>car_btr80_arm</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_btr_crew_01</Param>
+        </Action>
+        <Action guid="1559">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca3car1</Param>
+            <Param>spawn</Param>
+        </Action>
+        <Action guid="1568">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>ca3car1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1562">
+            <Name>a_waitTime</Name>
+            <Param>16</Param>
+        </Action>
+        <Action guid="1555">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca3car2</Param>
+            <Param>car</Param>
+            <Param>car_toyota_gun</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_btr_crew_01</Param>
+        </Action>
+        <Action guid="1560">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca3car2</Param>
+            <Param>spawn</Param>
+        </Action>
+        <Action guid="1569">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>ca3car2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1563">
+            <Name>a_waitTime</Name>
+            <Param>16</Param>
+        </Action>
+        <Action guid="1557">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ca3car3</Param>
+            <Param>car</Param>
+            <Param>car_toyota_40mm</Param>
+            <Param>spawnca</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>ar_btr_crew_01</Param>
+        </Action>
+        <Action guid="1561">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca3car3</Param>
+            <Param>spawn</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="1639">
+        <Name>ca3tank1see</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1575">
+            <Name>c_enemySightedUnit</Name>
+            <Param>ca3tank1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="1638">
+            <Name>c_unitChassisBreak</Name>
+            <Param>ca3tank1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1577">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="1579">
+            <Name>a_stopUnit</Name>
+            <Param>ca3tank1</Param>
+        </Action>
+        <Action guid="1578">
+            <Name>a_unloadFromTransport</Name>
+            <Param>ca3tank1</Param>
+        </Action>
+        <Action guid="1580">
+            <Name>a_waitTime</Name>
+            <Param>9</Param>
+        </Action>
+        <Action guid="1582">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>ca3tank1sq</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1583">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ca3tank1sq</Param>
+            <Param>spawn</Param>
+        </Action>
+        <Action guid="1584">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="1581">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>ca3tank1</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="1690">
+        <Name>ca3tank2see</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1573">
+            <Name>c_enemySightedUnit</Name>
+            <Param>ca3tank2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="1640">
+            <Name>c_unitChassisBreak</Name>
+            <Param>ca3tank2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="1596">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="1587">
+            <Name>a_stopUnit</Name>
+            <Param>ca3tank2</Param>
+        </Action>
+        <Action guid="1586">
+            <Name>a_unloadFromTransport</Name>
+            <Param>ca3tank2</Param>
+        </Action>
+        <Action guid="1588">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="1589">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>ca3tank2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1689">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ca3tank2</Param>
+            <Param>atk6</Param>
+        </Action>
+        <Action guid="1592">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="1594">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>ca3tank2sq</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="1593">
+            <Name>a_moveGroupToBuilding</Name>
+            <Param>ca3tank2sq</Param>
+            <Param>policehouse</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="1621">
+        <Name>spawnammotruck</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="1614">
+            <Name>c_teamInZone</Name>
+            <Param>spawn</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="1615">
+            <Name>c_triggerTimeOut</Name>
+            <Param>20</Param>
+        </Condition>
+        <Action guid="1617">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>ammo</Param>
+            <Param>car</Param>
+            <Param>car_m817_truck</Param>
+            <Param>heligo</Param>
+            <Param>usa</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="1620">
+            <Name>a_moveUnitToZone</Name>
+            <Param>ammo</Param>
+            <Param>startpoint</Param>
+        </Action>
+    </Trigger>
+</Root>

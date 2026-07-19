@@ -1,0 +1,2662 @@
+<Root>
+    <Variable name="badnewser" type="int" default="0" />
+    <Variable name="camint" type="int" default="0" />
+    <Variable name="dialog" type="int" default="0" />
+    <Variable name="dialog2" type="int" default="0" />
+    <Variable name="testbtr" type="int" default="0" />
+    <Variable name="testheli" type="int" default="0" />
+    <Trigger any="0" active="1" cutsceneActive="1" guid="4613">
+        <Name>start game</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4345">
+            <Name>c_killedUnit</Name>
+            <Param>king</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="4556">
+            <Name>a_explosion</Name>
+            <Param>inf_at_mine_script</Param>
+            <Param>boom2</Param>
+        </Action>
+        <Action guid="4554">
+            <Name>a_explosion</Name>
+            <Param>inf_at_mine_script</Param>
+            <Param>boom21</Param>
+        </Action>
+        <Action guid="2957">
+            <Name>a_startScriptScene</Name>
+        </Action>
+        <Action guid="3407">
+            <Name>a_changeGroupTeam</Name>
+            <Param>abandoned</Param>
+            <Param>convoy</Param>
+        </Action>
+        <Action guid="4612">
+            <Name>a_setCameraForZone</Name>
+            <Param>start_game</Param>
+            <Param>400</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="2754">
+            <Name>a_moveUnitToZone</Name>
+            <Param>council_1</Param>
+            <Param>start_game</Param>
+        </Action>
+        <Action guid="2976">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="2996">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="2974">
+            <Name>a_showDialog</Name>
+            <Param>start_game</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="1" guid="4649">
+        <Name>help!</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="2969">
+            <Name>c_showDialogEnd</Name>
+            <Param>start_game</Param>
+        </Condition>
+        <Action guid="2998">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3570">
+            <Name>a_moveGroupToZone</Name>
+            <Param>deadmans1</Param>
+            <Param>panic</Param>
+        </Action>
+        <Action guid="3569">
+            <Name>a_moveGroupToZone</Name>
+            <Param>deadmen2</Param>
+            <Param>panic</Param>
+        </Action>
+        <Action guid="3987">
+            <Name>a_moveUnitToZone</Name>
+            <Param>council_1</Param>
+            <Param>player_check</Param>
+        </Action>
+        <Action guid="3396">
+            <Name>a_attackZone</Name>
+            <Param>grad1</Param>
+            <Param>art1</Param>
+        </Action>
+        <Action guid="3605">
+            <Name>a_attackEnemyUnit</Name>
+            <Param>grad2</Param>
+            <Param>deadbtr</Param>
+        </Action>
+        <Action guid="3398">
+            <Name>a_attackZone</Name>
+            <Param>grad3</Param>
+            <Param>art2</Param>
+        </Action>
+        <Action guid="3606">
+            <Name>a_attackEnemyUnit</Name>
+            <Param>grad4</Param>
+            <Param>deadbtr2</Param>
+        </Action>
+        <Action guid="3503">
+            <Name>a_attackZone</Name>
+            <Param>grad5</Param>
+            <Param>start_game</Param>
+        </Action>
+        <Action guid="3016">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="4648">
+            <Name>a_setCameraForZone</Name>
+            <Param>player_start</Param>
+            <Param>350</Param>
+            <Param>23</Param>
+            <Param>310</Param>
+        </Action>
+        <Action guid="4495">
+            <Name>a_endScriptScene</Name>
+        </Action>
+        <Action guid="3080">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3081">
+            <Name>a_showDialog</Name>
+            <Param>player_start_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="1" guid="4611">
+        <Name>start_pause_end</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3019">
+            <Name>c_showDialogEnd</Name>
+            <Param>player_start_1</Param>
+        </Condition>
+        <Action guid="3020">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4610">
+            <Name>a_deleteUnit</Name>
+            <Param>stranger</Param>
+        </Action>
+        <Action guid="3608">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="3350">
+            <Name>a_deleteGroup</Name>
+            <Param>grad</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="0" guid="4334">
+        <Name>btr_outcome</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="2798">
+            <Name>c_groupInZone</Name>
+            <Param>start_destruction</Param>
+            <Param>btrs</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3289">
+            <Name>c_killedUnitGroup</Name>
+            <Param>btrs</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3357">
+            <Name>c_groupTeam</Name>
+            <Param>btrs</Param>
+            <Param>abandoned</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3394">
+            <Name>c_triggerTimeOut</Name>
+            <Param>100</Param>
+        </Condition>
+        <Action guid="2800">
+            <Name>a_unloadFromTransports</Name>
+            <Param>btrs</Param>
+        </Action>
+        <Action guid="2805">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>royal_inf_2</Param>
+            <Param>stena_2</Param>
+        </Action>
+        <Action guid="2827">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rebel_gate_attackers_01</Param>
+            <Param>gate_place</Param>
+        </Action>
+        <Action guid="4175">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wave_2_1</Param>
+            <Param>panic</Param>
+        </Action>
+        <Action guid="3525">
+            <Name>a_waitTime</Name>
+            <Param>8</Param>
+        </Action>
+        <Action guid="4173">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wave_2_2</Param>
+            <Param>bmp3zone</Param>
+        </Action>
+        <Action guid="3530">
+            <Name>a_unloadCrew</Name>
+            <Param>wave_2_btr_1</Param>
+        </Action>
+        <Action guid="3528">
+            <Name>a_unloadCrew</Name>
+            <Param>wave_2_btr_2</Param>
+        </Action>
+        <Action guid="3529">
+            <Name>a_unloadCrew</Name>
+            <Param>wave_2_btr_3</Param>
+        </Action>
+        <Action guid="3567">
+            <Name>a_waitTime</Name>
+            <Param>20</Param>
+        </Action>
+        <Action guid="3663">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>deadmans</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3664">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>deadmans1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3665">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>deadmen2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="4177">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wave_2_3</Param>
+            <Param>escort_02</Param>
+        </Action>
+        <Action guid="4333">
+            <Name>a_waitTime</Name>
+            <Param>25</Param>
+        </Action>
+        <Action guid="2861">
+            <Name>a_moveUnitToZone</Name>
+            <Param>bad_newser</Param>
+            <Param>bad_news</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3410">
+        <Name>denfenders_gets_his_position</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3409">
+            <Name>c_triggerTimeOut</Name>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="2813">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_inf_gate_01</Param>
+            <Param>gate_bunker_1</Param>
+        </Action>
+        <Action guid="2814">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_inf_gate_02</Param>
+            <Param>gate_bunker_2</Param>
+        </Action>
+        <Action guid="2817">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_police_01</Param>
+            <Param>police_bunker_01</Param>
+        </Action>
+        <Action guid="2819">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>police_01</Param>
+            <Param>police_buker_01</Param>
+        </Action>
+        <Action guid="2820">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>police_02</Param>
+            <Param>police_buker_02</Param>
+        </Action>
+        <Action guid="2822">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>police_03</Param>
+            <Param>police_buker_03</Param>
+        </Action>
+        <Action guid="2824">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>police_04</Param>
+            <Param>police_buker_04</Param>
+        </Action>
+        <Action guid="2863">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_guard_small_01</Param>
+            <Param>tower_01</Param>
+        </Action>
+        <Action guid="2921">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_guard_small_02</Param>
+            <Param>tower_02</Param>
+        </Action>
+        <Action guid="2922">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_guard_small_03</Param>
+            <Param>tower_03</Param>
+        </Action>
+        <Action guid="2928">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>royal_guard_small_04</Param>
+            <Param>tower_4</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4679">
+        <Name>sheikh_dialog_01</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="2833">
+            <Name>c_unitInZone</Name>
+            <Param>bad_news</Param>
+            <Param>bad_newser</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4038">
+            <Name>c_variableOperations</Name>
+            <Param>dialog</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="3885">
+            <Name>a_setVariable</Name>
+            <Param>dialog</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4403">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>alarm_guard</Param>
+            <Param>h13</Param>
+        </Action>
+        <Action guid="4137">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="2979">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="2980">
+            <Name>a_startScriptScene</Name>
+        </Action>
+        <Action guid="4678">
+            <Name>a_setCameraForUnit</Name>
+            <Param>bad_newser</Param>
+            <Param>320</Param>
+            <Param>50</Param>
+            <Param>317</Param>
+        </Action>
+        <Action guid="2981">
+            <Name>a_showDialog</Name>
+            <Param>concil</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4670">
+        <Name>bad_newser_go</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="2983">
+            <Name>c_showDialogEnd</Name>
+            <Param>concil</Param>
+        </Condition>
+        <Action guid="2985">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="2984">
+            <Name>a_moveUnitToZone</Name>
+            <Param>bad_newser</Param>
+            <Param>dialog_with_infantry</Param>
+        </Action>
+        <Action guid="4399">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="4654">
+            <Name>a_setCameraForZone</Name>
+            <Param>angle</Param>
+            <Param>368</Param>
+            <Param>23</Param>
+            <Param>264</Param>
+        </Action>
+        <Action guid="4411">
+            <Name>a_waitTime</Name>
+            <Param>8</Param>
+        </Action>
+        <Action guid="4669">
+            <Name>a_setCameraForZone</Name>
+            <Param>dialog_with_infantry</Param>
+            <Param>356</Param>
+            <Param>43</Param>
+            <Param>430</Param>
+        </Action>
+        <Action guid="4417">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="4431">
+            <Name>a_moveUnitToZone</Name>
+            <Param>rebel_infantry</Param>
+            <Param>dialog_with_infantry1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4408">
+        <Name>dialog_with_inf_start</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3004">
+            <Name>c_unitInZone</Name>
+            <Param>dialog_with_infantry</Param>
+            <Param>bad_newser</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3005">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3008">
+            <Name>a_showDialog</Name>
+            <Param>concil_badnews</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4629">
+        <Name>dialog_with_infantry</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3000">
+            <Name>c_showDialogEnd</Name>
+            <Param>concil_badnews</Param>
+        </Condition>
+        <Action guid="3010">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3809">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>royal_inf_1</Param>
+            <Param>stena1</Param>
+        </Action>
+        <Action guid="3818">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="2910">
+            <Name>a_moveUnitToZone</Name>
+            <Param>rebel_infantry</Param>
+            <Param>bad_news</Param>
+        </Action>
+        <Action guid="3439">
+            <Name>a_changeUnitTeam</Name>
+            <Param>terrorists</Param>
+            <Param>rebel_infantry</Param>
+        </Action>
+        <Action guid="4628">
+            <Name>a_setCameraForZone</Name>
+            <Param>gate_explode</Param>
+            <Param>450</Param>
+            <Param>27</Param>
+            <Param>336</Param>
+        </Action>
+        <Action guid="4559">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>bad_newser</Param>
+            <Param>h13</Param>
+        </Action>
+        <Action guid="4565">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4589</Param>
+        </Action>
+        <Action guid="3495">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="3326">
+            <Name>a_explosion</Name>
+            <Param>inf_c4</Param>
+            <Param>gate_explode</Param>
+        </Action>
+        <Action guid="3484">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="3340">
+            <Name>a_showZoneIcon</Name>
+            <Param>ui\pictures\trigger_pic\none_flag</Param>
+            <Param>dialog_with_infantry</Param>
+            <Param>mission_intro_flag_king</Param>
+        </Action>
+        <Action guid="3436">
+            <Name>a_moveUnitToZone</Name>
+            <Param>alarm_guard</Param>
+            <Param>dialog_with_infantry</Param>
+        </Action>
+        <Action guid="3505">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>alarm_guard</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="3425">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>rebel_infantry</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="3426">
+            <Name>a_attackEnemyUnit</Name>
+            <Param>rebel_infantry</Param>
+            <Param>alarm_guard</Param>
+        </Action>
+        <Action guid="3639">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>royal_inf_1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3051">
+            <Name>a_endScriptScene</Name>
+        </Action>
+        <Action guid="4139">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="3883">
+            <Name>a_setVariable</Name>
+            <Param>dialog</Param>
+            <Param>set</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="4292">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4690</Param>
+        </Action>
+        <Action guid="4517">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4516</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="2940">
+        <Name>attackers_zone_1</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="2919">
+            <Name>c_triggerTimeOut</Name>
+            <Param>20</Param>
+        </Condition>
+        <Action guid="2917">
+            <Name>a_moveGroupToZone</Name>
+            <Param>attackers_1</Param>
+            <Param>start_destruction</Param>
+        </Action>
+        <Action guid="2939">
+            <Name>a_moveUnitToZone</Name>
+            <Param>first_ingame_attackers</Param>
+            <Param>first attack</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="1" guid="4647">
+        <Name>abandon_bmp</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3474">
+            <Name>c_variableOperations</Name>
+            <Param>testbtr</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Condition guid="3895">
+            <Name>c_variableOperations</Name>
+            <Param>dialog</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="3907">
+            <Name>a_setVariable</Name>
+            <Param>dialog</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4143">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="3083">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4646">
+            <Name>a_setCameraForUnit</Name>
+            <Param>bmp_abandon</Param>
+            <Param>400</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="3896">
+            <Name>a_showDialog</Name>
+            <Param>bmp_crew_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4582">
+        <Name>bmp_hijak</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3181">
+            <Name>c_showDialogEnd</Name>
+            <Param>bmp_crew_1</Param>
+        </Condition>
+        <Action guid="3183">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4145">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="3889">
+            <Name>a_setVariable</Name>
+            <Param>dialog</Param>
+            <Param>set</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="4577">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4065">
+            <Name>a_showMessage</Name>
+            <Param>intro_miss1</Param>
+        </Action>
+        <Action guid="4581">
+            <Name>a_waitTime</Name>
+            <Param>15</Param>
+        </Action>
+        <Action guid="4573">
+            <Name>a_setVariable</Name>
+            <Param>dialog2</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4690">
+        <Name>american_check</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3024">
+            <Name>c_teamInZone</Name>
+            <Param>player_check</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3026">
+            <Name>a_moveGroupToZone</Name>
+            <Param>anti_air</Param>
+            <Param>meeting_place</Param>
+        </Action>
+        <Action guid="3034">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ptur_merc</Param>
+            <Param>escort_03</Param>
+        </Action>
+        <Action guid="4688">
+            <Name>a_moveUnitToZone</Name>
+            <Param>btr</Param>
+            <Param>zbtr</Param>
+        </Action>
+        <Action guid="3690">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4685</Param>
+        </Action>
+        <Action guid="3691">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4687</Param>
+        </Action>
+        <Action guid="4524">
+            <Name>a_waitTime</Name>
+            <Param>9</Param>
+        </Action>
+        <Action guid="3028">
+            <Name>a_moveGroupToZone</Name>
+            <Param>wave_2</Param>
+            <Param>player_check</Param>
+        </Action>
+        <Action guid="3030">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>inf_wave_2</Param>
+            <Param>h14</Param>
+        </Action>
+        <Action guid="4689">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>btr</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4420">
+        <Name>heli_on_his_wat</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3694">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="3347">
+            <Name>a_hideZoneIcon</Name>
+            <Param>dialog_with_infantry</Param>
+        </Action>
+        <Action guid="3616">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>antiair</Param>
+            <Param>car</Param>
+            <Param>car_toyota_stinger</Param>
+            <Param>heli_spawn</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3617">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>antiair</Param>
+            <Param>car</Param>
+            <Param>car_toyota_stinger</Param>
+            <Param>heli_spawn</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3626">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>antiair</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3618">
+            <Name>a_moveGroupToZone</Name>
+            <Param>antiair</Param>
+            <Param>meeting_place</Param>
+        </Action>
+        <Action guid="3659">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="3098">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3099">
+            <Name>a_showDialog</Name>
+            <Param>player_start_3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="1" guid="4350">
+        <Name>heli_down</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3102">
+            <Name>c_showDialogEnd</Name>
+            <Param>player_start_3</Param>
+        </Condition>
+        <Action guid="3444">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3037">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>heli_01</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_blackhawk_base</Param>
+            <Param>heli_spawn</Param>
+            <Param>royal_family</Param>
+            <Param>false</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3661">
+            <Name>a_setUnitAmmoQuantity</Name>
+            <Param>heli_01</Param>
+            <Param>10</Param>
+        </Action>
+        <Action guid="3989">
+            <Name>a_moveUnitToZone</Name>
+            <Param>heli_01</Param>
+            <Param>bmp3zone</Param>
+        </Action>
+        <Action guid="3646">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>anti_air</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3042">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="4349">
+            <Name>a_changeGroupTeam</Name>
+            <Param>terrorists</Param>
+            <Param>backsq</Param>
+        </Action>
+        <Action guid="4209">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="4303">
+            <Name>a_startScriptScene</Name>
+        </Action>
+        <Action guid="4197">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4591</Param>
+        </Action>
+        <Action guid="4129">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4313</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4316">
+        <Name>heli_crush</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4202">
+            <Name>c_killedUnit</Name>
+            <Param>heli_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4315">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="4314">
+            <Name>a_endScriptScene</Name>
+        </Action>
+        <Action guid="3392">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>4591</Param>
+        </Action>
+        <Action guid="4211">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="4212">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3056">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_01</Param>
+        </Action>
+        <Action guid="3057">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_02</Param>
+        </Action>
+        <Action guid="3058">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_03</Param>
+        </Action>
+        <Action guid="3059">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_04</Param>
+        </Action>
+        <Action guid="3060">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_05</Param>
+        </Action>
+        <Action guid="3061">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_06</Param>
+        </Action>
+        <Action guid="3996">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>path_06</Param>
+        </Action>
+        <Action guid="3062">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_07</Param>
+        </Action>
+        <Action guid="3063">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_08</Param>
+        </Action>
+        <Action guid="3064">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_09</Param>
+        </Action>
+        <Action guid="3065">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_10</Param>
+        </Action>
+        <Action guid="3066">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_11</Param>
+        </Action>
+        <Action guid="3519">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3753</Param>
+        </Action>
+        <Action guid="3105">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3106">
+            <Name>a_showDialog</Name>
+            <Param>player_start_4</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4183">
+        <Name>king in his car</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3109">
+            <Name>c_showDialogEnd</Name>
+            <Param>player_start_4</Param>
+        </Condition>
+        <Action guid="3447">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3411">
+            <Name>a_changeGroupTeam</Name>
+            <Param>royal_family</Param>
+            <Param>convoy</Param>
+        </Action>
+        <Action guid="3111">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>king</Param>
+            <Param>escape_car</Param>
+        </Action>
+        <Action guid="3487">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>bad_newser</Param>
+            <Param>escape_minivan</Param>
+        </Action>
+        <Action guid="3115">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>council_1</Param>
+            <Param>escape_minivan</Param>
+        </Action>
+        <Action guid="3299">
+            <Name>a_moveUnitToVehicle</Name>
+            <Param>personal_guard</Param>
+            <Param>toyota</Param>
+        </Action>
+        <Action guid="4068">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="4069">
+            <Name>a_showMessage</Name>
+            <Param>intro_miss2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4523">
+        <Name>convoy start moving</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3117">
+            <Name>c_unitLoadToTransport</Name>
+            <Param>king</Param>
+            <Param>escape_car</Param>
+        </Condition>
+        <Condition guid="4343">
+            <Name>c_triggerTimeOut</Name>
+            <Param>2</Param>
+        </Condition>
+        <Action guid="4522">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3972">
+            <Name>a_setGroupPatrolZones</Name>
+            <Param>convoy</Param>
+            <Param>escort_01,escort_02,escort_03,escort_04,escort_05,escort_06,path_06,escort_07,escort_08,escort_09,escort_10,escort_11</Param>
+        </Action>
+        <Action guid="3508">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="3644">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>alarm_guard</Param>
+            <Param>stena3</Param>
+        </Action>
+        <Action guid="3507">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>escort_01</Param>
+        </Action>
+        <Action guid="3973">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_01</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="3121">
+            <Name>a_changeGroupAiType</Name>
+            <Param>escort</Param>
+            <Param>convoy</Param>
+        </Action>
+        <Action guid="3501">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4032">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4182</Param>
+        </Action>
+        <Action guid="3413">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3126">
+            <Name>a_showDialog</Name>
+            <Param>player_start_5</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4521">
+        <Name>generals incoming!</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3128">
+            <Name>c_showDialogEnd</Name>
+            <Param>player_start_5</Param>
+        </Condition>
+        <Action guid="3415">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4520">
+            <Name>a_waitTime</Name>
+            <Param>65</Param>
+        </Action>
+        <Action guid="3441">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>tank_1</Param>
+            <Param>tank</Param>
+            <Param>tank_t55</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3133">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>tank_2</Param>
+            <Param>tank</Param>
+            <Param>tank_t55</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3134">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>tank_3</Param>
+            <Param>tank</Param>
+            <Param>tank_t55</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3136">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_bmp_1</Param>
+            <Param>tank</Param>
+            <Param>tank_bmp1_base</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3137">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_bmp_2</Param>
+            <Param>tank</Param>
+            <Param>tank_bmp1_base</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3138">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_bmp_3</Param>
+            <Param>tank</Param>
+            <Param>tank_bmp1_base</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3717">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>rbtr</Param>
+            <Param>car</Param>
+            <Param>car_btr70</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3139">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_inf_1</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3140">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_inf_2</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3141">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_inf_3</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3718">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>rbtrsq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3961">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>rbtrsq2</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="3366">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3144">
+            <Name>a_showDialog</Name>
+            <Param>player_start_6</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4695">
+        <Name>generals attack!</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3146">
+            <Name>c_showDialogEnd</Name>
+            <Param>player_start_6</Param>
+        </Condition>
+        <Action guid="3172">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3147">
+            <Name>a_enterUnitToTech</Name>
+            <Param>r_inf_1</Param>
+            <Param>r_bmp_1</Param>
+        </Action>
+        <Action guid="3148">
+            <Name>a_enterUnitToTech</Name>
+            <Param>r_inf_2</Param>
+            <Param>r_bmp_2</Param>
+        </Action>
+        <Action guid="3149">
+            <Name>a_enterUnitToTech</Name>
+            <Param>r_inf_3</Param>
+            <Param>r_bmp_3</Param>
+        </Action>
+        <Action guid="3720">
+            <Name>a_enterUnitToTech</Name>
+            <Param>rbtrsq</Param>
+            <Param>rbtr</Param>
+        </Action>
+        <Action guid="3963">
+            <Name>a_enterUnitToTech</Name>
+            <Param>rbtrsq2</Param>
+            <Param>rbtr</Param>
+        </Action>
+        <Action guid="3714">
+            <Name>a_moveUnitToZone</Name>
+            <Param>tank_3</Param>
+            <Param>t72zone</Param>
+        </Action>
+        <Action guid="4550">
+            <Name>a_moveUnitToZone</Name>
+            <Param>rbtr</Param>
+            <Param>btrzone_go</Param>
+        </Action>
+        <Action guid="3381">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="4694">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4635</Param>
+        </Action>
+        <Action guid="3153">
+            <Name>a_moveUnitToZone</Name>
+            <Param>tank_2</Param>
+            <Param>attack_zone_02</Param>
+        </Action>
+        <Action guid="3382">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3155">
+            <Name>a_moveUnitToZone</Name>
+            <Param>tank_1</Param>
+            <Param>escort_02</Param>
+        </Action>
+        <Action guid="3383">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3156">
+            <Name>a_moveUnitToZone</Name>
+            <Param>r_bmp_1</Param>
+            <Param>escort_01</Param>
+        </Action>
+        <Action guid="3384">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3159">
+            <Name>a_moveUnitToZone</Name>
+            <Param>r_bmp_3</Param>
+            <Param>escort_03</Param>
+        </Action>
+        <Action guid="3797">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4016</Param>
+        </Action>
+        <Action guid="3798">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4527</Param>
+        </Action>
+        <Action guid="4013">
+            <Name>a_waitTime</Name>
+            <Param>25</Param>
+        </Action>
+        <Action guid="3158">
+            <Name>a_moveUnitToZone</Name>
+            <Param>r_bmp_2</Param>
+            <Param>start_destruction</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4546">
+        <Name>bmp_out_1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3163">
+            <Name>c_unitInZone</Name>
+            <Param>escort_01</Param>
+            <Param>r_bmp_1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3370">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_1</Param>
+        </Action>
+        <Action guid="3164">
+            <Name>a_unloadFromTransport</Name>
+            <Param>r_bmp_1</Param>
+        </Action>
+        <Action guid="3464">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="3463">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_inf_1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3913">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>r_inf_1</Param>
+            <Param>stena3</Param>
+        </Action>
+        <Action guid="3909">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="4545">
+            <Name>a_waitTime</Name>
+            <Param>35</Param>
+        </Action>
+        <Action guid="3938">
+            <Name>a_moveUnitToZone</Name>
+            <Param>r_bmp_1</Param>
+            <Param>bmp3zone</Param>
+        </Action>
+        <Action guid="4052">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_1</Param>
+            <Param>normal</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4540">
+        <Name>bmp_out_2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3166">
+            <Name>c_unitInZone</Name>
+            <Param>start_destruction</Param>
+            <Param>r_bmp_2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3372">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_2</Param>
+        </Action>
+        <Action guid="3167">
+            <Name>a_unloadFromTransport</Name>
+            <Param>r_bmp_2</Param>
+        </Action>
+        <Action guid="3466">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="3467">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_inf_2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3911">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>r_inf_2</Param>
+            <Param>stena1</Param>
+        </Action>
+        <Action guid="4528">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="3942">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="4017">
+            <Name>a_waitTime</Name>
+            <Param>70</Param>
+        </Action>
+        <Action guid="4536">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_2</Param>
+        </Action>
+        <Action guid="4529">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_2</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="4537">
+            <Name>a_moveUnitToZone</Name>
+            <Param>r_bmp_2</Param>
+            <Param>escort_04</Param>
+        </Action>
+        <Action guid="4538">
+            <Name>a_waitTime</Name>
+            <Param>8</Param>
+        </Action>
+        <Action guid="4539">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4548">
+        <Name>bmp_out_3</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3169">
+            <Name>c_unitInZone</Name>
+            <Param>escort_03</Param>
+            <Param>r_bmp_3</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3379">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_3</Param>
+        </Action>
+        <Action guid="3170">
+            <Name>a_unloadFromTransport</Name>
+            <Param>r_bmp_3</Param>
+        </Action>
+        <Action guid="3471">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="3469">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_inf_3</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3831">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>r_inf_3</Param>
+            <Param>h13</Param>
+        </Action>
+        <Action guid="4531">
+            <Name>a_waitTime</Name>
+            <Param>15</Param>
+        </Action>
+        <Action guid="3944">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_3</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="4532">
+            <Name>a_waitTime</Name>
+            <Param>60</Param>
+        </Action>
+        <Action guid="4534">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_3</Param>
+        </Action>
+        <Action guid="4533">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_3</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="4547">
+            <Name>a_moveUnitToZone</Name>
+            <Param>r_bmp_3</Param>
+            <Param>angle</Param>
+        </Action>
+        <Action guid="4541">
+            <Name>a_waitTime</Name>
+            <Param>8</Param>
+        </Action>
+        <Action guid="4542">
+            <Name>a_stopUnit</Name>
+            <Param>r_bmp_3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4558">
+        <Name>refuel_1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3614">
+            <Name>c_unitInZone</Name>
+            <Param>player_check</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4101">
+            <Name>a_showMessage</Name>
+            <Param>trucks_to_player_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="1" guid="4633">
+        <Name>refuel_2</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="3189">
+            <Name>c_showDialogEnd</Name>
+            <Param>trucks_to_player_1</Param>
+        </Condition>
+        <Action guid="4632">
+            <Name>a_setCameraForUnit</Name>
+            <Param>refuel</Param>
+            <Param>400</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="3418">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="3193">
+            <Name>a_showDialog</Name>
+            <Param>trucks_to_player_2</Param>
+        </Action>
+        <Action guid="3194">
+            <Name>a_changeGroupTeam</Name>
+            <Param>usa</Param>
+            <Param>trucks</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="1" guid="4106">
+        <Name>refuel_3</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3196">
+            <Name>c_showDialogEnd</Name>
+            <Param>trucks_to_player_2</Param>
+        </Condition>
+        <Action guid="3198">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="3199">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4071">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="4072">
+            <Name>a_showMessage</Name>
+            <Param>intro_miss3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4692">
+        <Name>smoke_training</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4107">
+            <Name>c_unitInZone</Name>
+            <Param>ambush_test</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3202">
+            <Name>a_moveUnitToZone</Name>
+            <Param>arab_ambush_01</Param>
+            <Param>escort_04</Param>
+        </Action>
+        <Action guid="4007">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4119</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4119">
+        <Name>smoke_training_2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3206">
+            <Name>c_enemySightedUnit</Name>
+            <Param>arab_ambush_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3207">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="4109">
+            <Name>a_showMessage</Name>
+            <Param>smoke_trainings_1</Param>
+        </Action>
+        <Action guid="4118">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4691</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4691">
+        <Name>smoke_trainings_3</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4586">
+            <Name>c_triggerTimeOut</Name>
+            <Param>10</Param>
+        </Condition>
+        <Action guid="4112">
+            <Name>a_waitTime</Name>
+            <Param>9</Param>
+        </Action>
+        <Action guid="3215">
+            <Name>a_moveGroupToZone</Name>
+            <Param>ambush_12</Param>
+            <Param>escort_05</Param>
+        </Action>
+        <Action guid="3634">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>ambush_13</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="1" guid="4635">
+        <Name>tank_on_place</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4347">
+            <Name>c_teamInZone</Name>
+            <Param>testtank</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4552">
+            <Name>c_enemySightedUnit</Name>
+            <Param>tank_3</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4575">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>4637</Param>
+        </Action>
+        <Action guid="4147">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="3218">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4634">
+            <Name>a_setCameraForUnit</Name>
+            <Param>tank_3</Param>
+            <Param>450</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="3221">
+            <Name>a_showDialog</Name>
+            <Param>tank_ahead_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4585">
+        <Name>reinforcements!</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3223">
+            <Name>c_showDialogEnd</Name>
+            <Param>tank_ahead_1</Param>
+        </Condition>
+        <Action guid="3224">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4149">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="4508">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4511</Param>
+        </Action>
+        <Action guid="4583">
+            <Name>a_waitTime</Name>
+            <Param>15</Param>
+        </Action>
+        <Action guid="3731">
+            <Name>a_showText</Name>
+            <Param>reinforcement</Param>
+        </Action>
+        <Action guid="3874">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4179">
+            <Name>a_showDialog</Name>
+            <Param>tank_ahead_2</Param>
+        </Action>
+        <Action guid="4078">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4584">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4081">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>reinforcements</Param>
+        </Action>
+        <Action guid="4082">
+            <Name>a_callReinforcement</Name>
+            <Param>intro_reinf</Param>
+            <Param>reinforcements</Param>
+        </Action>
+        <Action guid="4086">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4087">
+            <Name>a_showMessage</Name>
+            <Param>intro_miss6</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="0" guid="4155">
+        <Name>lose</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3242">
+            <Name>c_killedUnit</Name>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4154">
+            <Name>c_killedUnit</Name>
+            <Param>king</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3244">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3245">
+            <Name>a_showDialog</Name>
+            <Param>lose_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="1" guid="4163">
+        <Name>lose2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4157">
+            <Name>c_unitTeam</Name>
+            <Param>escape_car</Param>
+            <Param>abandoned</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4156">
+            <Name>c_unitChassisBreak</Name>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4159">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4158">
+            <Name>a_showDialog</Name>
+            <Param>lose_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3250">
+        <Name>lose_2</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="3247">
+            <Name>c_showDialogEnd</Name>
+            <Param>lose_1</Param>
+        </Condition>
+        <Action guid="3248">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3249">
+            <Name>a_endMission</Name>
+            <Param>failed</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4512">
+        <Name>win_1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3251">
+            <Name>c_unitInZone</Name>
+            <Param>escort_11</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3253">
+            <Name>a_setCameraForUnit</Name>
+            <Param>escape_car</Param>
+            <Param>100</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="3252">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3255">
+            <Name>a_showDialog</Name>
+            <Param>win_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3260">
+        <Name>win_2</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="3257">
+            <Name>c_showDialogEnd</Name>
+            <Param>win_1</Param>
+        </Condition>
+        <Action guid="3258">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="3259">
+            <Name>a_endMission</Name>
+            <Param>victory</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="4527">
+        <Name>rebellion_reserve_1_attacks</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3704">
+            <Name>c_unitInZone</Name>
+            <Param>lastatkzone</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4009">
+            <Name>c_triggerTimeOut</Name>
+            <Param>620</Param>
+        </Condition>
+        <Action guid="4526">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rebelion_reserve_01</Param>
+            <Param>attack_zone_012</Param>
+        </Action>
+        <Action guid="3845">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rebelion_reserve_02sq1</Param>
+            <Param>player_check</Param>
+        </Action>
+        <Action guid="3848">
+            <Name>a_moveUnitToZone</Name>
+            <Param>tank1</Param>
+            <Param>ztank1</Param>
+        </Action>
+        <Action guid="3933">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>intower1</Param>
+            <Param>gate_bunker_1</Param>
+        </Action>
+        <Action guid="3841">
+            <Name>a_waitTime</Name>
+            <Param>40</Param>
+        </Action>
+        <Action guid="3849">
+            <Name>a_moveUnitToZone</Name>
+            <Param>tank2</Param>
+            <Param>ztank2</Param>
+        </Action>
+        <Action guid="3706">
+            <Name>a_moveGroupToZone</Name>
+            <Param>instartdestruction</Param>
+            <Param>start_destruction</Param>
+        </Action>
+        <Action guid="3846">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rebelion_reserve_02sq2</Param>
+            <Param>attack_zone_02</Param>
+        </Action>
+        <Action guid="3934">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>intower2</Param>
+            <Param>gate_bunker_2</Param>
+        </Action>
+        <Action guid="3981">
+            <Name>a_moveUnitToZone</Name>
+            <Param>towerkiller</Param>
+            <Param>killtower</Param>
+        </Action>
+        <Action guid="3707">
+            <Name>a_waitTime</Name>
+            <Param>80</Param>
+        </Action>
+        <Action guid="3850">
+            <Name>a_moveUnitToZone</Name>
+            <Param>tank3</Param>
+            <Param>ztank3</Param>
+        </Action>
+        <Action guid="3708">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>instartdestruction</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="4016">
+        <Name>palace_assault!</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3804">
+            <Name>c_unitInZone</Name>
+            <Param>escort_03_test</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4015">
+            <Name>c_triggerTimeOut</Name>
+            <Param>210</Param>
+        </Condition>
+        <Action guid="3265">
+            <Name>a_moveGroupToBuilding</Name>
+            <Param>assault_crew</Param>
+            <Param>h13</Param>
+        </Action>
+        <Action guid="3833">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="3702">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>assaultstena2</Param>
+            <Param>stena_2</Param>
+        </Action>
+        <Action guid="3834">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="3701">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>assaultstena3</Param>
+            <Param>stena3</Param>
+        </Action>
+        <Action guid="3835">
+            <Name>a_waitTime</Name>
+            <Param>15</Param>
+        </Action>
+        <Action guid="3712">
+            <Name>a_moveGroupToBuilding</Name>
+            <Param>inpalace</Param>
+            <Param>h13</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3554">
+        <Name>close_door</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3553">
+            <Name>c_unitInZone</Name>
+            <Param>lastatkzone</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3268">
+            <Name>a_moveGroupToZone</Name>
+            <Param>close_door</Param>
+            <Param>escort_05</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4637">
+        <Name>closed_1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3270">
+            <Name>c_groupInZone</Name>
+            <Param>escort_05</Param>
+            <Param>close_door</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4441">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="3272">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4636">
+            <Name>a_setCameraForZone</Name>
+            <Param>escort_05</Param>
+            <Param>470</Param>
+            <Param>0</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="3273">
+            <Name>a_showDialog</Name>
+            <Param>close_door_1</Param>
+        </Action>
+        <Action guid="4445">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4446">
+            <Name>a_setUserCamera</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4448">
+        <Name>closed_2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3275">
+            <Name>c_showDialogEnd</Name>
+            <Param>close_door_1</Param>
+        </Condition>
+        <Action guid="3278">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4443">
+            <Name>a_setUserCamera</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="0" guid="3858">
+        <Name>palace_1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3280">
+            <Name>c_groupInZone</Name>
+            <Param>palace</Param>
+            <Param>assault_crew</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3854">
+            <Name>c_groupInZone</Name>
+            <Param>palace</Param>
+            <Param>inpalace</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3282">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3283">
+            <Name>a_showDialog</Name>
+            <Param>palace_assault_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3287">
+        <Name>palace_2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3285">
+            <Name>c_showDialogEnd</Name>
+            <Param>palace_assault_1</Param>
+        </Condition>
+        <Action guid="3286">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4591">
+        <Name>camcenter</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="4308">
+            <Name>c_killedUnit</Name>
+            <Param>heli_01</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="4590">
+            <Name>a_setCameraForUnit</Name>
+            <Param>heli_01</Param>
+            <Param>670</Param>
+            <Param>100</Param>
+            <Param>100</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3455">
+        <Name>testbmp</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3453">
+            <Name>c_killedUnit</Name>
+            <Param>bmp_abandon</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3454">
+            <Name>a_setVariable</Name>
+            <Param>testbtr</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4580">
+        <Name>btr_crewdead</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4329">
+            <Name>c_killedUnitGroup</Name>
+            <Param>bmp_crew</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4579">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="3479">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4647</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3753">
+        <Name>escort02test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3515">
+            <Name>c_teamInZone</Name>
+            <Param>escort_02_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3561">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_02</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="3752">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3774</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3916">
+        <Name>lastatk</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3915">
+            <Name>c_teamInZone</Name>
+            <Param>lastatkzone</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3555">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>lastatk</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="3548">
+            <Name>a_moveGroupToZone</Name>
+            <Param>lastatk</Param>
+            <Param>path_06</Param>
+        </Action>
+        <Action guid="3822">
+            <Name>a_waitTime</Name>
+            <Param>13</Param>
+        </Action>
+        <Action guid="3557">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>lastatk</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3669">
+        <Name>badnewserded</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3667">
+            <Name>c_killedUnit</Name>
+            <Param>bad_newser</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3668">
+            <Name>a_setVariable</Name>
+            <Param>badnewser</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4685">
+        <Name>dialog1</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3670">
+            <Name>c_variableOperations</Name>
+            <Param>badnewser</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="3674">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>3669</Param>
+        </Action>
+        <Action guid="3675">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>4687</Param>
+        </Action>
+        <Action guid="4467">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="3680">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4684">
+            <Name>a_setCameraForZone</Name>
+            <Param>dialog_with_infantry</Param>
+            <Param>356</Param>
+            <Param>43</Param>
+            <Param>430</Param>
+        </Action>
+        <Action guid="3682">
+            <Name>a_showDialog</Name>
+            <Param>player_start_2</Param>
+        </Action>
+        <Action guid="3681">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4468">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="3696">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4420</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4687">
+        <Name>dialog2</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3672">
+            <Name>c_variableOperations</Name>
+            <Param>badnewser</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="3677">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>3669</Param>
+        </Action>
+        <Action guid="3678">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>4685</Param>
+        </Action>
+        <Action guid="4472">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="3686">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4686">
+            <Name>a_setCameraForZone</Name>
+            <Param>dialog_with_infantry</Param>
+            <Param>356</Param>
+            <Param>43</Param>
+            <Param>430</Param>
+        </Action>
+        <Action guid="3688">
+            <Name>a_showDialog</Name>
+            <Param>player_start_21</Param>
+        </Action>
+        <Action guid="3687">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="4473">
+            <Name>a_setUserCamera</Name>
+        </Action>
+        <Action guid="3698">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4420</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="1" cutsceneActive="0" guid="3968">
+        <Name>btrinzone</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3723">
+            <Name>c_unitInZone</Name>
+            <Param>btrzone</Param>
+            <Param>rbtr</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3726">
+            <Name>c_enemySightedUnit</Name>
+            <Param>rbtr</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3724">
+            <Name>a_unloadFromTransport</Name>
+            <Param>rbtr</Param>
+        </Action>
+        <Action guid="3965">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="3966">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>rbtrsq</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="3967">
+            <Name>a_moveUnitToZone</Name>
+            <Param>rbtrsq2</Param>
+            <Param>t72zone</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3774">
+        <Name>escort03test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3747">
+            <Name>c_teamInZone</Name>
+            <Param>escort_03_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3748">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_03</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="3773">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3776</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3776">
+        <Name>escort_04test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3754">
+            <Name>c_teamInZone</Name>
+            <Param>escort_04_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3755">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_04</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="3775">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3778</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3778">
+        <Name>escort_05test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3757">
+            <Name>c_teamInZone</Name>
+            <Param>escort_05_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3758">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_05</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="3777">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4005</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4005">
+        <Name>escort_06test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3760">
+            <Name>c_teamInZone</Name>
+            <Param>escort_06_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3761">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_06</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="4004">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4003</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4003">
+        <Name>path06test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3998">
+            <Name>c_teamInZone</Name>
+            <Param>path_06_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4000">
+            <Name>a_setZonesCapture</Name>
+            <Param>path_06</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="4002">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3782</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3782">
+        <Name>escort_07test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3771">
+            <Name>c_teamInZone</Name>
+            <Param>escort_07_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3765">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_07</Param>
+            <Param>player</Param>
+        </Action>
+        <Action guid="3781">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3770</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3770">
+        <Name>escort_08test</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3767">
+            <Name>c_teamInZone</Name>
+            <Param>escort_08_test</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3768">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_08</Param>
+            <Param>player</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="4313">
+        <Name>kilheli</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4046">
+            <Name>c_unitInZone</Name>
+            <Param>bmp3zonekill</Param>
+            <Param>heli_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4312">
+            <Name>c_triggerTimeOut</Name>
+            <Param>9</Param>
+        </Condition>
+        <Action guid="3784">
+            <Name>a_killUnit</Name>
+            <Param>heli_01</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3932">
+        <Name>smoketrainingdialog</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3891">
+            <Name>c_variableOperations</Name>
+            <Param>dialog</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="3931">
+            <Name>a_setVariable</Name>
+            <Param>dialog</Param>
+            <Param>set</Param>
+            <Param>1</Param>
+        </Action>
+        <Action guid="3893">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="3892">
+            <Name>a_showDialog</Name>
+            <Param>smoke_trainings_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3954">
+        <Name>rebellionreserveinzone</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3947">
+            <Name>c_groupInZone</Name>
+            <Param>attack_zone_02</Param>
+            <Param>rebelion_reserve_02sq2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3949">
+            <Name>a_waitTime</Name>
+            <Param>30</Param>
+        </Action>
+        <Action guid="3952">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rebelion_reserve_02sq2</Param>
+            <Param>escort_07_test</Param>
+        </Action>
+        <Action guid="3953">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>rebelion_reserve_02sq2</Param>
+            <Param>aggressive</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3978">
+        <Name>activateallzones</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3977">
+            <Name>c_groupInZone</Name>
+            <Param>escort_08_test</Param>
+            <Param>convoy</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3976">
+            <Name>a_setZonesCapture</Name>
+            <Param>escort_09,escort_10,escort_11</Param>
+            <Param>player</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4064">
+        <Name>failed</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4019">
+            <Name>c_killedAllUnitsForTeam</Name>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4063">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="4022">
+            <Name>a_showText</Name>
+            <Param>failed</Param>
+        </Action>
+        <Action guid="4023">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="4021">
+            <Name>a_endMission</Name>
+            <Param>failed</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="4182">
+        <Name>killsheih</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4026">
+            <Name>c_unitTeam</Name>
+            <Param>escape_car</Param>
+            <Param>abandoned</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4181">
+            <Name>c_unitChassisBreak</Name>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4027">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="4028">
+            <Name>a_showDialog</Name>
+            <Param>lose_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="1" guid="4297">
+        <Name>bhtest</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4257">
+            <Name>c_triggerTimeOut</Name>
+            <Param>2</Param>
+        </Condition>
+        <Action guid="4258">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>bh</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_blackhawk_base</Param>
+            <Param>heli_spawn</Param>
+            <Param>royal_family</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="4260">
+            <Name>a_setUnitAmmoQuantity</Name>
+            <Param>bh</Param>
+            <Param>10</Param>
+        </Action>
+        <Action guid="4261">
+            <Name>a_moveUnitToZone</Name>
+            <Param>bh</Param>
+            <Param>bmp3zone</Param>
+        </Action>
+        <Action guid="4262">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>anti_air</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="4269">
+            <Name>a_waitTime</Name>
+            <Param>1</Param>
+        </Action>
+        <Action guid="4271">
+            <Name>a_getUserCamera</Name>
+        </Action>
+        <Action guid="4272">
+            <Name>a_startScriptScene</Name>
+        </Action>
+        <Action guid="4279">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>4300</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4300">
+        <Name>bhcam</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="4298">
+            <Name>c_killedUnit</Name>
+            <Param>bh</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="4267">
+            <Name>a_setCameraForUnit</Name>
+            <Param>bh</Param>
+            <Param>100</Param>
+            <Param>90</Param>
+            <Param>60</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4302">
+        <Name>bhdead</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4274">
+            <Name>c_killedUnit</Name>
+            <Param>bh</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4276">
+            <Name>a_endScriptScene</Name>
+        </Action>
+        <Action guid="4277">
+            <Name>a_setUserCamera</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4571">
+        <Name>aboutbmp3</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4337">
+            <Name>c_unitTeam</Name>
+            <Param>bmp_abandon</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4570">
+            <Name>c_variableOperations</Name>
+            <Param>dialog2</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="4339">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="4338">
+            <Name>a_showMessage</Name>
+            <Param>intro_miss7</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="4489">
+        <Name>btrgoonpos</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4488">
+            <Name>c_triggerTimeOut</Name>
+            <Param>12</Param>
+        </Condition>
+        <Action guid="4483">
+            <Name>a_enterUnitToTech</Name>
+            <Param>wave_2_1</Param>
+            <Param>wave_2_btr_1</Param>
+        </Action>
+        <Action guid="4484">
+            <Name>a_enterUnitToTech</Name>
+            <Param>wave_2_2</Param>
+            <Param>wave_2_btr_2</Param>
+        </Action>
+        <Action guid="4485">
+            <Name>a_enterUnitToTech</Name>
+            <Param>wave_2_3</Param>
+            <Param>wave_2_btr_3</Param>
+        </Action>
+        <Action guid="4486">
+            <Name>a_moveGroupToZone</Name>
+            <Param>btrs</Param>
+            <Param>start_destruction</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4511">
+        <Name>aboutammos</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4502">
+            <Name>c_variableOperations</Name>
+            <Param>testbtr</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="4504">
+            <Name>a_showMessage</Name>
+            <Param>intro_miss8</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4516">
+        <Name>movebadnewswer</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4514">
+            <Name>c_killedUnit</Name>
+            <Param>rebel_infantry</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="4515">
+            <Name>a_moveUnitToZone</Name>
+            <Param>bad_newser</Param>
+            <Param>dialog_with_infantry</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="4589">
+        <Name>rebelinfantrydead</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="4561">
+            <Name>c_killedUnit</Name>
+            <Param>rebel_infantry</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="4588">
+            <Name>c_triggerTimeOut</Name>
+            <Param>7</Param>
+        </Condition>
+        <Action guid="4563">
+            <Name>a_moveUnitToZone</Name>
+            <Param>bad_newser</Param>
+            <Param>dialog_with_infantry</Param>
+        </Action>
+    </Trigger>
+</Root>

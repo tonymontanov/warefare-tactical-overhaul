@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Coder</Author>
+  <LastAuthor>Rainbow</LastAuthor>
+  <Created>2006-06-28T09:11:00Z</Created>
+  <LastSaved>2008-02-10T12:39:46Z</LastSaved>
+  <Company>MiST land - South</Company>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9090</WindowHeight>
+  <WindowWidth>10380</WindowWidth>
+  <WindowTopX>360</WindowTopX>
+  <WindowTopY>30</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#000000" ss:Bold="1"/>
+   <Interior ss:Color="#00CCFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Interior ss:Color="#92D050" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Лист1">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="24" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:AutoFitWidth="0" ss:Width="112.5"/>
+   <Column ss:Width="414.75" ss:Span="1"/>
+   <Row ss:StyleID="s62">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">unit_class_counts</Data></Cell>
+    <Cell><Data ss:Type="String">unit_class_counts_easy</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">default</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:0,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:0,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_police</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_judge</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_school</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">xxx_reinf1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">xxx_reinf2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:2,helicopter:0,light_vehicle:1,armored_transport:2,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:2,helicopter:0,light_vehicle:1,armored_transport:2,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">xxx_reinf3</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:3,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:3,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">xxx_reinf4</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">xxx_reinf5</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:0,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:0,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">N3_reinf1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:1,light_vehicle:2,armored_transport:2,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:1,light_vehicle:2,armored_transport:2,combat_vehicle:1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">N3_reinf2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:2,helicopter:1,light_vehicle:1,armored_transport:2,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:2,helicopter:1,light_vehicle:1,armored_transport:2,combat_vehicle:2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">N2_reinf1</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">artillery:0,infantry:5,tank:0,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:0</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">artillery:0,infantry:5,tank:0,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region1_reinf</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:1,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:1,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">a3r_reinf1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:0,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">a3r_reinf2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">intro_reinf</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">artillery:0,infantry:1,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">artillery:0,infantry:1,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf1_3c2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:2,armored_transport:3,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:2,armored_transport:3,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf2_3c2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:0,tank:0,helicopter:2,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:0,tank:0,helicopter:2,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf1_11a</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:7,tank:2,helicopter:0,light_vehicle:2,armored_transport:3,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:7,tank:2,helicopter:0,light_vehicle:2,armored_transport:3,combat_vehicle:2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf2_11a</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:2,infantry:7,tank:3,helicopter:2,light_vehicle:2,armored_transport:3,combat_vehicle:4</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:2,infantry:7,tank:3,helicopter:2,light_vehicle:2,armored_transport:3,combat_vehicle:4</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf3_11a</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:7,tank:1,helicopter:2,light_vehicle:0,armored_transport:2,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:7,tank:1,helicopter:2,light_vehicle:0,armored_transport:2,combat_vehicle:2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mis_airport_reinf1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:1,light_vehicle:1,armored_transport:2,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:1,light_vehicle:1,armored_transport:2,combat_vehicle:1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinf1_3c</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:2</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>31</ActiveRow>
+     <ActiveCol>1</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Лист2">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="1" x:FullColumns="1"
+   x:FullRows="1">
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Лист3">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="1" x:FullColumns="1"
+   x:FullRows="1">
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

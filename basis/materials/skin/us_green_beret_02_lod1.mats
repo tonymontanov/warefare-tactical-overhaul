@@ -1,0 +1,26 @@
+/*************************************************************************************
+us_grnberet_01_high
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/us_grnberet_01_high.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+us_grnberet_01_high	simple/tex_only
+Texture = people/us_grnberet_01_high
+
+.
+
+#us_grnberet_01_high
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}

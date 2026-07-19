@@ -1,0 +1,26 @@
+/*************************************************************************************
+us_tank_crew_01
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/us_tank_crew.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+us_tank_crew_01	simple/tex_only
+Texture = people/us_tank_crew
+
+.
+
+#us_tank_crew_01
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}

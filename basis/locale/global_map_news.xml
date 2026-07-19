@@ -1,0 +1,611 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>-Artem-</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-03-28T12:53:19Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#0066CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#0066CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="items">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="103" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s62" ss:Width="761.25"/>
+   <Column ss:Width="34.5"/>
+   <Column ss:Width="72"/>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">text</Data></Cell>
+    <Cell><Data ss:Type="String">type</Data></Cell>
+    <Cell><Data ss:Type="String">after_mission</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CNB «Корпорация Дженерал Электрик провела испытания новой бункерной бомбы, призванной помочь в борьбе с террористами в горных районах Афганистана»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CNB “Клуб пенсионеров из Денвера, Колорадо решил совершить коллективное восхождение на Эверест в течение этого года. На момент экспедиции самому молодому участнику будет 74 года»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">BNC NEWS «На завершившейся сегодня в Вене конференции ОПЕК не было принято никаких решений о сокращении мировых квот на добычу нефти» </Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CLOUDS NEWS «Израильские пограничники задержали в Средиземном море судно, перевозившее в Сирию большой груз ракет и взрывчатки. Получатель остался неизвестным»</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">critical</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ABG «Компания MGM заявила о начале съемок очередного блокбастера по мотивам сказок «Тысячи и одной ночи» - «Хроники Синдбада». На главную роль заявлен Брэд Питт»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Reynolds  «Нарастающая эскалация гражданского протеста в Саудовской Аравии беспокоит весь мир – заявил госсекретарь США во время визита в Египет»  </Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">critical</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">AFV «Восточноевропейские страны все еще отстают в уровне развития от своих западных соседей. Эксперты видят в причинах жесткую борьбу с мировой глобализацией и нелегальную миграцию дешевой рабочей силы из Африки и Азии»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">AL JAHEYRA  «Взрыв машины в Эн-Наджафе, унесший жизни 58 мирных жителей, был осуществлен силами «Радикального фронта Ислама», ранее неизвестной мусульманской организацией»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">KuweitNews «Похищенный в Багдаде журналист немецкой телерадиокомпании сотрудничал с ЦРУ и готовил акции против мусульман. Об этом он сам признался в заявлении, распространенном сегодня его похитителями»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Дания, Япония и Испания заявляют о срочном выводе своих войск из Ирака, в связи с ухудшением обстановки на Ближнем Востоке»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">CNB «Премьер-министр Египта Хасан Амрет поддерживает права саудовских граждан на выражение их воли: «Я уверен, этих генералов просто не поняли»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Противоречивые сведения поступают из Эр-Рияда: до сих пор неизвестна судьба короля Саудовской Аравии»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Бразилия высылает двух венесуэльских дипломатов, обвиняя их в &quot;неподобающем поведении&quot;. Дипломатический скандал между этими странами уже привёл к ухудшению обстановки на границе»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Reynolds  «Американское командование отрицает факт обстрела своих вертолётов в небе Саудовской Аравии»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ABG «Все военнослужащие НАТО в зоне Персидского залива переведены на боевой режим несения службы»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AFV «Руководство Лондонской Биржи вынуждено было сегодня прекратить торги из-за слишком высокого роста цен на нефть после объявления о событиях в Саудовской Аравии, где разгорается восстание офицеров армии»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «По нашим данным король добровольно присоединился к истинным воинам ислама и в настоящее время ведёт обсуждение передачи своей власти совету генералов»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «Ливийский лидер сегодня заявил: «Что бы кто ни говорил, всё это – провокация американцев с целью захвата полного контроля над нефтяными ресурсами всего залива!»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">intro</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CNB «Совет Безопасности ООН рассмотрит вопрос о выводе всех иностранных войск с территории Саудовской Аравии»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CNB «Потери американских сил за последние сутки составили более 50 человек убитыми. В основном, это часовые и патрульные, находившиеся за пределами своих баз»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «Легитимность военного &quot;правительства&quot; до установления местанахождения короля остается под вопросом»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">BNC NEWS «Представитель восставших генералов с предложениями своего &quot;правительства&quot; прибыл в Оман, где собирается Конференция исламских государств»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CLOUDS NEWS «В аэропорту Мюнхена обнаружена взрывчатка в багаже одного из пассажиров. Вес и характер бомбы не сообщаются, задержать владельца также не удалось»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Reynolds  «Более 20 миллионов беженцев (что составляет почти 80 процентов населения) уже покинули Саудовскую Аравию и находятся в Омане, Катаре, Эмиратах, Йемене»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ABG «По сообщениям очевидцев, саудовские города раздираются постоянными стычками между повстанцами и небольшими отрядами полиции и Национальной гвардии, сохранившими лояльность королю»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AFV «&quot;Мы пришли сюда в мирное время и не уйдем, пока мир не восстановится&quot; - заявил оперативный командующий войсками США в зоне конфликта, генерал Ли Уотсон»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AL JAHEYRA  «&quot;Появление неверных на земле пророка и его святынь – корень всех проблем страны и ее предательской власти&quot; - генерал саудовской армии Махмуд аль-Фаррух»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_camp</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «&quot;Россия считает, что конфликт нужно решать исключительно мирным способом и не будет настаивать на немедленном выводе американцев из Саудовской Аравии&quot; - министр иностранных дел России Павел Сергеев»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Около 30 активистов провели сегодня марш к Белому Дому под лозунгами &quot;Верните их домой!&quot;. Полиция задержала несколько человек»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Саудовские военные повстанцы отрицают связь с движением Талибан: &quot;Мы ведём войну с неверными за свою Родину, и нам не нужна чья-то помощь&quot;»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CLOUDS NEWS «Американские войска на базах в Саудовской Аравии вынуждены перейти к обороне. Постоянные атаки на конвои ухудшают снабжение удаленных баз»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Reynolds  «Король Саудовской Аравии, выступая перед жителями в деревне Эль-Ассад на востоке страны, заявил о своей решимости во главе Национальной гвардии &quot;очистить страну от предателей в погонах&quot;. Нынешнее местонахождение короля снова неизвестно»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ABG «Противоречивые сведения поступают из страны о судьбе многих соратников короля. Бывшие чиновники или шейхи из числа приближенных к королю предпочитают покинуть Саудовскую Аравию, минуя столицу. Бежавшие рассказывают о массовых репрессиях со стороны военных»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «&quot;Следствием долгого противостояния военных и спецслужб в Саудовской Аравии могло быть только кровопролитие&quot; - премьер-министр Израиля Шимон Наваз»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AFV «Авианосец &quot;Рональд Рейган&quot; во главе группировки из 15 кораблей направляется из Филадельфии в район боевых действий. На его борту – срочно мобилизованная 12 дивизия корпуса морской пехоты США»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">a3_region</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «&quot;Мы по-прежнему не можем никому доверять, кроме своих солдат здесь&quot; - генерал армии США Ли Уотсон»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «4 американских вертолёта сбиты за ночь в разных районах Саудовской Аравии. По сообщениям источников, 3 из них были перехвачены полком ПВО под руководством некоего &quot;Чёрного Саида&quot;»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">BNC NEWS «После введения запрета на полёты армейские части на востоке и севере Саудовской Аравии остаются лишёнными свежего питания и воды уже несколько дней. Ситуация становится критической»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CLOUDS NEWS «Снижение поставок нефти на мировой рынок вызвано не только боевыми действиями в Саудовской Аравии, но и протестом ряда арабских стран против наличия в регионе американских войск»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Reynolds  «По всей Европе сегодня утром прокатились митинги и марши протеста перед посольствами США с требованиями о выводе войск из Саудовской Аравии. Кое-где полиции приходилось применять водомёты для разгона демонстрантов»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ABG «&quot;Американцы убили Саддама, кто им теперь поверит?&quot; - так заявил шейх Фислами, представитель Катара в Лиге арабских государств на вопрос о судьбе короля Саудовской Аравии»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AFV «Спецназ США в настоящий момент проводит операцию по разблокированию района побережья в городе Эль-Хофуф. По сообщениям из штаба восставших генералов, потери американцев &quot;просто гигантские&quot;. Сообщается, например, о десятках сбитых пилотов, попавших в плен к повстанцам»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AL JAHEYRA  «&quot;Талибы – наши братья по вере, идущие к вечной жизни своим путем&quot; - генерал Махмуд аль-Фаррух»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Во время спасательной операции освобождён один из соратников короля – шейх Абу аль-Халиф, весьма известная персона в арабском мире»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «&quot;Король жив и продолжает служить народу своей страны рядом с нашими друзьями-американцами&quot; - заявил шейх в интервью нашему корреспонденту»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Американская разведка заявляет о том, что ей известно местонахождение короля»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CLOUDS NEWS «Теракт в Багдаде унес сегодня жизни 20 американских солдат и более 100 мирных жителей. Ответственность на себя взяло местное крыло Аль-Каеды»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Reynolds  «Авианосец &quot;Рональд Рейган&quot; и сопровождающие его транспортные корабли в ближайшие дни начнут разгрузку на побережье Персидского залива. Американское командование ожидает коренного перелома в военном конфликте»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ABG «Танковые армии повстанцев прорываются в центр страны, сломив сопротивление частей Национальной гвардии»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AFV «&quot;Положение на фронте критическое, но это не повод для того, чтобы бросать всё и бежать&quot; - генерал армии США Ли Уотсон»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «Талибы сообщают о том, что им удалось захватить в плен несколько бойцов подразделения &quot;Дельта&quot;, которые наравне с рейнджерами принимали участие в боевых операциях в Саудовской Аравии. Информация остается неподтвержденной»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">region1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «Большая активность частей талибов и повстанцев, которые прекратили наступление и блокируют город Бурайда, приводит многих наблюдателей в замешательство»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">BNC NEWS «Бойцы американского спецназа, о пленении которых ранее сообщали источники в стане талибов, сумели бежать из заключения и сейчас находятся на базе &quot;Принц Ахмад&quot;»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CLOUDS NEWS «Американское командование заявляет, что делает все возможное для нахождения короля и его выезда за границу»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Reynolds  «Расследование по поводу секретных тюрем ЦРУ в Европе приостановлено вплоть до получения особого ордера Европарламента</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ABG «Многие шейхи, покинувшие страну при посредничестве американских сил, высказываются против вывода их из Саудовской Аравии. Среди них – спасенный недавно во время боя Абу аль-Халиф»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AFV «Части Национальной гвардии Саудовской Аравии не собираются заключать перемирие с повстанцами, даже если уровень боевых потерь превысит нынешний»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AL JAHEYRA  «Генерал восставшей армии Фарик Ассатани заявил, что его десантники обнаружили короля и арестуют его в ближайшее время»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission11a</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Военные заявляют о смерти короля в ходе его ареста. Тело убитого монарха будет ими предъявлено арабским журналистам в ближайшие часы»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «В Судане разбился во время посадки грузовой самолет, арендованный британской компанией. Экипаж, состоящий из украинских пилотов, погиб полностью»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CLOUDS NEWS «В рамках компании по борьбе с детским ожирением правительство США решило ввести в школах усиленные уроки физкультуры для мальчиков, неофициально уже названные &quot;Курс молодого бойца&quot;»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">Reynolds  «Австралийские спасатели продолжают поиски яхты, затонувшей возле западного побережья материка прошлым вечером. По сведениям полиции, на судне могло быть до 12 человек. Все они остаются пропавшими без вести»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ABG «В случае предъявления доказательств смерти действующего монарха Саудовской Аравии, имя его наследника будет объявлено родственниками в течение недели после похорон»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AFV «Американские военные заявляют об аресте группы египетских и индонезийских журналистов, которых обвиняют в пособничестве террористам. Как стало известно, именно этой съемочной группе принадлежит авторство ролика с расстрелом американского конвоя под Мединой, который получил скандальную известность в Интернет»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «С момента начала боевых действий в Саудовской Аравии и обострения всей ситуации на Среднем Востоке потери сил коалиции составили более 1500 солдат убитыми»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Промышленный рынок в США демонстрирует первые признаки уверенного подъёма за последние 10 лет. Эксперты связывают это с более чем 10-кратным ростом государственного военного заказа корпорациям»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">missionN2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «&quot;Спасение короля Саудовской Аравии – закономерный результат спланированной до мелочей операции&quot; - об этом сегодня заявили в штабе объединённой группировки войск на Среднем Востоке»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «На индонезийских курортах стоит небывалая жара, которая стала причиной смерти уже 6 человек, в основном – пожилых европейских туристов»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «Колумбийские партизаны, удерживающие в заложниках французских солдат, заявили о том, что готовы сотрудничать с представителями ООН только после вывода из страны любых иностранных миротворцев»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CLOUDS NEWS «Король Саудовской Аравии, выступивший вчера с речью на базе ВВС США в Катаре, поблагодарил американский народ за &quot;помощь в трудную минуту&quot;»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Reynolds  «&quot;Любой мусульманин сочтёт за честь оказать гостеприимство этому смелому монарху&quot; - шейх Фислами в ответ на вопрос о временной резиденции короля Саудовской Аравии»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">BNC NEWS «&quot;Мы не можем оплачивать будущее этих народов кровью своих детей&quot; - премьер-министр Канады после заявления о полном выводе своих войск из всех иностранных конфликтов»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ABG «Рэппер Джей Пи, чей дебютный альбом уже продан тиражом в 3 миллиона экземпляров, номинирован на 12 премий «Грэмми» в этом году»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AFV «Согласно ежегодному докладу ЮНЕСКО, детская смертность в Африке составляет 50% в возрасте до 10 лет. Главные причины – голод и военные конфликты»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AL JAHEYRA  «Американские войска перешли в наступление на западном побережье Саудовской Аравии. Это подтверждают участившиеся вылеты бомбардировочной и истребительной авиации в регионе, которая пытается вернуть себе превосходство в воздухе»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">СNN «Сержант Мэннинг, заменивший своего командира батальона в бою близ аэропорта города Хаиль, будет награждён медалью Конгресса. Подразделение сержанта потеряло 90 процентов личного состава, сам он был тяжело ранен»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission_airport</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Канцлер Германии Клаус Фонкель заявил, что ничего не знал о махинациях с государственными кредитами в своем аппарате. Скандал, в котором замешан секретарь канцлера и другие чиновники, стал известен на прошлой неделе»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Отменено турне Мадонны по Израилю, после того, как в прессу попали письма и видеозаписи с угрозами в адрес певицы. Местные спецслужбы ведут расследование»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Неподтвержденные потери ВВС США с начала года составили больше 300 летательных аппаратов, в том числе различные беспилотные разведчики. Это первая война после Вьетнама, где американцы теряют главное преимущество – воздушное пространство, что приводит к плохой разведке»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CLOUDS NEWS «Конгресс США заявил, что введет санкции против любой страны, которая по результатам расследования будет уличена в продаже современного оружия повстанцам Саудовской армии»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ABG «&quot;Последние танковые бои выявили большие проблемы с безопасностью в основном танке армии США &quot;Абрамс М1&quot;, и они должны быть решены в ближайшее время&quot; - президент корпорации &quot;Стил Дайнамикс&quot; Роджер Виллард»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Совет Безопасности ООН на своем заседании принял резолюцию 1619, призывающую повстанческую армии Саудовской Аравии к диалогу с законной властью»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «&quot;Для вас это просто резервуар с нефтью, а для нас – земля с могилами предков&quot; - генерал Махмуд аль-Фаррух»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AFV «Атаки талибов на конвои американских сил уже не вызывают таких потерь, как в начале войны. Военные связывают это с возросшим опытом солдат и применением большого количества боевых вертолётов. При этом &quot;минная война&quot; на дорогах продолжается с переменным успехом»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">missionN3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «Забастовка железнодорожников и автобусных водителей в Лондоне парализовала центр британской столицы. Протестующие требуют новых социальных гарантий и отставки министра транспорта»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CNB «Женева примет Зимние Олимпийские Игры 2028 года. Это стало известно на очередной сессии МОК, проходящей в Нью-Йорке»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">BNC NEWS «Сразу несколько крупных арабских торговых сетей объявили об отказе от американских товаров в знак протеста против продолжающегося конфликта в Саудовской Аравии»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">CLOUDS NEWS «Восставшие генералы и лидеры талибов перестали появляться на людях, опасаясь спецопераций по своему устранению»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Reynolds  «Компания &quot;Хеллихантон&quot; объявила о своём желании помочь в восстановлении страны после окончания активных боевых действий в обмен на квоту в разработке нефтяных месторождений Саудовской Аравии. Ранее подобные заявления сделали ряд нефтяных гигантов»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Reynolds  «Король Саудовской Аравии при поддержке Госдепартамента США совершает дипломатические поездки по странам-соседям своего государства. Цель его визитов – разъяснение политики США на Востоке»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">ABG «Американские военные объявили о том, что любой сдавшийся с оружием может рассчитывать на снисхождение. Повстанцы теперь предпочитают избегать встреч с Национальной гвардией, так как гвардейцы чаще всего расстреливают врагов на месте»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AFV «Экологи из организации &quot;Радуга мира&quot; обеспокоены происходящим на побережье Персидского залива, где в ходе войны уровень загрязнения вырос в десятки раз. Это связано с тем, что в ходе отступления повстанцы затопили в прибрежных районах почти всю свою технику и самолеты и перешли к партизанским действиям»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">BNC NEWS «&quot;Украинские танки, проданные через Сирию восставшим генералам Саудовской Аравии, не содержали уникальных технологий и не являлись секретным вооружением&quot; - министр обороны Украины Роман Пилипчук»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">AL JAHEYRA  «Возвращение беженцев даже в приграничные районы всё ещё не желательно, заявляют американские военные. Это может повлечь за собой рост потерь среди гражданского населения в результате терактов»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «Возвращение шаттла &quot;Вашингтон&quot; с околоземной орбиты на базу ВВС &quot;Орланс&quot; намечено на сегодня, 14 часов 30 минут по местному времени»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CNB «&quot;Можете не ждать мгновенного вывода войск даже после окончания боевых действий&quot; - заявил госсекретарь США во время пресс-конференции в Милане»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «&quot;Власть над страной не уходила из наших рук, и народ Саудовской Аравии знает об этом&quot; - король государства»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">CLOUDS NEWS «По сообщениям местных источников, генералы готовы применить баллистические ракеты средней дальности в случае, если им не дадут организованно выйти из района столицы, где сейчас блокирован бронетанковый корпус генерала аль-Фарруха»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ABG «Неделя высокой моды, закончившаяся сегодня в Париже, принесла рекордные убытки организаторам. Многие показы так и не состоялись из-за демонстраций антиглобалистов»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">BNC NEWS «Пентагон проведёт тщательное расследование по фактам фотографий и впечатлений американских солдат из зоны конфликта, попавшим в прессу через различные сетевые блог-сервисы»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AFV «Генерал Ли Уотсон, командующий американской группировкой в Саудовской Аравии, объявлен журналом &quot;Нью-Йорк Таймс&quot; &quot;человеком года&quot;. Как сказано в редакционной статье – &quot;…мы видели в его глазах решимость идти до конца, даже когда он стоял на передовой&quot;»</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «Страховка семьям погибших солдат не будет увеличена, поскольку официально Саудовская Аравия не находилась в состоянии войны с Америкой»</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>1</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>13</ActiveRow>
+     <ActiveCol>0</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

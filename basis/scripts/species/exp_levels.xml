@@ -1,0 +1,1493 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>dieman</Author>
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2007-09-03T11:47:16Z</Created>
+  <LastSaved>2008-05-30T14:57:55Z</LastSaved>
+  <Company>MiST land - South</Company>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>4980</WindowHeight>
+  <WindowWidth>17400</WindowWidth>
+  <WindowTopX>-75</WindowTopX>
+  <WindowTopY>4875</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Interior/>
+  </Style>
+  <Style ss:ID="s64">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#000000"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204" ss:Color="#000000" ss:Bold="1"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s67">
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s75">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s76">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#00B050" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s77">
+   <Interior ss:Color="#BFBFBF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s78">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#00FF00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s79">
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s80">
+   <Interior ss:Color="#00FF00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s81">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s82">
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s83">
+   <Borders/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s84">
+   <Interior ss:Color="#999933" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s85">
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s86">
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s87">
+   <Interior ss:Color="#BFBFBF" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s88">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s89">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s90">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s91">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s92">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s93">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s94">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial Cyr" x:CharSet="204"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Лист1">
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="126" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:AutoFitWidth="0" ss:Width="102"/>
+   <Column ss:Width="183.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="117.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="114.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="119.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="125.25"/>
+   <Column ss:Width="164.25"/>
+   <Column ss:Width="75"/>
+   <Row>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">level_0</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">level_1</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">level_2</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">level_3</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">level_4</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">level_5</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">#levels</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_crew</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">750</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">3000</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">6000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">vehicle_crew</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">800</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">3000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">heli_crew</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1400</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">2800</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">5000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1200</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">commando</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">800</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">3000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">at_squad</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">500</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1000</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">4000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">aa_squad</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1000</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">4000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">#health</Data></Cell>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">health_civil</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">25</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">health_talib</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">25</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">health_us_infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">80</Data></Cell>
+    <Cell><Data ss:Type="Number">90</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="Number">110</Data></Cell>
+    <Cell><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="Number">130</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">health_assault</Data></Cell>
+    <Cell><Data ss:Type="Number">140</Data></Cell>
+    <Cell><Data ss:Type="Number">160</Data></Cell>
+    <Cell><Data ss:Type="Number">180</Data></Cell>
+    <Cell><Data ss:Type="Number">200</Data></Cell>
+    <Cell><Data ss:Type="Number">220</Data></Cell>
+    <Cell><Data ss:Type="Number">240</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">health_spec_squad</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">70</Data></Cell>
+    <Cell><Data ss:Type="Number">80</Data></Cell>
+    <Cell><Data ss:Type="Number">90</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">#max_velocity</Data></Cell>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">velocity_civil</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">velocity_talib</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.8</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.9</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">4.0999999999999996</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">4.2</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.7</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.8</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.9</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">4.0999999999999996</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">4.2</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">velocity_assault</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">2.8</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">2.9</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.0</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.1</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.2</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">3.3</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">#close_combat</Data></Cell>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">crew</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1.1000000000000001</Data></Cell>
+    <Cell><Data ss:Type="Number">1.2</Data></Cell>
+    <Cell><Data ss:Type="Number">1.3</Data></Cell>
+    <Cell><Data ss:Type="Number">1.4</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">talib_infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">2.5</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="Number">3.5</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">2.5</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="Number">3.5</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">talib_commando</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">7</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">7</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">#aim_deviation</Data></Cell>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">guns</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.6,0.1-0.3,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.5,0.1-0.3,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.4,0.1-0.3,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.4,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.3,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.1-0.2,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">howitzers</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">missiles</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">ptur</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.45,0.1-0.4,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.4,0.1-0.4,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.4,0.1-0.35,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.35,0.1-0.35,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.35,0.1-0.3,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">rockets</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,1-2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,1-2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,1-2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,1-2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,1-2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,1-2</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">zero</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0-0.1,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0-0.1,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0-0.1,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0-0.1,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0-0.1,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0-0.1,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">chainguns</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.6,0.2-0.7,0.1-0.4</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.5,0.1-0.6,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.4,0.1-0.5,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.4,0.1-0.4,0.1-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.15-0.3,0.1-0.3,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.1-0.2,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">machineguns</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.8,0.1-0.5,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.7,0.1-0.5,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.6,0.1-0.4,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.5,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.4,0.1-0.2,0-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.3,0.1-0.15,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">arifle</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.6-1,0.3-0.7,0.3-0.5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.5-0.9,0.3-0.6,0.3-0.45</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.4-0.8,0.25-0.5,0.25-0.4</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.3-0.7,0.25-0.4,0.2-0.35</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.6,0.2-0.3,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.5,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">srifle</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.5,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.4,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.4,0.1-0.2,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.3,0.1-0.2,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.1-0.2,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.05-0.1,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">srifle_s</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.3,0.1-0.2,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.25,0.1-0.15,0.1-0.15</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.05-0.1,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.15,0-0.1,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.05-0.1,0-0.05,0-0.05</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.01-0.05,0-0.01,0-0.01</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">srifle_80</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.125-0.375,0.125-0.25,0.125-0.25</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.125-0.3125,0.125-0.1875,0.125-0.1875</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.125-0.25,0.0625-0.125,0.0625-0.125</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.125-0.1875,0-0.125,0-0.125</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.0625-0.125,0-0.0625,0-0.0625</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.0125-0.0625,0-0.0125,0-0.0125</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">pp</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.3-1.5,0.3-0.7,0.3-0.5</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.3-1.4,0.3-0.6,0.3-0.45</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.25-1.3,0.25-0.5,0.25-0.4</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-1.2,0.25-0.4,0.2-0.35</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.15-1.1,0.2-0.3,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">0.1-1,0.1-0.3,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">bazooka</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.8,0.1-0.5,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.7,0.1-0.45,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.6,0.1-0.4,0.1-0.15</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.5,0.1-0.35,0.1-0.15</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.3,0.1-0.3,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.1-0.2,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">rpg</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-1,0.2-0.5,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.8,0.2-0.4,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.2-0.6,0.1-0.4,0.1-0.15</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.5,0.1-0.35,0.1-0.15</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.3,0.1-0.3,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.1-0.2,0.1-0.2,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">grenade</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">1-2,0.3-1,0.1-0.3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.8-1.7,0.3-0.9,0.1-0.25</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.7-1.4,0.25-0.8,0.1-0.25</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.6-1,0.2-0.7,0.1-0.2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.5-0.9,0.15-0.6,0.1-0.15</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">0.4-0.8,0.1-0.5,0.05-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell ss:StyleID="s67"><Data ss:Type="String">#direct_damage</Data></Cell>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">ammo_762x51</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap15 fl10</Data></Cell>
+    <Cell><Data ss:Type="String">ap15 fl13</Data></Cell>
+    <Cell><Data ss:Type="String">ap16 fl18</Data></Cell>
+    <Cell><Data ss:Type="String">ap16 fl25</Data></Cell>
+    <Cell><Data ss:Type="String">ap17 fl30</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap17 fl40</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">ammo_762x51s</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">fl100 ap15</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">fl103 ap16</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">fl106 ap16</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">fl110 ap17</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">fl115 ap17</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">fl120 ap17</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">ammo_556</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap5 fl5</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl5</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl7</Data></Cell>
+    <Cell><Data ss:Type="String">ap6 fl10</Data></Cell>
+    <Cell><Data ss:Type="String">ap6 fl15</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap6 fl30</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">ammo_556_s</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap5 fl5</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl5</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl7</Data></Cell>
+    <Cell><Data ss:Type="String">ap6 fl10</Data></Cell>
+    <Cell><Data ss:Type="String">ap6 fl15</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap6 fl30</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">ammo_9mm</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap5 fl5</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl6</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl7</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl10</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl13</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap5 fl20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">ammo_9mm_s</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap5 fl5</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl6</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl7</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl10</Data></Cell>
+    <Cell><Data ss:Type="String">ap5 fl13</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ap5 fl20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">ammo_inf_bazooka</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">cm400 ap30 0.5-1:fl50</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">cm405 ap30 0.5-1:fl50</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">cm410 ap30 0.5-1:fl50</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">cm430 ap30 0.5-1:fl50</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">cm460 ap30 0.5-1:fl50</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">cm499 ap30 0.5-1:fl50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">ammo_inf_mine</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">1-2:he50 1-2:fr120</Data></Cell>
+    <Cell><Data ss:Type="String">1-2:he50 1.2-2:fr125</Data></Cell>
+    <Cell><Data ss:Type="String">1-2:he50 1.5-2:fr130</Data></Cell>
+    <Cell><Data ss:Type="String">1-2:he50 1.5-2.5:fr135</Data></Cell>
+    <Cell><Data ss:Type="String">1-2:he50 2-2.5:fr140</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">1-2:he50 2-3:fr150</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">ammo_inf_c4</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">1-9:he570 1-11:fr200</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">1-9:he570 1.3-11:fr200</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">1.1-9:he570 1.7-11:fr200</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">1.2-9:he570 2.2-11:fr200</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">1.5-9:he570 2.8-11:fr200</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">2-9:he570 3.5-11:fr200</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s77">
+    <Cell><Data ss:Type="String">#shot_period/burst_period</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">gun_m256</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">9</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" x:CharSet="204" html:Size="8" html:Color="#000000">&#10;значение для стрельбы с места</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">8.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">8.6999999999999993</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">8.4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">7.5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">gun_l30</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">4.5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">gun_cn120_26</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">5.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">gun_grom_2a28</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">13</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" x:CharSet="204" html:Size="8" html:Color="#000000">&#10;в реальности часто снимают автомат заряжания из-за его ненадежности. Говорят, что можно сделать только 3-4 прицельных выстрела в минуту</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">gun_mgs</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">10.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">10</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">gun_2a70</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">4.5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">gun_ga46m</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">gun_d10t2c</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">13</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">#howitzers</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">howitzer_xm2001</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">6.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">6.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">6.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">5.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">howitzer_2a31</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">13</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">#rocket_laucnhers</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">rl_malutka_9k11</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">rl_9m117</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">rl_tow</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">rl_stinger_1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">rl_stinger</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">rl_9m311</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">rl_m270</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">19.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">19</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">18</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">17</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">16</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">rl_9k57</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">19.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">19</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">18</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">17</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">16</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">rl_grad</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">18</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">17.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">17</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">16</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">15</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">14</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">rl_type63</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">15</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">14.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">14</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">13</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">12</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">11</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">rl_aim9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">rl_agm114</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">rl_shturmb</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">rl_falanx</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">9.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">#chainguns</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s67"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">cg_m242</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">cg_m61</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">cg_azp_23x4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">cg_2a38</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">cg_2a72</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">#machineguns</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s86"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">mg_browning_m2</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">mg_browning_m2hb</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">mg_m240</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">mg_pkt</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">mg_kpvt</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">mg_nsvt_utes</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">mg_sgmt</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">mg_m60</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">mg_l7a2</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s90"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s91"><Data ss:Type="String">cg_l94a1</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s90"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">mg_mi8</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-1.9</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-1.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-1.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-1</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">#grenade_launchers</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s86"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">gl_mk19</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">#infantry</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s86"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_bazooka</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7-10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.7-9.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.3-9.2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.7-8.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5-7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4-6</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">inf_enfield</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_m16</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_m16lcu</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_minimi</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.4-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_minimi_optics</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.4-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_atr</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">15</Data><Comment
+      ss:Author="Sergej Zagursky"><ss:Data
+       xmlns="http://www.w3.org/TR/REC-html40"><B><Font html:Face="Tahoma"
+         x:CharSet="204" html:Size="8" html:Color="#000000">Sergej Zagursky:</Font></B><Font
+        html:Face="Tahoma" x:CharSet="204" html:Size="8" html:Color="#000000">&#10;время перезарядки Javelin 20c</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">14.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">14.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">13.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">inf_igla</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">15</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">14.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">14.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">13.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">inf_stinger</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">15</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">14.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">14.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">13.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_barret</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_hand_gl</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4-6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3.8-5.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3.5-5.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3.1-5.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.6-4.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_hk41</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_mp5a2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.4-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.25-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.1-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.95-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.75-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">inf_m24</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_m4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_val</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.4-2.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.2-2.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.1-2.2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-1.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-1.5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_ak47</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-4.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-4.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-4.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-3.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-3</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_ak74</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.9-4.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.7-4.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-4.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-3.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-3</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_rpg7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7-10</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.7-9.7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.3-9.2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.7-8.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5-7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4-6</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">inf_svd</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">7.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_hkmp5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_shotgun</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.8-4.2</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.6-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.4-3.4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.2-2.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-2.2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_aksu74</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1-4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.9-3.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.8-3.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.7-3.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.6-2.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.5-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_pk</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3-5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.9-4.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.7-4.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.4-4.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-3.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_rpk</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3-5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.9-4.8</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.7-4.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2.4-4.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">2-3.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>13</ActiveRow>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Лист2">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="4" x:FullColumns="1"
+   x:FullRows="1">
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Лист3">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="4" x:FullColumns="1"
+   x:FullRows="1">
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

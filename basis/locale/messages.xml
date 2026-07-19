@@ -1,0 +1,1294 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Microsoft Corporation</Author>
+  <LastAuthor>Onair</LastAuthor>
+  <Created>1996-10-08T23:32:33Z</Created>
+  <LastSaved>2008-08-14T09:58:02Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>7320</WindowHeight>
+  <WindowWidth>9720</WindowWidth>
+  <WindowTopX>120</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+  <DisplayInkNotes>False</DisplayInkNotes>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62" ss:Name="Normal 2">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s63" ss:Name="Normal 3">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s64" ss:Name="Normal 4">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Font ss:FontName="Arial" ss:Color="#FF99CC"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Interior ss:Color="#C00000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s72">
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s74" ss:Parent="s62">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s76" ss:Parent="s63">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s77" ss:Parent="s62">
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s78">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s79">
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s80">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#FFFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s81">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s82">
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s83">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#333399" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s84">
+   <Interior ss:Color="#000080" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s85">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#000080" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s86">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s87">
+   <Font ss:FontName="Arial" ss:Color="#000000"/>
+   <Interior ss:Color="#000080" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s88">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#000080" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s89">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#EEECE1" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s90">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s91">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s92" ss:Parent="s63">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s94" ss:Parent="s64">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s95" ss:Parent="s63">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+   <NumberFormat/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Лист1">
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="189" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
+   <Column ss:StyleID="s65" ss:AutoFitWidth="0" ss:Width="24"/>
+   <Column ss:AutoFitWidth="0" ss:Width="239.25"/>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">content</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">time</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sound</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Солдат»: - Вражеские гантраки, займите оборону!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d02_006.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Водитель»: -  Нас тут сожгут на дороге, чёрт!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d02_007.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss3$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«70-2-30»: - Я сказал: всем залечь и не высовываться!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d03_008.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss3$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String"> «База»: - Что там у вас?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d03_009.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss3$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«70-2-30»: - Хотим взять небольшой таймаут, сэр. Их тут оказалось чуть больше, чем можно было предполагать!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d03_010.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">mission_camp_miss3$4</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Подсказка: Чтобы повысить защищённость отряда, отдайте приказ “В укрытие!”, нажав соответствующую кнопку в интерфейсе. Солдаты при возможности разбегутся по укрытиям. Двойное нажатие кнопки приказа заставит отряд залечь на месте.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">mission_camp_miss3$5</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Подсказка: Двойной клик ПКМ (по ландшафту при отдаче приказа на перемещение или атакуемому врагу при отдаче приказа атаки) заставит пехоту передвигаться к месту назначения или искать линию огня бегом. По одному клику ПКМ пехота будет передвигаться в текущей позе: если лежала – будет ползти. Для техники: двойной клик ПКМ заставит её повернуться к цели передом.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss9$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Cолдат»: - У них танк! Берегись! На углу здания, за баррикадой!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d04_011.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss9$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String"> «База»: - Майор, где гранатомётчики?! Танк стоит на месте: похоже, он не заправлен. Ставьте дым и уничтожьте эту консервную банку! Только не прячьтесь за домами – местные хибары тонкие как пластмассовые сортиры!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d04_012.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss4$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«70-2-30»: - База, несём потери! Дальше нам не продвинуться, слишком плотный обстрел! Похоже, мы расшевелили осиное гнездо.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d05_013.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss4$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Держитесь, вертолёты уже в пути! Несколько минут, солдат! Экономьте патроны – помощь близко!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d05_014.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">mission_camp_miss4$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Подсказка: Полоска под иконкой отряда - индикатор состояния отряда. Красный цвет показывает убитых, жёлтый – количество ранений, зелёный – запас &quot;прочности&quot;. Красный крест справа от полоски является индикатором использования медикаментов, он появляется, когда отряд выведен из боя и в отряде есть раненые. Со временем все раненые будут перевязаны, и состояние отряда восстановится.</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss5$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-1»: - База, на перекрёстке вижу скопление врага. Открываем огонь!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d06_015.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss5$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«70-2-30»: - Чёрт побери, ну ты бы ещё прямо по нам долбанул! Уже своих от хаджи отличить не можешь?!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d06_016.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss5$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-1»: - Нечего лезть в самое пекло – тоже мне, герои… Твою мать, нас обстреливают с земли! База, борт под обстрелом!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d06_017.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss5$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Высаживай десант! Быстро вниз!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d06_018.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_camp_miss10$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-1»: - Возвращаюсь на базу, отбой!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d06_019.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss8$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String"> «База»: - Ладно, 70-2-30 – прокатитесь по периметру завода – там могут быть недобитые талибы… Даю вам пару минут – и сваливайте оттуда, хватит на сегодня.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_camp\m_camp_d08_025.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_camp_miss11$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Подсказка:  Для разминирования выделите сапёров и кликом правой кнопки мыши на замеченной мине отдайте приказ.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">mission_camp_trucks$</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Подсказка: Бензовоз и грузовик с боеприпасами могут пополнять боезапас техники и дозаправлять её. Для того чтобы создать пункт пополнения боеприпасов или заправочную станцию, выберите соответствующий грузовик и кликните на кнопке &quot;Развернуть станцию&quot;. Грузовик остановится и развернёт мобильную станцию боепитания. Вся техника, находящаяся в небольшом радиусе от подобной станции, пополняет свой боезапас и дозаправляется!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell ss:StyleID="s77"><Data ss:Type="String">mission_camp_miss12$</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Подсказка: Eсли во время атаки цель, назначенная игроком, выйдет из радиуса поражения, или исчезнет прямая линия огня, то юнит пойдет на сближение независимо от текущего режима поведения. Чтобы этого избежать, можно использовать модификатор целеуказания, понижающий приоритет атаки. Для этого отдавайте приказ атаки (кликом ПКМ) с зажатой клавишей ALT. Юнит будет атаковать цель с места или не прерывая текущего движения. Если линии огня исчезнет, юнит прекратит атаку по указанной цели.</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss1$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Итак, у нас больше нет времени на подготовку – занимайте все высоты вдоль дороги, идёт первый конвой! </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d03_002.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss1$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Блокпост «Чарли»: - База, это блокпост &quot;Чарли-10&quot;, приём. Прошу отправки топлива – у нас тут третий день вертолётчики без дела скучают… Заодно и рейнджерам поможем разогнать этих овцеводов по пустыне!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d03_003.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss1$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Принято, постараюсь выделить цистерну для вас. Собирайте десант, посылка в пути.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d03_004.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss2$</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">«Чарли-Скай»: - 70-2-30, я &quot;Чарли-Скай&quot;, приём. Принимайте десант – собрали всех, кто ещё может держать оружие в руках. Ну, выгружаемся, быстрее – мне ещё раненых эвакуировать надо!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d05_007.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss3$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Чарли-Скай&quot;, доложите обстановку в районе – у нас сейчас нет картинки…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d05_008.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss3$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Чарли-Скай»: - База, в городе на первый взгляд тихо… О, чёрт – у них «Град» на пустыре! Майор, уводите людей – они готовятся к залпу!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d05_009.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss3$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, приготовьтесь к артобстрелу! Высылаю в район пару «птичек».</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d05_010.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss4$1</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">«Носорог-1»: - …. Привет, сухопутные, санинспектора вызывали?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d06_011.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss4$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Носорог-2»: - База, насекомые зашевелились и пытаются удрать!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d06_012.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss4$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Сожгите любую технику, которая попытается дёрнуться с места! Когда рейнджеры войдут в город, они должны получить мирный пикник с барбекю, а не засаду!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d06_013.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_a3region_miss4$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Носорог-1»: - Вас понял, База – сделаем, что сможем.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_a3_region\m_a3_region_SNAKE_d06_014.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_a3region_miss5$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Конвой атакован!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission_a3region_miss6$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Необходимо обезопасить дорогу для конвоя! Поторопитесь!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss7$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Вы не смогли защитить конвой, операция провалена.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission_a3region_miss8$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Конвой прибыл.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3a_miss1$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-1»: - А вот и Санта, детишки, хо-хо-хо! Игрушек мы не привезли, зато эльфов можете забирать!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d02_006.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="45.75">
+    <Cell><Data ss:Type="String">mission3a_miss1$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Небо-1&quot;, прекрати выделываться – высаживайте десант и быстро назад, там сейчас будет жарко! Как понял меня?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d02_007.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">mission3a_miss1$3</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">«Небо-1»: - База, боюсь, ничего не выйдет. Нам пришлось покружиться, когда забирали рейнджеров, и теперь у меня не хватает топлива на обратный путь. Я просто упаду посреди пустыни…  не думаю, что вам этого хочется. «Небо-2», как у тебя? </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d02_008.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3a_miss1$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-2»: - База, нехватку топлива подтверждаю. Нам лучше остаться с этими парнями.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d02_009.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3a_miss1$5</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Майор, придется позаботиться об этих идиотах, они переходят под ваше командование! «Небо-1», если вас собьют – можете срезать погоны нахрен… Отбой.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d02_010.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3a_miss1$6</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-1»: - Эй, нам просто надоело возить патроны бестолку – если тебе нужна воздушная разведка, то мы готовы. Только прикрывайте – моя задница мне ещё пригодится…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d02_011.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3a_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Вертушки с десантом прибыли, майор. Надеюсь, вы успели проверить деревню?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d03_012.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3a_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Небо-1»: - База, на подлёте к городу замечено ПВО! Нас атакуют! Начинаю противоракетный маневр! &quot;Небо-2&quot;, снижайся! У нас есть шанс укрыться за домами.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d03_013.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_miss2$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Майор, леший вас дери, похоронки матерям этих бойцов я поручу писать вам!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d03_014.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_miss3$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«…»: - Они выбили нас из школы! Я отправляю туда 8-ю роту, мы удерживаем американцев…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d04_015.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_miss3$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«…»: - (шум) … укрепляйте вторую линию обороны. Смерть кафирам!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d04_016.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_miss4$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«…»: - Они заходят глубже в город, полковник – всё идет по намеченному плану!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d05_017.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3a_miss4$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«…»: - Хорошо, танки ударной роты уже близко. Следите за минным полем.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d05_018.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">mission3a_miss5$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Вертолёты скоро будут здесь, удостоверьтесь, что ПВО противника не представляет опасности.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">mission3a_miss6$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Вижу, вы не ищете легких путей, 70-2-30… Какого дьявола понадобилось в этом районе до прибытия танков? Мне придётся форсировать отправку всех подкреплений в ваш район, враги тоже разворачивают фронт в эту сторону – вас могут смять. Расположите противотанковые расчёты, просматривайте выходы на площадь, танки врага могут скрываться во дворах. Как приведёте своих людей в порядок, продолжайте захват оставшихся точек.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3a\m_3a_OASIS_d06_019.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">mission3a_miss7$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Подсказка: Используя вертолёты, вы можете десантировать пехоту на крыши строений. Для этого отдайте обычный приказ высадки кликом на здание. Десантирование невозможно, если у здания обвалилась крыша или в вертолёте сидит больше людей, чем здание может вместить.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">region1_miss1$1</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: Не забывайте, что вертолёту нужно топливо. Поищите в окрестностях нефтезавода или на ближайшей заправке, там могут быть брошенные автоцистерны.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">region1_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Си Найт»: - База, посылку принял – вылетаю.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_region1\m_region1_PILGRIM_d03_013.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">region1_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Ясно, ждём. Майор, надеюсь, что присланное подкрепление поможет выполнить главную задачу.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_region1\m_region1_PILGRIM_d03_014.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">region1_miss3$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">&quot;Чинук&quot; уничтожен, вы не сможете эвакуировать шейха. </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region1_miss4$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Шейх убит. </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s79"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission11a_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-3»: - База, склад уничтожен, и это привлекло ещё больше тараканов с другой стороны дороги. Запрашиваю координаты точки подбора, прием?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d03_012.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Хорошо, вертолёт уже вылетел, координаты на КПК.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d03_013.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission11a_miss2$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-3»: - Понял, вижу.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d03_014.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission11a_miss2$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Будет хорошо, если воспользуетесь каким-нибудь местным транспортом, &quot;Дельта-3&quot;… Скоро там будут танки.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d03_015.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission11a_miss2$5</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-3»: - Местные таксисты очень неуклюжие, сэр… да и дорогу чаще всего знают плохо. Мы уж как-нибудь сами.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d03_016.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss2$6</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Ну, моё дело предложить. Конец связи.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d03_017.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss3$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Чёрт... Грузовики взяли патроны и отъезжают, было бы неплохо остановить их.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">mission11a_miss4$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, это обещанные ракеты: на пути к вашей высоте колонна РСЗО.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d07_022.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="40.5">
+    <Cell><Data ss:Type="String">mission11a_miss9$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Сейчас мы накапливаем силы на северо-западе от города. Разведка показывает, что город прикрыт мощной линией обороны. Поработайте артиллерией перед началом прорыва. Подавите внешний радиус сопротивления, после придётся заняться целями в городе.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_11a\m_11a_desert battle_d07_023.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss5$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Вы можете захватить вражескую артиллерию.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss6$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Отличная работа! Продолжайте зачистку.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss7$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Ракетные системы под огнём.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission11a_miss8$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Вертолёт уничтожен.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s85"/>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s84"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missionN2_miss1$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - И ещё: постарайтесь избегать прямого контакта с техникой врага до того, как доберетесь до точки. Подходы к городу заминированы, большая группировка занимает железнодорожную станцию. Держитесь от неё подальше. Приём?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d02_009.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss1$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«4-20»: - Вас понял, База. А хорошие новости?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d02_010.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss1$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Хорошие?.. Если поторопитесь, можете успеть к обеду.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d02_011.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss1$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«4-20»: - Это радует. </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d02_012.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«4-20»: - База, вижу людей &quot;Сокола&quot;! Похоже, &quot;тюрбаны&quot; их зажали.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d03_013.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Помочь сможете? </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d03_014.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss2$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«4-20»: - Ну, а для чего ж мы здесь?.. Сейчас попробуем пробиться – бойцы, за мной!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d03_015.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss3$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стрельба стихла. Осмотрите здание.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss4$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Вы не получили необходимую информацию. Операция провалена.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss5$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-1»: - Первый приземлился! Осматриваю местность! Где Пятый?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d07_025.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss5$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Дельта-5&quot;, приём…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d07_026.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missionN2_miss5$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-2»: - Черт! Вертолёт сбит! Они сбили «Пятого»! Чёрт, нужно помочь им!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d07_027.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missionN2_miss5$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Дельта-1&quot; и &quot;2&quot;, продолжайте выполнение задачи, немедленно!.. Там никого не осталось. &quot;Пятого&quot; нет. Вертолёт эвакуации отменяется. Мы постараемся прикрыть ваш отход с земли. Задача прикрытия будет не дать заблокировать вас в городе. К месту эвакуации короля придётся вытаскивать на себе.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d07_028.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss6$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-1»: - База, объект не обнаружен.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d08_029.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss6$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Продолжайте поиски – у нас ещё 3 цели!.. Прикрытие уже в пути.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d08_030.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss6$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-1»: - Есть продолжать.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d08_031.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">missionN2_miss7$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-2»: - База, &quot;Дельта-2&quot; на связи, объект всё ещё не обнаружен… Он точно в этом районе?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d09_032.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">missionN2_miss7$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Сокол&quot; всегда передавал верные сведения, рискуя жизнью. Думаю, он и сейчас нас не обманул. Как дела с повстанцами?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d09_033.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss7$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-2»: - Усиливают давление… Такое ощущение, что они уже кого-то нашли.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d09_034.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss7$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Чёрт побери…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d09_035.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss8$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Полиция перешла под ваше командование.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss9$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Вражеские войска окружают город, поторопитесь!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss10$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Король в безопасности.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">missionN2_miss11$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Король убит.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">missionN2_miss12$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Как много хороших солдат мы потеряли…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN2_miss13$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Ваша задача выполнена, отойдите в безопасное место. Теперь действует &quot;Дельта&quot;.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s88"/>
+    <Cell ss:StyleID="s87"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">missionN3_miss3$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Рыбак-2»: - База, заправка под нашим контролем. </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N3\m_N3_MIRACLE LAMP_d03_007.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">missionN3_miss3$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Отлично, теперь повстанцы точно убедились, что не с детьми играют. Не забывайте, АЗС и прилегающий учаток дороги нужно контролировать, чтобы обезопасить дальнейший ввод войск в сектор. Думаю, слабое место в вашем положении – восточное направление. Постарайтесь заминировать всё, что успеете - на случай контратаки.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N3\m_N3_MIRACLE LAMP_d03_008.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">missionN3_miss4$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Не оставляйте территорию АЗС без прикрытия!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">missionN3_miss5$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Если судить по данным спутниковой разведки, ПВО в секторе не осталось.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N3\m_N3_MIRACLE LAMP_d05_012.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">missionN3_miss6$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Майор, у вас ещё есть время подготовиться к контратаке. Постарайтесь удержать позицию.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N3\m_N3_MIRACLE LAMP_d06_013.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">missionN3_miss7$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Мне докладывают, что в окрестностях бензоколонки нет наших сил! Немедленно восстановите контроль! От этого зависит дальнейший ход операции.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N3\m_N3_MIRACLE LAMP_d08_015.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s88"/>
+    <Cell ss:StyleID="s84"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss1$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String"> «Ворон»: - База, вызывает &quot;Ворон&quot; - вижу быстро приближающихся к точке подбора врагов: пехота при поддержке нескольких БТРов. Открываю огонь! Гарри, влево смотри, влево!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d02_008.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss1$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Если все загрузились – нечего ждать. &quot;Ворон&quot;, не суйтесь далеко к озеру – здесь все-таки полк ПВО стоит, а не парк развлечений!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d02_009.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss1$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Ворон»: - Надо же, а я вижу клоунов и петарды……</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d02_010.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Ворон»: - Гарри, это у меня в ухе звенит, или туземцы все-таки умудрились подбить нас?..</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d03_011.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Ворон&quot;, приём! Что случилось?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d03_012.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss2$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Ворон»: - Руль тяги работает с трудом, сэр. Похоже на попадание из пулемёта… Нам нельзя здесь оставаться – пока не прицелились точнее из чего-нибудь тяжёлого. &quot;Ворон&quot; возвращается, конец связи.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d03_013.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss2$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Вас понял, &quot;Ворон&quot;, ждем. Будьте готовы к броску – сейчас мы выясним, где лучше встречать технику.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d03_014.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss3$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Не дайте врагам окружить наши войска!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss4$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">&quot;Чёрный Саид&quot; погиб.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss5$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">&quot;Чинук&quot; уничтожен.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss10$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Не стреляйте по БТР, это свои.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss11$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">&quot;Чёрный Саид&quot; успешно эвакуирован.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss6$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, враг понял, что &quot;Саида&quot; уже не достать. Ваше присутствие помогло оттянуть время для подхода главных сил. Отходите к ЮГУ – в районе дроп-зоны сейчас будет небезопасно.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d04_015.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss7$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - доложите о встрече.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d05_017.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss7$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«70-2-30»: - &quot;Встреча прошла в дружественной обстановке…&quot;, База.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d05_018.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="54">
+    <Cell><Data ss:Type="String">mission3c_miss7$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Отлично. Принимайте координаты целей – это места наиболее вероятного базирования ПВО. Необходимо уничтожить всю технику, чтобы ей нельзя было воспользоваться ни завтра, ни через год… Не бросайтесь в лобовую атаку – &quot;Тунгуски&quot; одинаково эффективно порвут и ваши танки, и пехоту. Постарайтесь выманивать их по одной под перекрёстный огонь. Используйте дымовые завесы.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d05_019.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss8$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Тюлень»: - База, с востока вижу приближение вражеской техники. Это что, помощь голодающим туземцам от фонда ЮНЕСКО? У нас боеприпасы на исходе…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d06_020.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c_miss9$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Экипаж Урагана»: - Сейчас опробуем эту штуковину. Никак не могу найти панель целеуказания. Электронный дисплей здесь, похоже, только у часов Casio.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d07_022.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c_miss9$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Casio? Это же советская техника! Экипаж, немедленно покиньте &quot;Ураган&quot;. Он заминирован!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d07_023.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s88"/>
+    <Cell ss:StyleID="s84"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">mission3c2_miss1$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Что, никто не понимает термина «тихо»? Ладно, тогда учите термин «бегом!» Видим на дороге несколько единиц лёгкой бронетехники, готовьтесь. Вероятно, придётся побегать.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\m_3c2_Caravan ambush_d02_004.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">mission3c2_miss2$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, искренне надеюсь, что все мины заложены на дороге – конвой входит в зону видимости! С воздуха их прикрывает Ми-24, поэтому рекомендую не сидеть на травке в расслабленном виде. Главное, не забывайте: наша цель - не этот &quot;летающий танк&quot;, а всё-таки машины гостей...  Не дайте им уйти!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\m_3c2_Caravan ambush_d04_012.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss3$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Машины начали движение! Повторяю – гости сваливают, перехватите их как угодно! Скорей!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\m_3c2_Caravan ambush_d05_013.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss4$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Один из генералов сбежал. Миссия провалена.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss5$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Один из генералов скрылся в городе. Миссия провалена.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s86"><Data ss:Type="String">mission3c2_miss6$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Аккуратнее, подступы к городу могут быть заминированы.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">mission3c2_miss7$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Отлично, теперь все дружно делаем большой выдох и переходим к круговой обороне. Это ненадолго – вертушки уже в пути.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\m_3c2_Caravan ambush_d06_014.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss8$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">К вам направляется вражеский вертолёт. Будьте осторожны.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss9$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">К сожалению, машина ПВО, находившаяся возле полицейского участка, уничтожена.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s88"/>
+    <Cell ss:StyleID="s84"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">xxx_miss1$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Солдат»: - Командир, какая-то &quot;стрекоза&quot; в небе. Он не похож на боевой… журналисты, что ли?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d02_002.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">xxx_miss1$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, в вашем районе – корректировщик огня артиллерии. Сбейте эту дрянь, пока она не навела на ваши головы артудар!  Как появится возможность, постарайтесь подтянуть &quot;Эвенджер&quot; из резерва – он будет гораздо эффективнее, чем &quot;Стингеры&quot; у пехоты…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d02_003.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">xxx_miss2$</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">Они отправляются за помощью.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">xxx_miss3$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Прямо перед вами, на перекрестке с блокпостом, обнаружено нескольких единиц вражеской ПВО. Займитесь этой проблемой – иначе мы не сможем отправить вам на подмогу вертолёты.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d04_007.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">xxx_miss4$</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Колонна перешла под ваше командование.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">xxx_miss5$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Куница»: - База, это &quot;Куница&quot;, мы, похоже, не туда свернули на перекрёстке.  Попытаемся доехать до следующего и там развернуть колонну.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d05_008.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">xxx_miss5$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Куница&quot;, судя по вашим координатам, вы находитесь в секторе группы 70-2-30. В нём далеко не всё ещё зачищено. Будьте осторожны.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d05_009.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">xxx_miss5$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Куница»: - База! Мы попали в засаду. Головная машина подорвана фугасом. Нас расстреливают с высоток!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d05_010.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">xxx_miss5$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, у вас попала в засаду группа из соседнего сектора. Эти олухи умудрились заблудиться и налететь на фугас. Окажите им посильную помощь. Можете забрать себе всё, что удастся сохранить от колонны.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d05_011.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s88"/>
+    <Cell ss:StyleID="s84"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss9$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Враги начали полномасштабное наступление. Приготовьтесь!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss1$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, внимание. Поднимайте вертушки. Вражеская артиллерия уже изрядно потрепала &quot;Буйвола&quot;. Она бьёт с позиций за озером, как вы уже могли заметить.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d02_009.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss2$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Буйвол»: - База, они выбрасывают десант в тыл! </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d03_010.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">airport_miss2$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Чёрт побери, эти поганцы решили устроить нам второй фронт!  70-2-30, займитесь ими. Подкрепление уже в пути.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d03_011.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">airport_miss3$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Отлично справляетесь, ребята. Продолжайте удерживать позиции. Самолёт почти готов, и &quot;объект&quot; доставят в город с минуты на минуту. Враги могут бросить в прорыв свои резервы, не расслабляйтесь! И ещё: помните про радар. Это хорошая позиция, которая позволит им растреливать взлётную полосу с высоты и в кратчайшее время выйти  к самолёту  – не допустите этого!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d05_013.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">airport_miss4$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Майор, самолёт почти готов, и &quot;объект&quot; доставят в город с минуты на минуту. Организуйте вторую линию обороны за текущими позициями &quot;Буйвола&quot; - повстанцы бросят новые танки в атаку на аэропорт. Помните про радар. Это хорошая позиция, которая позволит им растреливать взлётную полосу с высоты и в кратчайшее время  выйти к самолёту  – не допустите этого!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d08_021.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss5$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Буйвол&quot;, ответьте Базе! Буйвол, прием! Почему молчите?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d07_018.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss5$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Буйвол»: - База, &quot;Буйвол&quot; на связи, говорит сержант Мэннинг. Мы чинили радиостанцию, у нас большие потери, и ещё… командир погиб, сэр.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d07_019.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss5$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Вас понял, &quot;Буйвол&quot;… Понял, сержант. Силы слишком неравны. Переходите под командование 70-2-30.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d07_020.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss6$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Буйвол»: - Всем живым – приготовиться! Они снова идут!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d06_014.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss6$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Буйвол&quot;, сколько сможете продержаться?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d06_015.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss6$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Буйвол»: - До последнего, босс… (шум помех)</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d06_016.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss6$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - &quot;Буйвол&quot;, приём! Приём! Чёрт побери! Майор, готовьтесь – и ни шагу до тех пор, пока враг не пересечёт линию дороги! Подпускайте их в упор!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d06_017.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss7$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Пантера»: - База, говорит &quot;Пантера&quot;, вышли к пункту назначения.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d09_022.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss7$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Отличный бросок, &quot;Пантера&quot; - срочно приступайте к организации позиции отхода для &quot;Буйвола&quot; и 70-2-30. Встречайти их после отправки &quot;объекта&quot;. </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d09_023.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss7$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Пантера»: - Вас понял, бородатым в городе не поздоровится, если отважатся сунуться, конечно.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d09_024.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss8$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, подводите резервы. Теперь самое время.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d09_025.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss99$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Король убит.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss10$1</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Король»: - Мы добрались, хвала Всевышнему! Полковник, когда ждать вылет?</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d12_029.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss10$2</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Сам хотел бы это знать…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d12_030.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">airport_miss10$3</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Пилот»: - Нам требуется ещё некоторое время…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d12_031.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">airport_miss10$4</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - У вас нет этого времени. Когда повстанцы пробьются на взлётное поле, для расстрела им будет достаточно того факта, что вы не мусульманин. А если «объект» будет рядом, расстрелом дело не ограничится…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d12_032.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss10$5</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Пилот»: - Сэр, ещё несколько минут! Уже прогреваем двигатели!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d12_033.wav</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss10$6</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Другое дело…</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d12_034.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss11$1</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Вы потеряли радар. Теперь враг может выйти к аэродрому.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">airport_miss11$2</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Используйте ущелья горы, чтобы подготовить засаду на тот случай, если враг попробует пройти на аэродром.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airport_miss12$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Самолёт уничтожен. Вы не смогли удержать наступление противника.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s84"/>
+    <Cell ss:StyleID="s88"/>
+    <Cell ss:StyleID="s84"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">intro_miss1$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: В вашем &quot;Брэдли&quot; практически полностью закончились топливо и боеприпасы. Сейчас нет возможности перезарядить и дозаправить машину. А потому целесообразнее покинуть её, а экипаж использовать для захвата вражеского БМП-3. Высадите экипаж из &quot;Брэдли&quot; и отправьте его в оставленную врагом БМП-3!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">intro_miss2$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: Для того чтобы обеспечить движение конвоя короля, вы должны захватить все точки маршрута (обозначены стрелками на земле). Для захвата точки необходимо очистить прилегающую к точке территорию от противника. Изменение цвета точки с красной на зелёную будет свидетельствовать о том, что путь в этом месте чист, и конвой может проследовать к этой точке!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s77"><Data ss:Type="String">smoke_trainings_1$2</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: Практически любая боевая техника и отряды пехоты могут ставить дымовые завесы. Эффективность огня противника значительно снижается, когда он ведёт огонь по объекту, скрытому дымовой завесой!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">intro_miss5$</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Подсказка: Итак, в вашем распоряжении несколько противотанковых средств: на &quot;Брэдли&quot; установлены противотанковые управляемые ракеты, эффективные против любой бронированной техники на больших дистанциях, отряд морпехов вооружён базукой, применимой против танков только на малых дистанциях и в слабобронированные проекции.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">intro_miss6$1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Подсказка: Доступно подкрепление. Нажмите на кнопку, появившуюся над панелью амуниции, чтобы открыть окно менеджмента войск.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="76.5">
+    <Cell><Data ss:Type="String">intro_miss6$2</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="String">Подсказка: Резерв – это силы, которыми располагает командование для данной операции. Состав резерва обновляется перед каждой операцией. Гарнизон – это ваши собственные силы, расположенные на базе. Боевая группа - это те силы, которые вы назначите для выполнения операции. Сформируйте боевую группу, переместив разрешённые боевые единицы в соответсвующий раздел. Для получения боевой единицы из резерва требуется затратить соответствующее количество &quot;Командных очков&quot;. Отправка боевой единицы в резерв приводит к начислению КО.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">trucks_to_player_1$1</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">«База»: Продвигаться аккуратно, беречь патроны!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">dialogs\Mission_intro\m_intro_d11_053.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">trucks_to_player_1$2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Подсказка: Каждая БМП и БТР перевозит небольшой запас боеприпасов для пехоты! Количество оставшихся в машине припасов можно увидеть на панели интерфейса. Чтобы пополнить боезапас у отряда пехоты, посадите его в технику, у которой есть боеприпасы, и пехотинцы автоматически пополнят свой боезапас!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s77"><Data ss:Type="String">smoke_trainings_1$1</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">«База»: Смотрите в оба: на дороге могут быть засады! Если ситуация станет критической, прикройте машину короля дымовой завесой!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">dialogs\Mission_intro\m_intro_d12_056.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="47.25">
+    <Cell ss:StyleID="s77"><Data ss:Type="String">intro_miss7$</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Подсказка: У БМП-3 повреждены гусеницы. Вам необходимо починить их силами экипажа. Для этого выберите захваченную машину и нажмите клавишу ремонта на интерфейсе. &#10;На ремонт расходуются запасные части. Их пополнение происходит только на базе по окончании миссии.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell ss:StyleID="s77"><Data ss:Type="String">intro_miss8$</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">Подсказка: Эффективная дальность стрельбы у противотанковых управляемых ракет больше, чем у снарядов. Таким образом, используя ПТУР, можно атаковать врага с безопасного расстояния. Управляемые ракеты, как наиболее подходящие для уничтожения танков, выберутся экипажем БМП-3 при следующей перезарядке. Чтобы принудительно перезарядить амуницию, временно отключите осколочно-фугасные снаряды (ОФС) на панели амуниции юнита.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <TopRowVisible>180</TopRowVisible>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>188</ActiveRow>
+     <ActiveCol>1</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

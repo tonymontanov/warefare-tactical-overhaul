@@ -1,0 +1,948 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>dieman</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2008-08-12T13:18:07Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>6030</WindowHeight>
+  <WindowWidth>17400</WindowWidth>
+  <WindowTopX>-15</WindowTopX>
+  <WindowTopY>-15</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s66">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s69">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s72">
+   <Interior/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s77">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s78">
+   <Interior ss:Color="#F4F4F4" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s79">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#F4F4F4" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s80">
+   <Interior ss:Color="#CCFFCC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s81">
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s82">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFFF99" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s83">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s84">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s85">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s86">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s87">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s88">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FF0000" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="tanks">
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="85" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s62" ss:Width="89.25"/>
+   <Column ss:StyleID="s62" ss:Width="60.75"/>
+   <Column ss:StyleID="s63" ss:Width="186"/>
+   <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="350.25"/>
+   <Column ss:StyleID="s65" ss:AutoFitWidth="0" ss:Width="232.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="258"/>
+   <Column ss:Width="31.5"/>
+   <Column ss:Width="193.5"/>
+   <Column ss:Width="56.25"/>
+   <Column ss:Index="11" ss:Width="170.25"/>
+   <Column ss:Width="66"/>
+   <Column ss:Width="72"/>
+   <Column ss:Width="55.5"/>
+   <Column ss:Width="69"/>
+   <Row ss:StyleID="s66">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">content</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">tooltip_name</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tooltip_desc</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tooltip_add</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_125ap</Data></Cell>
+    <Cell><Data ss:Type="String">125 БС</Data></Cell>
+    <Cell><Data ss:Type="String">125мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против танков и бронированной техники. Неэффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_125hc</Data></Cell>
+    <Cell><Data ss:Type="String">125 КС</Data></Cell>
+    <Cell><Data ss:Type="String">125мм кумулятивные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_125frag_he</Data></Cell>
+    <Cell><Data ss:Type="String">125 ОФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">125мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против пехоты, лёгкой техники и зданий. Неэффективны против тяжелобронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_120heat</Data></Cell>
+    <Cell><Data ss:Type="String">120 КОС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">120мм кумулятивно-осколоч. снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против бронированной техники и пехоты. Неэффективны при наличии у цели динамической защиты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_120du</Data></Cell>
+    <Cell><Data ss:Type="String">120 БС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">120мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против танков и бронированной техники. Неэффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_120du_lec</Data></Cell>
+    <Cell><Data ss:Type="String">120 БС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">120мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против танков и бронированной техники. Неэффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_120hesh</Data></Cell>
+    <Cell><Data ss:Type="String">120 ФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">120мм фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">&#10;Наиболее эффективны против зданий, лёгкой техники и пехоты. Неэффективны против тяжелобронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_105he_hep</Data></Cell>
+    <Cell><Data ss:Type="String">105 ФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">105мм фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">&#10;Наиболее эффективны против зданий, лёгкой техники и пехоты. Неэффективны против тяжелобронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_105ke</Data></Cell>
+    <Cell><Data ss:Type="String">105 БС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">105мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против танков и бронированной техники. Неэффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_105heat</Data></Cell>
+    <Cell><Data ss:Type="String">105 КС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">105мм кумулятивные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">shell_100frag_he</Data></Cell>
+    <Cell><Data ss:Type="String">100 ОФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">100мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против пехоты, лёгкой техники и зданий. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_100ap</Data></Cell>
+    <Cell><Data ss:Type="String">100 БС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">100мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против бронированной техники. Неэффективны против пехоты.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">shell_100hc</Data></Cell>
+    <Cell><Data ss:Type="String">100 КС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">100мм кумулятивные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">shell_73hc</Data></Cell>
+    <Cell><Data ss:Type="String">73 КС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">73мм кумулятивные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.&#10;Пробиваемость на уровне кумулятивной гранаты РПГ-7.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">shell_73frag_he</Data></Cell>
+    <Cell><Data ss:Type="String">73 ОФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">73мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против пехоты и лёгкой техники. Неэффективны против бронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">#howitzers</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_155conv_frag</Data></Cell>
+    <Cell><Data ss:Type="String">155 ОС</Data></Cell>
+    <Cell><Data ss:Type="String">155мм осколочные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против незащищённой пехоты и лёгкой техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_155he</Data></Cell>
+    <Cell><Data ss:Type="String">155 ФС</Data></Cell>
+    <Cell><Data ss:Type="String">155мм фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Эффективны против зданий, техники и пехоты.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">shell_122frag_he</Data></Cell>
+    <Cell><Data ss:Type="String">122 ОФС</Data></Cell>
+    <Cell><Data ss:Type="String">122мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против пехоты, лёгкой техники и зданий. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">shell_122hc</Data></Cell>
+    <Cell><Data ss:Type="String">122 КС</Data></Cell>
+    <Cell><Data ss:Type="String">122мм кумулятивные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">#rocker_launchers</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">missile_er</Data></Cell>
+    <Cell><Data ss:Type="String">227 ОФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">227мм осколочно-фугасные ракеты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Предназначены для уничтожения и подавления живой силы и боевой техники противника в районах сосредоточения; для разрушения укреплений и опорных пунктов.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">missile_107frag_he</Data></Cell>
+    <Cell><Data ss:Type="String">107 ОФС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">107мм осколочно-фугасные ракеты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Предназначены для уничтожения и подавления живой силы и боевой техники противника в районах сосредоточения; для разрушения укреплений и опорных пунктов.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">missile_122uni</Data></Cell>
+    <Cell><Data ss:Type="String">122 ОФС</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">122мм осколочно-фугасные ракеты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Предназначены для уничтожения и подавления живой силы и боевой техники противника в районах сосредоточения; для разрушения укреплений и опорных пунктов.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">missile_220frag_he</Data></Cell>
+    <Cell><Data ss:Type="String">220 ОФС</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">220мм осколочно-фугасные ракеты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Предназначены для уничтожения и подавления живой силы и боевой техники противника в районах сосредоточения, для разрушения укреплений и опорных пунктов.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">missile_at3</Data></Cell>
+    <Cell><Data ss:Type="String">ПТУР</Data></Cell>
+    <Cell><Data ss:Type="String">Противотанковые управляемые ракеты</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;AT-3c SAGGER</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">missile_tow</Data></Cell>
+    <Cell><Data ss:Type="String">ПТУР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Противотанковые управляемые ракеты</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;TOW-2</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missile_agm114</Data></Cell>
+    <Cell><Data ss:Type="String">ПТУР</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Противотанковые управляемые ракеты</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;AGM-114 Hellfire</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missile_shturmb</Data></Cell>
+    <Cell><Data ss:Type="String">ПТУР</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Противотанковые управляемые ракеты</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;AT-6C SPIRAL</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missile_falanx</Data></Cell>
+    <Cell><Data ss:Type="String">ПТУР</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Противотанковые управляемые ракеты</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;AT-2C SWATTER</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missile_stinger</Data></Cell>
+    <Cell><Data ss:Type="String">РЗВ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Ракеты класса &quot;земля-воздух&quot;</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;FIM-92 Stinger</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с авиацией противника. Наиболее эффективны на догоняющих курсах.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missile_9m311</Data></Cell>
+    <Cell><Data ss:Type="String">РЗВ</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Ракеты класса &quot;земля-воздух&quot;</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;SA-19 GRISON</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с авиацией противника. Наиболее эффективны на догоняющих курсах.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">missile_sidewinder</Data></Cell>
+    <Cell><Data ss:Type="String">РВВ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Ракеты класса &quot;воздух-воздух&quot;</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;AIM-9 Sidewinder</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с авиацией противника. Наиболее эффективны на догоняющих курсах.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">missile_hydra70</Data></Cell>
+    <Cell><Data ss:Type="String">70 НУРС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">70мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Неуправляемые реактивные снаряды.&#10;Предназначены для уничтожения и подавления живой силы и лёгкой техники противника в районах сосредоточения, для разрушения зданий малой прочности.&#10;Стрельба ведётся с захода.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell><Data ss:Type="String">missile_uv3257</Data></Cell>
+    <Cell><Data ss:Type="String">57 НУРС</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">57мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Неуправляемые реактивные снаряды.&#10;Предназначены для уничтожения и подавления живой силы и лёгкой техники противника в районах сосредоточения, для разрушения зданий малой прочности.&#10;Стрельба ведётся с захода.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">#chainguns</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_25hei</Data></Cell>
+    <Cell><Data ss:Type="String">25 ФЗС</Data></Cell>
+    <Cell><Data ss:Type="String">25мм фугасно-зажигательные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">shell_25du</Data></Cell>
+    <Cell><Data ss:Type="String">25 БС</Data></Cell>
+    <Cell><Data ss:Type="String">25мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">shell_20api</Data></Cell>
+    <Cell><Data ss:Type="String">20 БЗС</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">20мм бронебойно-зажигат. снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">shell_20hei</Data></Cell>
+    <Cell><Data ss:Type="String">20 ФЗС</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">20мм фугасно-зажигательные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_23api</Data></Cell>
+    <Cell><Data ss:Type="String">23 БЗС</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">23мм бронебойно-зажигат. снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_23frag_hei</Data></Cell>
+    <Cell><Data ss:Type="String">23 ОФС</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">23мм осколочно-фугасные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_30api</Data></Cell>
+    <Cell><Data ss:Type="String">30 БЗС</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">30мм бронебойно-зажигат. снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_30hei</Data></Cell>
+    <Cell><Data ss:Type="String">30 ФЗС</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">30мм фугасно-зажигательные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">shell_30du</Data></Cell>
+    <Cell><Data ss:Type="String">30 БС</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">30мм бронебойные снаряды</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Наиболее эффективны против бронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">#bombs</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">bomb_mi24</Data></Cell>
+    <Cell><Data ss:Type="String">ОФ-бомбы</Data></Cell>
+    <Cell><Data ss:Type="String">250-кг осколочно-фугасные бомбы</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">&#10;Эффективны против зданий, скоплений лёгкой техники и пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">#flare</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">light_flare</Data></Cell>
+    <Cell><Data ss:Type="String">Ловушки</Data></Cell>
+    <Cell><Data ss:Type="String">Тепловые ловушки</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Ложные тепловые цели для ракет класса &quot;земля-воздух&quot; (РЗВ) и &quot;воздух-воздух&quot; (РВВ).</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">heavy_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ДГ</Data></Cell>
+    <Cell><Data ss:Type="String">Дымовые гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Используются для постановки дымовой завесы. Через задымлённое пространство значительно снижается эффективность огня.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s80"><Data ss:Type="String">light_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ДГ</Data></Cell>
+    <Cell><Data ss:Type="String">Дымовые гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Используются для постановки дымовой завесы. Через задымлённое пространство значительно снижается эффективность огня.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">muss_ammo</Data></Cell>
+    <Cell><Data ss:Type="String">КАЗ</Data></Cell>
+    <Cell><Data ss:Type="String">Заряды комплекса активной защиты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Сбивают подлетающие противотанковые гранаты и управляемые ракеты. Не обеспечивают 100% гарантии результата.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">#machineguns</Data></Cell>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">ammo_40mm</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">40мм гр.</Data></Cell>
+    <Cell><Data ss:Type="String">40мм осколочные гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для 40-мм автоматического гранатомёта. &#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_762x51</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x51</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 7.62x51 </Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_762x51s</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x51(С) </Data></Cell>
+    <Cell><Data ss:Type="String">Снайперские патроны калибра 7.62x51 </Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для винтовки М24.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_50cal</Data></Cell>
+    <Cell><Data ss:Type="String">12.7мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 12.7 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны для крупнокалиберного пулемёта.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_50cal_s</Data></Cell>
+    <Cell><Data ss:Type="String">12.7мм (С)</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Снайперские патроны калибра 12.7 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для крупнокалиберной винтовки М99.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">ammo_50cal_s2</Data></Cell>
+    <Cell><Data ss:Type="String">12.7мм (С)</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Снайперские патроны калибра 12.7 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для крупнокалиберной винтовки М99.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_127</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">12.7мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 12.7 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны для крупнокалиберного пулемёта.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_762x54</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x54</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 7.62x54</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_762x54_s</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x54(С)</Data></Cell>
+    <Cell><Data ss:Type="String">Снайперские патроны калибра 7.62x54</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_762x39</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">762x39</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 762x39</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_145</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">14.5мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 14.5 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны для крупнокалиберного пулемёта.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_556</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">5.56мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 5.56 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_556_s</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">5.56мм (д)</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 5.56 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны для дополнительного оружия.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_545</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">5.45мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 5.45 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_545_s</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">5.45мм (д)</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 5.45 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны для дополнительного оружия.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_9mm</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">9мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 9 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_12ga</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">12 калибр</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны 12 калибра</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Крупная дробь для дробовиков.&#10;Эффективна на короткой дистанции против пехоты и лёгких укрытий.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_9mm_s</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">9мм (д)</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 9 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны для дополнительного оружия.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_6mm</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">6мм</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 6 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">ammo_9ap</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">9мм БП</Data></Cell>
+    <Cell><Data ss:Type="String">Бронебойные патроны калибра 9 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Бронебойные патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">inf_bazooka2</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">83 ОФГ</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;SMAW</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">83мм осколочно-фугасные гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для штурмового гранатомёта &quot;SMAW&quot;.&#10;Наиболее эффективны против лёгкой техники и пехоты в зданиях. Неэффективны против бронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">inf_bazooka</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">83 КГ</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;SMAW</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">83мм кумулятивные гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для штурмового гранатомёта &quot;SMAW&quot;.&#10;Наиболее эффективны против бронированной техники. Неэффективны при наличии у цели динамической защиты или противокумулятивной решётки.&#10;Пробиваемость на уровне кумулятивной гранаты РПГ-7.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="63.75">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_atr</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">ПТУР</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">Противотанковые управляемые ракеты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Ракеты для противотанкового ракетного комплекса &quot;Джевелин&quot;.&#10;Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell><Data ss:Type="String">inf_aam</Data></Cell>
+    <Cell><Data ss:Type="String">РЗВ</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">Ракеты класса &quot;земля-воздух&quot;</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Ракеты для переносного зенитно-ракетного комплекса.&#10;Предназначены для борьбы с авиацией противника. Наиболее эффективны на догоняющих курсах.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_hand_gl</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">40мм гр.</Data></Cell>
+    <Cell><Data ss:Type="String">40мм осколочные гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для 40-мм револьверного гранатомёта MM-1. &#10;Эффективны против пехоты и лёгкой техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_rpg7a</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">КГ (РПГ)</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">Кумулятивные гранаты для РПГ-7</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для гранатомёта РПГ-7.&#10;Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_rpg7b</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ОГ (РПГ)</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">Осколочные гранаты для РПГ-7</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для гранатомёта РПГ-7.&#10;Наиболее эффективны против пехоты, лёгкой техники и зданий. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_hg</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">РГ</Data></Cell>
+    <Cell><Data ss:Type="String">Осколочные ручные гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Наиболее эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_mine</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ПП мины</Data></Cell>
+    <Cell><Data ss:Type="String">Противопехотные мины</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Эффективны против пехоты. Неэффективны против бронированной техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_at_mine</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ПТ мины</Data></Cell>
+    <Cell><Data ss:Type="String">Противотанковые мины</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для уничтожения вражеской техники. Не срабатывают под весом пехотинца.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">Си-4</Data></Cell>
+    <Cell><Data ss:Type="String">Взрывчатка Си-4 с радиодетонатором</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Эффективна против пехоты, техники и зданий.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>10</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+     <ActiveRow>1</ActiveRow>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>75</ActiveRow>
+     <ActiveCol>3</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>
