@@ -1321,7 +1321,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>artank3n</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1350,7 +1350,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>artank4n</Param>
             <Param>tank</Param>
-            <Param>tank_t55</Param>
+            <Param>tank_t72_base</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1651,7 +1651,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>contrattack3</Param>
             <Param>tank</Param>
-            <Param>tank_warrior_ptur</Param>
+            <Param>tank_bmp3</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1661,7 +1661,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>contrattack3</Param>
             <Param>tank</Param>
-            <Param>tank_bmp1_base</Param>
+            <Param>tank_bmp3</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1681,7 +1681,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>contrattack4</Param>
             <Param>tank</Param>
-            <Param>tank_bmp3</Param>
+            <Param>tank_t72_base</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1690,24 +1690,14 @@
         <Action guid="1629">
             <Name>a_spawnGroupToZone</Name>
             <Param>contrattack4</Param>
-            <Param>car</Param>
-            <Param>car_btr70</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1630">
-            <Name>a_spawnGroupToZone</Name>
-            <Param>contrattack5</Param>
-            <Param>tank</Param>
-            <Param>tank_t55</Param>
-            <Param>zone_spawnenemy</Param>
-            <Param>terrorists</Param>
-            <Param>prm=?</Param>
-            <Param>prm=?</Param>
-        </Action>
-        <Action guid="1631">
             <Name>a_spawnGroupToZone</Name>
             <Param>contrattack5</Param>
             <Param>squad</Param>
@@ -1717,7 +1707,7 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="1632">
+        <Action guid="1631">
             <Name>a_spawnGroupToZone</Name>
             <Param>contrattack5</Param>
             <Param>squad</Param>
@@ -1727,17 +1717,17 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="1633">
+        <Action guid="1632">
             <Name>a_changeGroupBehavior</Name>
             <Param>contrattack3</Param>
             <Param>aggressive</Param>
         </Action>
-        <Action guid="1634">
+        <Action guid="1633">
             <Name>a_changeGroupBehavior</Name>
             <Param>contrattack4</Param>
             <Param>aggressive</Param>
         </Action>
-        <Action guid="1635">
+        <Action guid="1634">
             <Name>a_changeGroupBehavior</Name>
             <Param>contrattack5</Param>
             <Param>aggressive</Param>
@@ -8799,6 +8789,390 @@
             <Name>a_changeUnitAiType</Name>
             <Param>patrol</Param>
             <Param>moveart2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5401">
+        <Name>mi24_patrol_start</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5402">
+            <Name>c_triggerTimeOut</Name>
+            <Param>25</Param>
+        </Condition>
+        <Action guid="5403">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>mi24_frontline</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_mi24_bombs</Param>
+            <Param>helidel2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5412">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>mi24_frontline</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="5405">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>mi24_frontline</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5414">
+            <Name>a_moveUnitToZone</Name>
+            <Param>mi24_frontline</Param>
+            <Param>zone_battlefield</Param>
+        </Action>
+        <Action guid="5410">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="5404">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>mi24_city</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_mi24_bombs</Param>
+            <Param>helidel2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5413">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>mi24_city</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="5406">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>mi24_city</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5415">
+            <Name>a_moveUnitToZone</Name>
+            <Param>mi24_city</Param>
+            <Param>flag1z</Param>
+        </Action>
+        <Action guid="5416">
+            <Name>a_waitTime</Name>
+            <Param>8</Param>
+        </Action>
+        <Action guid="5407">
+            <Name>a_setUnitPatrolZones</Name>
+            <Param>mi24_frontline</Param>
+            <Param>zone_battlefield,zone_battlefield2,zone_battlefield3</Param>
+        </Action>
+        <Action guid="5408">
+            <Name>a_setUnitPatrolZones</Name>
+            <Param>mi24_city</Param>
+            <Param>flag1z,flag2z,flag3z,flag4z</Param>
+        </Action>
+        <Action guid="5409">
+            <Name>a_changeUnitAiType</Name>
+            <Param>patrol</Param>
+            <Param>mi24_frontline</Param>
+        </Action>
+        <Action guid="5411">
+            <Name>a_changeUnitAiType</Name>
+            <Param>patrol</Param>
+            <Param>mi24_city</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5500">
+        <Name>squad_1xx_enter_buildings</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5501">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="5502">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_101</Param>
+            <Param>house_101</Param>
+        </Action>
+        <Action guid="5503">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_102</Param>
+            <Param>house_102</Param>
+        </Action>
+        <Action guid="5504">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_103</Param>
+            <Param>house_103</Param>
+        </Action>
+        <Action guid="5505">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_104</Param>
+            <Param>house_104</Param>
+        </Action>
+        <Action guid="5506">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_105</Param>
+            <Param>house_105</Param>
+        </Action>
+        <Action guid="5507">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_106</Param>
+            <Param>house_106</Param>
+        </Action>
+        <Action guid="5508">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_107</Param>
+            <Param>house_107</Param>
+        </Action>
+        <Action guid="5509">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_108</Param>
+            <Param>house_108</Param>
+        </Action>
+        <Action guid="5510">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_109</Param>
+            <Param>house_109</Param>
+        </Action>
+        <Action guid="5511">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_110</Param>
+            <Param>house_110</Param>
+        </Action>
+        <Action guid="5512">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_111</Param>
+            <Param>house_111</Param>
+        </Action>
+        <Action guid="5513">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_112</Param>
+            <Param>house_112</Param>
+        </Action>
+        <Action guid="5514">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_113</Param>
+            <Param>house_113</Param>
+        </Action>
+        <Action guid="5515">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_114</Param>
+            <Param>house_114</Param>
+        </Action>
+        <Action guid="5516">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_115</Param>
+            <Param>house_115</Param>
+        </Action>
+        <Action guid="5517">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_116</Param>
+            <Param>house_116</Param>
+        </Action>
+        <Action guid="5518">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_117</Param>
+            <Param>house_117</Param>
+        </Action>
+        <Action guid="5519">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_118</Param>
+            <Param>house_118</Param>
+        </Action>
+        <Action guid="5520">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_119</Param>
+            <Param>house_119</Param>
+        </Action>
+        <Action guid="5521">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_120</Param>
+            <Param>house_120</Param>
+        </Action>
+        <Action guid="5522">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_121</Param>
+            <Param>house_121</Param>
+        </Action>
+        <Action guid="5523">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_122</Param>
+            <Param>house_122</Param>
+        </Action>
+        <Action guid="5524">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_123</Param>
+            <Param>house_123</Param>
+        </Action>
+        <Action guid="5525">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_124</Param>
+            <Param>house_124</Param>
+        </Action>
+        <Action guid="5526">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_125</Param>
+            <Param>house_125</Param>
+        </Action>
+        <Action guid="5527">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_126</Param>
+            <Param>house_126</Param>
+        </Action>
+        <Action guid="5528">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_127</Param>
+            <Param>house_127</Param>
+        </Action>
+        <Action guid="5529">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_128</Param>
+            <Param>house_128</Param>
+        </Action>
+        <Action guid="5530">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_130</Param>
+            <Param>house_130</Param>
+        </Action>
+        <Action guid="5531">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_131</Param>
+            <Param>house_131</Param>
+        </Action>
+        <Action guid="5532">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_132</Param>
+            <Param>house_132</Param>
+        </Action>
+        <Action guid="5533">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_133</Param>
+            <Param>house_133</Param>
+        </Action>
+        <Action guid="5534">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_134</Param>
+            <Param>house_134</Param>
+        </Action>
+        <Action guid="5535">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_135</Param>
+            <Param>house_135</Param>
+        </Action>
+        <Action guid="5536">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_136</Param>
+            <Param>house_136</Param>
+        </Action>
+        <Action guid="5537">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_137</Param>
+            <Param>house_137</Param>
+        </Action>
+        <Action guid="5538">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_138</Param>
+            <Param>house_138</Param>
+        </Action>
+        <Action guid="5539">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_139</Param>
+            <Param>house_139</Param>
+        </Action>
+        <Action guid="5540">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_140</Param>
+            <Param>house_140</Param>
+        </Action>
+        <Action guid="5541">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_141</Param>
+            <Param>house_141</Param>
+        </Action>
+        <Action guid="5542">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_142</Param>
+            <Param>house_142</Param>
+        </Action>
+        <Action guid="5543">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_143</Param>
+            <Param>house_143</Param>
+        </Action>
+        <Action guid="5544">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_144</Param>
+            <Param>house_144</Param>
+        </Action>
+        <Action guid="5545">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_145</Param>
+            <Param>house_145</Param>
+        </Action>
+        <Action guid="5546">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_146</Param>
+            <Param>house_146</Param>
+        </Action>
+        <Action guid="5547">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_147</Param>
+            <Param>house_147</Param>
+        </Action>
+        <Action guid="5548">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_148</Param>
+            <Param>house_148</Param>
+        </Action>
+        <Action guid="5549">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_149</Param>
+            <Param>house_149</Param>
+        </Action>
+        <Action guid="5550">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_150</Param>
+            <Param>house_150</Param>
+        </Action>
+        <Action guid="5551">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_151</Param>
+            <Param>house_151</Param>
+        </Action>
+        <Action guid="5552">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_152</Param>
+            <Param>house_152</Param>
+        </Action>
+        <Action guid="5553">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_153</Param>
+            <Param>house_153</Param>
+        </Action>
+        <Action guid="5554">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_154</Param>
+            <Param>house_154</Param>
+        </Action>
+        <Action guid="5555">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_155</Param>
+            <Param>house_155</Param>
+        </Action>
+        <Action guid="5556">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_156</Param>
+            <Param>house_156</Param>
+        </Action>
+        <Action guid="5557">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_157</Param>
+            <Param>house_157</Param>
+        </Action>
+        <Action guid="5558">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_158</Param>
+            <Param>house_158</Param>
+        </Action>
+        <Action guid="5559">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_159</Param>
+            <Param>house_159</Param>
         </Action>
     </Trigger>
 </Root>

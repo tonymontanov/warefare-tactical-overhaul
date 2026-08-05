@@ -6115,11 +6115,11 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>fencebtr3</Param>
             <Param>car</Param>
-            <Param>car_hummer_m240_arm2</Param>
+            <Param>car_toyota_gun</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
-            <Param>ar_btr_crew_01</Param>
+            <Param>prm=?</Param>
         </Action>
         <Action guid="3073">
             <Name>a_spawnUnitToZone</Name>

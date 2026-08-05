@@ -1022,7 +1022,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>tank_1</Param>
             <Param>tank</Param>
-            <Param>tank_t55</Param>
+            <Param>tank_t72_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>none</Param>
@@ -1032,7 +1032,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>tank_2</Param>
             <Param>tank</Param>
-            <Param>tank_t55</Param>
+            <Param>tank_t72_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1052,7 +1052,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r_bmp_1</Param>
             <Param>tank</Param>
-            <Param>tank_bmp1_base</Param>
+            <Param>tank_bmp3</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1062,7 +1062,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r_bmp_2</Param>
             <Param>tank</Param>
-            <Param>tank_bmp1_base</Param>
+            <Param>tank_bmp3</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1072,7 +1072,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r_bmp_3</Param>
             <Param>tank</Param>
-            <Param>tank_bmp1_base</Param>
+            <Param>tank_bmp3</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1895,6 +1895,59 @@
             <Name>a_moveGroupToZone</Name>
             <Param>close_door</Param>
             <Param>escort_05</Param>
+        </Action>
+        <Action guid="5300">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5301</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5301">
+        <Name>mi24_palace_attack</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5302">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="5303">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>mi24_palace_1</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_mi24_base</Param>
+            <Param>heli_spawn</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5304">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>mi24_palace_2</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_mi24_base</Param>
+            <Param>heli_spawn</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5307">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>mi24_palace_1</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5308">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>mi24_palace_2</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5311">
+            <Name>a_attackZone</Name>
+            <Param>mi24_palace_1</Param>
+            <Param>palace</Param>
+        </Action>
+        <Action guid="5312">
+            <Name>a_attackZone</Name>
+            <Param>mi24_palace_2</Param>
+            <Param>palace</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="4637">

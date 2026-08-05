@@ -1,11 +1,16 @@
 <Root>
     <Variable name="bh" type="int" default="2" />
+    <Variable name="dialog" type="int" default="0" />
+    <Variable name="dialog2" type="int" default="0" />
     <Variable name="heli1" type="int" default="0" />
     <Variable name="heli2" type="int" default="0" />
     <Variable name="police_counter" type="bool" default="true" />
+    <Variable name="reinforcementgo" type="int" default="0" />
+    <Variable name="reinforcmenetdialog" type="int" default="0" />
     <Variable name="school_counter" type="bool" default="true" />
     <Variable name="spawnbredly" type="int" default="0" />
     <Variable name="tunguskadead" type="int" default="0" />
+    <Variable name="vari1" type="int" default="0" />
     <Variable name="win_counter" type="int" default="3" />
     <Variable name="zones1" type="int" default="0" />
     <Variable name="zones2" type="int" default="0" />
@@ -462,7 +467,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>heli_infantry_02</Param>
             <Param>squad</Param>
-            <Param>us_green_berets</Param>
+            <Param>us_green_berets_group</Param>
             <Param>spawn_heli</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -2446,6 +2451,99 @@
             <Name>a_setUnitFuelQuantity</Name>
             <Param>heli_04</Param>
             <Param>100</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3100">
+        <Name>infantry_1xx_enter_buildings</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3101">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="3102">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_101</Param>
+            <Param>house_101</Param>
+        </Action>
+        <Action guid="3103">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_102</Param>
+            <Param>house_102</Param>
+        </Action>
+        <Action guid="3104">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_103</Param>
+            <Param>house_103</Param>
+        </Action>
+        <Action guid="3105">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_104</Param>
+            <Param>house_104</Param>
+        </Action>
+        <Action guid="3106">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_105</Param>
+            <Param>house_105</Param>
+        </Action>
+        <Action guid="3107">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_106</Param>
+            <Param>house_106</Param>
+        </Action>
+        <Action guid="3108">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_107</Param>
+            <Param>house_107</Param>
+        </Action>
+        <Action guid="3109">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_108</Param>
+            <Param>house_108</Param>
+        </Action>
+        <Action guid="3110">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_109</Param>
+            <Param>house_109</Param>
+        </Action>
+        <Action guid="3111">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_110</Param>
+            <Param>house_110</Param>
+        </Action>
+        <Action guid="3112">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_111</Param>
+            <Param>house_111</Param>
+        </Action>
+        <Action guid="3113">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_112</Param>
+            <Param>house_112</Param>
+        </Action>
+        <Action guid="3114">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_113</Param>
+            <Param>house_113</Param>
+        </Action>
+        <Action guid="3115">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_114</Param>
+            <Param>house_114</Param>
+        </Action>
+        <Action guid="3116">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_115</Param>
+            <Param>house_115</Param>
+        </Action>
+        <Action guid="3117">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>infantry_116</Param>
+            <Param>house_116</Param>
+        </Action>
+        <Action guid="3118">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>ptur_112</Param>
+            <Param>house_112</Param>
         </Action>
     </Trigger>
 </Root>

@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="64" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="65" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -948,6 +948,22 @@
     <Cell><Data ss:Type="Number">200</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_smaw_team_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
+    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
+    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
+    <Cell><Data ss:Type="String">bomber</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">200</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_mg_team_01</Data></Cell>
     <Cell><Data ss:Type="String">us_mg_team_m249</Data></Cell>
     <Cell><Data ss:Type="String">us_mg_team_m249</Data></Cell>
@@ -1143,21 +1159,37 @@
     <Cell ss:Index="14" ss:StyleID="s85" />
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_sw_crew</Data></Cell>
-    <Cell><Data ss:Type="String">us_sw_crew_02</Data></Cell>
-    <Cell><Data ss:Type="String">us_sw_crew_03</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">voices_enemies</Data></Cell>
+    <Cell><Data ss:Type="String">us_pathfinders</Data></Cell>
+    <Cell><Data ss:Type="String">us_pathfinders_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_pathfinders_02</Data></Cell>
+    <Cell><Data ss:Type="String">us_pathfinders_03</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pathfinders</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">commando</Data></Cell>
     <Cell><Data ss:Type="String">us_commando</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">engineer</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\tank_crew</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\us_pathfinders</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="Number">280</Data></Cell>
    </Row>
-</Table>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_bunker_team</Data></Cell>
+    <Cell><Data ss:Type="String">us_bunker_trooper_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_bunker_trooper_02</Data></Cell>
+    <Cell><Data ss:Type="String">us_bunker_trooper_03</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_engineer</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\sapper</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">350</Data></Cell>
+   </Row></Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>
     <Header x:Data="&amp;Я" />

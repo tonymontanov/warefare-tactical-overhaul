@@ -182,7 +182,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="humans">
-  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="137" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="141" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s63" ss:Width="124.5"/>
    <Column ss:StyleID="s64" ss:Width="90.75"/>
@@ -2704,6 +2704,34 @@
     <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">us_infantry_ptur_voices</Data></Cell>
    </Row>
    <Row>
+    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="String">us_infantry_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">us_infantry_ptur_voices</Data></Cell>
+   </Row>
+   <Row>
     <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
     <Cell><Data ss:Type="String">health_us</Data></Cell>
     <Cell><Data ss:Type="String">0.1</Data></Cell>
@@ -3654,8 +3682,8 @@
     <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">uk_infantry_voices</Data></Cell>
    </Row>
    <Row>
-    <Cell><Data ss:Type="String">us_sw_crew_02</Data></Cell>
-    <Cell ss:StyleID="s80"><Data ss:Type="String">health_spec_squad</Data></Cell>
+    <Cell><Data ss:Type="String">us_pathfinders_01</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
     <Cell><Data ss:Type="String">0.1</Data></Cell>
     <Cell><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3666,23 +3694,23 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 ammo_9mm:75 light_sg:3 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
-    <Cell ss:Index="25"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
-    <Cell ss:StyleID="s92"><Data ss:Type="String">voices_enemies</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pathfinders</Data></Cell>
    </Row>   <Row>
-    <Cell><Data ss:Type="String">us_sw_crew_03</Data></Cell>
-    <Cell ss:StyleID="s80"><Data ss:Type="String">health_spec_squad</Data></Cell>
+    <Cell><Data ss:Type="String">us_pathfinders_02</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
     <Cell><Data ss:Type="String">0.1</Data></Cell>
     <Cell><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3693,20 +3721,130 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_03</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 ammo_9mm:75 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pathfinders</Data></Cell>
+   </Row>   <Row>
+    <Cell><Data ss:Type="String">us_pathfinders_03</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_02</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 ammo_9mm:75 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pathfinders</Data></Cell>
+   </Row>   <Row>
+    <Cell><Data ss:Type="String">us_bunker_trooper_01</Data></Cell>
+    <Cell><Data ss:Type="String">health_assault</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_assault</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_sapper_02</Data></Cell>
+    <Cell><Data ss:Type="String">inf_striker inf_rpo inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_12ga:48 inf_rpo:4 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">90</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_engineer</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_bunker_trooper_02</Data></Cell>
+    <Cell><Data ss:Type="String">health_assault</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_assault</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_sapper_02</Data></Cell>
+    <Cell><Data ss:Type="String">inf_striker inf_rpo inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_12ga:48 inf_rpo:4 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
     <Cell ss:Index="25"><Data ss:Type="Number">2</Data></Cell>
-    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">90</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
-    <Cell ss:StyleID="s92"><Data ss:Type="String">voices_enemies</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_engineer</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_bunker_trooper_03</Data></Cell>
+    <Cell><Data ss:Type="String">health_assault</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_assault</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_sapper_02</Data></Cell>
+    <Cell><Data ss:Type="String">inf_striker inf_rpo inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_12ga:48 inf_rpo:4 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">90</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_engineer</Data></Cell>
    </Row></Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>

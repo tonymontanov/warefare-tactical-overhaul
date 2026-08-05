@@ -1081,8 +1081,9 @@
     <Cell><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
     <Cell ss:StyleID="s69"/>
-    <Cell><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="Number">454</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="Number">0.215</Data><Comment
       ss:Author="KryaK"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
          html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
@@ -1105,7 +1106,7 @@
     <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">1000</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base,troops</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
@@ -1142,8 +1143,9 @@
     <Cell><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
     <Cell ss:StyleID="s69"/>
-    <Cell><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="Number">454</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
     <Cell><Data ss:Type="Number">0.35</Data><Comment ss:Author="KryaK"><ss:Data
        xmlns="http://www.w3.org/TR/REC-html40"><B><Font html:Face="Tahoma"
          x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">KryaK:</Font></B><Font
@@ -1166,7 +1168,7 @@
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">1500</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base,troops</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>

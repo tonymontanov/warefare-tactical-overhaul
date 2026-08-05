@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="47" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="48" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -396,14 +396,14 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pathfinders</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Следопыты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Разведотряд Следопытов армии США. Специализируются на глубинной разведке, обнаружении и обозначении позиций противника, наведении авиаударов. Вооружены винтовками М16 с ЛЦУ, пистолетами M9, осколочными и дымовыми гранатами. Высокая маскировка и обзор. Могут запрашивать авиаподдержку.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Pathfinders recon team. Specialize in deep reconnaissance, locating and marking enemy positions, and guiding air strikes. Armed with M16 rifles with laser designators, M9 pistols, frag and smoke grenades. High stealth and vision. Can request air support.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Разведотряд Следопытов армии США. Специализируются на глубинной разведке и обнаружении мин. Вооружены винтовками М16 с ЛЦУ, пистолетами-пулемётами МП-5, осколочными и дымовыми гранатами, зарядами С-4. Высокая маскировка и обзор. Обнаруживают и обезвреживают мины.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Pathfinders recon team. Specialize in deep reconnaissance and mine detection. Armed with M16 rifles with laser designators, MP5 submachine guns, frag and smoke grenades, and C4 charges. High stealth and vision. Can detect and clear mines.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_smaw_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Гранатомётчики / РПО</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отделение гранатомётчиков корпуса морской пехоты — три бойца с многоцелевыми штурмовыми гранатомётами SMAW и карабинами M4 в качестве дополнительного оружия. Предназначены для поражения бронетехники, укреплений и живой силы в укрытиях. У каждого есть осколочные и дымовые гранаты. Могут запрашивать авиаподдержку.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can request air support.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отделение гранатомётчиков корпуса морской пехоты — три бойца с многоцелевыми штурмовыми гранатомётами SMAW и карабинами M4 в качестве дополнительного оружия. Предназначены для поражения бронетехники, укреплений и живой силы в укрытиях. У каждого есть осколочные и дымовые гранаты. Могут управлять лёгкой наземной техникой и запрашивать авиаподдержку.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can drive light ground vehicles and request air support.</Data></Cell>
    </Row>
 <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_01</Data></Cell>
@@ -429,7 +429,12 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">Полевые инженеры, сапёрный взвод. Главная сила - в обнаружении и обезвреживании вражеских минных заграждений, а также в установке собственных. Несут не только противопехотные и противотанковые мины, но и несколько зарядов Си-4 с радиодетонатором. Могут управлять лёгкой наземной техникой.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Field engineers make a sapper unit. It is the main force spotting and disarming enemy minefields, and also placing their own. Besides anti-personnel and anti-tank mines, they carry a number of C4 charges with remote detonator. They can drive light ground vehicles.</Data></Cell>
    </Row>
-   <Row ss:StyleID="s66">
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_bunker_team</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Противобункерная команда</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Штурмовой отряд для зачистки укреплений и зданий. Три бойца с дробовиками «Страйкер», реактивными пехотными огнемётами РПО, зарядами С-4, осколочными и дымовыми гранатами. Высокая живучесть и рукопашные навыки, умеренная скорость. Могут управлять лёгкой техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Assault team for clearing fortifications and buildings. Three troopers with Striker shotguns, RPO rocket launchers, C4 charges, frag and smoke grenades. High survivability and melee skill, moderate speed. Can drive light vehicles.</Data></Cell>
+   </Row>   <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">us_delta_01_engineer</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Сапёры</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Полевые инженеры, сапёрный взвод. Главная сила - в обнаружении и обезвреживании вражеских минных заграждений, а также в установке собственных. Несут не только противопехотные и противотанковые мины, но и несколько зарядов Си-4 с радиодетонатором. Могут управлять лёгкой наземной техникой.</Data></Cell>

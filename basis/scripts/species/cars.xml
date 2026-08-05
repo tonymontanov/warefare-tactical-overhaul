@@ -2642,14 +2642,14 @@
     <Cell ss:StyleID="s114"><Data ss:Type="String">medium</Data></Cell>
     <Cell ss:StyleID="s115"/>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">200</Data></Cell>
-    <Cell ss:StyleID="s124"><Data ss:Type="Number">76</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">38</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
     <Cell ss:StyleID="s115"/>
     <Cell ss:StyleID="s115"/>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">600</Data></Cell>
     <Cell ss:StyleID="s130"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
     <Cell ss:StyleID="s125"/>
     <Cell ss:StyleID="s117"/>
@@ -3003,7 +3003,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">250</Data></Cell>
@@ -3084,7 +3084,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">14</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">30</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">30</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">300</Data></Cell>
@@ -3165,7 +3165,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">35</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">35</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">350</Data></Cell>
@@ -3246,7 +3246,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">50</Data></Cell>
@@ -3326,7 +3326,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">100</Data></Cell>
@@ -3407,7 +3407,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">14</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">150</Data></Cell>
@@ -3488,7 +3488,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">200</Data></Cell>
@@ -3569,7 +3569,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">150</Data></Cell>
@@ -3650,7 +3650,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">14</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">200</Data></Cell>
@@ -3736,7 +3736,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">250</Data></Cell>
@@ -3810,7 +3810,9 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
-    <Cell ss:Index="31" ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">600</Data></Cell>
@@ -3875,7 +3877,9 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s134"><Data ss:Type="Number">3</Data></Cell>
-    <Cell ss:Index="31" ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
@@ -3948,7 +3952,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">35</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">35</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">350</Data></Cell>
@@ -3957,7 +3961,7 @@
     <Cell ss:StyleID="s125"/>
     <Cell ss:StyleID="s117"/>
     <Cell ss:StyleID="s115"><Data ss:Type="String">hummer_ptur,hummer_grenade_launcher_1,hummer_grenade_launcher_2,hummer_grenade_launcher_3,hummer_grenade_launcher_4</Data></Cell>
-    <Cell ss:StyleID="s131"><Data ss:Type="String">missile_tow:8,heavy_sg:16</Data></Cell>
+    <Cell ss:StyleID="s131"><Data ss:Type="String">missile_tow:6,heavy_sg:16</Data></Cell>
     <Cell ss:StyleID="s125"><Data ss:Type="String">hummer_ptur_tracks,hummer_ptur_gun,hummer_ptur_engine,hummer_ptur_base</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">military.usa</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
@@ -4029,7 +4033,7 @@
     <Cell ss:StyleID="s115"><Data ss:Type="Number">13</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s115"/>
-    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">400</Data></Cell>
     <Cell ss:StyleID="s116"><Data ss:Type="Number">30</Data></Cell>
     <Cell ss:StyleID="s129"><Data ss:Type="Number">30</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">300</Data></Cell>

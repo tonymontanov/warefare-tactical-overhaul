@@ -113,13 +113,13 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">N2_reinf1</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">artillery:0,infantry:5,tank:0,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:0</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">artillery:0,infantry:5,tank:0,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:0</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:2,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:2,armored_transport:0,combat_vehicle:0</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">region1_reinf</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:1,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:1,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:2,tank:0,helicopter:1,light_vehicle:0,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:2,tank:0,helicopter:1,light_vehicle:0,armored_transport:1,combat_vehicle:0</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">a3r_reinf1</Data></Cell>
@@ -148,18 +148,18 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">reinf1_11a</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:1,infantry:7,tank:2,helicopter:0,light_vehicle:2,armored_transport:3,combat_vehicle:2</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:1,infantry:7,tank:2,helicopter:0,light_vehicle:2,armored_transport:3,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:4,tank:1,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:4,tank:1,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">reinf2_11a</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:2,infantry:7,tank:3,helicopter:2,light_vehicle:2,armored_transport:3,combat_vehicle:4</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:2,infantry:7,tank:3,helicopter:2,light_vehicle:2,armored_transport:3,combat_vehicle:4</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:1,helicopter:1,light_vehicle:1,armored_transport:1,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:5,tank:1,helicopter:1,light_vehicle:1,armored_transport:1,combat_vehicle:2</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">reinf3_11a</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:7,tank:1,helicopter:2,light_vehicle:0,armored_transport:2,combat_vehicle:2</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:7,tank:1,helicopter:2,light_vehicle:0,armored_transport:2,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:2,light_vehicle:0,armored_transport:2,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:2,light_vehicle:0,armored_transport:2,combat_vehicle:0</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mis_airport_reinf1</Data></Cell>
