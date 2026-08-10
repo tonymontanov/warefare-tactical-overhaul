@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="34" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="37" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -315,6 +315,17 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_shotgun_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_striker</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Страйкер</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_striker_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Револьверный дробовик ближнего боя.&#10;Эффективен против пехоты и целей в зданиях.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_striker_add</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>

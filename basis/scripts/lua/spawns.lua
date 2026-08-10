@@ -1,0 +1,24 @@
+Missions = 
+{
+	[1] = "intro",
+	[2] = "mission_camp",
+	[3] = "a3_region",
+	[4] = "mission3a",
+	[5] = "region1",
+	[6] = "mission11a",
+	[7] = "missionN2",
+	[8] = "mission_airport",
+	[9] = "missionN3",
+	[10] = "mission3c",
+	[11] = "mission3c2",
+	[12] = "mission_xxx",
+}
+
+HiddenMissions = 
+{
+	[1] = "missionN",
+	[2] = "mission3b",
+	[3] = "mission_port",
+	[4] = "mission_urban_coast",
+	[5] = "mission_castle"
+}

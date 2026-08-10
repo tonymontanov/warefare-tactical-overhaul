@@ -1,0 +1,573 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>user</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2005-09-19T10:17:07Z</LastSaved>
+  <Version>11.6360</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s21">
+   <Font ss:Color="#69FFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s22">
+   <Font ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="items">
+  <Table ss:ExpandedColumnCount="10" ss:ExpandedRowCount="33" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s21" ss:AutoFitWidth="0" ss:Width="111.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="67.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="139.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="222"/>
+   <Column ss:AutoFitWidth="0" ss:Width="50.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="71.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="70.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="45.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="351.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="81.75"/>
+   <Row ss:StyleID="s22">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">global_map</Data></Cell>
+    <Cell><Data ss:Type="String">tactical_map</Data></Cell>
+    <Cell><Data ss:Type="String">neighbour_zones</Data></Cell>
+    <Cell><Data ss:Type="String">force</Data></Cell>
+    <Cell><Data ss:Type="String">base_population</Data></Cell>
+    <Cell><Data ss:Type="String">cp_per_turn</Data></Cell>
+    <Cell><Data ss:Type="String">oil_level</Data></Cell>
+    <Cell><Data ss:Type="String">buildings</Data></Cell>
+    <Cell><Data ss:Type="String">actions</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_01</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_02, region_08</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_02</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_01, region_03, region_08, region_09, region_14, region_15, region_16</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_03</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_02, region_04, region_09</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_04</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_03, region_05, region_09, region_10</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_05</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_04, region_06, region_10, region_11</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_06</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_05, region_07, region_11</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_07</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_06</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_08</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_01, region_02, region_16, region_17</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_09</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_02, region_03, region_04, region_10, region_14</Data></Cell>
+    <Cell><Data ss:Type="String">riot</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_10</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_04, region_05, region_09, region_11, region_12, region_13</Data></Cell>
+    <Cell><Data ss:Type="String">riot</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_11</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_05, region_06, region_10, region_12</Data></Cell>
+    <Cell><Data ss:Type="String">riot</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_12</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_10, region_11, region_13, region_21</Data></Cell>
+    <Cell><Data ss:Type="String">riot</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_13</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_10, region_12, region_14, region_20, region_21</Data></Cell>
+    <Cell><Data ss:Type="String">riot</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_01.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_14</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_02, region_09, region_13, region_15, region_19, region_20</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_15</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">game.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_02, region_14, region_16, region_17, region_18, region_19</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_16</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_02, region_08, region_15, region_17</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_17</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_08, region_15, region_16, region_18, region_22</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_18</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_15, region_17, region_19, region_22, region_24, region_25, region_32</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_19</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_14, region_15, region_18, region_20, region_32</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_20</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_13, region_14, region_19, region_21, region_26, region_27, region_32</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_21</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_12, region_13, region_20, region_27</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_22</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_17, region_18, region_23, region_24</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_23</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_22, region_24, region_28</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_24</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_18, region_22, region_23, region_25, region_28</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_25</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_18, region_24, region_26, region_27, region_28, region_30, region_32</Data></Cell>
+    <Cell><Data ss:Type="String">arabian_rebel</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_02.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_26</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_20, region_25, region_27, region_32</Data></Cell>
+    <Cell><Data ss:Type="String">arabian_rebel</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_27</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_20, region_21, region_25, region_26, region_30, region_31</Data></Cell>
+    <Cell><Data ss:Type="String">arabian_rebel</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_28</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_23, region_24, region_25, region_29, region_30</Data></Cell>
+    <Cell><Data ss:Type="String">civilian</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_29</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_28, region_30, region_31</Data></Cell>
+    <Cell><Data ss:Type="String">civilian</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_30</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_25, region_27, region_28, region_29, region_31</Data></Cell>
+    <Cell><Data ss:Type="String">civilian</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_31</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_27, region_29, region_30</Data></Cell>
+    <Cell><Data ss:Type="String">civilian</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">region_32</Data></Cell>
+    <Cell><Data ss:Type="String">sa</Data></Cell>
+    <Cell><Data ss:Type="String">test.land</Data></Cell>
+    <Cell><Data ss:Type="String">region_18, region_19, region_20, region_25, region_26</Data></Cell>
+    <Cell><Data ss:Type="String">civilian</Data></Cell>
+    <Cell><Data ss:Type="Number">12345</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="Number">123</Data></Cell>
+    <Cell><Data ss:Type="String">airport=models/buildings/airport_radar_03.pre;hospital=hospital1</Data></Cell>
+    <Cell><Data ss:Type="String">attack, defence</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>1</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>3</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+     <ActiveCol>1</ActiveCol>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>25</ActiveRow>
+     <ActiveCol>4</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

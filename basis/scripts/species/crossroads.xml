@@ -1,0 +1,288 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>voodriser</Author>
+  <LastAuthor>Gummy</LastAuthor>
+  <Created>2006-01-23T13:35:44Z</Created>
+  <LastSaved>2006-05-26T11:25:32Z</LastSaved>
+  <Company>mist-land</Company>
+  <Version>11.5606</Version>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>13680</WindowHeight>
+  <WindowWidth>15180</WindowWidth>
+  <WindowTopX>480</WindowTopX>
+  <WindowTopY>15</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font x:CharSet="204"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Sheet1">
+  <Table ss:ExpandedColumnCount="6" ss:ExpandedRowCount="37" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:AutoFitWidth="0" ss:Width="147.75"/>
+   <Column ss:AutoFitWidth="0" ss:Width="145.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="144"/>
+   <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="173.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="64.5"/>
+   <Row>
+    <Cell><Data ss:Type="String">cross</Data></Cell>
+    <Cell><Data ss:Type="String">n</Data></Cell>
+    <Cell><Data ss:Type="String">s</Data></Cell>
+    <Cell><Data ss:Type="String">w</Data></Cell>
+    <Cell><Data ss:Type="String">e</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_01_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_01_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_01_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">2road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_01_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_02_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">2road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_02_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_02_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">2road_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">2road_set_02_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">2road_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">3road_set_01_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">3road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">3road_set_01_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">3road_set_01_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">3road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">3road_set_01_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">2road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">3road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_01_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">offroad_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_01_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_01_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_01_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_02_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">offroad_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_02_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_02_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_02_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_03_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">offroad_set_03</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_03</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_03</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_03_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_03</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_03</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_03</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_03</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_03_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_03</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_03_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_03</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_04_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">offroad_set_04</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_04</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_04</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_04_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_04</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_04</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_04</Data></Cell>
+    <Cell><Data ss:Type="String">offroad_set_04</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_04_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_04</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">offroad_set_04_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">offroad_set_04</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_01_crotch_t</Data></Cell>
+    <Cell ss:Index="3"><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_01_crotch_x</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_01_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_02_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_02_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_02</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_02_end</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_03</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_02_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_02</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_03</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">road_set_03_narrow</Data></Cell>
+    <Cell ss:Index="4"><Data ss:Type="String">road_set_01</Data></Cell>
+    <Cell><Data ss:Type="String">road_set_03</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>3</ActiveRow>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Sheet2">
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Sheet3">
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

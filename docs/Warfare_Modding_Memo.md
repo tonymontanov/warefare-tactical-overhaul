@@ -300,7 +300,8 @@ Reserves = {
 Тестовый магазин 2-й миссии: см. актуальный `reserves.lua` → `mission_camp`.  
 Лимит боевой группы «Клад»: `spawns.xml` → `infantry:3, light_vehicle:1`.  
 Десант Blackhawk (`mission3a.triggers` / `spawn_heli`): heli1 = `us_green_berets_group`; heli2 = `us_rangers_sniper_01`.  
-Учёт врагов-моджахедов: `docs/Mojahed_Spawn_Counts.md`.
+Учёт врагов-моджахедов: `docs/Mojahed_Spawn_Counts.md`.  
+Карты и миссии (названия ↔ файлы): `docs/Maps_and_Missions.md`.
 
 ---
 

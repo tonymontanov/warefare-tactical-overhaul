@@ -1,0 +1,357 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>Dutch</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2006-08-29T10:59:31Z</LastSaved>
+  <Version>11.6568</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s21">
+   <Font ss:Color="#69FFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s22">
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s23">
+   <Font ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s25">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s26">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s27">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:Color="#69FFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s28">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s29">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s30">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="s31">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s32">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s33">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Interior ss:Color="#C0C0C0" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="items">
+  <Table ss:ExpandedColumnCount="11" ss:ExpandedRowCount="11" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s21" ss:AutoFitWidth="0" ss:Width="72"/>
+   <Column ss:AutoFitWidth="0" ss:Width="72"/>
+   <Column ss:StyleID="s22" ss:AutoFitWidth="0" ss:Width="72"/>
+   <Column ss:AutoFitWidth="0" ss:Width="72" ss:Span="7"/>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625" ss:StyleID="s23">
+    <Cell ss:StyleID="s25"><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">arabian_rebel</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">taliban</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">civilian</Data></Cell>
+    <Cell ss:StyleID="s27"><Data ss:Type="String">abandoned</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">riot</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">terrorists</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">foreign</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s29"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s32"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">arabian_rebel</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">taliban</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">civilian</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">abandoned</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">neutral</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">riot</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">terrorists</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">foreign</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">ally</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+    <Cell ss:StyleID="s30"><Data ss:Type="String">enemy</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="50.0625">
+    <Cell ss:StyleID="s27"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s33"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">neutral</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s31"><Data ss:Type="String">enemy</Data></Cell>
+    <Cell ss:StyleID="s28"><Data ss:Type="String">self</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>1</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>7</ActiveRow>
+     <ActiveCol>5</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

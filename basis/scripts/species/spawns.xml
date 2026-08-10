@@ -188,8 +188,8 @@
    <Row>
     <Cell ss:StyleID="s64"><Data ss:Type="String">mission_airport</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_10</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:5,tank:2,helicopter:0,light_vehicle:2,armored_transport:2,combat_vehicle:2</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:5,tank:2,helicopter:0,light_vehicle:2,armored_transport:2,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:5,tank:1,helicopter:0,light_vehicle:2,armored_transport:2,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:5,tank:1,helicopter:0,light_vehicle:2,armored_transport:2,combat_vehicle:1</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">4000</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">4000</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>

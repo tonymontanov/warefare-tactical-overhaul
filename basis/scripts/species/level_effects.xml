@@ -1,0 +1,717 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>Serg</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2006-12-02T10:07:59Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>12810</WindowHeight>
+  <WindowWidth>8685</WindowWidth>
+  <WindowTopX>0</WindowTopX>
+  <WindowTopY>11415</WindowTopY>
+  <TabRatio>446</TabRatio>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Interior/>
+  </Style>
+  <Style ss:ID="s64">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s67">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FFFFFF"/>
+   <Interior/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="guns">
+  <Table ss:ExpandedColumnCount="6" ss:ExpandedRowCount="130" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="145.5"/>
+   <Column ss:Width="143.25"/>
+   <Column ss:StyleID="s63" ss:Width="177.75"/>
+   <Column ss:Width="63"/>
+   <Column ss:AutoFitWidth="0" ss:Width="214.5"/>
+   <Column ss:Width="160.5"/>
+   <Row ss:StyleID="s64">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">filename</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">test1</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare1</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">flare1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer1</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">tracer1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="s65"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer2</Data></Cell>
+    <Cell><Data ss:Type="String">tracer2</Data></Cell>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer3</Data></Cell>
+    <Cell><Data ss:Type="String">tracer3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke</Data></Cell>
+    <Cell><Data ss:Type="String">nuke</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">global_fire</Data></Cell>
+    <Cell><Data ss:Type="String">global_fire</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_blue</Data></Cell>
+    <Cell><Data ss:Type="String">flare_blue</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_blue_small</Data></Cell>
+    <Cell><Data ss:Type="String">flare_blue_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_green_magic</Data></Cell>
+    <Cell><Data ss:Type="String">flare_green_magic</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_green_small_magic</Data></Cell>
+    <Cell><Data ss:Type="String">flare_green_small_magic</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">100mm_explosion_fougasse</Data></Cell>
+    <Cell><Data ss:Type="String">100mm_explosion_fougasse</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">122mm_explosion_fougasse</Data></Cell>
+    <Cell><Data ss:Type="String">122mm_explosion_fougasse</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">airplane_smoke</Data></Cell>
+    <Cell><Data ss:Type="String">airplane_smoke</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">artillery_shot</Data></Cell>
+    <Cell><Data ss:Type="String">artillery_shot</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">axis_test</Data></Cell>
+    <Cell><Data ss:Type="String">axis_test</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">bada-boom</Data></Cell>
+    <Cell><Data ss:Type="String">bada-boom</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">blast_rpg27</Data></Cell>
+    <Cell><Data ss:Type="String">blast_rpg27</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">box_domain</Data></Cell>
+    <Cell><Data ss:Type="String">box_domain</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">bradley_shot</Data></Cell>
+    <Cell><Data ss:Type="String">bradley_shot</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">building_crush</Data></Cell>
+    <Cell><Data ss:Type="String">building_crush</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">burn_tank_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">concrete_dust</Data></Cell>
+    <Cell><Data ss:Type="String">concrete_dust</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">destruction_dust</Data></Cell>
+    <Cell><Data ss:Type="String">destruction_dust</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">destruction_glass</Data></Cell>
+    <Cell><Data ss:Type="String">destruction_glass</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">destruction_helicopter_medium</Data></Cell>
+    <Cell><Data ss:Type="String">destruction_helicopter_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">destruction_stone</Data></Cell>
+    <Cell><Data ss:Type="String">destruction_stone</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">destruction_trash</Data></Cell>
+    <Cell><Data ss:Type="String">destruction_trash</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">destruction_wood</Data></Cell>
+    <Cell><Data ss:Type="String">destruction_wood</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">dust_car_medium</Data></Cell>
+    <Cell><Data ss:Type="String">dust_car_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">dust_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">dust_tank_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exhaust_car</Data></Cell>
+    <Cell><Data ss:Type="String">exhaust_car</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exhaust_tank</Data></Cell>
+    <Cell><Data ss:Type="String">exhaust_tank</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_120mm_01_sand</Data></Cell>
+    <Cell><Data ss:Type="String">exp_120mm_01_sand</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_ap_earth</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_ap_earth</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_ap_metal</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_ap_metal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_ap_stone</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_ap_stone</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_bullet_earth</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_earth</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_bullet_earth_small</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_earth_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_bullet_metal_small</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_metal_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_cu_earth</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_cu_earth</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_cu_metal</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_cu_metal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_cu_stone</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_cu_stone</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_fr_earth</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_fr_earth</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_fr_metal</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_fr_metal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_fr_stone</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_fr_stone</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_he_earth</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_he_earth</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_he_earth_big</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_he_earth_big</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_basis_he_stone</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_he_stone</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_helicopter</Data></Cell>
+    <Cell><Data ss:Type="String">exp_helicopter</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">exp_nurs_sand</Data></Cell>
+    <Cell><Data ss:Type="String">exp_nurs_sand</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion</Data></Cell>
+    <Cell><Data ss:Type="String">explosion</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion_</Data></Cell>
+    <Cell><Data ss:Type="String">explosion_</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion_auto</Data></Cell>
+    <Cell><Data ss:Type="String">explosion_auto</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion_heavy</Data></Cell>
+    <Cell><Data ss:Type="String">explosion_heavy</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion_inf</Data></Cell>
+    <Cell><Data ss:Type="String">explosion_inf</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion_light</Data></Cell>
+    <Cell><Data ss:Type="String">explosion_light</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">explosion_medium</Data></Cell>
+    <Cell><Data ss:Type="String">explosion_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">fatal</Data></Cell>
+    <Cell><Data ss:Type="String">fatal</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare</Data></Cell>
+    <Cell><Data ss:Type="String">flare</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare1</Data></Cell>
+    <Cell><Data ss:Type="String">flare1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_blue</Data></Cell>
+    <Cell><Data ss:Type="String">flare_blue</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_blue_small</Data></Cell>
+    <Cell><Data ss:Type="String">flare_blue_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_green_magic</Data></Cell>
+    <Cell><Data ss:Type="String">flare_green_magic</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_green_small_magic</Data></Cell>
+    <Cell><Data ss:Type="String">flare_green_small_magic</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">flare_hel_01</Data></Cell>
+    <Cell><Data ss:Type="String">flare_hel_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">fougasse_explosion_medium</Data></Cell>
+    <Cell><Data ss:Type="String">fougasse_explosion_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">global_fire</Data></Cell>
+    <Cell><Data ss:Type="String">global_fire</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">global_fire2</Data></Cell>
+    <Cell><Data ss:Type="String">global_fire2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">global_smoke</Data></Cell>
+    <Cell><Data ss:Type="String">global_smoke</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">handgun_shot</Data></Cell>
+    <Cell><Data ss:Type="String">handgun_shot</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">he_explosion_122</Data></Cell>
+    <Cell><Data ss:Type="String">he_explosion_122</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">high_rocket_shot</Data></Cell>
+    <Cell><Data ss:Type="String">high_rocket_shot</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">hit_earth_auto</Data></Cell>
+    <Cell><Data ss:Type="String">hit_earth_auto</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">hit_earth_auto_small</Data></Cell>
+    <Cell><Data ss:Type="String">hit_earth_auto_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">hit_flesh</Data></Cell>
+    <Cell><Data ss:Type="String">hit_flesh</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">local_space_test</Data></Cell>
+    <Cell><Data ss:Type="String">local_space_test</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">nuke</Data></Cell>
+    <Cell><Data ss:Type="String">nuke</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">p_destruction_dust</Data></Cell>
+    <Cell><Data ss:Type="String">p_destruction_dust</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">p_destruction_glass</Data></Cell>
+    <Cell><Data ss:Type="String">p_destruction_glass</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">p_destruction_stone</Data></Cell>
+    <Cell><Data ss:Type="String">p_destruction_stone</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">p_destruction_wood</Data></Cell>
+    <Cell><Data ss:Type="String">p_destruction_wood</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">pentagram</Data></Cell>
+    <Cell><Data ss:Type="String">pentagram</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ribbon</Data></Cell>
+    <Cell><Data ss:Type="String">ribbon</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">sand_explosion_heavy</Data></Cell>
+    <Cell><Data ss:Type="String">sand_explosion_heavy</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shot_auto_big</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_big</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shot_auto_medium</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shot_auto_medium_shell</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_medium_shell</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shot_flash</Data></Cell>
+    <Cell><Data ss:Type="String">shot_flash</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shot_rpg27</Data></Cell>
+    <Cell><Data ss:Type="String">shot_rpg27</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke_explosion_auto</Data></Cell>
+    <Cell><Data ss:Type="String">smoke_explosion_auto</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke_explosion_heavy</Data></Cell>
+    <Cell><Data ss:Type="String">smoke_explosion_heavy</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke_explosion_high</Data></Cell>
+    <Cell><Data ss:Type="String">smoke_explosion_high</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke_explosion_light</Data></Cell>
+    <Cell><Data ss:Type="String">smoke_explosion_light</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke_explosion_medium</Data></Cell>
+    <Cell><Data ss:Type="String">smoke_explosion_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">spawn_reaction</Data></Cell>
+    <Cell><Data ss:Type="String">spawn_reaction</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tank_down</Data></Cell>
+    <Cell><Data ss:Type="String">tank_down</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tank_down_1</Data></Cell>
+    <Cell><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tank_dust</Data></Cell>
+    <Cell><Data ss:Type="String">tank_dust</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell><Data ss:Type="String">tank_exhaust</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tank_shot</Data></Cell>
+    <Cell><Data ss:Type="String">tank_shot</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">test</Data></Cell>
+    <Cell><Data ss:Type="String">test</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">test_domain_crash</Data></Cell>
+    <Cell><Data ss:Type="String">test_domain_crash</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">texn_test</Data></Cell>
+    <Cell><Data ss:Type="String">texn_test</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">torus_domain</Data></Cell>
+    <Cell><Data ss:Type="String">torus_domain</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer</Data></Cell>
+    <Cell><Data ss:Type="String">tracer</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer1</Data></Cell>
+    <Cell><Data ss:Type="String">tracer1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer2</Data></Cell>
+    <Cell><Data ss:Type="String">tracer2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer3</Data></Cell>
+    <Cell><Data ss:Type="String">tracer3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_auto_big</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_auto_big</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_auto_medium</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_auto_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_auto_small</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_auto_small</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_bazooka</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_bazooka</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_flares_01</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_flares_01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_glukoza</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_glukoza</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_inf</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_inf</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_ptur</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_ptur</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_rpg27</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_rpg27</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">turbulent_pentagram</Data></Cell>
+    <Cell><Data ss:Type="String">turbulent_pentagram</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">turbulent_smoke</Data></Cell>
+    <Cell><Data ss:Type="String">turbulent_smoke</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_auto_medium</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_auto_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">tracer_inf_</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_inf_</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">smoke_damage</Data></Cell>
+    <Cell><Data ss:Type="String">smoke_damage</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">burn_tank_high</Data></Cell>
+    <Cell><Data ss:Type="String">burn_tank_high</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">dust_car_medium</Data></Cell>
+    <Cell><Data ss:Type="String">dust_car_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">dust_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">dust_tank_medium</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>101</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+     <ActiveCol>0</ActiveCol>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+     <ActiveRow>0</ActiveRow>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+     <ActiveRow>130</ActiveRow>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

@@ -8796,65 +8796,37 @@
         <ExecNumber>1</ExecNumber>
         <Condition guid="5402">
             <Name>c_triggerTimeOut</Name>
-            <Param>25</Param>
+            <Param>2</Param>
         </Condition>
         <Action guid="5403">
             <Name>a_spawnUnitToZone</Name>
             <Param>mi24_frontline</Param>
             <Param>helicopter</Param>
-            <Param>vertolet_mi24_bombs</Param>
-            <Param>helidel2</Param>
+            <Param>vertolet_mi24_nurs</Param>
+            <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="5412">
-            <Name>a_setUnitFuelQuantity</Name>
-            <Param>mi24_frontline</Param>
-            <Param>100</Param>
+        <Action guid="5404">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>mi24_city</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_mi24_nurs</Param>
+            <Param>zone_spawnenemy</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
         </Action>
         <Action guid="5405">
             <Name>a_changeUnitBehavior</Name>
             <Param>mi24_frontline</Param>
             <Param>aggressive</Param>
         </Action>
-        <Action guid="5414">
-            <Name>a_moveUnitToZone</Name>
-            <Param>mi24_frontline</Param>
-            <Param>zone_battlefield</Param>
-        </Action>
-        <Action guid="5410">
-            <Name>a_waitTime</Name>
-            <Param>4</Param>
-        </Action>
-        <Action guid="5404">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>mi24_city</Param>
-            <Param>helicopter</Param>
-            <Param>vertolet_mi24_bombs</Param>
-            <Param>helidel2</Param>
-            <Param>terrorists</Param>
-            <Param>prm=?</Param>
-            <Param>prm=?</Param>
-        </Action>
-        <Action guid="5413">
-            <Name>a_setUnitFuelQuantity</Name>
-            <Param>mi24_city</Param>
-            <Param>100</Param>
-        </Action>
         <Action guid="5406">
             <Name>a_changeUnitBehavior</Name>
             <Param>mi24_city</Param>
             <Param>aggressive</Param>
-        </Action>
-        <Action guid="5415">
-            <Name>a_moveUnitToZone</Name>
-            <Param>mi24_city</Param>
-            <Param>flag1z</Param>
-        </Action>
-        <Action guid="5416">
-            <Name>a_waitTime</Name>
-            <Param>8</Param>
         </Action>
         <Action guid="5407">
             <Name>a_setUnitPatrolZones</Name>
@@ -8871,10 +8843,24 @@
             <Param>patrol</Param>
             <Param>mi24_frontline</Param>
         </Action>
+        <Action guid="5410">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
         <Action guid="5411">
             <Name>a_changeUnitAiType</Name>
             <Param>patrol</Param>
             <Param>mi24_city</Param>
+        </Action>
+        <Action guid="5412">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>mi24_frontline</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="5413">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>mi24_city</Param>
+            <Param>100</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="5500">

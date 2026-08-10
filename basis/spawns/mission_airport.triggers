@@ -119,7 +119,27 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7307">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>enemy_reinf21</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="199">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>enemy_reinf21</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7308">
             <Name>a_spawnGroupToZone</Name>
             <Param>enemy_reinf21</Param>
             <Param>squad</Param>
@@ -168,7 +188,27 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7309">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>enemy_reinf2</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="201">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>enemy_reinf2</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7310">
             <Name>a_spawnGroupToZone</Name>
             <Param>enemy_reinf2</Param>
             <Param>squad</Param>
@@ -192,7 +232,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>enemy_reinf2</Param>
             <Param>tank</Param>
-            <Param>tank_warrior_ptur</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack3</Param>
             <Param>terrorists</Param>
             <Param>none</Param>
@@ -386,6 +426,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7311">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack1</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="530">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack1</Param>
@@ -396,7 +446,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7312">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack1</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="531">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack1</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7313">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack1</Param>
             <Param>squad</Param>
@@ -450,7 +520,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7314">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack12</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="533">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack12</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7315">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack12</Param>
             <Param>squad</Param>
@@ -504,7 +594,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7316">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_heavy_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="636">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_medium_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7317">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack3</Param>
             <Param>squad</Param>
@@ -524,7 +634,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7318">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="638">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7319">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack3</Param>
             <Param>squad</Param>
@@ -552,7 +682,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>atack3</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -695,7 +825,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>tank_city2</Param>
             <Param>tank</Param>
-            <Param>tank_challenger2</Param>
+            <Param>tank_t72_base</Param>
             <Param>spawn_atack1</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -749,7 +879,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7320">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>airport_atack</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="552">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>airport_atack</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7321">
             <Name>a_spawnGroupToZone</Name>
             <Param>airport_atack</Param>
             <Param>squad</Param>
@@ -798,7 +948,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7322">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>airport_atack2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_medium_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="554">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>airport_atack2</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7323">
             <Name>a_spawnGroupToZone</Name>
             <Param>airport_atack2</Param>
             <Param>squad</Param>
@@ -1649,7 +1819,7 @@
         <ExecNumber>1</ExecNumber>
         <Condition guid="4922">
             <Name>c_triggerTimeOut</Name>
-            <Param>240</Param>
+            <Param>360</Param>
         </Condition>
         <Condition guid="5782">
             <Name>c_teamInZone</Name>
@@ -1667,7 +1837,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>artcover</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack1</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1731,6 +1901,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7324">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artcover2sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="856">
             <Name>a_spawnGroupToZone</Name>
             <Param>artcover2sq</Param>
@@ -1741,7 +1921,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7325">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artcover2sq</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="858">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artcover2sq</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7326">
             <Name>a_spawnGroupToZone</Name>
             <Param>artcover2sq</Param>
             <Param>squad</Param>
@@ -1775,6 +1975,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7327">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artcover1sq</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="854">
             <Name>a_spawnGroupToZone</Name>
             <Param>artcover1sq</Param>
@@ -1785,7 +1995,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7328">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artcover1sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="853">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artcover1sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7329">
             <Name>a_spawnGroupToZone</Name>
             <Param>artcover1sq</Param>
             <Param>squad</Param>
@@ -2036,6 +2266,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7330">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1751">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack1</Param>
@@ -2046,7 +2286,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7331">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4422">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7332">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack1</Param>
             <Param>squad</Param>
@@ -2109,7 +2369,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7333">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2750">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7334">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack2</Param>
             <Param>squad</Param>
@@ -2172,6 +2452,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7335">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_01</Param>
+            <Param>art4del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2754">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack3</Param>
@@ -2182,7 +2472,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7336">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2755">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7337">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack3</Param>
             <Param>squad</Param>
@@ -2298,7 +2608,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack1</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack3</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -2692,6 +3002,36 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="9001">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artillery</Param>
+            <Param>tank</Param>
+            <Param>tank_gvozdika</Param>
+            <Param>art2del</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="9002">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artillery</Param>
+            <Param>tank</Param>
+            <Param>tank_gvozdika</Param>
+            <Param>art3del</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="9003">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>artillery</Param>
+            <Param>tank</Param>
+            <Param>tank_gvozdika</Param>
+            <Param>art1del</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="145">
             <Name>a_changeGroupBehavior</Name>
             <Param>artillery</Param>
@@ -2754,7 +3094,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7338">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1009">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7339">
             <Name>a_spawnGroupToZone</Name>
             <Param>attack3</Param>
             <Param>squad</Param>
@@ -2798,7 +3158,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7340">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack4</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1016">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack4</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7341">
             <Name>a_spawnGroupToZone</Name>
             <Param>attack4</Param>
             <Param>squad</Param>
@@ -2836,7 +3216,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>attack5</Param>
             <Param>tank</Param>
-            <Param>tank_warrior_ptur</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack2</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -2852,7 +3232,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7342">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack5</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1024">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>attack5</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7343">
             <Name>a_spawnGroupToZone</Name>
             <Param>attack5</Param>
             <Param>squad</Param>
@@ -3141,7 +3541,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7344">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack33car1team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4139">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack33car1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7345">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack33car1team</Param>
             <Param>squad</Param>
@@ -3190,7 +3610,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7346">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack33car2team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4140">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack33car2team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7347">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack33car2team</Param>
             <Param>squad</Param>
@@ -3421,7 +3861,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7348">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack4bmp1team</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_pzrk_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4236">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack4bmp1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7349">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack4bmp1team</Param>
             <Param>squad</Param>
@@ -3470,7 +3930,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7350">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack4bmp2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4238">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack4bmp2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7351">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack4bmp2team</Param>
             <Param>squad</Param>
@@ -3703,7 +4183,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7352">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack52sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4284">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack52sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7353">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack52sq</Param>
             <Param>squad</Param>
@@ -3747,7 +4247,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7354">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack53sq</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4289">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack53sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7355">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack53sq</Param>
             <Param>squad</Param>
@@ -3840,7 +4360,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7356">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack51sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4279">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>myattack51sq</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7357">
             <Name>a_spawnGroupToZone</Name>
             <Param>myattack51sq</Param>
             <Param>squad</Param>
@@ -3878,133 +4418,80 @@
             <Name>c_triggerTimeOut</Name>
             <Param>25</Param>
         </Condition>
-        <Action guid="1981">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>rcar1</Param>
-            <Param>car</Param>
-            <Param>car_hummer_truck</Param>
-            <Param>spr1</Param>
-            <Param>usa</Param>
-            <Param>none</Param>
-            <Param>prm=?</Param>
-        </Action>
-        <Action guid="1985">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>rcar1team</Param>
-            <Param>squad</Param>
-            <Param>us_heli_crew_01</Param>
-            <Param>spr1</Param>
-            <Param>usa</Param>
-            <Param>none</Param>
-            <Param>prm=?</Param>
-        </Action>
-        <Action guid="1996">
-            <Name>a_enterUnitToTech</Name>
-            <Param>rcar1team</Param>
-            <Param>rcar1</Param>
-        </Action>
-        <Action guid="2000">
-            <Name>a_moveUnitToZone</Name>
-            <Param>rcar1</Param>
-            <Param>spr1go</Param>
-        </Action>
-        <Action guid="2005">
-            <Name>a_waitTime</Name>
-            <Param>4</Param>
-        </Action>
-        <Action guid="1982">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>rcar2</Param>
-            <Param>car</Param>
-            <Param>car_m817_gun</Param>
-            <Param>spr2</Param>
-            <Param>usa</Param>
-            <Param>none</Param>
-            <Param>prm=?</Param>
-        </Action>
         <Action guid="1988">
             <Name>a_spawnGroupToZone</Name>
-            <Param>rcar2team</Param>
+            <Param>rrangers1</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
-            <Param>spr2</Param>
+            <Param>us_rangers_01</Param>
+            <Param>spr1</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
             <Param>prm=?</Param>
+        </Action>
+        <Action guid="2000">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rrangers1</Param>
+            <Param>spr1go</Param>
         </Action>
         <Action guid="1989">
             <Name>a_spawnGroupToZone</Name>
-            <Param>rcar2team</Param>
+            <Param>rrangers2</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_rangers_01</Param>
             <Param>spr2</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="1994">
-            <Name>a_enterGroupToTech</Name>
-            <Param>rcar2team</Param>
-            <Param>rcar2</Param>
-        </Action>
         <Action guid="2001">
-            <Name>a_moveUnitToZone</Name>
-            <Param>rcar2</Param>
+            <Name>a_moveGroupToZone</Name>
+            <Param>rrangers2</Param>
             <Param>spr2go</Param>
-        </Action>
-        <Action guid="2004">
-            <Name>a_waitTime</Name>
-            <Param>4</Param>
-        </Action>
-        <Action guid="1983">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>rcar3</Param>
-            <Param>car</Param>
-            <Param>car_m817_passenger</Param>
-            <Param>spr3</Param>
-            <Param>usa</Param>
-            <Param>none</Param>
-            <Param>prm=?</Param>
         </Action>
         <Action guid="1990">
             <Name>a_spawnGroupToZone</Name>
-            <Param>rcar3team</Param>
+            <Param>rrangers3</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_rangers_01</Param>
             <Param>spr3</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="2003">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rrangers3</Param>
+            <Param>spr3go</Param>
+        </Action>
         <Action guid="7305">
             <Name>a_spawnGroupToZone</Name>
-            <Param>rcar3team</Param>
+            <Param>rrangers4</Param>
             <Param>squad</Param>
-            <Param>us_infantry_ptur_squad_01</Param>
-            <Param>spr3</Param>
+            <Param>us_rangers_01</Param>
+            <Param>spr1</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="7304">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rrangers4</Param>
+            <Param>spr1go</Param>
+        </Action>
+        <Action guid="1985">
             <Name>a_spawnGroupToZone</Name>
-            <Param>rcar3team</Param>
+            <Param>rpilots</Param>
             <Param>squad</Param>
-            <Param>us_infantry_pzrk_squad_01</Param>
-            <Param>spr3</Param>
+            <Param>us_heli_crew_01</Param>
+            <Param>spr1</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="1995">
-            <Name>a_enterGroupToTech</Name>
-            <Param>rcar3team</Param>
-            <Param>rcar3</Param>
-        </Action>
-        <Action guid="2003">
-            <Name>a_moveUnitToZone</Name>
-            <Param>rcar3</Param>
-            <Param>spr3go</Param>
+        <Action guid="1981">
+            <Name>a_moveGroupToZone</Name>
+            <Param>rpilots</Param>
+            <Param>spr1go</Param>
         </Action>
         <Action guid="2006">
             <Name>a_waitTime</Name>
@@ -4103,6 +4590,16 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7358">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack1_1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="683">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack1_1</Param>
@@ -4113,7 +4610,27 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7359">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack1_1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="684">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack1_1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7360">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack1_1</Param>
             <Param>squad</Param>
@@ -4171,6 +4688,16 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7361">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack2_1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="691">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack2_1</Param>
@@ -4181,7 +4708,27 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7362">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack2_1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="692">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack2_1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7363">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack2_1</Param>
             <Param>squad</Param>
@@ -4239,6 +4786,16 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7364">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3_1</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="700">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack3_1</Param>
@@ -4249,7 +4806,27 @@
             <Param>none</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7365">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3_1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="701">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>atack3_1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7366">
             <Name>a_spawnGroupToZone</Name>
             <Param>atack3_1</Param>
             <Param>squad</Param>
@@ -4352,7 +4929,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7367">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>gatecar1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1043">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>gatecar1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7368">
             <Name>a_spawnGroupToZone</Name>
             <Param>gatecar1team</Param>
             <Param>squad</Param>
@@ -4372,7 +4969,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7369">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>gatecar2team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1037">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>gatecar2team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7370">
             <Name>a_spawnGroupToZone</Name>
             <Param>gatecar2team</Param>
             <Param>squad</Param>
@@ -4607,6 +5224,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7371">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack1n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1094">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack1n</Param>
@@ -4617,7 +5244,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7372">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack1n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_heavy_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1095">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack1n</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7373">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack1n</Param>
             <Param>squad</Param>
@@ -4666,6 +5313,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7374">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack2n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1100">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack2n</Param>
@@ -4676,7 +5333,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7375">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack2n</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1099">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack2n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7376">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack2n</Param>
             <Param>squad</Param>
@@ -4724,6 +5401,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7377">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack3n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1387">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack3n</Param>
@@ -4734,7 +5421,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7378">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack3n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pzrk_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1388">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>firstattack3n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7379">
             <Name>a_spawnGroupToZone</Name>
             <Param>firstattack3n</Param>
             <Param>squad</Param>
@@ -4913,6 +5620,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7380">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>arheli1team2</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_01</Param>
+            <Param>spawn_desant1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1154">
             <Name>a_spawnGroupToZone</Name>
             <Param>arheli1team</Param>
@@ -4923,7 +5640,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7381">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>arheli1team</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_desant1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1156">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>arheli1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_desant1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7382">
             <Name>a_spawnGroupToZone</Name>
             <Param>arheli1team</Param>
             <Param>squad</Param>
@@ -4987,6 +5724,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7383">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>arheli2team2</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>spawn_desant1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1160">
             <Name>a_spawnGroupToZone</Name>
             <Param>arheli2team</Param>
@@ -4997,7 +5744,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7384">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>arheli2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_desant1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="1161">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>arheli2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pzrk_squad_01</Param>
+            <Param>spawn_desant1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7385">
             <Name>a_spawnGroupToZone</Name>
             <Param>arheli2team</Param>
             <Param>squad</Param>
@@ -6439,7 +7206,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>lefttank2</Param>
             <Param>tank</Param>
-            <Param>tank_challenger2</Param>
+            <Param>tank_t72_base</Param>
             <Param>spawn_atack4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -6479,7 +7246,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7386">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2031">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7387">
             <Name>a_spawnGroupToZone</Name>
             <Param>bmp1team</Param>
             <Param>squad</Param>
@@ -6528,7 +7315,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7388">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2033">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7389">
             <Name>a_spawnGroupToZone</Name>
             <Param>bmp2team</Param>
             <Param>squad</Param>
@@ -6577,7 +7384,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7390">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp3team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pzrk_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2035">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp3team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7391">
             <Name>a_spawnGroupToZone</Name>
             <Param>bmp3team</Param>
             <Param>squad</Param>
@@ -6626,7 +7453,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7392">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp4team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2038">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp4team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7393">
             <Name>a_spawnGroupToZone</Name>
             <Param>bmp4team</Param>
             <Param>squad</Param>
@@ -6675,7 +7522,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7394">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp5team</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2040">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>bmp5team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7395">
             <Name>a_spawnGroupToZone</Name>
             <Param>bmp5team</Param>
             <Param>squad</Param>
@@ -8777,7 +9644,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7396">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq2flag</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2387">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq2flag</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7397">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq2flag</Param>
             <Param>squad</Param>
@@ -8801,6 +9688,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7398">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq2flag</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2389">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq2flag</Param>
@@ -8811,7 +9708,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7399">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq2flag</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2390">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq2flag</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7400">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq2flag</Param>
             <Param>squad</Param>
@@ -9018,6 +9935,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7401">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq3flag</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2401">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq3flag</Param>
@@ -9028,7 +9955,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7402">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq3flag</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2402">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq3flag</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7403">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq3flag</Param>
             <Param>squad</Param>
@@ -9052,6 +9999,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7404">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq3flag</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2404">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq3flag</Param>
@@ -9062,7 +10019,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7405">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq3flag</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2407">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>sq3flag</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7406">
             <Name>a_spawnGroupToZone</Name>
             <Param>sq3flag</Param>
             <Param>squad</Param>
@@ -9567,6 +10544,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7407">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>centerheli1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>art4del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2631">
             <Name>a_spawnGroupToZone</Name>
             <Param>centerheli1team</Param>
@@ -9577,7 +10564,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7408">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>centerheli1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>art4del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2632">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>centerheli1team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>art4del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7409">
             <Name>a_spawnGroupToZone</Name>
             <Param>centerheli1team</Param>
             <Param>squad</Param>
@@ -9612,6 +10619,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7410">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>centerheli2team</Param>
+            <Param>squad</Param>
+            <Param>ar_merc_ptur_squad_01</Param>
+            <Param>art5del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2634">
             <Name>a_spawnGroupToZone</Name>
             <Param>centerheli2team</Param>
@@ -9622,7 +10639,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7411">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>centerheli2team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>art5del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2635">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>centerheli2team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>art5del</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7412">
             <Name>a_spawnGroupToZone</Name>
             <Param>centerheli2team</Param>
             <Param>squad</Param>
@@ -10445,7 +11482,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7413">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>guntrackcar2team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3977">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>guntrackcar2team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7414">
             <Name>a_spawnGroupToZone</Name>
             <Param>guntrackcar2team</Param>
             <Param>squad</Param>
@@ -10465,7 +11522,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7415">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>guntrackcar2team2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3979">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>guntrackcar2team2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7416">
             <Name>a_spawnGroupToZone</Name>
             <Param>guntrackcar2team2</Param>
             <Param>squad</Param>
@@ -10700,7 +11777,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7417">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>radar_attack_bmp1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2999">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>radar_attack_bmp1team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7418">
             <Name>a_spawnGroupToZone</Name>
             <Param>radar_attack_bmp1team</Param>
             <Param>squad</Param>
@@ -10749,7 +11846,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7419">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>radar_attack_bmp2team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3005">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>radar_attack_bmp2team</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7420">
             <Name>a_spawnGroupToZone</Name>
             <Param>radar_attack_bmp2team</Param>
             <Param>squad</Param>
@@ -10798,7 +11915,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7421">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>radar_attack_bmp3team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3060">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>radar_attack_bmp3team</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7422">
             <Name>a_spawnGroupToZone</Name>
             <Param>radar_attack_bmp3team</Param>
             <Param>squad</Param>
@@ -11038,6 +12175,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7423">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>desant7</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2971">
             <Name>a_spawnGroupToZone</Name>
             <Param>desant8</Param>
@@ -11048,7 +12195,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7424">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>desant8</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="2972">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>desant8</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7425">
             <Name>a_spawnGroupToZone</Name>
             <Param>desant8</Param>
             <Param>squad</Param>
@@ -13199,6 +14366,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7426">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3669">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack1</Param>
@@ -13209,7 +14386,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7427">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3670">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7428">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack1</Param>
             <Param>squad</Param>
@@ -13253,6 +14450,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7429">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3675">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack2</Param>
@@ -13263,7 +14470,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7430">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3676">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7431">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack2</Param>
             <Param>squad</Param>
@@ -13307,6 +14534,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7432">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3681">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack3</Param>
@@ -13317,7 +14554,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7433">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3682">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack3</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7434">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack3</Param>
             <Param>squad</Param>
@@ -13361,6 +14618,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7435">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack4</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3687">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack4</Param>
@@ -13371,7 +14638,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7436">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack4</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3688">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack4</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7437">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack4</Param>
             <Param>squad</Param>
@@ -13415,6 +14702,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7438">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack5</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3693">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack5</Param>
@@ -13425,7 +14722,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7439">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack5</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3694">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack5</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7440">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack5</Param>
             <Param>squad</Param>
@@ -13545,6 +14862,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7441">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack1n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3707">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack1n</Param>
@@ -13555,7 +14882,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7442">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack1n</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3708">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack1n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7443">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack1n</Param>
             <Param>squad</Param>
@@ -13599,6 +14946,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7444">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack2n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3713">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack2n</Param>
@@ -13609,7 +14966,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7445">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack2n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3714">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack2n</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7446">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack2n</Param>
             <Param>squad</Param>
@@ -13653,6 +15030,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7447">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack3n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3720">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack3n</Param>
@@ -13663,7 +15050,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7448">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack3n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3721">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack3n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7449">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack3n</Param>
             <Param>squad</Param>
@@ -13707,6 +15114,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7450">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack4n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pzrk_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3727">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack4n</Param>
@@ -13717,7 +15134,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7451">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack4n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3726">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack4n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7452">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack4n</Param>
             <Param>squad</Param>
@@ -13761,6 +15198,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7453">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack5n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3732">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack5n</Param>
@@ -13771,7 +15218,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7454">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack5n</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3733">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loopattack5n</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7455">
             <Name>a_spawnGroupToZone</Name>
             <Param>loopattack5n</Param>
             <Param>squad</Param>
@@ -14312,7 +15779,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>loseradar2</Param>
             <Param>tank</Param>
-            <Param>tank_challenger2</Param>
+            <Param>tank_t72_base</Param>
             <Param>spawn_atack4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -14332,7 +15799,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>loseradar2</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -14377,6 +15844,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7456">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4551">
             <Name>a_spawnGroupToZone</Name>
             <Param>loseradarcar1team</Param>
@@ -14387,7 +15864,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7457">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pzrk_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4556">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar1team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7458">
             <Name>a_spawnGroupToZone</Name>
             <Param>loseradarcar1team</Param>
             <Param>squad</Param>
@@ -14436,7 +15933,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7459">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4553">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar2team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7460">
             <Name>a_spawnGroupToZone</Name>
             <Param>loseradarcar2team</Param>
             <Param>squad</Param>
@@ -14485,7 +16002,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7461">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar3team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="4555">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>loseradarcar3team</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_sniper</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7462">
             <Name>a_spawnGroupToZone</Name>
             <Param>loseradarcar3team</Param>
             <Param>squad</Param>
@@ -14847,7 +16384,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>es23</Param>
             <Param>tank</Param>
-            <Param>tank_warrior_ptur</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack2</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -14900,7 +16437,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>es24</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -15043,7 +16580,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>es3</Param>
             <Param>tank</Param>
-            <Param>tank_warrior</Param>
+            <Param>tank_bmp3</Param>
             <Param>spawn_atack1</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -15172,7 +16709,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>es31</Param>
             <Param>tank</Param>
-            <Param>tank_challenger2</Param>
+            <Param>tank_t72_base</Param>
             <Param>spawn_atack1</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -15248,7 +16785,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>es38</Param>
             <Param>tank</Param>
-            <Param>tank_leclerc</Param>
+            <Param>tank_t72_arm</Param>
             <Param>spawn_atack1</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -15258,7 +16795,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>es39</Param>
             <Param>tank</Param>
-            <Param>tank_leclerc</Param>
+            <Param>tank_t72_arm</Param>
             <Param>spawn_atack4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -15708,7 +17245,7 @@
         <ExecNumber>1</ExecNumber>
         <Condition guid="6131">
             <Name>c_triggerTimeOut</Name>
-            <Param>150</Param>
+            <Param>270</Param>
         </Condition>
         <Action guid="5802">
             <Name>a_spawnUnitToZone</Name>
@@ -16430,7 +17967,7 @@
         <ExecNumber>1</ExecNumber>
         <Condition guid="6158">
             <Name>c_triggerTimeOut</Name>
-            <Param>0</Param>
+            <Param>120</Param>
         </Condition>
         <Action guid="6140">
             <Name>a_spawnGroupToZone</Name>
@@ -16442,7 +17979,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7463">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad1</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6141">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad1</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7464">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad1</Param>
             <Param>squad</Param>
@@ -16471,7 +18028,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7465">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6144">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad2</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7466">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad2</Param>
             <Param>squad</Param>
@@ -16500,7 +18077,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7467">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6146">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad3</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7468">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad3</Param>
             <Param>squad</Param>
@@ -16529,7 +18126,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7469">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad4</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6150">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad4</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7470">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad4</Param>
             <Param>squad</Param>
@@ -16558,7 +18175,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7471">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad5</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6155">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad5</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7472">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad5</Param>
             <Param>squad</Param>
@@ -16587,7 +18224,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7473">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad6</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6157">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad6</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7474">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad6</Param>
             <Param>squad</Param>
@@ -16616,6 +18273,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7475">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad7</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6160">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad7</Param>
@@ -16626,7 +18293,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7476">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad7</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6161">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad7</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7477">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad7</Param>
             <Param>squad</Param>
@@ -16655,6 +18342,16 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7478">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad8</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6164">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad8</Param>
@@ -16665,7 +18362,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7479">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad8</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6165">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad8</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7480">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad8</Param>
             <Param>squad</Param>
@@ -16694,7 +18411,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7481">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad9</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6169">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad9</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>spawn_atack4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7482">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad9</Param>
             <Param>squad</Param>
@@ -16723,7 +18460,27 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="7483">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad10</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>spawn_atack3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="6172">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>casquad10</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>spawn_atack1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="7484">
             <Name>a_spawnGroupToZone</Name>
             <Param>casquad10</Param>
             <Param>squad</Param>

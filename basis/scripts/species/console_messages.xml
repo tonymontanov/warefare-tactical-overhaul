@@ -1,0 +1,336 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <LastAuthor>Gvozdoder</LastAuthor>
+  <Created>2005-02-26T16:04:39Z</Created>
+  <LastSaved>2005-02-27T11:56:14Z</LastSaved>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <Colors>
+   <Color>
+    <Index>16</Index>
+    <RGB>#8080FF</RGB>
+   </Color>
+   <Color>
+    <Index>17</Index>
+    <RGB>#802060</RGB>
+   </Color>
+   <Color>
+    <Index>18</Index>
+    <RGB>#FFFFC0</RGB>
+   </Color>
+   <Color>
+    <Index>19</Index>
+    <RGB>#A0E0E0</RGB>
+   </Color>
+   <Color>
+    <Index>20</Index>
+    <RGB>#600080</RGB>
+   </Color>
+   <Color>
+    <Index>22</Index>
+    <RGB>#0080C0</RGB>
+   </Color>
+   <Color>
+    <Index>23</Index>
+    <RGB>#C0C0FF</RGB>
+   </Color>
+   <Color>
+    <Index>33</Index>
+    <RGB>#69FFFF</RGB>
+   </Color>
+   <Color>
+    <Index>36</Index>
+    <RGB>#A6CAF0</RGB>
+   </Color>
+   <Color>
+    <Index>37</Index>
+    <RGB>#CC9CCC</RGB>
+   </Color>
+   <Color>
+    <Index>39</Index>
+    <RGB>#E3E3E3</RGB>
+   </Color>
+   <Color>
+    <Index>42</Index>
+    <RGB>#339933</RGB>
+   </Color>
+   <Color>
+    <Index>43</Index>
+    <RGB>#999933</RGB>
+   </Color>
+   <Color>
+    <Index>44</Index>
+    <RGB>#996633</RGB>
+   </Color>
+   <Color>
+    <Index>45</Index>
+    <RGB>#996666</RGB>
+   </Color>
+   <Color>
+    <Index>48</Index>
+    <RGB>#3333CC</RGB>
+   </Color>
+   <Color>
+    <Index>49</Index>
+    <RGB>#336666</RGB>
+   </Color>
+   <Color>
+    <Index>52</Index>
+    <RGB>#663300</RGB>
+   </Color>
+   <Color>
+    <Index>55</Index>
+    <RGB>#424242</RGB>
+   </Color>
+  </Colors>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>9045</WindowHeight>
+  <WindowWidth>14175</WindowWidth>
+  <WindowTopX>240</WindowTopX>
+  <WindowTopY>120</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62">
+   <Font ss:FontName="Arial" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#3333CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s63">
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s65">
+   <Font ss:FontName="Arial" ss:Color="#CC99FF"/>
+   <Interior ss:Color="#000000" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s66">
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="items">
+  <Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="33" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="111.75"/>
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="166.5"/>
+   <Row ss:StyleID="s64">
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">color</Data></Cell>
+    <Cell><Data ss:Type="String">priority</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">underfined</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">000000</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">no_ammo</Data></Cell>
+    <Cell><Data ss:Type="Number">663333</Data></Cell>
+    <Cell><Data ss:Type="Number">25</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">no_fuel</Data></Cell>
+    <Cell><Data ss:Type="Number">663333</Data></Cell>
+    <Cell><Data ss:Type="Number">27</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinforcement_come</Data></Cell>
+    <Cell><Data ss:Type="Number">446633</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">half_ammo</Data></Cell>
+    <Cell><Data ss:Type="Number">996611</Data></Cell>
+    <Cell><Data ss:Type="Number">25</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">no_ammo_type</Data></Cell>
+    <Cell><Data ss:Type="Number">996611</Data></Cell>
+    <Cell><Data ss:Type="Number">25</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">crew_killed</Data></Cell>
+    <Cell><Data ss:Type="Number">661100</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">crew_member_killed</Data></Cell>
+    <Cell><Data ss:Type="Number">663333</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">unit_killed</Data></Cell>
+    <Cell><Data ss:Type="String">ff6666</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">driver_killed</Data></Cell>
+    <Cell><Data ss:Type="String">ff6666</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">low_fuel</Data></Cell>
+    <Cell><Data ss:Type="Number">996611</Data></Cell>
+    <Cell><Data ss:Type="Number">27</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">low_fuel_heli</Data></Cell>
+    <Cell><Data ss:Type="Number">996611</Data></Cell>
+    <Cell><Data ss:Type="Number">27</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">need_all_points</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">convoy_start_move</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">convoy_under_attack</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">convoy_spawn</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wait_another_convoy</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">under_artillery</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">need_clear_path</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">clear_town</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="s67"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reinforcement</Data></Cell>
+    <Cell><Data ss:Type="String">19600b</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Alarma</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">win</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">failed</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss1</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss2</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss3</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mission3c2_miss4</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">camp_miss1</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">camp_miss2</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">camp_miss3</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">camp_miss4</Data></Cell>
+    <Cell><Data ss:Type="String">ffffff</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Data="&amp;Я"/>
+    <Footer x:Data="Page &amp;С"/>
+    <PageMargins x:Bottom="0.984251969" x:Left="0.78740157499999996"
+     x:Right="0.78740157499999996" x:Top="0.984251969"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <HorizontalResolution>300</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+    <Gridlines/>
+   </Print>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>1</SplitHorizontal>
+   <TopRowBottomPane>9</TopRowBottomPane>
+   <SplitVertical>1</SplitVertical>
+   <LeftColumnRightPane>1</LeftColumnRightPane>
+   <ActivePane>0</ActivePane>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+    </Pane>
+    <Pane>
+     <Number>1</Number>
+    </Pane>
+    <Pane>
+     <Number>2</Number>
+     <ActiveRow>1</ActiveRow>
+    </Pane>
+    <Pane>
+     <Number>0</Number>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>
