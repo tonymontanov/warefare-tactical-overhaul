@@ -1,0 +1,232 @@
+#!/usr/bin/perl
+# W6: generates the fighters of the upgrade system as rows of basis\scripts\species\humans.xml and
+# spreads the riflemen with different models over the places of the squads in squads.xml.
+#
+#   perl tools/native/gen_humans.pl            (run from the repository root)
+#
+# For every squad family it makes:
+#   wto_<family>_rifle<k>   the rifleman of the family with model number k (k = 2, 3...);
+#                           model number 1 is the rifleman of the game tables itself;
+#   wto_<family>_<weapon>   a support fighter (machine gunner, grenadier, sniper): a copy of the rifleman
+#                           with another main weapon, its ammunition and the animation set; the models
+#                           of the family are given to the weapons in turn.
+# Rows generated earlier are removed first, so the script can be run again after the catalog below
+# is changed. The same weapon ids live in basis\scripts\lua\wto.lua (WTO.ROLES, WTO.SQUADS) - keep them
+# in step. Design: docs\framework\design\upgrade_panel_spec.md, section 2.
+use strict;
+use warnings;
+
+my $HUMANS = 'basis/scripts/species/humans.xml';
+my $SQUADS = 'basis/scripts/species/squads.xml';
+
+# family, rifleman whose row is the template, squad, models of the family (the first one is the model
+# of the template row)
+my @FAMILIES = (
+    [ us_infantry => 'us_infantry_01_m16', 'us_infantry_01', [qw(us_infantry_02 us_infantry_01)] ],
+    [ us_rangers  => 'us_rangers_01_m4',   'us_rangers_01',  [qw(us_rangers_02 us_rangers_01 us_rangers_03)] ],
+    # Unique squads keep the composition of the game (decision of the user, 2026-11-11): the fifth element
+    # is the full list of members; only the riflemen differ in models.
+    [ us_delta    => 'us_delta_01_m16',    'us_delta_01',    [qw(us_delta_03 us_delta_01 us_delta_02 us_delta_04)],
+      [qw(us_delta_01_m16 wto_us_delta_rifle2 wto_us_delta_rifle3 us_delta_01_barret us_delta_01_minimi us_delta_01_gl)] ],
+    [ uk          => 'eng_infantry_01',    'uk_infantry',    [qw(uk_infantry_01 uk_infantry_02 uk_infantry_03)],
+      [qw(eng_infantry_01 wto_uk_rifle2 wto_uk_rifle3 eng_infantry_02 eng_infantry_03)] ],
+);
+
+# weapon id => [ gun mount, ammunition, existing human whose animation set is used ]
+my @WEAPONS = (
+    [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi'  ],
+    [ m249  => 'inf_minimi_optics', 'ammo_556:500',                 'us_mg_team_m249'        ],
+    [ m24   => 'inf_m24',           'ammo_762x51:120',              'us_rangers_01_m24'      ],
+    [ m99   => 'inf_barret',        'ammo_50cal_s2:100',            'us_rangers_sniper_m99'  ],
+    [ smaw  => 'inf_bazooka',       'inf_bazooka:6 inf_bazooka2:6', 'us_infantry_01_bazooka' ],
+    [ mm1   => 'inf_hand_gl',       'inf_hand_gl:120',              'us_rangers_01_gl'       ],
+    [ rpo   => 'inf_rpo',           'inf_rpo:4',                    'us_bunker_trooper_01'   ],
+    [ jav   => 'inf_atr',           'inf_atr:4',                    'us_infantry_01_ptur'    ],
+    [ sting => 'inf_stinger',       'inf_aam:4',                    'us_infantry_01_pzrk'    ],
+);
+
+# the fire support group: special weapons of its specialist and his auxiliary weapons
+# (id => gun mount, ammunition); the squad itself is a copy of the row of $FS_SOURCE in squads.xml
+my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99);
+my @FS_AUX = ( [ m9 => 'inf_beretta9mm', 'ammo_9mm:75' ], [ mp5 => 'inf_hkmp5', 'ammo_9mm:225' ], [ hk => 'inf_hk41', 'ammo_556:120' ] );
+my ($FS_SQUAD, $FS_SOURCE) = ('wto_fire_support', 'us_smaw_team_01');
+my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
+
+# what is replaced in the template row
+my $RIFLE_MOUNT = 'inf_m16';
+my $RIFLE_AMMO  = 'ammo_556:240';
+
+sub slurp { open(my $h, '<:raw', $_[0]) or die "$_[0]: $!\n"; local $/; my $t = <$h>; close $h; $t }
+sub spit  { open(my $h, '>:raw', $_[0]) or die "$_[0]: $!\n"; print $h $_[1]; close $h }
+
+my $text = slurp($HUMANS);
+my $eol = $text =~ /\r\n/ ? "\r\n" : "\n";
+
+# the row (from "<Row" up to and including "</Row>") of $$t whose first cell holds $name
+sub find_row {
+    my ($t, $name) = @_;
+    my $k = -1;
+    while (1) {
+        $k = index($$t, ">$name</Data>", $k + 1);
+        die "row of $name not found\n" if $k < 0;
+        my $s = rindex($$t, '<Row', $k);
+        next if index(substr($$t, $s, $k - $s), '</Data>') >= 0;      # not the first cell
+        my $e = index($$t, '</Row>', $k);
+        return ($s, $e + length('</Row>') - $s);
+    }
+}
+
+# 1. remove the rows generated earlier
+my $removed = 0;
+my $pos = 0;
+while ((my $s = index($text, '<Row', $pos)) >= 0) {
+    my $e = index($text, '</Row>', $s);
+    last if $e < 0;
+    $e += length('</Row>');
+    my $row = substr($text, $s, $e - $s);
+    my ($first) = $row =~ /<Data[^>]*>(.*?)<\/Data>/s;
+    if (defined $first && $first =~ /^wto_/) {
+        my $ws = $s;                                    # take the indentation and the line end before the row too
+        $ws-- while $ws > 0 && substr($text, $ws - 1, 1) =~ /[ \t\r\n]/;
+        substr($text, $ws, $e - $ws) = '';
+        $removed++;
+        $pos = $ws;
+    } else {
+        $pos = $e;
+    }
+}
+
+# 2. build the new rows
+my @rows;
+my %riflemen;                                           # family => names of its riflemen, by model number
+for my $fam (@FAMILIES) {
+    my ($family, $rifleman, $squad, $models) = @$fam;
+    my ($s, $len) = find_row(\$text, $rifleman);
+    my $template = substr($text, $s, $len);
+    index($template, ">$RIFLE_MOUNT ") >= 0 or die "$rifleman: main gun mount is not $RIFLE_MOUNT\n";
+    index($template, ">$RIFLE_AMMO ") >= 0  or die "$rifleman: main ammunition is not $RIFLE_AMMO\n";
+    $template =~ /scripts\/species\/animations_\w+\.txt/ or die "$rifleman: no animation set\n";
+    index($template, ">$models->[0]</Data>") >= 0 or die "$rifleman: model is not $models->[0]\n";
+
+    # riflemen with the other models
+    $riflemen{$family} = [$rifleman];
+    for my $k (2 .. scalar @$models) {
+        my $row = $template;
+        my $name = "wto_${family}_rifle$k";
+        $row =~ s/>\Q$rifleman\E<\/Data>/>$name<\/Data>/ or die "name of $rifleman\n";
+        $row =~ s/>\Q$models->[0]\E<\/Data>/>$models->[$k - 1]<\/Data>/ or die "model of $rifleman\n";
+        push @rows, $row;
+        push @{ $riflemen{$family} }, $name;
+    }
+
+    # support fighters; the models go round by weapon
+    my $n = 0;
+    for my $w (@WEAPONS) {
+        my ($id, $mount, $ammo, $source) = @$w;
+        my ($ss, $slen) = find_row(\$text, $source);
+        my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/
+            or die "$source: no animation set\n";
+        index($text, $mount) >= 0 or die "gun mount $mount is not used by any human\n";
+
+        my $model = $models->[$n++ % scalar @$models];
+        my $row = $template;
+        $row =~ s/>\Q$rifleman\E<\/Data>/>wto_${family}_$id<\/Data>/ or die "name of $rifleman\n";
+        $row =~ s/>\Q$models->[0]\E<\/Data>/>$model<\/Data>/ or die "model of $rifleman\n";
+        $row =~ s/>\Q$RIFLE_MOUNT\E />$mount / or die "mount in $rifleman\n";
+        $row =~ s/>\Q$RIFLE_AMMO\E />$ammo / or die "ammo in $rifleman\n";
+        $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
+        push @rows, $row;
+    }
+}
+
+# 2a. the specialist of the fire support group (squad wto_fire_support): wto_fs_<weapon>_<aux> - a marine
+# with a special weapon and an auxiliary one. The same ids live in wto.lua (WTO.SPECIAL_WEAPONS, WTO.AUX).
+{
+    my ($family, $rifleman, $squad, $models) = @{ $FAMILIES[0] };
+    my ($s, $len) = find_row(\$text, $rifleman);
+    my $template = substr($text, $s, $len);
+    my %weapon = map { $_->[0] => $_ } @WEAPONS;
+    for my $id (@FS_WEAPONS) {
+        my (undef, $mount, $ammo, $source) = @{ $weapon{$id} or die "unknown weapon $id\n" };
+        my ($ss, $slen) = find_row(\$text, $source);
+        my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/ or die "$source: no animation set\n";
+        for my $aux (@FS_AUX) {
+            my ($aid, $amount, $aammo) = @$aux;
+            my $row = $template;
+            $row =~ s/>\Q$rifleman\E<\/Data>/>wto_fs_${id}_$aid<\/Data>/ or die "name of $rifleman\n";
+            $row =~ s/>\Q$RIFLE_MOUNT\E />$mount $amount / or die "mount in $rifleman\n";
+            my ($atype) = $aammo =~ /^([^:]+):/;
+            my $all = ($ammo =~ /(?:^| )\Q$atype\E:/) ? $ammo : "$ammo $aammo";     # the same ammunition is not listed twice
+            $row =~ s/>\Q$RIFLE_AMMO\E />$all / or die "ammo in $rifleman\n";
+            $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
+            push @rows, $row;
+        }
+    }
+}
+
+# 3. insert them after the last row of the first table and fix the row count
+my $table_end = index($text, '</Table>');
+die "no </Table>\n" if $table_end < 0;
+my $last_row = rindex($text, '</Row>', $table_end);
+die "no rows\n" if $last_row < 0;
+$last_row += length('</Row>');
+substr($text, $last_row, 0) = join('', map { $eol . '   ' . $_ } @rows);
+
+my $count = () = substr($text, 0, index($text, '</Table>')) =~ /<Row[ >]/g;
+$text =~ s/(ss:ExpandedRowCount=")(\d+)(")/$1 . ($2 > $count ? $2 : $count) . $3/e or die "no ss:ExpandedRowCount\n";
+spit($HUMANS, $text);
+printf "humans.xml: removed %d old rows, added %d rows; rows in the table: %d\n", $removed, scalar(@rows), $count;
+
+# 4. squads.xml: the riflemen of every squad take the models in turn
+my $squads = slurp($SQUADS);
+for my $fam (@FAMILIES) {
+    my ($family, $rifleman, $squad, $models, $fixed) = @$fam;
+    my @names = @{ $riflemen{$family} };
+    my ($s, $len) = find_row(\$squads, $squad);
+    my $row = substr($squads, $s, $len);
+    my $place = 0;
+    my $first = 1;
+    $row =~ s{(<Data ss:Type="String">)([^<]*)(</Data>)}{
+        my ($a, $value, $z) = ($1, $2, $3);
+        if ($first) { $first = 0; }                                         # the name of the squad
+        elsif ($fixed) {                                                    # the cells after the name are the members
+            if ($place < @$fixed) { $value = $fixed->[$place]; $place++; }
+        }
+        elsif ($value =~ /^(?:\Q$rifleman\E(?::.*)?|wto_\Q$family\E_rifle\d+)$/) {
+            $value = $names[$place % scalar @names];
+            $place++;
+        }
+        $a . $value . $z
+    }ge;
+    die "$squad: no riflemen found\n" unless $place;
+    substr($squads, $s, $len) = $row;
+    printf "squads.xml: %s - %d riflemen, %d models\n", $squad, $place, scalar @names;
+}
+
+# 5. squads.xml: the fire support group - a copy of the row of $FS_SOURCE with its own name and members
+{
+    my $at = index($squads, ">$FS_SQUAD</Data>");
+    if ($at >= 0) {                                      # the row generated earlier
+        my $s = rindex($squads, '<Row', $at);
+        my $e = index($squads, '</Row>', $at) + length('</Row>');
+        my $ws = $s;
+        $ws-- while $ws > 0 && substr($squads, $ws - 1, 1) =~ /[ \t\r\n]/;
+        substr($squads, $ws, $e - $ws) = '';
+    }
+    my ($s, $len) = find_row(\$squads, $FS_SOURCE);
+    my $row = substr($squads, $s, $len);
+    my $n = -1;
+    $row =~ s{(<Data ss:Type="String">)([^<]*)(</Data>)}{
+        my ($a, $value, $z) = ($1, $2, $3);
+        if ($n < 0) { $value = $FS_SQUAD } elsif ($n < @FS_MEMBERS) { $value = $FS_MEMBERS[$n] }
+        $n++;
+        $a . $value . $z
+    }ge;
+    my $ws = $s;
+    $ws-- while $ws > 0 && substr($squads, $ws - 1, 1) =~ /[ \t\r\n]/;
+    substr($squads, $s + $len, 0) = substr($squads, $ws, $s - $ws) . $row;
+    my $count = () = substr($squads, 0, index($squads, '</Table>')) =~ /<Row[ >]/g;
+    $squads =~ s/(ss:ExpandedRowCount=")(\d+)(")/$1 . ($2 > $count ? $2 : $count) . $3/e or die "no ss:ExpandedRowCount\n";
+    printf "squads.xml: %s added after %s; rows in the table: %d\n", $FS_SQUAD, $FS_SOURCE, $count;
+}
+spit($SQUADS, $squads);

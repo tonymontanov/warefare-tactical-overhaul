@@ -1,0 +1,1281 @@
+name	type	region	link	tip	property	value
+		 1, 1, 801, 679	hcenter|top			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	wto\shop_root.tga
+Heli	button	 683, 52, 784, 81		tooltip_shop_heli_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+Aircraft	button	 572, 52, 673, 81		tooltip_shop_artillery_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+HeavyVehicle	button	 350, 52, 451, 81		tooltip_shop_ifc_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+MediumVehicle	button	 239, 52, 340, 81		tooltip_shop_apc_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+LightVehicle	button	 128, 52, 229, 81		tooltip_shop_car_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+Tank	button	 461, 52, 562, 81		tooltip_shop_tank_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+Infantry	button	 17, 52, 118, 81		tooltip_shop_infantry_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_n.tga
+					image_selected	globalshop\filter_button_o.tga
+					image_pressed	globalshop\filter_button_p.tga
+					image_pressed_sel	globalshop\filter_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click3.wav
+					mode	check
+Reserve	list_box	 21, 110, 271, 615				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					mouse_behaviour	single_click
+					items_type	pictures
+					highlight_pic	globalshop\selection.tga
+					select_pic	globalshop\selector.tga
+					selector_pic	scrollbar\main_top_scroller.tga
+					up_normal	scrollbar\main_top_button_normal.tga
+					up_pressed	scrollbar\main_top_button_over.tga
+					down_normal	scrollbar\main_bottom_button_normal.tga
+					down_pressed	scrollbar\main_bottom_button_over.tga
+					arrow_select	ui\over.wav
+					arrow_click	ui\click3.wav
+					item_click	ui\click.wav
+					item_height	101
+					item_interval	1
+					font	arial12b
+					hl_font	arial12b
+					color	0xffFFFFFF
+					hl_color	0xffFFFFFF
+					thumb_color	0xffFFFFFF
+Garrison	list_box	 278, 109, 528, 614				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					mouse_behaviour	normal
+					items_type	pictures
+					highlight_pic	globalshop\selection.tga
+					select_pic	globalshop\selector.tga
+					selector_pic	scrollbar\main_top_scroller.tga
+					up_normal	scrollbar\main_top_button_normal.tga
+					up_pressed	scrollbar\main_top_button_over.tga
+					down_normal	scrollbar\main_bottom_button_normal.tga
+					down_pressed	scrollbar\main_bottom_button_over.tga
+					arrow_select	ui\over.wav
+					arrow_click	ui\click3.wav
+					item_click	ui\click.wav
+					item_height	101
+					item_interval	1
+					font	arial12b
+					hl_font	arial12b
+					color	0xffFFFFFF
+					hl_color	0xffFFFFFF
+					thumb_color	0xffFFFFFF
+Vanguard	list_box	 535, 110, 785, 615				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					mouse_behaviour	normal
+					items_type	pictures
+					highlight_pic	globalshop\selection.tga
+					select_pic	globalshop\selector.tga
+					selector_pic	scrollbar\main_top_scroller.tga
+					up_normal	scrollbar\main_top_button_normal.tga
+					up_pressed	scrollbar\main_top_button_over.tga
+					down_normal	scrollbar\main_bottom_button_normal.tga
+					down_pressed	scrollbar\main_bottom_button_over.tga
+					arrow_select	ui\over.wav
+					arrow_click	ui\click3.wav
+					item_click	ui\click.wav
+					item_height	101
+					item_interval	1
+					font	arial12b
+					hl_font	arial12b
+					color	0xffFFFFFF
+					hl_color	0xffFFFFFF
+					thumb_color	0xffFFFFFF
+ReserveText	text	 21, 90, 248, 106		tooltip_globalshop_reserve		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					text	reserve_text
+					font	tahoma16b
+					single_line	true
+					color	0xffD1CAB1
+GarrisonText	text	 278, 90, 505, 106		tooltip_globalshop_garrison		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					text	garrison_text
+					font	tahoma16b
+					single_line	true
+					color	0xffC8CFB8
+VanguardText	text	 535, 90, 762, 106		tooltip_globalshop_vanguard		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					text	vanguard_text
+					font	tahoma16b
+					single_line	true
+					color	0xffC8CFB8
+Ok	button	 599, 647, 700, 676		tooltip_shop_start_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalbrief\left_b_n.tga
+					image_selected	globalbrief\left_b_o.tga
+					image_pressed	globalbrief\left_b_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+Cancel	button	 99, 647, 200, 676		tooltip_shop_cancel_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalbrief\right_b_n.tga
+					image_selected	globalbrief\right_b_o.tga
+					image_pressed	globalbrief\right_b_p.tga
+					image_disabled	globalshop\manage_button_d.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+AllUnits	text_button	 17, 9, 118, 38		tooltip_all_units_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	check
+					text	all_units
+					font	tahoma16b
+					color	0xffFFFFFF
+Qualified	text_button	 128, 9, 229, 38		tooltip_qualified_units_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	check
+					text	qualified_units
+					font	tahoma16b
+					color	0xffFFFFFF
+Widget0	widget	 43, 53, 758, 79				
+					tooltip_type	simple
+					enabled	false
+					scaled	false
+					image	globalshop\filter_bar.tga
+InfantryCount	text	 23, 66, 68, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+TankCount	text	 467, 66, 512, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+LightVehicleCount	text	 134, 66, 179, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+MediumVehicleCount	text	 245, 66, 290, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+HeavyVehicleCount	text	 356, 66, 401, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+HeliCount	text	 689, 66, 734, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+AircraftCount	text	 578, 66, 623, 79		tooltip_shop_available_numbers_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|bottom
+					font	tahoma14
+					single_line	false
+					color	0xffFFFFFF
+Manage	button	 297, 628, 398, 657		tooltip_shop_manage_button		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\manage_button_n.tga
+					image_selected	globalshop\manage_button_o.tga
+					image_pressed	globalshop\manage_button_p.tga
+					image_disabled	globalshop\manage_button_d.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+wto_Upgrade	button	 408, 628, 509, 657		tooltip_shop_wto_upgrade		
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\manage_button_n.tga
+					image_selected	globalshop\manage_button_o.tga
+					image_pressed	globalshop\manage_button_p.tga
+					image_disabled	globalshop\manage_button_d.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+CommandPoints	text	 23, 619, 215, 640				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma18b
+					single_line	true
+					color	0xffEAD68E
+CommandPointsAmount	text	 215, 619, 267, 640				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma18b
+					single_line	true
+					color	0xffEAD68E
+TooltipPos	widget	 -1, 256, 799, 532	hcenter|bottom			
+					tooltip_type	simple
+					enabled	false
+					scaled	false
+wto_Back	widget	 17, 84, 789, 618				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	wto\panel_back.tga
+wto_DescBack	widget	 530, 148, 787, 524				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	wto\panel_field.tga
+wto_Title	text	 21, 88, 560, 106				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_TotalR	text	 565, 88, 785, 106				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_TotalG	text	 565, 88, 785, 106				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Tab1	text_button	 21, 112, 122, 141				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	check
+					text	wto_tab_equipment
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Tab2	text_button	 132, 112, 233, 141				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	check
+					text	wto_tab_weapon
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Tab3	text_button	 243, 112, 344, 141				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	check
+					text	wto_tab_aux
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Apply	text_button	 573, 112, 674, 141				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_apply
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Close	text_button	 684, 112, 785, 141				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_close
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Sel1	widget	 19, 147, 524, 182				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy1	text_button	 21, 150, 122, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr1	text	 21, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt1	text	 132, 150, 400, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG1	text	 132, 150, 400, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost1	text	 404, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR1	text	 404, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG1	text	 404, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel2	widget	 19, 185, 524, 220				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy2	text_button	 21, 188, 122, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr2	text	 21, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt2	text	 132, 188, 400, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG2	text	 132, 188, 400, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost2	text	 404, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR2	text	 404, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG2	text	 404, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel3	widget	 19, 223, 524, 258				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy3	text_button	 21, 226, 122, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr3	text	 21, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt3	text	 132, 226, 400, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG3	text	 132, 226, 400, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost3	text	 404, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR3	text	 404, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG3	text	 404, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel4	widget	 19, 261, 524, 296				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy4	text_button	 21, 264, 122, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr4	text	 21, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt4	text	 132, 264, 400, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG4	text	 132, 264, 400, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost4	text	 404, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR4	text	 404, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG4	text	 404, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel5	widget	 19, 299, 524, 334				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy5	text_button	 21, 302, 122, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr5	text	 21, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt5	text	 132, 302, 400, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG5	text	 132, 302, 400, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost5	text	 404, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR5	text	 404, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG5	text	 404, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel6	widget	 19, 337, 524, 372				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy6	text_button	 21, 340, 122, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr6	text	 21, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt6	text	 132, 340, 400, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG6	text	 132, 340, 400, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost6	text	 404, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR6	text	 404, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG6	text	 404, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel7	widget	 19, 375, 524, 410				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy7	text_button	 21, 378, 122, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr7	text	 21, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt7	text	 132, 378, 400, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG7	text	 132, 378, 400, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost7	text	 404, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR7	text	 404, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG7	text	 404, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel8	widget	 19, 413, 524, 448				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy8	text_button	 21, 416, 122, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr8	text	 21, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt8	text	 132, 416, 400, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG8	text	 132, 416, 400, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost8	text	 404, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR8	text	 404, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG8	text	 404, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel9	widget	 19, 451, 524, 486				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy9	text_button	 21, 454, 122, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr9	text	 21, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt9	text	 132, 454, 400, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG9	text	 132, 454, 400, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost9	text	 404, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR9	text	 404, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG9	text	 404, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel10	widget	 19, 489, 524, 524				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy10	text_button	 21, 492, 122, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr10	text	 21, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt10	text	 132, 492, 400, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG10	text	 132, 492, 400, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost10	text	 404, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR10	text	 404, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG10	text	 404, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_DescTitle1	text	 538, 154, 783, 172				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_DescTitle2	text	 538, 172, 783, 190				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Desc1	text	 538, 198, 783, 216				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc2	text	 538, 216, 783, 234				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc3	text	 538, 234, 783, 252				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc4	text	 538, 252, 783, 270				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc5	text	 538, 270, 783, 288				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc6	text	 538, 288, 783, 306				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc7	text	 538, 306, 783, 324				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc8	text	 538, 324, 783, 342				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc9	text	 538, 342, 783, 360				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc10	text	 538, 360, 783, 378				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc11	text	 538, 378, 783, 396				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc12	text	 538, 396, 783, 414				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc13	text	 538, 414, 783, 432				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc14	text	 538, 432, 783, 450				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc15	text	 538, 450, 783, 468				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc16	text	 538, 468, 783, 486				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc17	text	 538, 486, 783, 504				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Info	text	 21, 570, 785, 614				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|top
+					font	tahoma16b
+					color	0xffFFFFFF
