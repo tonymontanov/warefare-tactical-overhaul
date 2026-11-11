@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="48" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="49" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -380,6 +380,12 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Зелёные береты</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд сил специального назначения США «Зелёные береты»: четыре бойца с ПТУР «Джавелин», револьверным АГС ММ-1, снайперской винтовкой М-99 и пулемётом М249 с оптикой. У всех, кроме пулемётчика, есть винтовка М16. Максимальные навыки спецназа. Могут управлять лёгкой наземной техникой.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Special Forces Green Berets — four operators: Javelin ATGM, MM-1 grenade launcher, M99 sniper rifle and M249 with optics. All except the machine gunner also carry M16. Maximum special forces skills. Can drive light ground vehicles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">wto_kit_rangers</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Комплект: школа рейнджеров</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Комплект улучшения, а не боевой отряд. Перетащите его в боевую группу: при выходе в бой одно отделение морской пехоты из ваших сил станет рейнджерами, сохранив командира, позывной и опыт. Если подходящего отделения нет, командные очки вернутся.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">An upgrade kit, not a combat unit. Drag it into your battle group: when the mission starts, one marine infantry squad of yours becomes rangers, keeping its commander, callsign and experience. If there is no suitable squad, the command points are refunded.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_green_berets_group</Data></Cell>

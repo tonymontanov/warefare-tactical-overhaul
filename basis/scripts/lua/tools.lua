@@ -72,3 +72,6 @@ end
 function lose()
 	game.lose()
 end
+
+-- W6: native bridge (unit pool access). Does nothing without the patched lua.dll and wto.dll.
+pcall(dofile, SCRIPTS_PATH.."wto.lua")
