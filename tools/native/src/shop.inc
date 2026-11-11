@@ -138,6 +138,46 @@ static void call_lua(const char *name, int kind, const char *sarg, int barg)
     lua_settop(L, top);
 }
 
+/* ---- mouse wheel ------------------------------------------------------------------------------
+ * WM_MOUSEWHEEL does not reach the game window (the game reads the mouse through DirectInput), so
+ * the wheel is observed with a low-level mouse hook (WH_MOUSE_LL). The hook exists only while the
+ * upgrade panel is open: Lua switches it with wto.uiWheel(on). The hook procedure runs on the game
+ * thread inside its message loop, passes every event on untouched and, on a wheel event while the
+ * game is the foreground window, calls Lua WTO.onWheel(up). No input is generated or swallowed. */
+static HHOOK g_wheel_hook = 0;
+static int g_wheel_logged = 0;
+
+typedef struct { POINT pt; DWORD mouseData; DWORD flags; DWORD time; ULONG_PTR extra; } wto_mouse_ll;
+
+static LRESULT CALLBACK wheel_proc(int code, WPARAM wp, LPARAM lp)
+{
+    if (code == 0 && wp == 0x020A /* WM_MOUSEWHEEL */ && lp) {
+        int delta = (short)((((wto_mouse_ll *)lp)->mouseData >> 16) & 0xFFFF);
+        DWORD pid = 0;
+        GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+        if (!g_wheel_logged) { g_wheel_logged = 1; wto_logf("wheel: first event, delta %d", delta); }
+        if (delta != 0 && pid == GetCurrentProcessId() && g_menu && readable(g_menu, MENU_SIZE))
+            call_lua("onWheel", 2, 0, delta > 0);
+    }
+    return CallNextHookEx(g_wheel_hook, code, wp, lp);
+}
+
+/* wto.uiWheel(on) - start or stop watching the mouse wheel */
+static int l_ui_wheel(lua_State *L)
+{
+    int on = lua_toboolean(L, 1);
+    if (on && !g_wheel_hook) {
+        HMODULE self = GetModuleHandleA("wto.dll");
+        g_wheel_hook = SetWindowsHookExA(14 /* WH_MOUSE_LL */, wheel_proc, self, 0);
+        if (!g_wheel_hook) wto_logf("wheel: hook failed, error %lu", GetLastError());
+    } else if (!on && g_wheel_hook) {
+        UnhookWindowsHookEx(g_wheel_hook);
+        g_wheel_hook = 0;
+    }
+    lua_pushboolean(L, g_wheel_hook != 0);
+    return 1;
+}
+
 static void __attribute__((fastcall)) hook_show(void *self)
 {
     char *menu = (char *)self;

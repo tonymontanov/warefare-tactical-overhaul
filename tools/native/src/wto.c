@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.23"
+#define WTO_VERSION "0.29"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -676,8 +676,10 @@ __declspec(dllexport) int wto_open(lua_State *L)
     reg(L, "removeUnit", l_remove_unit);
     reg(L, "addCommandPoints", l_add_points);
     reg(L, "debugAddUnit", l_debug_add_unit);
+    reg(L, "squadInfo", l_squad_info);
     reg(L, "uiButton", l_ui_button);
     reg(L, "uiShow", l_ui_show);
+    reg(L, "uiWheel", l_ui_wheel);
     reg(L, "uiText", l_ui_text);
     reg(L, "uiDisable", l_ui_disable);
     reg(L, "uiCheck", l_ui_check);

@@ -3,7 +3,7 @@ name	type	region	link	tip	property	value
 					tooltip_type	simple
 					enabled	true
 					scaled	false
-					image	globalshop\root.tga
+					image	wto\shop_root.tga
 Heli	button	 683, 52, 784, 81		tooltip_shop_heli_button		
 					tooltip_type	simple
 					enabled	true
@@ -289,7 +289,7 @@ AircraftCount	text	 578, 66, 623, 79		tooltip_shop_available_numbers_button
 					font	tahoma14
 					single_line	false
 					color	0xffFFFFFF
-Manage	button	 351, 628, 452, 657		tooltip_shop_manage_button		
+Manage	button	 297, 628, 398, 657		tooltip_shop_manage_button		
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -300,7 +300,7 @@ Manage	button	 351, 628, 452, 657		tooltip_shop_manage_button
 					sound_selected	ui\over.wav
 					sound_pressed	ui\click.wav
 					mode	normal
-wto_Upgrade	button	 470, 628, 571, 657		tooltip_shop_wto_upgrade		
+wto_Upgrade	button	 408, 628, 509, 657		tooltip_shop_wto_upgrade		
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -335,8 +335,13 @@ wto_Back	widget	 17, 84, 789, 618
 					tooltip_type	simple
 					enabled	true
 					scaled	false
-					image	black_filler.tga
-wto_Title	text	 21, 90, 785, 106				
+					image	wto\panel_back.tga
+wto_DescBack	widget	 530, 148, 787, 524				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	wto\panel_field.tga
+wto_Title	text	 21, 88, 560, 106				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -344,6 +349,22 @@ wto_Title	text	 21, 90, 785, 106
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
+wto_TotalR	text	 565, 88, 785, 106				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_TotalG	text	 565, 88, 785, 106				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
 wto_Tab1	text_button	 21, 112, 122, 141				
 					tooltip_type	simple
 					enabled	true
@@ -375,21 +396,6 @@ wto_Tab2	text_button	 132, 112, 233, 141
 					font	tahoma16b
 					color	0xffFFFFFF
 wto_Tab3	text_button	 243, 112, 344, 141				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	hcenter|vcenter
-					image_normal	globalshop\tab_button_n.tga
-					image_selected	globalshop\tab_button_o.tga
-					image_pressed	globalshop\tab_button_p.tga
-					image_pressed_sel	globalshop\tab_button_p.tga
-					sound_selected	ui\over.wav
-					sound_pressed	ui\click2.wav
-					mode	check
-					text	wto_tab_modules
-					font	tahoma16b
-					color	0xffFFFFFF
-wto_Tab4	text_button	 354, 112, 455, 141				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -434,7 +440,12 @@ wto_Close	text_button	 684, 112, 785, 141
 					text	wto_close
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Buy1	text_button	 21, 152, 122, 181				
+wto_Sel1	widget	 19, 147, 524, 182				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy1	text_button	 21, 150, 122, 179				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -449,15 +460,7 @@ wto_Buy1	text_button	 21, 152, 122, 181
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt1	text	 135, 152, 640, 181				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost1	text	 650, 152, 785, 181				
+wto_Hdr1	text	 21, 150, 520, 179				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -465,7 +468,52 @@ wto_Cost1	text	 650, 152, 785, 181
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy2	text_button	 21, 202, 122, 231				
+wto_Opt1	text	 132, 150, 400, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG1	text	 132, 150, 400, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost1	text	 404, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR1	text	 404, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG1	text	 404, 150, 520, 179				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel2	widget	 19, 185, 524, 220				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy2	text_button	 21, 188, 122, 217				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -480,15 +528,7 @@ wto_Buy2	text_button	 21, 202, 122, 231
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt2	text	 135, 202, 640, 231				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost2	text	 650, 202, 785, 231				
+wto_Hdr2	text	 21, 188, 520, 217				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -496,7 +536,52 @@ wto_Cost2	text	 650, 202, 785, 231
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy3	text_button	 21, 252, 122, 281				
+wto_Opt2	text	 132, 188, 400, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG2	text	 132, 188, 400, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost2	text	 404, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR2	text	 404, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG2	text	 404, 188, 520, 217				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel3	widget	 19, 223, 524, 258				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy3	text_button	 21, 226, 122, 255				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -511,15 +596,7 @@ wto_Buy3	text_button	 21, 252, 122, 281
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt3	text	 135, 252, 640, 281				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost3	text	 650, 252, 785, 281				
+wto_Hdr3	text	 21, 226, 520, 255				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -527,7 +604,52 @@ wto_Cost3	text	 650, 252, 785, 281
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy4	text_button	 21, 302, 122, 331				
+wto_Opt3	text	 132, 226, 400, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG3	text	 132, 226, 400, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost3	text	 404, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR3	text	 404, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG3	text	 404, 226, 520, 255				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel4	widget	 19, 261, 524, 296				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy4	text_button	 21, 264, 122, 293				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -542,15 +664,7 @@ wto_Buy4	text_button	 21, 302, 122, 331
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt4	text	 135, 302, 640, 331				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost4	text	 650, 302, 785, 331				
+wto_Hdr4	text	 21, 264, 520, 293				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -558,7 +672,52 @@ wto_Cost4	text	 650, 302, 785, 331
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy5	text_button	 21, 352, 122, 381				
+wto_Opt4	text	 132, 264, 400, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG4	text	 132, 264, 400, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost4	text	 404, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR4	text	 404, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG4	text	 404, 264, 520, 293				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel5	widget	 19, 299, 524, 334				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy5	text_button	 21, 302, 122, 331				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -573,15 +732,7 @@ wto_Buy5	text_button	 21, 352, 122, 381
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt5	text	 135, 352, 640, 381				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost5	text	 650, 352, 785, 381				
+wto_Hdr5	text	 21, 302, 520, 331				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -589,7 +740,52 @@ wto_Cost5	text	 650, 352, 785, 381
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy6	text_button	 21, 402, 122, 431				
+wto_Opt5	text	 132, 302, 400, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG5	text	 132, 302, 400, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost5	text	 404, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR5	text	 404, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG5	text	 404, 302, 520, 331				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel6	widget	 19, 337, 524, 372				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy6	text_button	 21, 340, 122, 369				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -604,15 +800,7 @@ wto_Buy6	text_button	 21, 402, 122, 431
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt6	text	 135, 402, 640, 431				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost6	text	 650, 402, 785, 431				
+wto_Hdr6	text	 21, 340, 520, 369				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -620,7 +808,52 @@ wto_Cost6	text	 650, 402, 785, 431
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy7	text_button	 21, 452, 122, 481				
+wto_Opt6	text	 132, 340, 400, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG6	text	 132, 340, 400, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost6	text	 404, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR6	text	 404, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG6	text	 404, 340, 520, 369				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel7	widget	 19, 375, 524, 410				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy7	text_button	 21, 378, 122, 407				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -635,15 +868,7 @@ wto_Buy7	text_button	 21, 452, 122, 481
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt7	text	 135, 452, 640, 481				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost7	text	 650, 452, 785, 481				
+wto_Hdr7	text	 21, 378, 520, 407				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -651,7 +876,52 @@ wto_Cost7	text	 650, 452, 785, 481
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Buy8	text_button	 21, 502, 122, 531				
+wto_Opt7	text	 132, 378, 400, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG7	text	 132, 378, 400, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost7	text	 404, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR7	text	 404, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG7	text	 404, 378, 520, 407				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel8	widget	 19, 413, 524, 448				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy8	text_button	 21, 416, 122, 445				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -666,15 +936,7 @@ wto_Buy8	text_button	 21, 502, 122, 531
 					text	wto_buy
 					font	tahoma16b
 					color	0xffFFFFFF
-wto_Opt8	text	 135, 502, 640, 531				
-					tooltip_type	simple
-					enabled	true
-					scaled	false
-					align	left|vcenter
-					font	tahoma16b
-					single_line	true
-					color	0xffFFFFFF
-wto_Cost8	text	 650, 502, 785, 531				
+wto_Hdr8	text	 21, 416, 520, 445				
 					tooltip_type	simple
 					enabled	true
 					scaled	false
@@ -682,7 +944,335 @@ wto_Cost8	text	 650, 502, 785, 531
 					font	tahoma16b
 					single_line	true
 					color	0xffEAD68E
-wto_Info	text	 21, 556, 785, 612				
+wto_Opt8	text	 132, 416, 400, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG8	text	 132, 416, 400, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost8	text	 404, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR8	text	 404, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG8	text	 404, 416, 520, 445				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel9	widget	 19, 451, 524, 486				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy9	text_button	 21, 454, 122, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr9	text	 21, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt9	text	 132, 454, 400, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG9	text	 132, 454, 400, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost9	text	 404, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR9	text	 404, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG9	text	 404, 454, 520, 483				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_Sel10	widget	 19, 489, 524, 524				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	globalshop\selection.tga
+wto_Buy10	text_button	 21, 492, 122, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					image_normal	globalshop\tab_button_n.tga
+					image_selected	globalshop\tab_button_o.tga
+					image_pressed	globalshop\tab_button_p.tga
+					image_pressed_sel	globalshop\tab_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+					text	wto_buy
+					font	tahoma16b
+					color	0xffFFFFFF
+wto_Hdr10	text	 21, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Opt10	text	 132, 492, 400, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_OptG10	text	 132, 492, 400, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff808080
+wto_Cost10	text	 404, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_CostR10	text	 404, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffD9624F
+wto_CostG10	text	 404, 492, 520, 521				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	right|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xff7CCB5A
+wto_DescTitle1	text	 538, 154, 783, 172				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_DescTitle2	text	 538, 172, 783, 190				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffEAD68E
+wto_Desc1	text	 538, 198, 783, 216				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc2	text	 538, 216, 783, 234				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc3	text	 538, 234, 783, 252				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc4	text	 538, 252, 783, 270				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc5	text	 538, 270, 783, 288				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc6	text	 538, 288, 783, 306				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc7	text	 538, 306, 783, 324				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc8	text	 538, 324, 783, 342				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc9	text	 538, 342, 783, 360				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc10	text	 538, 360, 783, 378				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc11	text	 538, 378, 783, 396				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc12	text	 538, 396, 783, 414				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc13	text	 538, 414, 783, 432				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc14	text	 538, 432, 783, 450				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc15	text	 538, 450, 783, 468				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc16	text	 538, 468, 783, 486				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Desc17	text	 538, 486, 783, 504				
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	left|vcenter
+					font	tahoma16b
+					single_line	true
+					color	0xffFFFFFF
+wto_Info	text	 21, 570, 785, 614				
 					tooltip_type	simple
 					enabled	true
 					scaled	false

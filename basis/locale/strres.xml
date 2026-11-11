@@ -490,7 +490,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="611" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="613" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:Width="184.5"/>
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="820.5"/>
@@ -2456,6 +2456,14 @@
    <Row>
     <Cell ss:StyleID="s76"><Data ss:Type="String">wto_apply</Data></Cell>
     <Cell ss:StyleID="s62"><Data ss:Type="String">Применить</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">wto_up</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Выше</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">wto_down</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Ниже</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s76"><Data ss:Type="String">tooltip_shop_start_button</Data></Cell>

@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="49" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="50" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -410,6 +410,12 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Гранатомётчики / РПО</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Отделение гранатомётчиков корпуса морской пехоты — три бойца с многоцелевыми штурмовыми гранатомётами SMAW и карабинами M4 в качестве дополнительного оружия. Предназначены для поражения бронетехники, укреплений и живой силы в укрытиях. У каждого есть осколочные и дымовые гранаты. Могут управлять лёгкой наземной техникой и запрашивать авиаподдержку.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can drive light ground vehicles and request air support.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">wto_fire_support</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Группа огневой поддержки</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа огневой поддержки корпуса морской пехоты: два стрелка с винтовками M16 и специалист с тяжёлым оружием. По умолчанию специалист вооружён гранатомётом SMAW и пистолетом M9; в окне улучшений ему можно выдать ПТРК «Джавелин», ПЗРК «Стингер», огнемёт РПО, гранатомёт ММ-1 или пулемёт, а также другое вспомогательное оружие.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps fire support group: two riflemen with M16 rifles and a heavy weapon specialist. By default the specialist carries a SMAW launcher and an M9 pistol; the upgrade window can give him a Javelin, a Stinger, an RPO flamethrower, an MM-1 grenade launcher or a machine gun, and another sidearm.</Data></Cell>
    </Row>
 <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_01</Data></Cell>

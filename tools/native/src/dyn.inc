@@ -22,10 +22,13 @@
  *     a<N>   ammunition of the main weapon, percent  s<N>   vision radius, percent
  *     d<N>   detection radii, percent (lower = harder to notice)
  *     r<old> t<new>  two tags in a row: replace gun mount <old> with <new> (only if the human has <old>)
+ *     g<mount>       give one more gun mount and one piece of ammunition of the same name (used for C-4:
+ *                    mount inf_c4, ammunition inf_c4); nothing happens if the human already has the mount
  * Tags of a squad:
  *     c<N>   the price of the squad grows by N command points
+ *     b<N>   specialty of the squad: 0 none, 1 engineer (C-4), 2 bomber (may call air support)
  *     m<i> t<human>  two tags in a row: member number i (1-based) becomes prototype <human>
- *     every other tag (except c<N>) is passed on to all members
+ *     every other tag (except c<N> and b<N>) is passed on to all members
  *
  * Copies are byte copies with inner pointers moved (dyn_relocate): STLport stores short strings
  * inside the object and points at them.
@@ -40,6 +43,7 @@
 #define SQUAD_MEMBERS        0x2C          /* vector of 0x24-byte elements: member name (string) + 12 bytes */
 #define SQUAD_MEMBER_SIZE    0x24
 #define SQUAD_COST            0xB4          /* int: price in command points */
+#define SQUAD_SPECIALTY       0x1C          /* int: 0 none, 1 engineer, 2 bomber, 3 crew (column "specialty") */
 #define HUMAN_SIZE           0x120
 #define INFO_NAME            0x04          /* string: sysname */
 #define HUMAN_MOUNTS         0xA8          /* vector of GunMountScriptInfo* */
@@ -150,6 +154,22 @@ static int dyn_is_named(const char *obj, const char *name)
     return read_string(obj + INFO_NAME, actual, sizeof actual) && strcmp(actual, name) == 0;
 }
 
+/* Replaces the vector at `vec` with a private copy that has room for `extra` more bytes at the end;
+   returns the address of that room. */
+static char *dyn_grow_vector(char *vec, int extra)
+{
+    char *begin = *(char **)vec, *end = *(char **)(vec + 4), *copy;
+    int size = (int)(end - begin);
+    if (size < 0 || size > 0x4000 || (size && !readable(begin, size))) return 0;
+    copy = dyn_alloc(size + extra);
+    if (!copy) return 0;
+    if (size) memcpy(copy, begin, size);
+    *(char **)vec = copy;
+    *(char **)(vec + 4) = copy + size + extra;
+    *(char **)(vec + 8) = copy + size + extra;
+    return copy + size;
+}
+
 /* Applies one tag to a copied human. */
 static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next)
 {
@@ -182,6 +202,51 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
     case 'd':
         if (n > 0) dyn_scale_floats((float *)(h + HUMAN_DETECT), 3, n);
         break;
+    case 'g': {
+        const char *wanted = tag + 1;
+        char mount_name[96], *room;
+        void *mount, *ammo;
+        int count, has = 0;
+        buf = *(char **)(h + HUMAN_MOUNTS);
+        count = (int)(*(char **)(h + HUMAN_MOUNTS + 4) - buf) / 4;
+        if (count < 0 || count > 64 || (count && !readable(buf, count * 4))) break;
+        for (i = 0; i < count; i++) {
+            char *m = ((char **)buf)[i];
+            if (readable(m, 0x20) && read_string(m + INFO_NAME, mount_name, sizeof mount_name) && strcmp(mount_name, wanted) == 0) has = 1;
+        }
+        if (has) break;
+        mount = dyn_lookup(repo, "scripts/species/gun_mounts.txt", wanted);
+        ammo  = dyn_lookup(repo, "scripts/species/ammunition.txt", wanted);
+        if (!mount || !dyn_is_named(mount, wanted) || !readable(ammo, 0x20)) { wto_logf("dyn: cannot give %s", wanted); break; }
+        room = dyn_grow_vector(h + HUMAN_MOUNTS, 4);
+        if (!room) break;
+        *(void **)room = mount;
+        room = dyn_grow_vector(h + HUMAN_AMMO, 8);
+        if (!room) break;
+        *(void **)room = ammo;
+        *(int *)(room + 4) = 1;
+        break;
+    }
+    case 'k': {
+        /* k<count>_<ammunition>: adds ammunition for a weapon that came with a replaced gun mount */
+        const char *us = strchr(tag + 1, '_');
+        void *ammo;
+        char *room;
+        int count, have = 0;
+        if (n <= 0 || !us || !us[1]) break;
+        ammo = dyn_lookup(repo, "scripts/species/ammunition.txt", us + 1);
+        if (!readable(ammo, 0x20) || !dyn_is_named(ammo, us + 1)) { wto_logf("dyn: ammunition %s not found", us + 1); break; }
+        buf = *(char **)(h + HUMAN_AMMO);
+        count = (int)(*(char **)(h + HUMAN_AMMO + 4) - buf) / 8;
+        if (count < 0 || count > 64 || (count && !readable(buf, count * 8))) break;
+        for (i = 0; i < count; i++) if (*(void **)(buf + i * 8) == ammo) have = 1;
+        if (have) break;
+        room = dyn_grow_vector(h + HUMAN_AMMO, 8);
+        if (!room) break;
+        *(void **)room = ammo;
+        *(int *)(room + 4) = n;
+        break;
+    }
     case 'r': {
         char mount_name[96];
         const char *old_name = tag + 1, *new_name = (next && next[0] == 't') ? next + 1 : 0;
@@ -261,6 +326,10 @@ static void *dyn_make_squad(void *repo, void *table, const char *full, void *ext
         if (tags[i][0] == 'c') {
             int add = atoi(tags[i] + 1);
             if (add > 0 && add < 100000) *(int *)(copy + SQUAD_COST) += add;
+            continue;
+        }
+        if (tags[i][0] == 'b' && tags[i][1] >= '0' && tags[i][1] <= '2' && tags[i][2] == 0) {
+            *(int *)(copy + SQUAD_SPECIALTY) = tags[i][1] - '0';
             continue;
         }
         if (strlen(pass) + strlen(tags[i]) + 3 >= sizeof pass) return 0;
@@ -521,6 +590,56 @@ static void *__attribute__((fastcall)) hook_lookup(void *repo, int unused, void 
         if (make_string(base, text)) return g_orig_lookup(repo, 0, type, base);
     }
     return g_orig_lookup(repo, 0, type, id);
+}
+
+/* ---- description of a squad for Lua --------------------------------------------------------------- */
+
+/* wto.squadInfo(sysname) -> { cost = n, specialty = n, members = { { name = "...", mounts = { "inf_m16", ... } }, ... } } or nil.
+   Read from the script info objects of the engine, so it also works for names with tags. */
+static int l_squad_info(lua_State *L)
+{
+    const char *sysname = lua_tostring(L, 1);
+    char *repo = get_repo(L), *squad, *members, name[DYN_NAME_MAX];
+    int count, k, i;
+    if (!repo || !sysname || strlen(sysname) >= DYN_NAME_MAX) { lua_pushnil(L); return 1; }
+    squad = dyn_lookup(repo, "scripts/species/squads.txt", sysname);
+    if (!readable(squad, SQUAD_SIZE) || !dyn_is_named(squad, sysname)) { lua_pushnil(L); return 1; }
+    members = *(char **)(squad + SQUAD_MEMBERS);
+    count = (int)(*(char **)(squad + SQUAD_MEMBERS + 4) - members) / SQUAD_MEMBER_SIZE;
+    if (count < 0 || count > 32 || (count && !readable(members, count * SQUAD_MEMBER_SIZE))) { lua_pushnil(L); return 1; }
+
+    lua_newtable(L);
+    lua_pushstring(L, "cost"); lua_pushnumber(L, *(int *)(squad + SQUAD_COST)); lua_settable(L, -3);
+    lua_pushstring(L, "specialty"); lua_pushnumber(L, *(int *)(squad + SQUAD_SPECIALTY)); lua_settable(L, -3);
+    lua_pushstring(L, "members");
+    lua_newtable(L);
+    for (k = 0; k < count; k++) {
+        char *human, *mounts;
+        int n;
+        if (!read_string(members + k * SQUAD_MEMBER_SIZE, name, sizeof name)) continue;
+        lua_newtable(L);
+        lua_pushstring(L, "name"); lua_pushstring(L, name); lua_settable(L, -3);
+        lua_pushstring(L, "mounts");
+        lua_newtable(L);
+        human = dyn_lookup(repo, "scripts/species/humans.txt", name);
+        if (readable(human, HUMAN_SIZE) && dyn_is_named(human, name)) {
+            mounts = *(char **)(human + HUMAN_MOUNTS);
+            n = (int)(*(char **)(human + HUMAN_MOUNTS + 4) - mounts) / 4;
+            if (n > 0 && n <= 32 && readable(mounts, n * 4)) {
+                for (i = 0; i < n; i++) {
+                    char *m = ((char **)mounts)[i], mount_name[96];
+                    if (readable(m, 0x20) && read_string(m + INFO_NAME, mount_name, sizeof mount_name)) {
+                        lua_pushstring(L, mount_name);
+                        lua_rawseti(L, -2, i + 1);
+                    }
+                }
+            }
+        }
+        lua_settable(L, -3);            /* mounts */
+        lua_rawseti(L, -2, k + 1);      /* member */
+    }
+    lua_settable(L, -3);                /* members */
+    return 1;
 }
 
 static void install_dyn_hooks(void)
