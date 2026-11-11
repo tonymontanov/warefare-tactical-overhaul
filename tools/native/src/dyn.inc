@@ -30,14 +30,47 @@
  *     m<i> t<human>  two tags in a row: member number i (1-based) becomes prototype <human>
  *     every other tag (except c<N> and b<N>) is passed on to all members
  *
+ * Tags of a vehicle (tanks.txt, cars.txt, helicopters.txt):
+ *     c<N>   the price grows by N command points
+ *     v<N>   speed, percent: max_velocity, max_acceleration and max_reverse_velocity (tanks, cars) or
+ *            max_vert_velocity (helicopters)
+ *     s<N>   vision radius, percent             d<N>   detection radii, percent (lower = harder to notice)
+ *     h<N>   health of every module, percent
+ *     p<N>   scattering of every gun, percent (lower = more accurate)
+ *     f<N>   shot and burst periods of every gun, percent (lower = faster fire)
+ *     The modules, gun mounts and guns a tag changes are copied for the vehicle; the shared objects
+ *     of the engine stay as they are.
+ *
  * Copies are byte copies with inner pointers moved (dyn_relocate): STLport stores short strings
  * inside the object and points at them.
  *
- * Layouts (R6_engine_notes.md, section 4.11) were read from live objects of the analysed build.
+ * Layouts (R6_engine_notes.md, sections 4.11 and 4.28) were read from the loaders of the analysed build.
  */
 
 #define LOGIC_FN_SQUADS      0x10036860u   /* cdecl handler(repo, std::string *table, std::string *name, std::string *extra) */
 #define LOGIC_FN_HUMANS      0x1003E720u
+#define LOGIC_FN_TANKS       0x100414F0u   /* the same kind of handler for tanks.txt, cars.txt, helicopters.txt */
+#define LOGIC_FN_CARS        0x10041630u
+#define LOGIC_FN_HELIS       0x10041240u
+
+/* vehicles: TankScriptInfo / CarScriptInfo 0x344 bytes, HelicopterScriptInfo 0x334 bytes
+   (loaders FUN_1003B710 -> FUN_1003CDF0 -> FUN_1003EBC0 -> FUN_1003F490 / FUN_10040200) */
+#define VEH_SIZE_GROUND      0x344
+#define VEH_SIZE_HELI        0x334
+#define UNIT_SPEED           0xB4          /* float max_velocity (all units) */
+#define UNIT_ACCEL           0xB8          /* float max_acceleration */
+#define VEH_MODULES          0xFC          /* vector of ModuleScriptInfo* (column "modules") */
+#define VEH_CAPACITY         0x294         /* int people_capacity */
+#define VEH_COST             0x2B8         /* int cost */
+#define VEH_SPEED2           0x2D4         /* float: max_reverse_velocity (tanks, cars), max_vert_velocity (helicopters) */
+#define MODULE_SIZE          0xF0          /* ModuleScriptInfo, loader FUN_1003AD00 */
+#define MODULE_HEALTH        0x1C          /* int health */
+#define MOUNT_SIZE           0x40          /* GunMountScriptInfo, loader FUN_10038CF0 */
+#define MOUNT_GUN            0x28          /* GunScriptInfo* (column "gun") */
+#define GUN_SIZE             0xE4          /* GunScriptInfo, loader FUN_10027500 */
+#define GUN_SCATTER          0x64          /* float bullet_scattering, then float penalty_bullet_scattering */
+#define GUN_BURST_PERIOD     0xCC          /* vector of 6 { float, float }: one range per experience level */
+#define GUN_SHOT_PERIOD      0xD8
 
 #define SQUAD_SIZE           0xB8
 #define SQUAD_MEMBERS        0x2C          /* vector of 0x24-byte elements: member name (string) + 12 bytes */
@@ -60,7 +93,24 @@
 
 typedef void *(__cdecl *table_handler_fn)(void *repo, void *table, void *name, void *extra);
 
-static table_handler_fn g_orig_squads = 0, g_orig_humans = 0;
+/* Kinds of script info objects that may carry tags. `names` is the static list of sysnames the spawn
+   code of that kind checks a name against (FUN_1024C550 squads, FUN_1024A030 tanks, FUN_1024AC60 cars,
+   FUN_1024BE10 helicopters): the vector, the byte "built" and the dword whose bit 0 says that the
+   vector was zero-initialised. Humans are spawned only as members of squads and have no such list. */
+enum { DYN_SQUAD, DYN_HUMAN, DYN_TANK, DYN_CAR, DYN_HELI, DYN_KINDS };
+static const struct {
+    const char *title; unsigned handler; int size; const char *table;
+    unsigned names, ready, once;
+} g_kind[DYN_KINDS] = {
+    { "squad",      LOGIC_FN_SQUADS, SQUAD_SIZE,      "scripts/species/squads.txt",      0x1038BC94u, 0x1038BC90u, 0x1038BCA0u },
+    { "human",      LOGIC_FN_HUMANS, HUMAN_SIZE,      "scripts/species/humans.txt",      0, 0, 0 },
+    { "tank",       LOGIC_FN_TANKS,  VEH_SIZE_GROUND, "scripts/species/tanks.txt",       0x1038BC0Cu, 0x1038BC08u, 0x1038BC18u },
+    { "car",        LOGIC_FN_CARS,   VEH_SIZE_GROUND, "scripts/species/cars.txt",        0x1038BC4Cu, 0x1038BC48u, 0x1038BC58u },
+    { "helicopter", LOGIC_FN_HELIS,  VEH_SIZE_HELI,   "scripts/species/helicopters.txt", 0x1038BC64u, 0x1038BC60u, 0x1038BC70u },
+};
+static table_handler_fn g_orig[DYN_KINDS];
+#define g_orig_squads g_orig[DYN_SQUAD]
+#define g_orig_humans g_orig[DYN_HUMAN]
 static int g_dyn_installed = 0;
 
 /* A copy is valid only while its base object is the one it was made from: the engine rebuilds
@@ -354,20 +404,131 @@ static void *dyn_make_squad(void *repo, void *table, const char *full, void *ext
     return copy;
 }
 
-/* ---- list of squad names used by the spawn code ---- */
+/* ---- vehicles ---- */
+
+/* A tag "<letter><digits>"; returns 1 and the number, or 0. */
+static int dyn_tag_number(const char *tag, int *value)
+{
+    const char *p = tag + 1;
+    if (!tag[0] || !*p) return 0;
+    for (; *p; p++) if (*p < '0' || *p > '9') return 0;
+    *value = atoi(tag + 1);
+    return 1;
+}
+
+/* Every module of the vehicle becomes a private copy with its health scaled by `percent`. */
+static void dyn_vehicle_modules(char *v, int percent)
+{
+    char *buf = dyn_own_vector(v + VEH_MODULES, 0);
+    int count, i;
+    if (!buf) return;
+    count = (int)(*(char **)(v + VEH_MODULES + 4) - buf) / 4;
+    for (i = 0; i < count && i < 64; i++) {
+        char *m = ((char **)buf)[i], *copy, name[96];
+        if (!readable(m, MODULE_SIZE) || !read_string(m + INFO_NAME, name, sizeof name)) continue;
+        copy = dyn_alloc(MODULE_SIZE);
+        if (!copy) return;
+        memcpy(copy, m, MODULE_SIZE);
+        dyn_relocate(copy, m, MODULE_SIZE);
+        *(int *)(copy + MODULE_HEALTH) = *(int *)(m + MODULE_HEALTH) * percent / 100;
+        ((char **)buf)[i] = copy;
+    }
+}
+
+/* Scales every float of the vector at gun + offset (a period range per experience level). */
+static void dyn_scale_period(char *gun, int offset, int percent)
+{
+    char *buf = dyn_own_vector(gun + offset, 0);
+    int n;
+    if (!buf) return;
+    n = (int)(*(char **)(gun + offset + 4) - buf) / 4;
+    if (n > 0 && n <= 64) dyn_scale_floats((float *)buf, n, percent);
+}
+
+/* Every gun mount of the vehicle becomes a private copy that points at a private copy of its gun;
+   scattering and periods of the gun copy are scaled. */
+static void dyn_vehicle_guns(char *v, int scatter, int period)
+{
+    char *buf = dyn_own_vector(v + HUMAN_MOUNTS, 0);
+    int count, i;
+    if (!buf) return;
+    count = (int)(*(char **)(v + HUMAN_MOUNTS + 4) - buf) / 4;
+    for (i = 0; i < count && i < 64; i++) {
+        char *m = ((char **)buf)[i], *gun, *mc, *gc, name[96];
+        if (!readable(m, MOUNT_SIZE)) continue;
+        gun = *(char **)(m + MOUNT_GUN);
+        if (!readable(gun, GUN_SIZE) || !read_string(gun + INFO_NAME, name, sizeof name)) continue;
+        mc = dyn_alloc(MOUNT_SIZE);
+        gc = dyn_alloc(GUN_SIZE);
+        if (!mc || !gc) return;
+        memcpy(mc, m, MOUNT_SIZE);
+        dyn_relocate(mc, m, MOUNT_SIZE);
+        memcpy(gc, gun, GUN_SIZE);
+        dyn_relocate(gc, gun, GUN_SIZE);
+        if (scatter != 100) dyn_scale_floats((float *)(gc + GUN_SCATTER), 2, scatter);
+        if (period != 100) {
+            dyn_scale_period(gc, GUN_BURST_PERIOD, period);
+            dyn_scale_period(gc, GUN_SHOT_PERIOD, period);
+        }
+        *(char **)(mc + MOUNT_GUN) = gc;
+        ((char **)buf)[i] = mc;
+    }
+}
+
+static void *dyn_make_vehicle(int kind, void *repo, void *table, const char *full, void *extra, char **base_out)
+{
+    char work[DYN_NAME_MAX], base_str[0x18], *tags[32], *base, *copy;
+    int size = g_kind[kind].size, n, i, value;
+    int cost = 0, speed = 100, vision = 100, detect = 100, health = 100, scatter = 100, period = 100;
+    strcpy(work, full);
+    n = dyn_split(work, tags, 32);
+    if (!make_string(base_str, work)) return 0;
+    base = g_orig[kind](repo, table, base_str, extra);
+    if (!readable(base, size) || !dyn_is_named(base, work)) return 0;
+    copy = dyn_alloc(size);
+    if (!copy) return 0;
+    *base_out = base;
+    memcpy(copy, base, size);
+    dyn_relocate(copy, base, size);
+    if (!make_string(copy + INFO_NAME, full)) return 0;
+
+    for (i = 0; i < n; i++) {
+        if (!dyn_tag_number(tags[i], &value)) continue;
+        if (tags[i][0] == 'c') { if (value < 100000) cost = value; continue; }
+        if (value < 10 || value > 1000) continue;       /* percent tags */
+        switch (tags[i][0]) {
+        case 'v': speed = value; break;
+        case 's': vision = value; break;
+        case 'd': detect = value; break;
+        case 'h': health = value; break;
+        case 'p': scatter = value; break;
+        case 'f': period = value; break;
+        }
+    }
+    if (cost) *(int *)(copy + VEH_COST) += cost;
+    if (speed != 100) {
+        dyn_scale_floats((float *)(copy + UNIT_SPEED), 2, speed);      /* max_velocity, max_acceleration */
+        dyn_scale_floats((float *)(copy + VEH_SPEED2), 1, speed);
+    }
+    if (vision != 100) dyn_scale_floats((float *)(copy + HUMAN_VISION), 1, vision);
+    if (detect != 100) dyn_scale_floats((float *)(copy + HUMAN_DETECT), 3, detect);
+    if (health != 100) dyn_vehicle_modules(copy, health);
+    if (scatter != 100 || period != 100) dyn_vehicle_guns(copy, scatter, period);
+    return copy;
+}
+
+/* ---- lists of names used by the spawn code ---- */
 /*
  * FUN_1024C550 (spawn of a squad) keeps a static vector with every sysname of squads.txt and
  * replaces a name it does not find there with another squad. A dynamic name therefore has to be
  * appended to that vector. The vector is built by the engine on the first spawn; if it is not
- * built yet, it is built here the same way the engine does it.
- *   0x1038BC94  vector<string> (begin, end, capacity)     0x1038BC90  byte: vector is built
- *   0x1038BCA0  dword, bit 0: the vector was zero-initialised by the engine
+ * built yet, it is built here the same way the engine does it. The spawn code of tanks, cars and
+ * helicopters is the same, each with a list of its own (addresses in g_kind).
+ *   squads: 0x1038BC94  vector<string> (begin, end, capacity)     0x1038BC90  byte: vector is built
+ *           0x1038BCA0  dword, bit 0: the vector was zero-initialised by the engine
  *   0x102AE350  cdecl: returns the table reader           0x102AEEE0  thiscall(reader, table*, column*, vector*, 1), "ret 16"
  * Memory comes from STLport's node allocator, so the engine can grow or free the vector itself.
  */
-#define LOGIC_SQUAD_NAMES        0x1038BC94u
-#define LOGIC_SQUAD_NAMES_READY  0x1038BC90u
-#define LOGIC_SQUAD_NAMES_ONCE   0x1038BCA0u
 #define LOGIC_FN_TABLE_READER    0x102AE350u
 #define LOGIC_FN_READ_COLUMN     0x102AEEE0u
 #define STLPORT_NODE_ALLOC   "?allocate@__node_alloc@stlpmtx_std@@SAPAXAAI@Z"
@@ -378,11 +539,11 @@ typedef void  (__attribute__((fastcall)) *read_column_fn)(void *reader, int unus
 typedef void *(__cdecl *node_alloc_fn)(unsigned *size);
 typedef void  (__cdecl *node_free_fn)(void *p, unsigned size);
 
-static void dyn_register_squad_name(const char *name)
+static void dyn_register_name(int kind, const char *name)
 {
-    char **vec = (char **)logic_addr(LOGIC_SQUAD_NAMES);
-    unsigned char *ready = (unsigned char *)logic_addr(LOGIC_SQUAD_NAMES_READY);
-    unsigned *once = (unsigned *)logic_addr(LOGIC_SQUAD_NAMES_ONCE);
+    char **vec = (char **)logic_addr(g_kind[kind].names);
+    unsigned char *ready = (unsigned char *)logic_addr(g_kind[kind].ready);
+    unsigned *once = (unsigned *)logic_addr(g_kind[kind].once);
     HMODULE stl = GetModuleHandleA("stlport.dll");
     node_alloc_fn node_alloc = stl ? (node_alloc_fn)GetProcAddress(stl, STLPORT_NODE_ALLOC) : 0;
     node_free_fn  node_free  = stl ? (node_free_fn)GetProcAddress(stl, STLPORT_NODE_FREE) : 0;
@@ -390,14 +551,14 @@ static void dyn_register_squad_name(const char *name)
     unsigned size;
     int n, i;
 
-    if (!node_alloc || !node_free || !readable(vec, 12)) return;
+    if (!g_kind[kind].names || !node_alloc || !node_free || !readable(vec, 12)) return;
     if (!*ready) {
         void *reader = ((table_reader_fn)logic_addr(LOGIC_FN_TABLE_READER))();
-        if (!reader || !make_string(table, "scripts/species/squads.txt") || !make_string(column, "sysname")) return;
+        if (!reader || !make_string(table, g_kind[kind].table) || !make_string(column, "sysname")) return;
         if (!(*once & 1)) { vec[0] = vec[1] = vec[2] = 0; *once |= 1; }
         ((read_column_fn)logic_addr(LOGIC_FN_READ_COLUMN))(reader, 0, table, column, vec, 1);
         *ready = 1;
-        wto_logf("dyn: list of squad names built, %d names", (int)(vec[1] - vec[0]) / 0x18);
+        wto_logf("dyn: list of %s names built, %d names", g_kind[kind].title, (int)(vec[1] - vec[0]) / 0x18);
     }
     begin = vec[0]; end = vec[1]; cap = vec[2];
     n = (int)(end - begin) / 0x18;
@@ -458,17 +619,18 @@ static void *dyn_detour_n(void *address, void *hook, const unsigned char *expect
 
 static void *dyn_handle(int kind, void *repo, void *table, void *name, void *extra)
 {
-    table_handler_fn orig = kind ? g_orig_humans : g_orig_squads;
+    table_handler_fn orig = g_orig[kind];
     char full[DYN_NAME_MAX], *base = 0;
     void *obj;
     int i, size;
+    full[0] = 0;
     if (!g_engine_ok || !read_string(name, full, sizeof full) || !strstr(full, "__")) {
         obj = orig(repo, table, name, extra);
         if (DYN_TRACE && strstr(full, "us_infantry_01")) wto_logf("trace: handler %d %s -> %p", kind, full, obj);
         return obj;
     }
     if (DYN_TRACE) wto_logf("trace: handler %d %s", kind, full);
-    size = kind ? HUMAN_SIZE : SQUAD_SIZE;
+    size = g_kind[kind].size;
     i = dyn_cache_index(full, kind);
     if (i >= 0 && g_dyn_cache[i].repo == repo) {
         /* still made from the current base object? */
@@ -480,19 +642,24 @@ static void *dyn_handle(int kind, void *repo, void *table, void *name, void *ext
         if (now == g_dyn_cache[i].base && readable(now, size) && memcmp(now, g_dyn_cache[i].snapshot, size) == 0)
             return g_dyn_cache[i].obj;
     }
-    obj = kind ? dyn_make_human(repo, table, full, extra, &base) : dyn_make_squad(repo, table, full, extra, &base);
+    if (kind == DYN_SQUAD)      obj = dyn_make_squad(repo, table, full, extra, &base);
+    else if (kind == DYN_HUMAN) obj = dyn_make_human(repo, table, full, extra, &base);
+    else                        obj = dyn_make_vehicle(kind, repo, table, full, extra, &base);
     if (!obj) {
         wto_logf("dyn: cannot build %s", full);
         return orig(repo, table, name, extra);          /* the engine reports the unknown name itself */
     }
     dyn_cache_put(full, kind, repo, base, size, obj);
-    if (kind == 0) dyn_register_squad_name(full);
-    wto_logf("dyn: built %s %s", kind ? "human" : "squad", full);
+    if (g_kind[kind].names) dyn_register_name(kind, full);
+    wto_logf("dyn: built %s %s", g_kind[kind].title, full);
     return obj;
 }
 
-static void *__cdecl hook_squads(void *repo, void *table, void *name, void *extra) { return dyn_handle(0, repo, table, name, extra); }
-static void *__cdecl hook_humans(void *repo, void *table, void *name, void *extra) { return dyn_handle(1, repo, table, name, extra); }
+static void *__cdecl hook_squads(void *repo, void *table, void *name, void *extra) { return dyn_handle(DYN_SQUAD, repo, table, name, extra); }
+static void *__cdecl hook_humans(void *repo, void *table, void *name, void *extra) { return dyn_handle(DYN_HUMAN, repo, table, name, extra); }
+static void *__cdecl hook_tanks(void *repo, void *table, void *name, void *extra)  { return dyn_handle(DYN_TANK, repo, table, name, extra); }
+static void *__cdecl hook_cars(void *repo, void *table, void *name, void *extra)   { return dyn_handle(DYN_CAR, repo, table, name, extra); }
+static void *__cdecl hook_helis(void *repo, void *table, void *name, void *extra)  { return dyn_handle(DYN_HELI, repo, table, name, extra); }
 
 /* Detours one handler: its first instruction, "mov eax, fs:[0]" (6 bytes, position independent),
    is replaced by a jump to `hook`; the returned trampoline runs that instruction and continues. */
@@ -581,6 +748,51 @@ static void __attribute__((stdcall)) hook_text_logic(void *table, void *column, 
     g_orig_text_logic(table, column, dyn_base_name(key, base), out);
 }
 
+/* ---- class of a vehicle for the limits of the battle group ---- */
+/*
+ * logic.dll 0x100641F0, UnitPoolFacet slot 25: thiscall(pool, unit record*), "ret 4". Returns the unit set
+ * (FUN_10024200: 1 infantry, 2 light_vehicle, 3 armored_transport, 4 combat_vehicle, 5 tank, 7 helicopter)
+ * that the shop counts against unit_class_counts of spawns.xml. For a tank or a car it reads every sysname
+ * of the table and looks for the name of the unit; a name with tags is not there, and the function falls
+ * back to 2 (light_vehicle). The hook hands it a record with the base name: of the record the function uses
+ * only the name (+0x00) and the type (+0x18).
+ */
+#define LOGIC_FN_UNIT_SET    0x100641F0u
+#define POOL_SLOT_UNIT_SET   25
+
+typedef int (__attribute__((fastcall)) *unit_set_fn)(void *pool, int unused, void *unit);
+static unit_set_fn g_orig_unit_set = 0;
+
+static int __attribute__((fastcall)) hook_unit_set(void *pool, int unused, void *unit)
+{
+    char text[DYN_NAME_MAX], fake[0x20], *cut;
+    if (readable(unit, 0x1C) && read_string(unit, text, sizeof text) && (cut = strstr(text, "__")) != 0) {
+        /* a read-only STLport string over our own buffer: start, finish, end of storage (not this+16) */
+        *cut = 0;
+        memset(fake, 0, sizeof fake);
+        *(char **)(fake + 0x00) = text;
+        *(char **)(fake + 0x10) = cut;
+        *(char **)(fake + 0x14) = cut + 1;
+        *(int *)(fake + UNIT_TYPE) = *(int *)((char *)unit + UNIT_TYPE);
+        return g_orig_unit_set(pool, 0, fake);
+    }
+    return g_orig_unit_set(pool, 0, unit);
+}
+
+/* wto.debugUnitSet(list, index) -> unit set as the shop sees it, unit set without the hook (live pool) */
+static int l_debug_unit_set(lua_State *L)
+{
+    const char *list_name = lua_tostring(L, 1);
+    int index = (int)lua_tonumber(L, 2);
+    char *pool = get_pool(L), *slot = find_slot(find_list(L, list_name), index, 0), *unit;
+    if (!pool || !slot || !g_orig_unit_set) { lua_pushnil(L); return 1; }
+    unit = *(char **)slot;
+    if (!readable(unit, UNIT_SIZE)) { lua_pushnil(L); return 1; }
+    lua_pushnumber(L, ((unit_set_fn)(*(void ***)pool)[POOL_SLOT_UNIT_SET])(pool, 0, unit));
+    lua_pushnumber(L, g_orig_unit_set(pool, 0, unit));
+    return 2;
+}
+
 static void *__attribute__((fastcall)) hook_lookup(void *repo, int unused, void *type, void *id)
 {
     char text[DYN_NAME_MAX + 64], base[0x18], *hash, *cut;
@@ -642,17 +854,113 @@ static int l_squad_info(lua_State *L)
     return 1;
 }
 
+/* ---- description of a vehicle for Lua --------------------------------------------------------------- */
+
+/* unit type of the pool (0 tank, 1 helicopter, 2 car) -> kind */
+static int dyn_vehicle_kind(int type)
+{
+    return type == 0 ? DYN_TANK : type == 1 ? DYN_HELI : type == 2 ? DYN_CAR : -1;
+}
+
+static void set_float(lua_State *L, const char *key, float value)
+{
+    lua_pushstring(L, key); lua_pushnumber(L, value); lua_settable(L, -3);
+}
+
+/* the floats of the vector at p + offset as text "a b c ..." */
+static void vector_floats(const char *p, int offset, char *out, int cap)
+{
+    const char *begin = *(char **)(p + offset), *end = *(char **)(p + offset + 4);
+    int n = (int)(end - begin) / 4, i, k = 0;
+    out[0] = 0;
+    if (n <= 0 || n > 32 || !readable(begin, n * 4)) return;
+    for (i = 0; i < n && k < cap - 16; i++) k += sprintf(out + k, "%s%g", i ? " " : "", ((const float *)begin)[i]);
+}
+
+/* wto.vehicleInfo(sysname, type) -> { cost, capacity, speed, accel, speed2, vision, detect = {3},
+       modules = { { name, health }, ... }, guns = { { mount, gun, scatter, penalty, shot, burst }, ... } } or nil.
+   type: 0 tank, 1 helicopter, 2 car (as in the pool). Read from the script info objects of the engine,
+   so it also works for names with tags. `shot` and `burst` are the period ranges per experience level, as text. */
+static int l_vehicle_info(lua_State *L)
+{
+    const char *sysname = lua_tostring(L, 1);
+    int kind = dyn_vehicle_kind((int)lua_tonumber(L, 2)), count, i;
+    char *repo = get_repo(L), *v, *vec, name[DYN_NAME_MAX], text[400];
+    if (kind < 0 || !repo || !sysname || strlen(sysname) >= DYN_NAME_MAX) { lua_pushnil(L); return 1; }
+    v = dyn_lookup(repo, g_kind[kind].table, sysname);
+    if (!readable(v, g_kind[kind].size) || !dyn_is_named(v, sysname)) { lua_pushnil(L); return 1; }
+
+    lua_newtable(L);
+    lua_pushstring(L, "cost");     lua_pushnumber(L, *(int *)(v + VEH_COST));     lua_settable(L, -3);
+    lua_pushstring(L, "capacity"); lua_pushnumber(L, *(int *)(v + VEH_CAPACITY)); lua_settable(L, -3);
+    set_float(L, "speed",  *(float *)(v + UNIT_SPEED));
+    set_float(L, "accel",  *(float *)(v + UNIT_ACCEL));
+    set_float(L, "speed2", *(float *)(v + VEH_SPEED2));
+    set_float(L, "vision", *(float *)(v + HUMAN_VISION));
+    lua_pushstring(L, "detect");
+    lua_newtable(L);
+    for (i = 0; i < 3; i++) { lua_pushnumber(L, ((float *)(v + HUMAN_DETECT))[i]); lua_rawseti(L, -2, i + 1); }
+    lua_settable(L, -3);
+
+    lua_pushstring(L, "modules");
+    lua_newtable(L);
+    vec = *(char **)(v + VEH_MODULES);
+    count = (int)(*(char **)(v + VEH_MODULES + 4) - vec) / 4;
+    if (count > 0 && count <= 64 && readable(vec, count * 4)) {
+        for (i = 0; i < count; i++) {
+            char *m = ((char **)vec)[i];
+            if (!readable(m, MODULE_SIZE) || !read_string(m + INFO_NAME, name, sizeof name)) continue;
+            lua_newtable(L);
+            lua_pushstring(L, "name");   lua_pushstring(L, name);                          lua_settable(L, -3);
+            lua_pushstring(L, "health"); lua_pushnumber(L, *(int *)(m + MODULE_HEALTH));  lua_settable(L, -3);
+            lua_rawseti(L, -2, i + 1);
+        }
+    }
+    lua_settable(L, -3);
+
+    lua_pushstring(L, "guns");
+    lua_newtable(L);
+    vec = *(char **)(v + HUMAN_MOUNTS);
+    count = (int)(*(char **)(v + HUMAN_MOUNTS + 4) - vec) / 4;
+    if (count > 0 && count <= 64 && readable(vec, count * 4)) {
+        for (i = 0; i < count; i++) {
+            char *m = ((char **)vec)[i], *gun;
+            if (!readable(m, MOUNT_SIZE) || !read_string(m + INFO_NAME, name, sizeof name)) continue;
+            lua_newtable(L);
+            lua_pushstring(L, "mount"); lua_pushstring(L, name); lua_settable(L, -3);
+            gun = *(char **)(m + MOUNT_GUN);
+            if (readable(gun, GUN_SIZE) && read_string(gun + INFO_NAME, name, sizeof name)) {
+                lua_pushstring(L, "gun"); lua_pushstring(L, name); lua_settable(L, -3);
+                set_float(L, "scatter", *(float *)(gun + GUN_SCATTER));
+                set_float(L, "penalty", *(float *)(gun + GUN_SCATTER + 4));
+                vector_floats(gun, GUN_SHOT_PERIOD, text, sizeof text);
+                lua_pushstring(L, "shot"); lua_pushstring(L, text); lua_settable(L, -3);
+                vector_floats(gun, GUN_BURST_PERIOD, text, sizeof text);
+                lua_pushstring(L, "burst"); lua_pushstring(L, text); lua_settable(L, -3);
+            }
+            lua_rawseti(L, -2, i + 1);
+        }
+    }
+    lua_settable(L, -3);
+    return 1;
+}
+
 static void install_dyn_hooks(void)
 {
     if (g_dyn_installed || !g_engine_ok) return;
     g_orig_squads = dyn_detour(LOGIC_FN_SQUADS, hook_squads);
     g_orig_humans = dyn_detour(LOGIC_FN_HUMANS, hook_humans);
+    g_orig[DYN_TANK] = dyn_detour(LOGIC_FN_TANKS, hook_tanks);
+    g_orig[DYN_CAR]  = dyn_detour(LOGIC_FN_CARS, hook_cars);
+    g_orig[DYN_HELI] = dyn_detour(LOGIC_FN_HELIS, hook_helis);
     g_dyn_installed = 1;
     {
         static const unsigned char prologue[3] = { 0x6A, 0xFF, 0x68 };   /* push -1 / push imm32: 7 bytes */
         g_orig_pic_a  = (tech_pic_fn)dyn_detour_n(game_addr(GAME_FN_TECH_PIC_A), hook_pic_a, prologue, 7);
         g_orig_pic_b  = (tech_pic_fn)dyn_detour_n(game_addr(GAME_FN_TECH_PIC_B), hook_pic_b, prologue, 7);
         g_orig_lookup = (lookup_fn)dyn_detour_n(logic_addr(LOGIC_FN_LOOKUP), hook_lookup, prologue, 7);
+        g_orig_unit_set = (unit_set_fn)dyn_detour_n(logic_addr(LOGIC_FN_UNIT_SET), hook_unit_set, prologue, 7);
+        wto_logf("dyn: unit set hook %p", g_orig_unit_set);
         {
             /* push ebp / lea ebp,[esp-58h] / sub esp,58h: 8 bytes */
             static const unsigned char frame[3] = { 0x55, 0x8D, 0x6C };
@@ -667,4 +975,6 @@ static void install_dyn_hooks(void)
     }
     if (g_orig_squads && g_orig_humans) wto_logf("dyn: handlers of squads and humans are detoured");
     else wto_logf("dyn: detour failed (squads %p, humans %p): code does not match the analysed build", g_orig_squads, g_orig_humans);
+    if (g_orig[DYN_TANK] && g_orig[DYN_CAR] && g_orig[DYN_HELI]) wto_logf("dyn: handlers of tanks, cars and helicopters are detoured");
+    else wto_logf("dyn: detour failed (tanks %p, cars %p, helicopters %p)", g_orig[DYN_TANK], g_orig[DYN_CAR], g_orig[DYN_HELI]);
 }
