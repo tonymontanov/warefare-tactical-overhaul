@@ -59,7 +59,6 @@ Reserves =
 		addCar("car_hummer_ptur", 1)
 	end,
 	region1 = function()
-		addSquad("us_delta_01", 3) -- W6: test of upgrades for Delta, asked by the user 2026-11-11
 		addTank("tank_bradley_base", 2)
 		addTank("tank_bradley_arm", 2)
 		addTank("tank_abrams_arm", 1)

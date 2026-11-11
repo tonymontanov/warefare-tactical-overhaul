@@ -1417,8 +1417,8 @@
     <Cell ss:StyleID="s115"><Data ss:Type="String">medium_vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">11</Data></Cell>
     <Cell ss:StyleID="s134"><Data ss:Type="String">armored_transport</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">tank</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_arv_gun.mld</Data></Cell>
     <Cell ss:StyleID="s136"><Data ss:Type="String">arv_mgs_voices</Data></Cell>
@@ -1497,8 +1497,8 @@
     <Cell ss:StyleID="s133"><Data ss:Type="String">heavy_vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">11</Data></Cell>
     <Cell ss:StyleID="s134"><Data ss:Type="String">armored_transport</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">tank</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_arv_gun_arm.mld</Data></Cell>
     <Cell ss:StyleID="s136"><Data ss:Type="String">arv_mgs_voices</Data></Cell>
@@ -1577,8 +1577,8 @@
     <Cell ss:StyleID="s133"><Data ss:Type="String">heavy_vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="Number">11</Data></Cell>
     <Cell ss:StyleID="s134"><Data ss:Type="String">armored_transport</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">tank</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_arv_gun_muss.mld</Data></Cell>
     <Cell ss:StyleID="s136"><Data ss:Type="String">arv_mgs_voices</Data></Cell>

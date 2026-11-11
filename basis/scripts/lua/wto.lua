@@ -229,6 +229,32 @@ function WTO.runCommandFile()
 				end
 			end
 		end
+		-- research: "vehicleinfo <sysname> <type>" - a vehicle as the engine sees it (type: 0 tank, 1 heli, 2 car)
+		local _, _, vName, vType = string.find(line, "^vehicleinfo%s+(%S+)%s+(%d)")
+		if (vName ~= nil) then WTO.logVehicle(vName, tonumber(vType)) end
+		-- "vnamecheck": vehicle names read and built back by the panel, and accepted by the engine
+		if (string.find(line, "^vnamecheck") ~= nil) then WTO.vehicleNameCheck() end
+		-- "unitsets": the class every unit of the player counts as in the limits of the battle group
+		-- (1 infantry, 2 light_vehicle, 3 armored_transport, 4 combat_vehicle, 5 tank, 7 helicopter)
+		if (string.find(line, "^unitsets") ~= nil and wto.debugUnitSet ~= nil) then
+			local pool = wto.getPool()
+			for _, listName in ipairs({ "vanguard", "garrison", "reserve" }) do
+				for i, unit in ipairs(pool[listName]) do
+					local shown, plain = wto.debugUnitSet(listName, i)
+					WTO.log("unitset " .. listName .. "[" .. i .. "] " .. unit.sysname .. ": " .. tostring(shown) .. " (without the hook " .. tostring(plain) .. ")")
+				end
+			end
+		end
+		-- "sniperscheck": names of the sniper squad read and built back
+		if (string.find(line, "^sniperscheck") ~= nil) then
+			for _, n in ipairs({ "us_rangers_sniper_01", "us_rangers_sniper_01__m1__tus_rangers_sniper_m99",
+			                     "us_rangers_sniper_01__c100__m1__tus_rangers_sniper_m99",
+			                     "us_rangers_sniper_01__c120__rinf_hkmp5__tinf_hk41__k120_ammo_556__m1__tus_rangers_sniper_m99__m2__tus_rangers_sniper_m24" }) do
+				local base, state, other = WTO.parseName(n)
+				WTO.log("sniperscheck " .. n .. " => " .. tostring(state.snw and state.snw[1]) .. "+" .. tostring(state.snw and state.snw[2])
+					.. " price " .. WTO.priceOf(base, state) .. " => " .. WTO.buildName(base, state, other))
+			end
+		end
 		-- "autowin <seconds>": the next mission is won automatically that many seconds after it starts
 		local _, _, sec = string.find(line, "^autowin%s+(%d+)")
 		if (sec ~= nil) then
@@ -446,8 +472,10 @@ WTO.SQUADS =
 	-- the fire support group: two riflemen and a specialist on place 3, who is the prototype
 	-- wto_fs_<special weapon>_<auxiliary weapon> of humans.xml (tools\native\gen_humans.pl)
 	wto_fire_support = { family = "us_infantry", caps = {}, fixed = true, specialist = { place = 3, weapon = "smaw", aux = "m9" } },
-	-- snipers: every man carries the auxiliary weapon `aux`; it is replaced for the whole squad
-	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5" },
+	-- snipers: every man carries the auxiliary weapon `aux`; it is replaced for the whole squad.
+	-- The rifle of every sniper is chosen separately (decision of the user, 2026-11-12): the man becomes the
+	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99)
+	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_rangers_sniper_" },
 }
 
 -- Special weapons of the specialist of the fire support group (ids as in WTO.ROLES and gen_humans.pl).
@@ -471,6 +499,182 @@ WTO.AUX =
 	{ id = "m9",  title = "пистолет M9", cost = 0, mount = "inf_beretta9mm", ammo = "ammo_9mm", count = 75, desc = "Пистолет «Беретта» калибра 9 мм." },
 	{ id = "mp5", title = "пистолет-пулемёт MP5K", cost = 30, mount = "inf_hkmp5", ammo = "ammo_9mm", count = 225, desc = "Пистолет-пулемёт калибра 9 мм." },
 	{ id = "hk",  title = "автомат HK", cost = 50, mount = "inf_hk41", ammo = "ammo_556", count = 120, desc = "Автомат под патрон 5,56 мм как второе оружие." },
+}
+
+-------------------------------------------------------------------------
+-- vehicles: composition and equipment (decisions of the user, 2026-11-12)
+--
+-- Composition: a family is the set of variants of one vehicle the player may switch between; all of
+-- them must have the same crew and driving class (the crew record stays when the variant changes, and a
+-- crew of a carrier cannot drive a vehicle of the class "tank"). A weapon of a family lists its variants by
+-- level: 1 base, 2 Mk.1, 3 Mk.2 (the variants _arm, _arm2, _muss of the tables). The variant is the
+-- base of the prototype name; switching costs the difference of the prices of the variants.
+-- Equipment: one option per slot; it is stored in the tags of the name (dyn.inc: v s d h p f c).
+-------------------------------------------------------------------------
+
+WTO.VEHICLE_LEVELS = { "базовая", "Мк.1", "Мк.2" }
+
+WTO.VEHICLE_FAMILIES =
+{
+	{ id = "hummer", levels = {
+		"Обычный корпус.",
+		"Бронированный корпус: борта и корма корпуса и моторного отсека толще, стрелок прикрыт щитком спереди.",
+		"Броня Мк.1, стрелок прикрыт щитками со всех сторон." },
+	  weapons = {
+		{ id = "truck",   title = "транспорт", desc = "Без вооружения. Берёт до 7 человек (боевые варианты — до 3).", variants = { "car_hummer_truck" } },
+		{ id = "m240",    title = "пулемёт M240", desc = "Единый пулемёт 7,62 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_m240", "car_hummer_m240_arm", "car_hummer_m240_arm2" } },
+		{ id = "m2",      title = "пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_pulemet", "car_hummer_pulemet_arm", "car_hummer_pulemet_arm2" } },
+		{ id = "mk19",    title = "гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт на турели и дымовые гранатомёты.", variants = { "car_hummer_40mm", "car_hummer_40mm_arm", "car_hummer_40mm_arm2" } },
+		{ id = "tow",     title = "ПТУР TOW", desc = "Противотанковый ракетный комплекс TOW, 6 ракет, и дымовые гранатомёты.", variants = { "car_hummer_ptur" } },
+		{ id = "avenger", title = "ЗРК «Эвенджер»", desc = "Зенитный ракетный комплекс: 8 ракет «Стингер» и пулемёт M2.", variants = { "car_hummer_stinger" } },
+		{ id = "medical", title = "медицинский", desc = "«Хамви» M1035 медицинский, без вооружения. Берёт до 3 человек.", variants = { "car_hummer_medical" } },
+	} },
+	-- M163 «Вулкан» is built on the M113 and has the same crew (decision of the user, 2026-11-12)
+	{ id = "m113", levels = {
+		"Обычная броня.",
+		"Борта и лоб корпуса толще.",
+		"Решётчатые экраны на корпусе." },
+	  weapons = {
+		{ id = "m240", title = "пулемёт M240", desc = "Единый пулемёт 7,62 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_m240", "tank_m113_m240_arm", "tank_m113_m240_arm2" } },
+		{ id = "m2",   title = "пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_base", "tank_m113_arm", "tank_m113_arm2" } },
+		{ id = "mk19", title = "гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт. Берёт до 11 человек десанта.", variants = { "tank_m113_40mm_base", "tank_m113_40mm_arm", "tank_m113_40mm_arm2" } },
+		{ id = "tow",  title = "пулемёт M2 и ПТУР TOW", desc = "Крупнокалиберный пулемёт и пусковая установка TOW, 2 ракеты. Берёт до 11 человек десанта.", variants = { "tank_m113_missile" } },
+		{ id = "vulcan",  title = "M163 «Вулкан»", desc = "Зенитная установка на шасси M113: шестиствольная 20-мм пушка. Десанта не берёт.", variants = { "tank_m163_base", "tank_m163_arm", "tank_m163_arm2" } },
+		{ id = "stinger", title = "M163 «Вулкан» и ЗРК", desc = "Шестиствольная 20-мм пушка и 4 ракеты «Стингер». Десанта не берёт. Только в модификации Мк.1.", variants = { nil, "tank_m163_stinger" } },
+	} },
+	-- the Stryker MGS has the crew of the other Strykers since 2026-11-12 (cars.xml, decision of the user)
+	{ id = "stryker", levels = {
+		"Обычная броня.",
+		"Решётчатые экраны на корпусе.",
+		"Броня Мк.1 и комплекс активной защиты MUSS." },
+	  weapons = {
+		{ id = "m2",   title = "пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм и дымовые гранатомёты. Берёт до 10 человек десанта.", variants = { "car_arv_base", "car_arv_arm", "car_arv_muss" } },
+		{ id = "mk19", title = "гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт и дымовые гранатомёты. Берёт до 10 человек десанта.", variants = { "car_arv_40mm_base", "car_arv_40mm_arm", "car_arv_40mm_muss" } },
+		{ id = "mgs",  title = "MGS: 105-мм пушка", desc = "Артиллерийская система MGS: 105-мм пушка и дымовые гранатомёты. Десанта не берёт.", variants = { "car_arv_gun", "car_arv_gun_arm", "car_arv_gun_muss" } },
+	} },
+	{ id = "bradley", levels = {
+		"Обычная броня.",
+		"Динамическая защита бортов, крыши и лба.",
+		"Броня Мк.1 и комплекс активной защиты MUSS." },
+	  weapons = {
+		{ id = "gun", title = "25-мм пушка и ПТУР TOW", desc = "Автоматическая пушка, пусковая установка TOW и спаренный пулемёт.", variants = { "tank_bradley_base", "tank_bradley_arm", "tank_bradley_muss" } },
+	} },
+	{ id = "abrams", levels = {
+		"Обычная броня.",
+		"Динамическая защита бортов, лоб и корма толще.",
+		"Броня Мк.1 и комплекс активной защиты MUSS." },
+	  weapons = {
+		{ id = "gun", title = "120-мм пушка", desc = "Танковая пушка и пулемёты.", variants = { "tank_abrams_base", "tank_abrams_arm", "tank_abrams_muss" } },
+	} },
+	{ id = "apache", levels = {}, weapons = {
+		{ id = "base",    title = "пушка", desc = "Только 30-мм автоматическая пушка.", variants = { "vertolet_apache_base" } },
+		{ id = "multi",   title = "мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_nurs" } },
+		{ id = "ptur",    title = "ПТУР", desc = "Пушка и 16 ПТУР «Хеллфайр».", variants = { "vertolet_apache_ptur" } },
+		{ id = "ptur_aa", title = "ПТУР и РВВ", desc = "Пушка, 8 ПТУР «Хеллфайр» и 4 ракеты «воздух — воздух».", variants = { "vertolet_apache_stinger" } },
+	} },
+	{ id = "blackhawk", levels = {}, weapons = {
+		{ id = "base", title = "пулемёт", desc = "Только бортовой пулемёт. Транспортный вертолёт: до 14 человек.", variants = { "vertolet_blackhawk_base" } },
+		{ id = "nurs", title = "НУРС и ПТУР", desc = "Пулемёт, 38 НУРС и 8 ПТУР «Хеллфайр». До 14 человек.", variants = { "vertolet_blackhawk_nurs" } },
+		{ id = "ptur", title = "ПТУР", desc = "Пулемёт и 16 ПТУР «Хеллфайр». До 14 человек.", variants = { "vertolet_blackhawk_ptur" } },
+	} },
+	{ id = "kiowa", levels = {}, weapons = {
+		{ id = "base", title = "без вооружения", desc = "Разведывательный вертолёт без вооружения.", variants = { "vertolet_kiowa_base" } },
+		{ id = "nurs", title = "НУРС", desc = "14 неуправляемых ракет.", variants = { "vertolet_kiowa_nurs" } },
+	} },
+	{ id = "apache_longbow", levels = {}, weapons = {
+		{ id = "base",    title = "пушка", desc = "«Апач Лонгбоу»: только 30-мм автоматическая пушка.", variants = { "vertolet_apache_longbow_base" } },
+		{ id = "multi",   title = "мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_nurs" } },
+		{ id = "ptur",    title = "ПТУР", desc = "Пушка и 16 ПТУР «Хеллфайр».", variants = { "vertolet_apache_longbow_ptur" } },
+		{ id = "ptur_aa", title = "ПТУР и РВВ", desc = "Пушка, 8 ПТУР «Хеллфайр» и 4 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_stinger" } },
+	} },
+
+	-- supply vehicles of the US army (decision of the user, 2026-11-12): the 5-ton M813 and the heavy HEMTT
+	{ id = "m813", levels = {}, weapons = {
+		{ id = "supply",    title = "машина снабжения", desc = "M813 с грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_m817_truck" } },
+		{ id = "tanker",    title = "топливозаправщик", desc = "M49A2: цистерна топлива для заправки техники. Десанта не берёт.", variants = { "car_m817_tanker" } },
+		{ id = "transport", title = "транспорт", desc = "M813 с кузовом для людей: до 14 человек и небольшой запас боеприпасов.", variants = { "car_m817_passenger" } },
+		{ id = "gun",       title = "транспорт с пулемётом", desc = "То же с пулемётом M2 на кабине.", variants = { "car_m817_gun" } },
+	} },
+	{ id = "hemtt", levels = {}, weapons = {
+		{ id = "supply",    title = "машина снабжения", desc = "M1075 с большим грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_m978_truck" } },
+		{ id = "tanker",    title = "топливозаправщик", desc = "M978: цистерна топлива для заправки техники. Десанта не берёт.", variants = { "car_m978_tanker" } },
+		{ id = "transport", title = "транспорт", desc = "M977 с кузовом для людей: до 21 человека и запас боеприпасов.", variants = { "car_m978_passenger" } },
+	} },
+
+	-- vehicles of the enemy and of the allies (decision of the user, 2026-11-12: as many military vehicles as possible)
+	{ id = "ural", levels = {}, weapons = {
+		{ id = "supply",    title = "машина снабжения", desc = "«Урал» с грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_ural_truck" } },
+		{ id = "tanker",    title = "топливозаправщик", desc = "«Урал» с цистерной топлива для заправки техники. Десанта не берёт.", variants = { "car_ural_tanker" } },
+		{ id = "transport", title = "транспорт", desc = "«Урал» с кузовом для людей: до 14 человек и небольшой запас боеприпасов.", variants = { "car_ural" } },
+	} },
+	{ id = "toyota", levels = {}, weapons = {
+		{ id = "transport", title = "транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "car_toyota_track" } },
+		{ id = "mg",        title = "пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "car_toyota_gun" } },
+		{ id = "gl",        title = "гранатомёт", desc = "Автоматический 40-мм гранатомёт в кузове.", variants = { "car_toyota_40mm" } },
+		{ id = "aa_mg",     title = "ЗРК и пулемёт", desc = "8 ракет «Стингер» и крупнокалиберный пулемёт.", variants = { "car_toyota_stinger" } },
+		{ id = "aa",        title = "ЗРК «Игла»", desc = "Пусковая установка: 2 ракеты «Игла».", variants = { "car_toyota_dzhigit" } },
+		{ id = "mrl",       title = "РСЗО", desc = "Реактивная система залпового огня Type 63: 24 107-мм ракеты.", variants = { "car_toyota_guntruck" } },
+	} },
+	{ id = "t72", levelTitles = { "T-72M", "T-72МП" }, levels = {
+		"Обычная броня.",
+		"Динамическая защита корпуса и башни, корпус прочнее." },
+	  weapons = {
+		{ id = "gun", title = "125-мм пушка", desc = "Танковая пушка и пулемёты.", variants = { "tank_t72_base", "tank_t72_arm" } },
+	} },
+	{ id = "warrior", levels = {}, weapons = {
+		{ id = "gun",  title = "25-мм пушка", desc = "Автоматическая пушка и спаренный пулемёт. Берёт до 7 человек.", variants = { "tank_warrior" } },
+		{ id = "ptur", title = "пушка и ПТУР TOW", desc = "Автоматическая пушка, пулемёт и пусковая установка TOW, 6 ракет. Берёт до 7 человек.", variants = { "tank_warrior_ptur" } },
+	} },
+	{ id = "bmp1", levels = {}, weapons = {
+		{ id = "gun",  title = "73-мм пушка", desc = "Пушка «Гром» и спаренный пулемёт. Берёт до 8 человек.", variants = { "tank_bmp1_base" } },
+		{ id = "ptur", title = "пушка и ПТУР", desc = "Пушка, пулемёт и ПТУР «Малютка», 4 ракеты. Берёт до 8 человек.", variants = { "tank_bmp1_ptur" } },
+	} },
+	{ id = "btr80", levels = {
+		"Обычная броня.",
+		"Решётчатые экраны на бортах." },
+	  weapons = {
+		{ id = "kpvt", title = "пулемёт КПВТ", desc = "Крупнокалиберный пулемёт 14,5 мм и спаренный пулемёт. Берёт до 8 человек.", variants = { "car_btr80_base", "car_btr80_arm" } },
+		{ id = "gun",  title = "БТР-80А: 30-мм пушка", desc = "Автоматическая пушка 2А72 и спаренный пулемёт. Берёт до 8 человек. Только в модификации Мк.1.", variants = { nil, "car_btr80_gun" } },
+	} },
+	{ id = "brdm", levels = {}, weapons = {
+		{ id = "kpvt", title = "пулемёт КПВТ", desc = "Крупнокалиберный пулемёт 14,5 мм и спаренный пулемёт. Берёт до 4 человек.", variants = { "car_brdm" } },
+		{ id = "ptur", title = "ПТУР «Малютка»", desc = "Пусковая установка: 12 ракет. Десанта не берёт.", variants = { "car_brdm_missile" } },
+	} },
+	{ id = "mi24", levels = {}, weapons = {
+		{ id = "gun",   title = "пушка", desc = "Только 30-мм пушка ГШ-30. Берёт до 8 человек.", variants = { "vertolet_mi24_base" } },
+		{ id = "nurs",  title = "НУРС", desc = "Пушка и 64 НУРС. Берёт до 8 человек.", variants = { "vertolet_mi24_nurs" } },
+		{ id = "bombs", title = "НУРС и бомбы", desc = "Пушка, 64 НУРС и 2 бомбы. Берёт до 8 человек.", variants = { "vertolet_mi24_bombs" } },
+		{ id = "multi", title = "мульти", desc = "Пушка, 64 НУРС, 2 бомбы и 4 ПТУР «Штурм». Берёт до 8 человек.", variants = { "vertolet_mi24_ptur" } },
+	} },
+	{ id = "mi8", levels = {}, weapons = {
+		{ id = "base", title = "без вооружения", desc = "Транспортный вертолёт: до 32 человек.", variants = { "vertolet_mi8_base" } },
+		{ id = "nurs", title = "НУРС и ПТУР", desc = "64 НУРС и 8 ПТУР «Фаланга». До 32 человек.", variants = { "vertolet_mi8_nurs" } },
+		{ id = "gun",  title = "НУРС, ПТУР и пулемёт", desc = "64 НУРС, 8 ПТУР «Фаланга» и пулемёт 12,7 мм. До 32 человек.", variants = { "vertolet_mi8_gun" } },
+	} },
+}
+
+-- Equipment: three slots, one option in each. The effects are percent of the base value (100 = none):
+-- accuracy and rof work through the guns (scattering and periods are divided by them), detect is the
+-- distance at which the enemy notices the vehicle. `pct` is the price in percent of the price of the variant.
+WTO.VEHICLE_SLOTS =
+{
+	{ id = "fire", title = "огневая мощь", options = {
+		{ id = "none",   title = "штатное", pct = 0, desc = "Штатные прицелы и механизм заряжания." },
+		{ id = "sight",  title = "улучшенный прицел", pct = 10, accuracy = 110, desc = "+10% к точности всего оружия машины: разброс снарядов и пуль меньше." },
+		{ id = "rammer", title = "досылатель", pct = 10, rof = 110, desc = "+10% к скорострельности всего оружия машины." },
+	} },
+	{ id = "recon", title = "разведка", options = {
+		{ id = "none",   title = "штатное", pct = 0, desc = "Штатные приборы наблюдения и окраска." },
+		{ id = "optics", title = "просветлённая оптика", pct = 10, vision = 110, desc = "+10% к радиусу обзора." },
+		{ id = "camo",   title = "улучшенная маскировка", pct = 10, detect = 90, desc = "-10% к заметности: противник обнаруживает машину с меньшего расстояния." },
+	} },
+	{ id = "surv", title = "живучесть", options = {
+		{ id = "none",  title = "штатное", pct = 0, desc = "Штатное оборудование." },
+		{ id = "vent",  title = "улучшенная вентиляция", pct = 15, accuracy = 105, rof = 105, vision = 105, detect = 95, speed = 105, health = 105,
+		  desc = "+5% ко всем характеристикам: точности, скорострельности, обзору, скорости, живучести; -5% к заметности." },
+		{ id = "turbo", title = "турбонагнетатель", pct = 10, speed = 110, desc = "+10% к скорости перемещения." },
+		{ id = "liner", title = "противокумулятивный подбой", pct = 10, health = 110, desc = "+10% к прочности всех модулей машины." },
+	} },
 }
 
 WTO.USE_KITS = false      -- kit cards in the reserve (the older way to buy an upgrade)
@@ -574,6 +778,22 @@ local function baseSize(base)
 	return (info and table.getn(info.members)) or 0
 end
 
+-- Snipers of a squad with the field `snipers`: { [place] = weapon id } as in the tables, e.g. { "m24", "m99" }.
+local function sniperDefaults(base)
+	local defaults = {}
+	local squad = WTO.SQUADS[base]
+	local info = baseInfo(base)
+	if (squad == nil or squad.snipers == nil or info == nil) then return defaults end
+	local prefix = squad.snipers
+	for place, member in ipairs(info.members) do
+		if (string.sub(member.name, 1, string.len(prefix)) == prefix) then
+			local id = string.sub(member.name, string.len(prefix) + 1)
+			if (listById(roleById("sn").weapons, id) ~= nil) then defaults[place] = id end
+		end
+	end
+	return defaults
+end
+
 -- id of the special equipment a squad has by the tables
 local function baseSpecial(base)
 	local spec = WTO.baseSpecialty(base)
@@ -640,6 +860,10 @@ local function copyState(state)
 	for _, role in ipairs(WTO.ROLES) do
 		for i, weapon in ipairs(state.comp[role.id]) do copy.comp[role.id][i] = weapon end
 	end
+	if (state.snw ~= nil) then
+		copy.snw = {}
+		for place, weapon in pairs(state.snw) do copy.snw[place] = weapon end
+	end
 	return copy
 end
 
@@ -664,6 +888,7 @@ function WTO.parseName(sysname)
 		state.spaux = squad.specialist.aux
 	end
 	if (squad ~= nil and squad.aux ~= nil) then state.aux = squad.aux end
+	if (squad ~= nil and squad.snipers ~= nil) then state.snw = sniperDefaults(base) end
 	local skip = false
 	for index, tag in ipairs(tags) do
 		local kind = string.sub(tag, 1, 1)
@@ -683,6 +908,12 @@ function WTO.parseName(sysname)
 			local target = string.sub(nextTag, 2)
 			state.rifle = rifleOfMount(target)
 			if (state.rifle ~= target) then state.sight = "optic" end
+			skip = true
+		elseif (kind == "m" and value ~= nil and nextIsTarget and squad ~= nil and squad.snipers ~= nil and state.snw[value] ~= nil
+		        and string.sub(nextTag, 2, string.len(squad.snipers) + 1) == squad.snipers
+		        and listById(roleById("sn").weapons, string.sub(nextTag, string.len(squad.snipers) + 2)) ~= nil) then
+			-- the rifle of a sniper
+			state.snw[value] = string.sub(nextTag, string.len(squad.snipers) + 2)
 			skip = true
 		elseif (kind == "m" and value ~= nil and nextIsTarget) then
 			local human = string.sub(nextTag, 2)
@@ -756,6 +987,17 @@ function WTO.priceOf(base, state)
 	if (squad ~= nil and squad.aux ~= nil and state.aux ~= nil) then
 		price = price + math.max(0, listById(WTO.AUX, state.aux).cost - listById(WTO.AUX, squad.aux).cost)
 	end
+	-- rifles of the snipers: the rifles chosen against the rifles of the tables, together and never below
+	-- zero (two snipers swapping their rifles pay nothing)
+	if (squad ~= nil and squad.snipers ~= nil and state.snw ~= nil) then
+		local weapons = roleById("sn").weapons
+		local chosen, default = 0, 0
+		for place, id in pairs(sniperDefaults(base)) do
+			default = default + listById(weapons, id).cost
+			chosen = chosen + listById(weapons, state.snw[place] or id).cost
+		end
+		price = price + math.max(0, chosen - default)
+	end
 	return price
 end
 
@@ -807,6 +1049,15 @@ function WTO.buildName(base, state, other)
 		name = name .. "__r" .. from.mount .. "__t" .. to.mount
 		if (to.ammo ~= from.ammo) then name = name .. "__k" .. to.count .. "_" .. to.ammo end
 	end
+	-- the rifles of the snipers, by place
+	if (squad ~= nil and squad.snipers ~= nil and state.snw ~= nil) then
+		local defaults = sniperDefaults(base)
+		for place = 1, baseSize(base) do
+			if (defaults[place] ~= nil and state.snw[place] ~= nil and state.snw[place] ~= defaults[place]) then
+				name = name .. "__m" .. place .. "__t" .. squad.snipers .. state.snw[place]
+			end
+		end
+	end
 	-- the specialist of the fire support group
 	if (squad ~= nil and squad.specialist ~= nil and state.spw ~= nil) then
 		local sp = squad.specialist
@@ -831,6 +1082,219 @@ function WTO.buildName(base, state, other)
 
 	for _, tag in ipairs(other or {}) do name = name .. "__" .. tag end
 	return name
+end
+
+-------------------------------------------------------------------------
+-- vehicles: prototype name <-> state
+--
+-- state.variant - sysname of the variant (the base of the name); state.fire, .recon, .surv - ids of the
+-- options of the equipment slots; state.utype - unit type of the pool (0 tank, 1 helicopter, 2 car).
+-------------------------------------------------------------------------
+
+local function round(x) return math.floor(x + 0.5) end
+
+-- What the engine knows about vehicle variant `sysname` (wto.vehicleInfo): price, capacity... remembered.
+WTO.vinfos = WTO.vinfos or {}
+local function vehicleInfo(sysname, utype)
+	if (sysname == nil) then return nil end
+	if (WTO.vinfos[sysname] == nil) then
+		WTO.vinfos[sysname] = (wto.vehicleInfo and wto.vehicleInfo(sysname, utype)) or false
+	end
+	return WTO.vinfos[sysname] or nil
+end
+
+local function variantCost(sysname, utype)
+	local info = vehicleInfo(sysname, utype)
+	return (info and info.cost) or 0
+end
+
+-- family, weapon and level (1..3) of a variant, or nil
+function WTO.vehicleVariant(sysname)
+	for _, family in ipairs(WTO.VEHICLE_FAMILIES) do
+		for _, weapon in ipairs(family.weapons) do
+			for level = 1, 3 do
+				if (weapon.variants[level] == sysname) then return family, weapon, level end
+			end
+		end
+	end
+	return nil
+end
+
+-- the variant of `weapon` at `level`, or at the nearest level it has (lower levels first); and that level
+local function variantAt(weapon, level)
+	if (weapon.variants[level] ~= nil) then return weapon.variants[level], level end
+	for k = level - 1, 1, -1 do if (weapon.variants[k] ~= nil) then return weapon.variants[k], k end end
+	for k = level + 1, 3 do if (weapon.variants[k] ~= nil) then return weapon.variants[k], k end end
+	return nil
+end
+
+-- title of level k of a family: its own (field levelTitles, e.g. "T-72M", "T-72МП") or base / Мк.1 / Мк.2
+local function levelTitle(family, k)
+	return (family.levelTitles and family.levelTitles[k]) or WTO.VEHICLE_LEVELS[k]
+end
+
+-- the highest level any weapon of the family has
+local function familyMaxLevel(family)
+	local max = 1
+	for _, weapon in ipairs(family.weapons) do
+		for k = 1, 3 do if (weapon.variants[k] ~= nil and k > max) then max = k end end
+	end
+	return max
+end
+
+-- does any weapon of the family have more than one level?
+local function familyHasLevels(family)
+	for _, weapon in ipairs(family.weapons) do
+		local n = 0
+		for k = 1, 3 do if (weapon.variants[k] ~= nil) then n = n + 1 end end
+		if (n > 1) then return true end
+	end
+	return false
+end
+
+-- percent tags of an equipment state (100 = unchanged): h modules, v speed, s vision, d detection,
+-- p scattering of the guns, f periods of the guns
+local VEHICLE_TAGS = { "h", "v", "s", "d", "p", "f" }
+local function vehicleTagValues(state)
+	local accuracy, rof, vision, detect, speed, health = 100, 100, 100, 100, 100, 100
+	for _, slot in ipairs(WTO.VEHICLE_SLOTS) do
+		local o = optionById(slot, state[slot.id])
+		accuracy = accuracy * (o.accuracy or 100) / 100
+		rof = rof * (o.rof or 100) / 100
+		vision = vision * (o.vision or 100) / 100
+		detect = detect * (o.detect or 100) / 100
+		speed = speed * (o.speed or 100) / 100
+		health = health * (o.health or 100) / 100
+	end
+	return { h = round(health), v = round(speed), s = round(vision), d = round(detect),
+	         p = round(10000 / accuracy), f = round(10000 / rof) }
+end
+
+-- price of an equipment option: `pct` percent of the price of the variant, rounded to 10 command points,
+-- at least 10
+local function equipmentOptionPrice(option, variant, utype)
+	if ((option.pct or 0) <= 0) then return 0 end
+	return math.max(10, round(variantCost(variant, utype) * option.pct / 1000) * 10)
+end
+
+local function equipmentPrice(state)
+	local price = 0
+	for _, slot in ipairs(WTO.VEHICLE_SLOTS) do
+		price = price + equipmentOptionPrice(optionById(slot, state[slot.id]), state.variant, state.utype)
+	end
+	return price
+end
+
+-- Price of a state: the price of the variant by the tables plus its equipment. The difference between
+-- two states is what the player pays or gets back (selling is without a penalty).
+function WTO.vehiclePrice(base, state)
+	return variantCost(state.variant, state.utype) + equipmentPrice(state)
+end
+
+-- The equipment is read back by trying every combination of options and taking the one whose tags
+-- h v s d p f are those of the name. The price tag c is derived; other tags are kept as they are.
+function WTO.parseVehicleName(sysname, utype)
+	local base, tags = splitName(sysname)
+	local state = { variant = base, utype = utype, fire = "none", recon = "none", surv = "none" }
+	local other, found = {}, {}
+	for _, tag in ipairs(tags) do
+		local kind = string.sub(tag, 1, 1)
+		local value = tonumber(string.sub(tag, 2))
+		local known = false
+		for _, letter in ipairs(VEHICLE_TAGS) do
+			if (letter == kind) then known = true end
+		end
+		if (value ~= nil and kind == "c") then
+			-- derived
+		elseif (value ~= nil and known) then
+			found[kind] = value
+		else
+			table.insert(other, tag)
+		end
+	end
+	local slots = WTO.VEHICLE_SLOTS
+	local matched = false
+	for _, a in ipairs(slots[1].options) do
+		for _, b in ipairs(slots[2].options) do
+			for _, c in ipairs(slots[3].options) do
+				if not(matched) then
+					local try = { [slots[1].id] = a.id, [slots[2].id] = b.id, [slots[3].id] = c.id }
+					local values = vehicleTagValues(try)
+					local same = true
+					for _, letter in ipairs(VEHICLE_TAGS) do
+						if ((found[letter] or 100) ~= values[letter]) then same = false end
+					end
+					if (same) then
+						matched = true
+						state[slots[1].id], state[slots[2].id], state[slots[3].id] = a.id, b.id, c.id
+					end
+				end
+			end
+		end
+	end
+	if not(matched) then
+		-- tags written by something else: kept, the panel shows the standard equipment
+		for _, letter in ipairs(VEHICLE_TAGS) do
+			if (found[letter] ~= nil) then table.insert(other, letter .. found[letter]) end
+		end
+	end
+	return base, state, other
+end
+
+-- canonical name: <variant>__h__v__s__d__p__f__c, then the tags not owned by the panel
+function WTO.buildVehicleName(base, state, other)
+	local name = state.variant or base
+	local values = vehicleTagValues(state)
+	for _, letter in ipairs(VEHICLE_TAGS) do
+		if (values[letter] ~= 100) then name = name .. "__" .. letter .. values[letter] end
+	end
+	local price = equipmentPrice(state)
+	if (price > 0) then name = name .. "__c" .. price end
+	for _, tag in ipairs(other or {}) do name = name .. "__" .. tag end
+	return name
+end
+
+-- test helper (wto_cmd.txt "vehicleinfo"): a vehicle as the engine sees it
+function WTO.logVehicle(sysname, utype)
+	local info = wto.vehicleInfo and wto.vehicleInfo(sysname, utype)
+	if (info == nil) then WTO.log("vehicleinfo " .. sysname .. ": nil") return end
+	WTO.log("vehicleinfo " .. sysname .. ": cost " .. info.cost .. ", capacity " .. info.capacity .. ", speed " .. info.speed
+		.. ", accel " .. info.accel .. ", speed2 " .. info.speed2 .. ", vision " .. info.vision .. ", detect " .. table.concat(info.detect, " "))
+	for _, m in ipairs(info.modules) do WTO.log("  module " .. tostring(m.name) .. ": health " .. tostring(m.health)) end
+	for _, g in ipairs(info.guns) do
+		WTO.log("  mount " .. tostring(g.mount) .. ": gun " .. tostring(g.gun) .. ", scatter " .. tostring(g.scatter) .. " / " .. tostring(g.penalty)
+			.. ", shot [" .. tostring(g.shot) .. "], burst [" .. tostring(g.burst) .. "]")
+	end
+end
+
+-- test helper (wto_cmd.txt "vnamecheck"): every combination of the equipment on a variant of every unit
+-- type is built, read back and the full upgrade is offered to the engine
+function WTO.vehicleNameCheck()
+	for _, item in ipairs({ { "car_hummer_pulemet_arm2", 2 }, { "tank_abrams_muss", 0 }, { "vertolet_apache_nurs", 1 } }) do
+		local variant, utype = item[1], item[2]
+		local count, bad = 0, 0
+		for _, a in ipairs(WTO.VEHICLE_SLOTS[1].options) do
+			for _, b in ipairs(WTO.VEHICLE_SLOTS[2].options) do
+				for _, c in ipairs(WTO.VEHICLE_SLOTS[3].options) do
+					local state = { variant = variant, utype = utype, fire = a.id, recon = b.id, surv = c.id }
+					local name = WTO.buildVehicleName(variant, state, {})
+					local _, back, other = WTO.parseVehicleName(name, utype)
+					count = count + 1
+					if (back.fire ~= a.id or back.recon ~= b.id or back.surv ~= c.id or table.getn(other) > 0
+					    or WTO.buildVehicleName(variant, back, other) ~= name) then
+						bad = bad + 1
+						WTO.log("vnamecheck round trip failed: " .. name)
+					end
+				end
+			end
+		end
+		local full = WTO.buildVehicleName(variant, { variant = variant, utype = utype, fire = "sight", recon = "optics", surv = "vent" }, {})
+		WTO.log("vnamecheck " .. variant .. ": " .. count .. " combinations, " .. bad .. " failed; " .. full
+			.. " price " .. WTO.vehiclePrice(variant, { variant = variant, utype = utype, fire = "sight", recon = "optics", surv = "vent" })
+			.. ", accepted by the engine: " .. tostring(WTO.isPrototype(full, utype)))
+		WTO.logVehicle(variant, utype)
+		WTO.logVehicle(full, utype)
+	end
 end
 
 -------------------------------------------------------------------------
@@ -928,12 +1392,101 @@ function WTO.panelClose()
 	for _, name in ipairs(SHOP_LISTS) do wto.uiShow(name, true) end
 end
 
+-- " Цена варианта: N КО." for the description of a composition row
+local function variantNote(variant, utype)
+	return " Цена варианта по таблицам игры: " .. variantCost(variant, utype) .. " КО."
+end
+
+-- Rows of a vehicle: one section, no tabs (decision of the user, 2026-11-12). Composition: the weapon
+-- and the level of the variant; equipment: three slots. Variants that cannot take the passengers the
+-- vehicle carries now are inactive.
+local function vehicleRows(unit)
+	local p = WTO.panel
+	local state = p.state
+	local utype = unit.type
+	local rows = {}
+	local passengers = (unit.passengers ~= nil and table.getn(unit.passengers)) or 0
+	local family, weapon, level = WTO.vehicleVariant(state.variant)
+
+	-- too many passengers for `variant`? returns the capacity when so
+	local function noRoom(variant)
+		local info = vehicleInfo(variant, utype)
+		if (info ~= nil and info.capacity ~= nil and passengers > info.capacity) then return info.capacity end
+		return nil
+	end
+
+	if (family ~= nil and table.getn(family.weapons) > 1) then
+		table.insert(rows, { header = "Комплектация: вооружение" })
+		for _, w in ipairs(family.weapons) do
+			local target, at = variantAt(w, level)
+			local room = noRoom(target)
+			local desc = w.desc .. variantNote(target, utype)
+			if (at ~= level) then desc = desc .. " Есть только в модификации «" .. levelTitle(family, at) .. "»." end
+			if (room ~= nil) then desc = desc .. " В машине " .. passengers .. " чел. десанта, а этот вариант берёт " .. room .. "." end
+			table.insert(rows, {
+				text = w.title,
+				title = "Вооружение: " .. w.title,
+				desc = desc,
+				chosen = (w == weapon),
+				disabled = (room ~= nil),
+				note = (room ~= nil) and "десант не войдёт" or nil,
+				select = function(st) st.variant = target end,
+			})
+		end
+	end
+
+	if (family ~= nil and familyHasLevels(family)) then
+		table.insert(rows, { header = "Комплектация: модификация" })
+		for k = 1, familyMaxLevel(family) do
+			local target = weapon.variants[k]
+			local title = levelTitle(family, k)
+			local room = (target ~= nil) and noRoom(target) or nil
+			local desc = family.levels[k] or ""
+			if (target == nil) then
+				desc = desc .. " Для варианта «" .. weapon.title .. "» этой модификации нет."
+			else
+				desc = desc .. variantNote(target, utype)
+			end
+			table.insert(rows, {
+				text = title,
+				title = "Модификация: " .. title,
+				desc = desc,
+				chosen = (k == level),
+				disabled = (target == nil) or (room ~= nil),
+				note = (target == nil) and "нет варианта" or ((room ~= nil) and "десант не войдёт" or nil),
+				select = function(st) st.variant = target end,
+			})
+		end
+	end
+
+	for _, slot in ipairs(WTO.VEHICLE_SLOTS) do
+		local slotId = slot.id          -- own copies for the closures: Lua 5.0 shares loop variables
+		local chosen = optionById(slot, state[slot.id])
+		table.insert(rows, { header = "Оборудование: " .. slot.title })
+		for _, option in ipairs(slot.options) do
+			local id = option.id
+			local desc = option.desc
+			if ((option.pct or 0) > 0) then
+				desc = desc .. " Цена — " .. option.pct .. "% цены машины: " .. equipmentOptionPrice(option, state.variant, utype) .. " КО."
+			end
+			table.insert(rows, {
+				text = option.title,
+				title = "Оборудование: " .. option.title,
+				desc = desc,
+				chosen = (option == chosen),
+				select = function(st) st[slotId] = id end,
+			})
+		end
+	end
+	return rows
+end
+
 -- Rows of the current tab. A header: { header = text }. An option:
 -- { text, desc, chosen, disabled, note, select = function(state) }; `select` changes the given state.
 local function panelRows(unit)
 	local p = WTO.panel
 	local rows = {}
-	if (unit.type ~= 3) then return rows end            -- only squads so far
+	if (p.vehicle) then return vehicleRows(unit) end
 	local base, state = p.base, p.state
 	local tab = WTO.TABS[p.tab]
 
@@ -977,6 +1530,30 @@ local function panelRows(unit)
 				chosen = (state.spaux == id),
 				select = function(st) st.spaux = id end,
 			})
+		end
+	end
+	if (tab == "weapons" and squad ~= nil and squad.snipers ~= nil and state.snw ~= nil) then
+		local defaults = sniperDefaults(base)
+		local count = 0
+		for _ in pairs(defaults) do count = count + 1 end
+		local k = 0
+		for place = 1, baseSize(base) do
+			if (defaults[place] ~= nil) then
+				k = k + 1
+				local where = place                 -- own copy for the closures
+				local group = "Специальное оружие: снайпер" .. ((count > 1) and (" " .. k) or "")
+				table.insert(rows, { header = group })
+				for _, weapon in ipairs(roleById("sn").weapons) do
+					local id = weapon.id
+					table.insert(rows, {
+						text = weapon.title,
+						title = group .. ": " .. weapon.title,
+						desc = (weapon.desc or "") .. ((id == defaults[place]) and " Винтовка этого снайпера по умолчанию." or ""),
+						chosen = (state.snw[place] == id),
+						select = function(st) st.snw[where] = id end,
+					})
+				end
+			end
 		end
 	end
 	if (tab == "weapons" and squad ~= nil and squad.aux ~= nil) then
@@ -1054,22 +1631,43 @@ local function panelRows(unit)
 	return rows
 end
 
+-- The panel works with a squad (WTO.parseName, buildName, priceOf) or with a vehicle
+-- (WTO.parseVehicleName, buildVehicleName, vehiclePrice); p.vehicle tells which.
+local function modelPrice(state)
+	local p = WTO.panel
+	if (p.vehicle) then return WTO.vehiclePrice(p.base, state) end
+	return WTO.priceOf(p.base, state)
+end
+
+local function modelName(state)
+	local p = WTO.panel
+	if (p.vehicle) then return WTO.buildVehicleName(p.base, state, p.other) end
+	return WTO.buildName(p.base, state, p.other)
+end
+
+local function modelCopy(state)
+	if not(WTO.panel.vehicle) then return copyState(state) end
+	local copy = {}
+	for key, value in pairs(state) do copy[key] = value end
+	return copy
+end
+
 local function pendingPrice()
 	local p = WTO.panel
-	return WTO.priceOf(p.base, p.state) - WTO.priceOf(p.base, p.applied)
+	return modelPrice(p.state) - modelPrice(p.applied)
 end
 
 local function pendingChanged()
 	local p = WTO.panel
-	return WTO.buildName(p.base, p.state, p.other) ~= WTO.buildName(p.base, p.applied, p.other)
+	return modelName(p.state) ~= modelName(p.applied)
 end
 
 -- what choosing the row would add to (or take from) the price of the pending choice
 local function rowDelta(row)
 	local p = WTO.panel
-	local try = copyState(p.state)
+	local try = modelCopy(p.state)
 	row.select(try)
-	return WTO.priceOf(p.base, try) - WTO.priceOf(p.base, p.state)
+	return modelPrice(try) - modelPrice(p.state)
 end
 
 -- shows one of the three cost widgets of a row with the text, hides the other two
@@ -1089,12 +1687,16 @@ function WTO.panelRender()
 
 	local points = wto.shopPoints()
 	local price = pendingPrice()
-	wto.uiText("wto_Title", "Улучшения отряда " .. unitTitle(unit) .. "    Командные очки: " .. tostring(points))
+	wto.uiText("wto_Title", (p.vehicle and "Улучшения машины " or "Улучшения отряда ") .. unitTitle(unit) .. "    Командные очки: " .. tostring(points))
 	wto.uiShow("wto_TotalR", price > 0)
 	wto.uiShow("wto_TotalG", price < 0)
 	if (price > 0) then wto.uiText("wto_TotalR", "К оплате: " .. price .. " КО") end
 	if (price < 0) then wto.uiText("wto_TotalG", "Возврат: " .. (-price) .. " КО") end
-	for k = 1, table.getn(WTO.TABS) do wto.uiCheck("wto_Tab" .. k, k == p.tab) end
+	-- a vehicle has one section, the tabs are for squads
+	for k = 1, table.getn(WTO.TABS) do
+		wto.uiShow("wto_Tab" .. k, not(p.vehicle))
+		if not(p.vehicle) then wto.uiCheck("wto_Tab" .. k, k == p.tab) end
+	end
 
 	local rows = panelRows(unit)
 	local total = table.getn(rows)
@@ -1142,6 +1744,11 @@ function WTO.panelRender()
 	local squadOfBase = WTO.SQUADS[p.base]
 	if (p.desc ~= nil) then
 		showDescription(p.desc.title, p.desc.text)
+	elseif (p.vehicle) then
+		showDescription("Улучшения техники", "Комплектация — вариант машины: вооружение и модификация (базовая, Мк.1, Мк.2). "
+			.. "Смена стоит разницу цен вариантов по таблицам игры, за более дешёвый вариант очки возвращаются. "
+			.. "Оборудование — в каждой группе один вариант, цена — доля цены машины. "
+			.. "Продажа без штрафа. Экипаж и его опыт остаются.")
 	elseif (tab == "composition" and (squadOfBase == nil or squadOfBase.fixed)) then
 		showDescription("Комплектация", "Состав этого отряда постоянный. Ему можно менять экипировку и оружие.")
 	elseif (tab == "composition") then
@@ -1155,9 +1762,7 @@ function WTO.panelRender()
 	end
 
 	-- status line
-	if (unit.type ~= 3) then
-		wto.uiText("wto_Info", "Улучшения пока доступны только пехотным отрядам.")
-	elseif (price > points) then
+	if (price > points) then
 		wto.uiText("wto_Info", "Не хватает командных очков: нужно " .. price .. ", есть " .. points .. ".")
 	elseif (total == 0) then
 		wto.uiText("wto_Info", "Для этого отряда здесь нет улучшений.")
@@ -1184,11 +1789,17 @@ function WTO.panelOpen(listName, index)
 	local unit = panelUnit()
 	p.base = nil
 	if (unit ~= nil) then
-		local base, state, other = WTO.parseName(unit.sysname)
+		local base, state, other
+		p.vehicle = (unit.type ~= 3)
+		if (p.vehicle) then
+			base, state, other = WTO.parseVehicleName(unit.sysname, unit.type)
+		else
+			base, state, other = WTO.parseName(unit.sysname)
+		end
 		p.base = base
 		p.applied = state
 		p.other = other
-		p.state = copyState(state)
+		p.state = modelCopy(state)
 	end
 	WTO.panelRender()
 end
@@ -1212,7 +1823,7 @@ function WTO.panelApply()
 	local price = pendingPrice()
 	if (wto.shopPoints() < price) then return end
 
-	local newName = WTO.buildName(p.base, p.state, p.other)
+	local newName = modelName(p.state)
 	if (newName == unit.sysname) then return end
 	if not(WTO.isPrototype(newName, unit.type)) then
 		WTO.log("upgrade cancelled: the engine does not accept '" .. newName .. "'")
@@ -1227,7 +1838,7 @@ function WTO.panelApply()
 	wto.shopRefresh()
 	WTO.log("upgrade: " .. p.list .. "[" .. p.index .. "] '" .. tostring(unit.callsign) .. "' " .. unit.sysname .. " -> " .. newName .. ", price " .. price)
 
-	p.applied = copyState(p.state)
+	p.applied = modelCopy(p.state)
 	WTO.panelRender()
 end
 
@@ -1263,7 +1874,7 @@ function WTO.onClick(name)
 		if (p.open) then WTO.panelClose() return end
 		local listName, index = wto.shopSelected()
 		if (listName == nil) then
-			wto.shopConfirm("Сначала выделите свой отряд в списке «Гарнизон» или «Боевая группа».")
+			wto.shopConfirm("Сначала выделите свой отряд или машину в списке «Гарнизон» или «Боевая группа».")
 			return
 		end
 		WTO.panelOpen(listName, index)
@@ -1338,15 +1949,19 @@ function WTO.after.onGameStarted(spawnName)
 		local all = game.getAllEntities()
 		local shown = 0
 		WTO.log("entities in battle: " .. tostring(all and table.getn(all)))
+		-- (game.getSquadContainer is not used here: it crashes the game on some vehicles of the map)
+		local counts = {}
 		if (type(all) == "table") then
 			for _, id in ipairs(all) do
 				local name = game.getPrototypeName(id)
 				if (type(name) == "string" and (string.find(name, "__", 1, true) ~= nil or string.sub(name, 1, 3) == "us_")) then
 					WTO.log("  entity " .. tostring(id) .. ": " .. name)
+					counts[name] = (counts[name] or 0) + 1
 					shown = shown + 1
 				end
 			end
 		end
+		for name, n in pairs(counts) do WTO.log("  count " .. name .. ": " .. n) end
 	end
 	local sec = WTO.autowinSeconds
 	if (sec == nil) then return end
