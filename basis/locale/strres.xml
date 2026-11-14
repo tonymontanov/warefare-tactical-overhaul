@@ -2514,7 +2514,7 @@
     <Cell><Data ss:Type="String">loading_press_any_key</Data></Cell>
     <Cell><Data ss:Type="String">Нажмите любую клавишу…</Data></Cell>
    </Row>
-   <Row ss:Index="373" ss:AutoFitHeight="0" ss:Height="13.5">
+   <Row ss:Index="383" ss:AutoFitHeight="0" ss:Height="13.5">
     <Cell ss:Index="2" ss:StyleID="s68"/>
    </Row>
    <Row>
@@ -3351,7 +3351,7 @@
     <Cell><Data ss:Type="String">tooltip_globalshop_vanguard</Data></Cell>
     <Cell ss:StyleID="s117"><Data ss:Type="String">Боевая группа - это те силы, которые вы назначите для выполнения операции.&#10;Состав и количество членов боевой группы ограничены директивами командования. &#10;В процессе операции командование может давать указание на формирование дополнительных боевых групп.&#10;После завершения операции силы боевых групп возвратятся в гарнизон.</Data></Cell>
    </Row>
-   <Row ss:Index="597">
+   <Row ss:Index="607">
     <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_health</Data></Cell>
     <Cell ss:StyleID="s118"><Data ss:Type="String">Живучесть</Data></Cell>
    </Row>

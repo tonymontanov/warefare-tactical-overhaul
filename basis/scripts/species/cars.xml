@@ -669,7 +669,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="cars">
-  <Table ss:ExpandedColumnCount="76" ss:ExpandedRowCount="95" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="76" ss:ExpandedRowCount="99" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s103" ss:Width="128.25"/>
    <Column ss:Width="31.5"/>
@@ -7257,7 +7257,301 @@
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
    </Row>
-   <Row ss:Index="92">
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">sw_car_toyota_track</Data></Cell>
+    <Cell><Data ss:Type="Number">2.4300000000000002</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell><Data ss:Type="Number">12.5</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">21.67</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell ss:Index="9"><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s113"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:Index="18"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">70</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">140</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">47</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="30"><Data ss:Type="Number">2500</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s129"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s113"/>
+    <Cell ss:StyleID="s105"/>
+    <Cell ss:Index="40" ss:StyleID="s113"><Data ss:Type="String">toyota_tracks,toyota_engine,toyota_cargo,toyota_base</Data></Cell>
+    <Cell><Data ss:Type="String">military.usa</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/sw_car_toyota_track.mld</Data></Cell>
+    <Cell ss:StyleID="s198"><Data ss:Type="String">toyota_truck_voices</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.linkcar</Data></Cell>
+    <Cell ss:StyleID="s121"><Data ss:Type="String">yes</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">dust_car_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.wheel01,korpus.wheel02</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02</Data></Cell>
+    <Cell ss:Index="62"><Data ss:Type="String">animations/vehicles/car_toyota_track_open.mld</Data></Cell>
+    <Cell><Data ss:Type="String">animations/vehicles/car_toyota_track_close.mld</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/3</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">spots/Plague_spot_e</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:Index="71"><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
+    <Cell><Data ss:Type="Number">0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">sw_car_toyota_gun</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">2.4300000000000002</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">12.5</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">21.67</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">70</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">140</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">47</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s129"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s130"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s125"/>
+    <Cell ss:StyleID="s117"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_machine_gun</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">ammo_50cal:1200</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="String">toyota_tracks,toyota_engine,toyota_base,toyota_gun</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">military.usa</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_gun.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
+    <Cell ss:StyleID="s121"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">dust_car_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.wheel01,korpus.wheel02</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">spots/Plague_spot_c</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\sw_car_toyota_hatch_open.mld; animations\vehicles\sw_car_toyota_hatch_close.mld</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
+    <Cell><Data ss:Type="Number">0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">sw_car_toyota_40mm</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">2.4300000000000002</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">12.5</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">21.67</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">70</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">140</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">47</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">25</Data></Cell>
+    <Cell ss:StyleID="s129"><Data ss:Type="Number">25</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s130"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s125"/>
+    <Cell ss:StyleID="s117"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_40mm</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">ammo_40mm:400</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="String">toyota_tracks,toyota_engine,toyota_base,toyota_gun</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">military.usa</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_40mm.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
+    <Cell ss:StyleID="s121"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">dust_car_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.wheel01,korpus.wheel02</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">spots/Plague_spot_c</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\sw_car_toyota_hatch_open.mld; animations\vehicles\sw_car_toyota_hatch_close.mld</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
+    <Cell><Data ss:Type="Number">0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">sw_car_toyota_guntruck</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">2.4300000000000002</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">12.5</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">21.67</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s141"><Data ss:Type="String">artillery</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">70</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">140</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">47</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s129"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">1000</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s130"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s125"/>
+    <Cell ss:StyleID="s117"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_type63</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">missile_107frag_he:24</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="String">toyota_tracks,toyota_engine,toyota_base,toyota_guntruck</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">military.usa</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_guntruck.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
+    <Cell ss:StyleID="s121"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">dust_car_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.wheel01,korpus.wheel02</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell><Data ss:Type="String">blast/destroy_sound/3</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">spots/Plague_spot_a</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:Index="71"><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s141"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:Index="96">
     <Cell ss:Index="65" ss:StyleID="s122"/>
    </Row>
    <Row>
