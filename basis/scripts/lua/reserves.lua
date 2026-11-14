@@ -20,10 +20,6 @@ Reserves =
 		-- addSquad("us_smaw_team_01", 1)
 		addCar("car_hummer_m240", 1)
 		addCar("car_hummer_pulemet", 1)
-		addCar("sw_car_toyota_track", 1) -- W3 test: Hilux of Syrian Warfare, for the check by the user (2026-11-15); remove after the check
-		addCar("sw_car_toyota_gun", 1) -- W3 test: Hilux of Syrian Warfare, for the check by the user (2026-11-15); remove after the check
-		addCar("sw_car_toyota_40mm", 1) -- W3 test: Hilux of Syrian Warfare, for the check by the user (2026-11-15); remove after the check
-		addCar("sw_car_toyota_guntruck", 1) -- W3 test: Hilux of Syrian Warfare, for the check by the user (2026-11-15); remove after the check
 	end,
 	a3_region = function()
 		addTank("tank_bradley_base", 3)
