@@ -638,6 +638,14 @@ WTO.VEHICLE_FAMILIES =
 		{ id = "aa",        title = "ЗРК «Игла»", desc = "Пусковая установка: 2 ракеты «Игла».", variants = { "car_toyota_dzhigit" } },
 		{ id = "mrl",       title = "РСЗО", desc = "Реактивная система залпового огня Type 63: 24 107-мм ракеты.", variants = { "car_toyota_guntruck" } },
 	} },
+	-- W3: «Хайлакс» of the player, models of Syrian Warfare, numbers of Warfare, US drivers. A family of its own,
+	-- it does not mix with «Такома» above (decision of the user, 2026-11-15)
+	{ id = "hilux", levels = {}, weapons = {
+		{ id = "transport", title = "транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "sw_car_toyota_track" } },
+		{ id = "mg",        title = "пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "sw_car_toyota_gun" } },
+		{ id = "gl",        title = "гранатомёт", desc = "Автоматический 40-мм гранатомёт в кузове.", variants = { "sw_car_toyota_40mm" } },
+		{ id = "mrl",       title = "РСЗО", desc = "Реактивная система залпового огня Type 63: 24 107-мм ракеты.", variants = { "sw_car_toyota_guntruck" } },
+	} },
 	{ id = "t72", levelTitles = { "T-72M", "T-72МП" }, levels = {
 		"Обычная броня.",
 		"Динамическая защита корпуса и башни, корпус прочнее." },

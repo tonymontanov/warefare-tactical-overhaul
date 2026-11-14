@@ -219,7 +219,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="91" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="95" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s63">
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s63" ss:Width="130.5"/>
@@ -688,6 +688,26 @@
     <Cell ss:StyleID="s87"><Data ss:Type="String">hawker800</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">Самолет</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">Самолет</Data></Cell>
+   </Row>
+  <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_track</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» транспорт</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Полноприводный пикап Toyota Hilux — неприхотливая машина, которую на Ближнем Востоке используют все, от крестьян до армейских частей. Наши водители ценят его за проходимость и неприметность. Без вооружения, в кузове до 8 человек.</Data></Cell>
+   </Row>
+  <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_gun</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (КП)</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">Пикап Toyota Hilux с крупнокалиберным пулемётом 12,7 мм в кузове. Быстрая и дешёвая машина огневой поддержки: хорошо поражает пехоту и легкобронированную технику, но сама почти не защищена. Десанта не берёт.</Data></Cell>
+   </Row>
+  <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_40mm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (АГ)</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">Пикап Toyota Hilux с автоматическим 40-мм гранатомётом в кузове. Засыпает гранатами пехоту, в том числе в укрытиях; сам почти не защищён. Десанта не берёт.</Data></Cell>
+   </Row>
+  <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_guntruck</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (РСЗО)</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Пикап Toyota Hilux с реактивной системой залпового огня Type 63 в кузове: 24 107-мм реактивных снаряда. Накрывает площадь с большого расстояния, но сама машина уязвима — держите её позади. Десанта не берёт.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
