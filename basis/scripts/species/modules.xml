@@ -446,7 +446,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="voices">
-  <Table ss:ExpandedColumnCount="31" ss:ExpandedRowCount="301" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="31" ss:ExpandedRowCount="307" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="144"/>
    <Column ss:Width="589.5"/>
@@ -562,6 +562,108 @@
     <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:115</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">tank_steel_armor:20</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:210</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_steel_armor:500</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">front_hull</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">crew</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">smoke_damage:1.5</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">korpus.exhaust_broken_crew</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_t55a_turret</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">reload_penalty;reload_penalty+kill_crew_member(crew_member_down);smoke(inflammation)+unload_crew(bailing_out)+deny_crew_load;vital</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">korpus.bashnya.turret</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:170</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:170</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:60</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_steel_armor:500</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:235</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:87</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">turret</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">turret</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">smoke_damage:1.5</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">korpus.exhaust_broken_turret</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_t55a_gun</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">none;shoot(gun_disabled);none;none</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">korpus.bashnya.turret01.gun</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">main_gun:37</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">main_gun:37</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">main_gun:37</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">main_gun:300</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">main_gun:450</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">main_gun:450</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">turret</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">gun</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_t55a_engine</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">speed_penalty(engine_damaged);move(engine_destroyed);smoke(inflammation)+unload_crew(bailing_out)+deny_crew_load;vital</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">korpus.engine</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:100</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:100</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:60</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tank_steel_armor:20</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_steel_armor:200</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:79</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">back_hull</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">engine</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">smoke_damage:1.5</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">korpus.exhaust_broken_engine</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_t55a_base</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">none;kill_driver(driver_down);smoke(inflammation)+unload_crew(bailing_out)+deny_crew_load;vital</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">korpus.crew</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:100</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:100</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:125</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">tank_steel_armor:20</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:210</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_steel_armor:500</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">front_hull</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">crew</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">smoke_damage:1.5</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">korpus.exhaust_broken_crew</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_t55mv_turret</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">reload_penalty;reload_penalty+kill_crew_member(crew_member_down);smoke(inflammation)+unload_crew(bailing_out)+deny_crew_load;vital</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">korpus.bashnya.turret</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:190</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:190</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">reactive_armor:150</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_steel_armor:500</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">reactive_armor2:269</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:87</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">turret</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">turret</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">smoke_damage:1.5</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">korpus.exhaust_broken_turret</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_t55mv_base</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">none;kill_driver(driver_down);smoke(inflammation)+unload_crew(bailing_out)+deny_crew_load;vital</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">korpus.crew</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">600</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:100</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">tank_steel_armor:100</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">reactive_armor:150</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">tank_steel_armor:20</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">reactive_armor2:250</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">tank_steel_armor:500</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="String">front_hull</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">crew</Data></Cell>

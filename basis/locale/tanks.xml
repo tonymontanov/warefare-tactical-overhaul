@@ -292,7 +292,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="41" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="44" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="138"/>
@@ -568,6 +568,24 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">БРЭМ-1</Data></Cell>
     <Cell ss:StyleID="s83"><Data ss:Type="String">Recovery Vehicle</Data></Cell>
     <Cell ss:StyleID="s83"/>
+   </Row>
+  <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_tank_t55_base</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">T-55</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Старый советский танк, произведённый в гигантских количествах. Эту машину восстановили ремонтники, и теперь в ней воюет американский экипаж. Броня и 100-мм пушка давно не отвечают современным требованиям: осколочно-фугасными снарядами пушка не стреляет, на башне стоит лишь 7,62-мм пулемёт. Зато танк дёшев и годится как основа для модернизации до T-55А и T-55МВ.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+  <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_tank_t55a</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">T-55А</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Модернизированный T-55 с противорадиационным подбоем, который заодно усилил борта корпуса, крышу и корму башни. Пушка стреляет всеми типами 100-мм снарядов, включая осколочно-фугасные, а на башне вместо 7,62-мм пулемёта стоит крупнокалиберный ДШКМ 12,7 мм: грозное оружие против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+  <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">sw_tank_t55mv</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">T-55МВ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Глубокая модернизация T-55: блоки динамической защиты на лобовой части корпуса и башни, на крыше, более мощный двигатель, усиленные борта башни. Вооружение как у T-55А: 100-мм пушка со всеми типами снарядов и пулемёт ДШКМ 12,7 мм. Лучшая версия старого танка.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

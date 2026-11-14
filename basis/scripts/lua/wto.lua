@@ -644,6 +644,15 @@ WTO.VEHICLE_FAMILIES =
 	  weapons = {
 		{ id = "gun", title = "125-мм пушка", desc = "Танковая пушка и пулемёты.", variants = { "tank_t72_base", "tank_t72_arm" } },
 	} },
+	-- W3: T-55 of the player (the base is a copy of tank_t55 with the US crew; T-55А and T-55МВ are models of
+	-- Syrian Warfare), decision of the user, 2026-11-14
+	{ id = "t55", levelTitles = { "T-55", "T-55А", "T-55МВ" }, levels = {
+		"Обычная броня, пулемёт 7,62 мм на башне; осколочно-фугасными пушка не стреляет.",
+		"Борта и крыша прочнее; ДШКМ 12,7 мм на башне; пушка стреляет и осколочно-фугасными.",
+		"Динамическая защита лба и крыши, борта башни прочнее, танк быстрее; вооружение как у T-55А." },
+	  weapons = {
+		{ id = "gun", title = "100-мм пушка", desc = "Танковая пушка Д-10Т2С и пулемёты.", variants = { "sw_tank_t55_base", "sw_tank_t55a", "sw_tank_t55mv" } },
+	} },
 	{ id = "warrior", levels = {}, weapons = {
 		{ id = "gun",  title = "25-мм пушка", desc = "Автоматическая пушка и спаренный пулемёт. Берёт до 7 человек.", variants = { "tank_warrior" } },
 		{ id = "ptur", title = "пушка и ПТУР TOW", desc = "Автоматическая пушка, пулемёт и пусковая установка TOW, 6 ракет. Берёт до 7 человек.", variants = { "tank_warrior_ptur" } },
