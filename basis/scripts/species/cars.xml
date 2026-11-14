@@ -5847,8 +5847,8 @@
     <Cell ss:StyleID="s130"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
     <Cell ss:StyleID="s125"/>
     <Cell ss:StyleID="s117"/>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_machine_gun</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">ammo_50cal:1200</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">sw_toyota_machine_gun</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">ammo_127:1200</Data></Cell>
     <Cell ss:StyleID="s125"><Data ss:Type="String">toyota_tracks,toyota_engine,toyota_base,toyota_gun</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">military.ar</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">light_vehicle</Data></Cell>
@@ -5857,7 +5857,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_toyota_gun.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_gun.mld</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -5879,7 +5879,7 @@
     <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
     <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
     <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell><Data ss:Type="String">animations\vehicles\car_hummer_m240_hatch_open.mld; animations\vehicles\car_hummer_m240_hatch_close.mld </Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\sw_car_toyota_hatch_open.mld; animations\vehicles\sw_car_toyota_hatch_close.mld</Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
     <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
     <Cell><Data ss:Type="Number">0.5</Data></Cell>
@@ -5938,7 +5938,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_toyota_40mm.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_40mm.mld</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -5960,7 +5960,7 @@
     <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
     <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
     <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell><Data ss:Type="String">animations\vehicles\car_hummer_m240_hatch_open.mld; animations\vehicles\car_hummer_m240_hatch_close.mld </Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\sw_car_toyota_hatch_open.mld; animations\vehicles\sw_car_toyota_hatch_close.mld</Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
     <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
     <Cell><Data ss:Type="Number">0.5</Data></Cell>
@@ -6010,7 +6010,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell><Data ss:Type="String">models/vehicles/car_toyota_track.mld</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/sw_car_toyota_track.mld</Data></Cell>
     <Cell ss:StyleID="s198"><Data ss:Type="String">toyota_truck_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -6087,7 +6087,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_toyota_guntruck.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_guntruck.mld</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -7296,7 +7296,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell><Data ss:Type="String">models/vehicles/sw_car_toyota_track.mld</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/car_toyota_track.mld</Data></Cell>
     <Cell ss:StyleID="s198"><Data ss:Type="String">toyota_truck_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -7369,7 +7369,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_gun.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_toyota_gun.mld</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -7391,7 +7391,7 @@
     <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
     <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
     <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell><Data ss:Type="String">animations\vehicles\sw_car_toyota_hatch_open.mld; animations\vehicles\sw_car_toyota_hatch_close.mld</Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\car_hummer_m240_hatch_open.mld; animations\vehicles\car_hummer_m240_hatch_close.mld </Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
     <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
     <Cell><Data ss:Type="Number">0.5</Data></Cell>
@@ -7446,7 +7446,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_40mm.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_toyota_40mm.mld</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
@@ -7468,7 +7468,7 @@
     <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
     <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
     <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell><Data ss:Type="String">animations\vehicles\sw_car_toyota_hatch_open.mld; animations\vehicles\sw_car_toyota_hatch_close.mld</Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\car_hummer_m240_hatch_open.mld; animations\vehicles\car_hummer_m240_hatch_close.mld </Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
     <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
     <Cell><Data ss:Type="Number">0.5</Data></Cell>
@@ -7523,7 +7523,7 @@
     <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/sw_car_toyota_guntruck.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_toyota_guntruck.mld</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">toyota_voices</Data></Cell>
     <Cell ss:StyleID="s120"><Data ss:Type="String">car</Data></Cell>
     <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>

@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="58" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="60" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -420,6 +420,16 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Миномётный расчёт</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Миномётный расчёт корпуса морской пехоты: миномётчик с 81-мм миномётом M252 и пистолетом M9 и два стрелка с винтовками M16. Миномёт ведёт навесной огонь осколочными минами по пехоте и лёгкой технике, по близким целям стрелять не может. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can drive light ground vehicles and request air support.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_team_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд частной военной компании: шесть бывших военных в гражданской одежде, бронежилетах и касках с карабинами M4. Можно усилить пулемётчиками и снайперами, до двух каждого. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_escort_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЧВК</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа оперативников частной военной компании: три бывших военных с карабинами M4 для охраны людей и колонн. Небольшая и подвижная, может водить лёгкую технику. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">wto_fire_support</Data></Cell>

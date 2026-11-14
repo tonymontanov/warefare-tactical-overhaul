@@ -486,6 +486,9 @@ WTO.SQUADS =
 	-- marines take no sniper (decision of the user, 2026-11-14); a sniper bought earlier can only be removed
 	us_infantry_01 = { family = "us_infantry", caps = { mg = 1, gl = 1 } },
 	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gl = 2, sn = 1 } },
+	-- the PMC team of W3: six men with M4 and models of their own, up to two machine gunners and two snipers,
+	-- no grenadiers (decision of the user, 2026-11-15)
+	us_pmc_team_01 = { family = "pmc",         caps = { mg = 2, sn = 2 } },
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
@@ -638,8 +641,8 @@ WTO.VEHICLE_FAMILIES =
 		{ id = "aa",        title = "ЗРК «Игла»", desc = "Пусковая установка: 2 ракеты «Игла».", variants = { "car_toyota_dzhigit" } },
 		{ id = "mrl",       title = "РСЗО", desc = "Реактивная система залпового огня Type 63: 24 107-мм ракеты.", variants = { "car_toyota_guntruck" } },
 	} },
-	-- W3: «Хайлакс» of the player, models of Syrian Warfare, numbers of Warfare, US drivers. A family of its own,
-	-- it does not mix with «Такома» above (decision of the user, 2026-11-15)
+	-- W3: «Хайлакс» of the player: the vanilla pickup models with M2, numbers of Warfare, US drivers; «Такома» above has
+	-- the Syrian Warfare models (swap, decision of the user, 2026-11-15). A family of its own, it does not mix with «Такома»
 	{ id = "hilux", levels = {}, weapons = {
 		{ id = "transport", title = "транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "sw_car_toyota_track" } },
 		{ id = "mg",        title = "пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "sw_car_toyota_gun" } },

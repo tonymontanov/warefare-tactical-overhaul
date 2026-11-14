@@ -20,7 +20,11 @@ my $HUMANS = 'basis/scripts/species/humans.xml';
 my $SQUADS = 'basis/scripts/species/squads.xml';
 
 # family, rifleman whose row is the template, squad, models of the family (the first one is the model
-# of the template row)
+# of the template row), [fixed members], [options]. Options:
+#   rifle   the main gun mount of the template row (default $RIFLE_MOUNT);
+#   own     the squad has a row of humans.xml for every model already: no wto_<family>_rifle<k> rows are made
+#           and its members in squads.xml are left as they are;
+#   fighter_models  the models the support fighters take in turn (default: all models of the family).
 my @FAMILIES = (
     [ us_infantry => 'us_infantry_01_m16', 'us_infantry_01', [qw(us_infantry_02 us_infantry_01)] ],
     [ us_rangers  => 'us_rangers_01_m4',   'us_rangers_01',  [qw(us_rangers_02 us_rangers_01 us_rangers_03)] ],
@@ -30,6 +34,10 @@ my @FAMILIES = (
       [qw(us_delta_01_m16 wto_us_delta_rifle2 wto_us_delta_rifle3 us_delta_01_barret us_delta_01_minimi us_delta_01_gl)] ],
     [ uk          => 'eng_infantry_01',    'uk_infantry',    [qw(uk_infantry_01 uk_infantry_02 uk_infantry_03)],
       [qw(eng_infantry_01 wto_uk_rifle2 wto_uk_rifle3 eng_infantry_02 eng_infantry_03)] ],
+    # The PMC team of W3 (decision of the user, 2026-11-15): six men, each with a model of his own and the M4 by
+    # default. Support fighters take their places from the last one, so they get the models of the last places.
+    [ pmc         => 'us_pmc_01',          'us_pmc_team_01', [qw(us_pmc_01 us_pmc_02 us_pmc_03 us_pmc_04 us_pmc_05 us_pmc_06)],
+      undef, { rifle => 'inf_m4', own => 1, fighter_models => [qw(us_pmc_06 us_pmc_05 us_pmc_04 us_pmc_03)] } ],
 );
 
 # weapon id => [ gun mount, ammunition, existing human whose animation set is used ]
@@ -97,6 +105,30 @@ sub find_row {
     }
 }
 
+# Number of the last row of the first table. The loader of the game puts the cells by row numbers (in turn or
+# from ss:Index of <Row>) without checking the bounds (memo, section 2), so the numbers must grow.
+sub last_row_number {
+    my ($t, $file) = @_;
+    my $table = substr($t, 0, index($t, '</Table>'));
+    my ($n, $prev) = (0, 0);
+    while ($table =~ /<Row\b([^>]*)>/g) {
+        my $attr = $1;
+        $n = ($attr =~ /ss:Index="(\d+)"/) ? $1 : $n + 1;
+        die "$file: row numbers do not grow (row $n after row $prev) - move ss:Index of the row below the insertion\n"
+            if $n <= $prev;
+        $prev = $n;
+    }
+    return $n;
+}
+
+# ss:ExpandedRowCount of the first table: never below the last row
+sub fix_row_count {
+    my ($t, $file) = @_;
+    my $last = last_row_number($$t, $file);
+    $$t =~ s/(ss:ExpandedRowCount=")(\d+)(")/$1 . ($2 > $last ? $2 : $last) . $3/e or die "$file: no ss:ExpandedRowCount\n";
+    return $last;
+}
+
 # 1. remove the rows generated earlier
 my $removed = 0;
 my $pos = 0;
@@ -121,17 +153,24 @@ while ((my $s = index($text, '<Row', $pos)) >= 0) {
 my @rows;
 my %riflemen;                                           # family => names of its riflemen, by model number
 for my $fam (@FAMILIES) {
-    my ($family, $rifleman, $squad, $models) = @$fam;
+    my ($family, $rifleman, $squad, $models, undef, $opt) = @$fam;
+    $opt ||= {};
+    my $rifle = $opt->{rifle} || $RIFLE_MOUNT;
+    my $fighter_models = $opt->{fighter_models} || $models;
     my ($s, $len) = find_row(\$text, $rifleman);
     my $template = substr($text, $s, $len);
-    index($template, ">$RIFLE_MOUNT ") >= 0 or die "$rifleman: main gun mount is not $RIFLE_MOUNT\n";
+    index($template, ">$rifle ") >= 0       or die "$rifleman: main gun mount is not $rifle\n";
     index($template, ">$RIFLE_AMMO ") >= 0  or die "$rifleman: main ammunition is not $RIFLE_AMMO\n";
     $template =~ /scripts\/species\/animations_\w+\.txt/ or die "$rifleman: no animation set\n";
     index($template, ">$models->[0]</Data>") >= 0 or die "$rifleman: model is not $models->[0]\n";
+    for my $model (@$models) {                          # the rows of the family's own riflemen must exist
+        find_row(\$text, $model) if $opt->{own};
+    }
 
     # riflemen with the other models
     $riflemen{$family} = [$rifleman];
     for my $k (2 .. scalar @$models) {
+        last if $opt->{own};
         my $row = $template;
         my $name = "wto_${family}_rifle$k";
         $row =~ s/>\Q$rifleman\E<\/Data>/>$name<\/Data>/ or die "name of $rifleman\n";
@@ -148,11 +187,11 @@ for my $fam (@FAMILIES) {
         my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/
             or die "$source: no animation set\n";
 
-        my $model = $models->[$n++ % scalar @$models];
+        my $model = $fighter_models->[$n++ % scalar @$fighter_models];
         my $row = $template;
         $row =~ s/>\Q$rifleman\E<\/Data>/>wto_${family}_$id<\/Data>/ or die "name of $rifleman\n";
         $row =~ s/>\Q$models->[0]\E<\/Data>/>$model<\/Data>/ or die "model of $rifleman\n";
-        $row =~ s/>\Q$RIFLE_MOUNT\E />$mount / or die "mount in $rifleman\n";
+        $row =~ s/>\Q$rifle\E />$mount / or die "mount in $rifleman\n";
         $row =~ s/>\Q$RIFLE_AMMO\E />$ammo / or die "ammo in $rifleman\n";
         $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
         push @rows, $row;
@@ -192,17 +231,20 @@ die "no rows\n" if $last_row < 0;
 $last_row += length('</Row>');
 substr($text, $last_row, 0) = join('', map { $eol . '   ' . $_ } @rows);
 
-my $count = () = substr($text, 0, index($text, '</Table>')) =~ /<Row[ >]/g;
-$text =~ s/(ss:ExpandedRowCount=")(\d+)(")/$1 . ($2 > $count ? $2 : $count) . $3/e or die "no ss:ExpandedRowCount\n";
+my $count = fix_row_count(\$text, $HUMANS);
 spit($HUMANS, $text);
 printf "humans.xml: removed %d old rows, added %d rows; rows in the table: %d\n", $removed, scalar(@rows), $count;
 
 # 4. squads.xml: the riflemen of every squad take the models in turn
 my $squads = slurp($SQUADS);
 for my $fam (@FAMILIES) {
-    my ($family, $rifleman, $squad, $models, $fixed) = @$fam;
+    my ($family, $rifleman, $squad, $models, $fixed, $opt) = @$fam;
     my @names = @{ $riflemen{$family} };
     my ($s, $len) = find_row(\$squads, $squad);
+    if ($opt && $opt->{own}) {                          # the members stay as they are in the table
+        printf "squads.xml: %s - own riflemen, not changed\n", $squad;
+        next;
+    }
     my $row = substr($squads, $s, $len);
     my $place = 0;
     my $first = 1;
@@ -245,8 +287,7 @@ for my $fam (@FAMILIES) {
     my $ws = $s;
     $ws-- while $ws > 0 && substr($squads, $ws - 1, 1) =~ /[ \t\r\n]/;
     substr($squads, $s + $len, 0) = substr($squads, $ws, $s - $ws) . $row;
-    my $count = () = substr($squads, 0, index($squads, '</Table>')) =~ /<Row[ >]/g;
-    $squads =~ s/(ss:ExpandedRowCount=")(\d+)(")/$1 . ($2 > $count ? $2 : $count) . $3/e or die "no ss:ExpandedRowCount\n";
+    my $count = fix_row_count(\$squads, $SQUADS);
     printf "squads.xml: %s added after %s; rows in the table: %d\n", $FS_SQUAD, $FS_SOURCE, $count;
 }
 spit($SQUADS, $squads);

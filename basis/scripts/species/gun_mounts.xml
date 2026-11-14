@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="239" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="240" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -630,6 +630,13 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">sw_mg_dshkm</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">t55_machine_gun_hor,t55_machine_gun_ver</Data></Cell>
     <Cell><Data ss:Type="String">korpus.bashnya.turretbase01.turret01.sight01</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.man01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">sw_toyota_machine_gun</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">sw_mg_dshkm</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">toyota_machine_gun_hor,toyota_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
     <Cell><Data ss:Type="String">korpus.bashnya.man01</Data></Cell>
    </Row>
    <Row ss:StyleID="s65">

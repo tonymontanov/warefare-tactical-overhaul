@@ -1,0 +1,26 @@
+/*************************************************************************************
+wto_pmc_cap_01_high
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/wto_pmc_cap_01_high.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+wto_pmc_cap_01_high	simple/tex_only
+Texture = people/wto_pmc_cap_01_high
+
+.
+
+#wto_pmc_cap_01_high
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
