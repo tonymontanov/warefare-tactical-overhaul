@@ -127,3 +127,48 @@ Warfare понимает (так заданы ванильные снаряды 
 
 **Значки и карточки SW другого размера** [файлы]: карточка отряда SW 174×71 (Warfare 170×110), значок боеприпаса
 68×31 (Warfare 44×38). Без перерисовки их не брать.
+
+## 3. Модели `.xmdl` (W3, 2026-11-14)
+
+Перенесено в отдельный отчёт [R7](R7_model_formats.md): кто какой формат читает, устройство XMDL, редактор
+«Lbox Editor» в «Переднем Крае» (читает `.mld` и `.xmdl`), варианты и план своего конвертера XMDL → MLD.
+Коротко: без конвертера машины SW на `.xmdl` (Т-62М, Т-62М усиленный, Т-55 с мешками и др.) не переносятся.
+
+## 4. Перенос техники SW: рецепт (W3, T-55, 2026-11-14)
+
+Отработан на T-55А и T-55МВ; в игре не проверен. Пометки как в §2.
+
+**Файлы машины** (`<v>` — новый sysname, `<m>` — имя модели в SW):
+
+| Что | Откуда (SW) | Куда (мод) | Зачем |
+|---|---|---|---|
+| модель и `_burn` | `models\models\vehicles\<m>.mld`, `<m>_burn.mld` | `models\vehicles\<v>.mld`, `<v>_burn.mld` | `_burn` движок ищет по имени модели (`logic.dll`: `_burn.mld`) |
+| `.lbox` | `main\scripts\lboxes\models\vehicles\<m>.lbox` | `scripts\lboxes\models\vehicles\<v>.lbox` | ищется по имени модели; у SW свои боксы под свою геометрию |
+| `.lbox` для `_burn` | — (в SW нет) | копия ванильной заглушки `tank_t55_burn.lbox` (`name\ttype`) | как у ванили |
+| анимации люков | `models\animations\vehicles\tank_t55_hatch_*.mld` | `animations\vehicles\sw_tank_t55_hatch_*.mld` | у SW свои (с геометрией), узлы те же (`cap03`); путь — колонка `hatch_animations` |
+| текстуры | `textures\textures\vehicle\…` | `textures\vehicle\…` под теми же именами, если таких нет в ванили | модель SW ссылается на `w:\textures\vehicle\<имя>.dds`; `_bump` не нужны (в Warfare их нет) |
+| карточка | `ui\pictures\tech_pic\pic_<m>.tga`, 174×71 | `textures\ui\pictures\tech_pic\<v>.tga`, **170×110** | ищется по sysname; переложена по центру, поле — цветом прозрачного фона исходника |
+| картинки отсеков | — | `textures\ui\pictures\ots\<v>_{bash,ekipazh,engine,gun,shassi}{,_black,_red}.tga` (15 шт.) | ищутся **по sysname** (`game.dll`: `ui/pictures/ots/`, `_bash`, `_ekipazh`, `_shassi`); взяты ванильные `tank_t55_*` |
+
+`.mats` моделям SW не нужен (в SW их нет, R3 §1.2).
+
+**Строки таблиц** [файлы]:
+
+- `tanks.xml` — по строке Warfare, а не SW: эффекты SW (`_exhaust_tank`, `_dust_tank_medium`, `_destruction_tank_*`)
+  в Warfare отсутствуют. Из SW брать числа и `exhaust_points` (у моделей SW T-55 только `korpus.exhaustsmoke01`).
+  Экипаж игрока — `us_tank_crew_01`: у `ar_tank_crew_01` бойцы-талибы, голоса `ar_tank_crew` и национальность
+  `royal_family`, а она, по памятке §12, может мешать покупке в магазине США. Колонку `category` (`ar.tank`/`usa.tank`)
+  движок не читает: строки `category` нет ни в одной DLL Warfare.
+- Класс в боевой группе — колонка `unit_set` (R6 §4.29); у танков `tank`, лимит — `unit_class_counts` в `spawns.xml`.
+- Модули SW `t55_*` чуть крепче ванильных одноимённых (борта 100 против 77 и т. д.) — перенесены под новыми именами
+  `sw_t55a_*`; `t55_arm_*` (динамическая защита) — как `sw_t55mv_*`. Типы брони `reactive_armor`, `reactive_armor2`
+  в Warfare есть.
+- Ванильная пушка T-55 `gun_d10t2c` принимает только `shell_100ap` и `shell_100hc`, хотя в танке лежат
+  `shell_100frag_he:18`; в SW она принимает и осколочно-фугасные. Для T-55А/МВ — ствол `sw_gun_d10t2c`.
+- Зенитный пулемёт T-55 в Warfare — СГМТ 7,62 (`mg_sgmt`), в SW — ДШКМ 12,7 (`mg_dshkm`, в Warfare строки нет).
+  Ствол `sw_mg_dshkm` — копия ванильного НСВТ `mg_nsvt_utes` с темпом SW (0,07): таблица периодов `mg_dshkm` в SW
+  совпадает с `mg_nsvt_utes`, эффекты и звук ванильные.
+- Колонки строк SW, которых нет в Warfare (`hover_image_player`, `status_pic`, `sort_priority`, `call_crew`), не переносятся (§1.1).
+
+**Не проверено** (в игре не запускалось): вид моделей SW и их текстур с путями `w:\textures\…`; анимации люков SW;
+работа ДШКМ и осколочно-фугасных у T-55А/МВ; покупка машин с новыми картинками отсеков.

@@ -156,8 +156,8 @@
    <Row>
     <Cell ss:StyleID="s67"><Data ss:Type="String">region1</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_1</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:6,tank:1,helicopter:0,light_vehicle:3,armored_transport:1,combat_vehicle:0</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:6,tank:1,helicopter:0,light_vehicle:3,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:6,tank:3,helicopter:0,light_vehicle:3,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:6,tank:3,helicopter:0,light_vehicle:3,armored_transport:1,combat_vehicle:0</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">7000</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">7000</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
