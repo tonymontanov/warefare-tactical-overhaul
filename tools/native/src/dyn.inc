@@ -87,6 +87,8 @@
 #define HUMAN_VELOCITY       0xEC          /* vector of float, one per experience level */
 #define HUMAN_HEALTH         0xF8          /* vector of int, one per experience level */
 #define HUMAN_WALK           0x108         /* 3 floats: walk, crouch, crawl */
+#define HUMAN_UNIT_TYPE      0xE8          /* int: column "unit_type": 0 "engineer", 1 anything else */
+#define HUMAN_MINE_RADIUS    0x118         /* float: column "detection_radius_mine", metres */
 
 #define DYN_NAME_MAX         256
 #define DYN_CACHE_MAX        1024
@@ -251,6 +253,12 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
         break;
     case 'd':
         if (n > 0) dyn_scale_floats((float *)(h + HUMAN_DETECT), 3, n);
+        break;
+    case 'e':       /* radius of mine detection, in decimetres: e40 = 4 m */
+        if (n > 0) *(float *)(h + HUMAN_MINE_RADIUS) = (float)n / 10.0f;
+        break;
+    case 'u':       /* unit type: u0 = "engineer" */
+        if (tag[1] >= '0' && tag[1] <= '9') *(int *)(h + HUMAN_UNIT_TYPE) = n;
         break;
     case 'g': {
         const char *wanted = tag + 1;
@@ -835,6 +843,9 @@ static int l_squad_info(lua_State *L)
         lua_newtable(L);
         human = dyn_lookup(repo, "scripts/species/humans.txt", name);
         if (readable(human, HUMAN_SIZE) && dyn_is_named(human, name)) {
+            /* the member table is below "mounts" and the mounts table */
+            lua_pushstring(L, "mine_radius"); lua_pushnumber(L, *(float *)(human + HUMAN_MINE_RADIUS)); lua_settable(L, -5);
+            lua_pushstring(L, "unit_type"); lua_pushnumber(L, *(int *)(human + HUMAN_UNIT_TYPE)); lua_settable(L, -5);
             mounts = *(char **)(human + HUMAN_MOUNTS);
             n = (int)(*(char **)(human + HUMAN_MOUNTS + 4) - mounts) / 4;
             if (n > 0 && n <= 32 && readable(mounts, n * 4)) {

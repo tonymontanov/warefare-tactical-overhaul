@@ -180,7 +180,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="126" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="129" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="102"/>
    <Column ss:Width="183.75"/>
@@ -496,6 +496,16 @@
     <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.35,0.1-0.35,0-0.1</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.35,0.1-0.3,0-0.1</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">0.2-0.3,0.1-0.3,0-0.1</Data></Cell>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">mortar</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">4-6,4-6,1-2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">3.5-5.5,3.5-5.5,0.8-1.8</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">3-5,3-5,0.6-1.6</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2.5-4,2.5-4,0.4-1.4</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-3,2-3,0.2-1.2</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">2-2.1,2-2.1,0.1-1</Data></Cell>
     <Cell ss:StyleID="s66"/>
    </Row>
    <Row>
@@ -1259,6 +1269,16 @@
     <Cell ss:StyleID="s79"><Data ss:Type="Number">13.5</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="Number">12</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">inf_mortar</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.5-7.5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5.3-7.3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5-7</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4.6-6.6</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">4.1-6.1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">3.5-5.5</Data></Cell>
     <Cell ss:StyleID="s71"/>
    </Row>
    <Row>

@@ -205,6 +205,12 @@ function WTO.runCommandFile()
 			WTO.log("roundtrip " .. rt .. " => " .. WTO.buildName(base, state, other) .. " price " .. WTO.priceOf(base, state)
 				.. " spw=" .. tostring(state.spw) .. " spaux=" .. tostring(state.spaux) .. " aux=" .. tostring(state.aux) .. " sight=" .. tostring(state.sight))
 		end
+		-- "rows <sysname> <tab>": the rows the panel shows for such a squad (tab: 1 equipment, 2 composition, 3 weapons)
+		local _, _, rName, rTab = string.find(line, "^rows%s+(%S+)%s+(%d)")
+		if (rName ~= nil) then
+			WTO.log("rows " .. rName .. " tab " .. rTab .. ":")
+			for _, text in ipairs(WTO.debugRows(rName, tonumber(rTab))) do WTO.log(text) end
+		end
 		-- self-test of the conversion between prototype names and slot states
 		if (string.find(line, "^namecheck") ~= nil) then
 			for _, n in ipairs({ "us_infantry_01", "us_infantry_01__h110__v81__a110__c80", "us_infantry_01__v121__a90__s110__rinf_m16__tinf_m4", "us_rangers_01__rinf_m4__tinf_hk41", "us_rangers_sniper_01__a110", "us_infantry_01__c80__b2", "us_delta_01__c60__b1__ginf_c4", "us_rangers_01", "us_rangers_01__c330__m4__twto_us_rangers_m24__m5__twto_us_rangers_rpo__m6__twto_us_rangers_m249", "us_infantry_01__m7__twto_us_infantry_m240" }) do
@@ -225,7 +231,8 @@ function WTO.runCommandFile()
 			else
 				WTO.log("squadinfo " .. sqName .. ": cost " .. tostring(info.cost) .. ", " .. table.getn(info.members) .. " members")
 				for k, member in ipairs(info.members) do
-					WTO.log("  " .. k .. ". " .. member.name .. ": " .. table.concat(member.mounts, " "))
+					WTO.log("  " .. k .. ". " .. member.name .. ": " .. table.concat(member.mounts, " ")
+						.. " | mines " .. tostring(member.mine_radius) .. " m, unit type " .. tostring(member.unit_type))
 				end
 			end
 		end
@@ -423,17 +430,24 @@ WTO.SLOTS =
 	-- Special equipment: one slot, the options exclude each other (`spec` is the specialty of the squad:
 	-- 0 none, 1 engineer, 2 may call air support). A C-4 charge works through the gun mount inf_c4 of
 	-- the men, so buying C-4 also gives every man that mount (tag g).
-	{ id = "special", tab = "equipment", title = "Спецснаряжение (одно из двух)", special = true, options = {
-		{ id = "none",  title = "нет", cost = 0, spec = 0, desc = "Отряд не несёт ни радиостанции, ни зарядов." },
-		{ id = "radio", title = "радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Несовместима с зарядами C-4." },
-		{ id = "c4",    title = "заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Несовместимы с радиостанцией." },
+	-- The demining kit (decision of the user, 2026-11-14; the name is provisional): every man sees mines from
+	-- `mines` decimetres (tag e; sappers us_support_* see them from 10 m, others from 2 m) and gets the unit
+	-- type "engineer" (tag u0), which, with the specialty 1, is expected to allow the demining order (R6 §4.31).
+	-- It is not offered to squads that are engineers by the tables (sappers, green berets).
+	{ id = "special", tab = "equipment", title = "Спецснаряжение (одно на выбор)", special = true, options = {
+		{ id = "none",  title = "нет", cost = 0, spec = 0, desc = "Отряд не несёт спецснаряжения." },
+		{ id = "radio", title = "радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Не совмещается с зарядами C-4 и комплектом разминирования." },
+		{ id = "c4",    title = "заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Не совмещаются с радиостанцией и комплектом разминирования." },
+		{ id = "mines", title = "комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией и зарядами C-4." },
 	} },
-	-- Assault rifles: the id of an option is the gun mount (gun_mounts.xml). All three use the same
-	-- ammunition and animations, so only the mount is replaced.
+	-- Assault rifles: the id of an option is the gun mount (gun_mounts.xml). All of them use the same
+	-- ammunition (ammo_556) and animations, so only the mount is replaced. The optics variants
+	-- wto_<mount>_opt come from tools\native\gen_guns.pl (@RIFLES there lists the same mounts).
 	{ id = "rifle", tab = "weapons", title = "Основное оружие: штурмовая винтовка", rifle = true, options = {
 		{ id = "inf_m16",  title = "M16", cost = 0, desc = "Штатная винтовка. Ею вооружены все стрелки отряда." },
 		{ id = "inf_m4",   title = "M4", cost = 40, desc = "Карабин M4 для всех стрелков отряда." },
 		{ id = "inf_hk41", title = "HK", cost = 60, desc = "Автомат, которым вооружали «Дельту», для всех стрелков отряда." },
+		{ id = "inf_ak101", title = "АК-101", cost = 40, desc = "Автомат Калашникова под патрон 5,56 мм для всех стрелков отряда. По характеристикам равен M4." },
 	} },
 }
 
@@ -441,29 +455,36 @@ WTO.SLOTS =
 -- The fighter is the prototype wto_<family>_<weapon id> of humans.xml (tools\native\gen_humans.pl):
 -- keep the weapon ids here and there in step. `cost` of a role is paid for every fighter,
 -- `cost` of a weapon on top of it. The first weapon is what a new fighter gets.
+-- A weapon with `legacy = true` is no longer offered (decision of the user, 2026-11-14: ATGM and MANPADS only
+-- in their own teams); a unit that already has it keeps it, and the panel shows it while the unit has it.
+-- The prototypes of humans.xml stay for the saves.
 WTO.ROLES =
 {
 	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 60, weapons = {
 		{ id = "m240", title = "M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм." },
 		{ id = "m249", title = "M249 с оптикой", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм с оптическим прицелом. Чуть точнее M240." },
+		{ id = "pkm",  title = "ПКМ", cost = 40, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
 	} },
 	{ id = "gl", title = "Гранатомётчик", plural = "Гранатомётчики", cost = 80, weapons = {
 		{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт." },
 		{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
 		{ id = "rpo",   title = "РПО", cost = 60, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
-		{ id = "jav",   title = "«Джавелин»", cost = 150, desc = "Противотанковый ракетный комплекс." },
-		{ id = "sting", title = "«Стингер»", cost = 120, desc = "Переносной зенитный ракетный комплекс." },
+		{ id = "jav",   title = "«Джавелин»", cost = 150, legacy = true, desc = "Противотанковый ракетный комплекс. Больше не выдаётся: ПТРК есть только у расчётов ПТРК." },
+		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
 	} },
 	{ id = "sn", title = "Снайпер", plural = "Снайперы", cost = 80, weapons = {
 		{ id = "m24", title = "M24", cost = 0, desc = "Снайперская винтовка под патрон 7,62 мм." },
 		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
+		{ id = "svdm", title = "СВДМ", cost = 60, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
+		{ id = "m16lcu", title = "M16 с ЛЦУ", cost = 40, desc = "Снайперский вариант M16 с лазерным целеуказателем: темп и точность снайперской винтовки, патрон 5,56 мм." },
 	} },
 }
 
 -- Squads that can take support fighters: the family of their men and the limit of every role.
 WTO.SQUADS =
 {
-	us_infantry_01 = { family = "us_infantry", caps = { mg = 1, gl = 1, sn = 1 } },
+	-- marines take no sniper (decision of the user, 2026-11-14); a sniper bought earlier can only be removed
+	us_infantry_01 = { family = "us_infantry", caps = { mg = 1, gl = 1 } },
 	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gl = 2, sn = 1 } },
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
@@ -479,18 +500,20 @@ WTO.SQUADS =
 }
 
 -- Special weapons of the specialist of the fire support group (ids as in WTO.ROLES and gen_humans.pl).
--- The prices are counted from the default, SMAW.
+-- The prices are counted from the default, SMAW. `legacy` as in WTO.ROLES: sniper rifles, ATGM and MANPADS
+-- are no longer offered to the group (decision of the user, 2026-11-14).
 WTO.SPECIAL_WEAPONS =
 {
 	{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт. Штатное оружие группы." },
 	{ id = "m240",  title = "пулемёт M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм: группа становится пулемётным расчётом." },
 	{ id = "m249",  title = "пулемёт M249 с оптикой", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм с оптическим прицелом." },
+	{ id = "pkm",   title = "пулемёт ПКМ", cost = 40, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
 	{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
 	{ id = "rpo",   title = "РПО", cost = 60, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
-	{ id = "m24",   title = "снайперская винтовка M24", cost = 0, desc = "Снайперская винтовка под патрон 7,62 мм: специалист становится снайпером группы." },
-	{ id = "m99",   title = "снайперская винтовка M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
-	{ id = "sting", title = "ПЗРК «Стингер»", cost = 120, desc = "Переносной зенитный ракетный комплекс: группа становится расчётом ПЗРК." },
-	{ id = "jav",   title = "ПТРК «Джавелин»", cost = 150, desc = "Противотанковый ракетный комплекс: группа становится расчётом ПТРК." },
+	{ id = "m24",   title = "снайперская винтовка M24", cost = 0, legacy = true, desc = "Снайперская винтовка под патрон 7,62 мм. Группе больше не выдаётся." },
+	{ id = "m99",   title = "снайперская винтовка M99", cost = 100, legacy = true, desc = "Крупнокалиберная снайперская винтовка. Группе больше не выдаётся." },
+	{ id = "sting", title = "ПЗРК «Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
+	{ id = "jav",   title = "ПТРК «Джавелин»", cost = 150, legacy = true, desc = "Противотанковый ракетный комплекс. Больше не выдаётся: ПТРК есть только у расчётов ПТРК." },
 }
 
 -- Auxiliary weapons: gun mount, its ammunition and how much of it a man gets.
@@ -798,7 +821,7 @@ end
 local function baseSpecial(base)
 	local spec = WTO.baseSpecialty(base)
 	for _, option in ipairs(slotByFlag("special").options) do
-		if (option.spec == spec) then return option.id end
+		if (option.spec == spec and option.mines == nil) then return option.id end
 	end
 	return "none"
 end
@@ -943,9 +966,15 @@ function WTO.parseName(sysname)
 		elseif (kind == "g" and rest == "inf_c4") then
 			-- comes with the C-4 option
 		elseif (kind == "b" and value ~= nil) then
+			-- the first option with this specialty; the demining kit is told by its tag e
+			local found = false
 			for _, option in ipairs(slotByFlag("special").options) do
-				if (option.spec == value) then state.special = option.id end
+				if (not(found) and option.spec == value and option.mines == nil) then state.special = option.id found = true end
 			end
+		elseif (kind == "e" and value ~= nil) then
+			state.special = "mines"
+		elseif (kind == "u" and value ~= nil) then
+			-- unit type, comes with the demining kit
 		elseif (kind == "a" and value ~= nil) then
 			if (value > 100) then state.vest = "heavy" elseif (value < 100) then state.vest = "light" end
 		elseif (kind == "h" and value ~= nil) then
@@ -1032,6 +1061,7 @@ function WTO.buildName(base, state, other)
 		local option = optionById(special, state.special)
 		name = name .. "__b" .. option.spec
 		if (option.give ~= nil) then name = name .. "__g" .. option.give end
+		if (option.mines ~= nil) then name = name .. "__e" .. option.mines .. "__u0" end
 	end
 
 	local default = WTO.baseRifle(base)
@@ -1488,6 +1518,7 @@ local function panelRows(unit)
 	local rows = {}
 	if (p.vehicle) then return vehicleRows(unit) end
 	local base, state = p.base, p.state
+	local applied = p.applied or state       -- what the unit has now: weapons no longer offered stay visible
 	local tab = WTO.TABS[p.tab]
 
 	-- slots with a fixed list of options
@@ -1498,13 +1529,16 @@ local function panelRows(unit)
 			table.insert(rows, { header = slot.title })
 			for _, option in ipairs(slot.options) do
 				local id = option.id
-				table.insert(rows, {
-					text = option.title,
-					title = slot.title .. ": " .. option.title,
-					desc = option.desc,
-					chosen = (option == chosen),
-					select = function(st) st[slotId] = id end,
-				})
+				-- engineers by the tables (sappers) already see mines farther than the demining kit
+				if (option.mines == nil or WTO.baseSpecialty(base) ~= 1 or option == chosen) then
+					table.insert(rows, {
+						text = option.title,
+						title = slot.title .. ": " .. option.title,
+						desc = option.desc,
+						chosen = (option == chosen),
+						select = function(st) st[slotId] = id end,
+					})
+				end
 			end
 		end
 	end
@@ -1516,11 +1550,13 @@ local function panelRows(unit)
 		table.insert(rows, { header = "Специальное оружие специалиста" })
 		for _, weapon in ipairs(WTO.SPECIAL_WEAPONS) do
 			local id = weapon.id
-			table.insert(rows, {
-				text = weapon.title, title = "Специальное оружие: " .. weapon.title, desc = weapon.desc,
-				chosen = (state.spw == id),
-				select = function(st) st.spw = id end,
-			})
+			if (not(weapon.legacy) or applied.spw == id) then
+				table.insert(rows, {
+					text = weapon.title, title = "Специальное оружие: " .. weapon.title, desc = weapon.desc,
+					chosen = (state.spw == id),
+					select = function(st) st.spw = id end,
+				})
+			end
 		end
 		table.insert(rows, { header = "Вспомогательное оружие специалиста" })
 		for _, weapon in ipairs(WTO.AUX) do
@@ -1576,11 +1612,13 @@ local function panelRows(unit)
 		for _, role in ipairs(WTO.ROLES) do
 			local roleId = role.id
 			local firstWeapon = role.weapons[1].id
-			local cap = squad.caps[role.id] or 0
+			local offered = squad.caps[role.id] or 0
+			-- fighters bought before the role was closed for this squad can be removed, not added
+			local cap = math.max(offered, table.getn(applied.comp[role.id]))
 			local have = table.getn(state.comp[role.id])
 			local others = compCount(state) - have
 			if (cap > 0) then
-				table.insert(rows, { header = role.plural .. " (не больше " .. cap .. ")" })
+				table.insert(rows, { header = role.plural .. ((offered > 0) and (" (не больше " .. cap .. ")") or " (новые не выдаются)") })
 				for n = 0, cap do
 					local count = n
 					local tooMany = (others + n > size - 1)                  -- at least one rifleman stays
@@ -1607,7 +1645,7 @@ local function panelRows(unit)
 	if (tab == "weapons") then
 		for _, role in ipairs(WTO.ROLES) do
 			local roleId = role.id
-			local cap = squad.caps[role.id] or 0
+			local cap = math.max(squad.caps[role.id] or 0, table.getn(applied.comp[role.id]))
 			for k = 1, cap do
 				local place = k
 				local staffed = (state.comp[role.id][k] ~= nil)
@@ -1615,20 +1653,43 @@ local function panelRows(unit)
 				table.insert(rows, { header = staffed and group or (group .. " — отряд не укомплектован") })
 				for _, weapon in ipairs(role.weapons) do
 					local id = weapon.id
-					table.insert(rows, {
-						text = weapon.title,
-						title = group .. ": " .. weapon.title,
-						desc = (weapon.desc or "") .. (staffed and "" or " Отряд не укомплектован этим бойцом: добавьте его на вкладке «Комплектация»."),
-						chosen = (staffed and state.comp[role.id][k] == id),
-						disabled = not(staffed),
-						note = (not(staffed)) and "нет бойца" or nil,
-						select = function(st) st.comp[roleId][place] = id end,
-					})
+					if (not(weapon.legacy) or applied.comp[role.id][k] == id) then
+						table.insert(rows, {
+							text = weapon.title,
+							title = group .. ": " .. weapon.title,
+							desc = (weapon.desc or "") .. (staffed and "" or " Отряд не укомплектован этим бойцом: добавьте его на вкладке «Комплектация»."),
+							chosen = (staffed and state.comp[role.id][k] == id),
+							disabled = not(staffed),
+							note = (not(staffed)) and "нет бойца" or nil,
+							select = function(st) st.comp[roleId][place] = id end,
+						})
+					end
 				end
 			end
 		end
 	end
 	return rows
+end
+
+-- test: the rows of tab `tabIndex` for a squad that has the prototype `sysname` (command "rows")
+function WTO.debugRows(sysname, tabIndex)
+	local p = WTO.panel
+	local saved = { base = p.base, state = p.state, applied = p.applied, other = p.other, tab = p.tab, vehicle = p.vehicle }
+	local base, state, other = WTO.parseName(sysname)
+	p.base, p.applied, p.other, p.tab, p.vehicle = base, state, other, tabIndex, false
+	p.state = copyState(state)
+	local ok, rows = pcall(panelRows, nil)
+	for key, value in pairs(saved) do p[key] = value end
+	if not(ok) then return { "error: " .. tostring(rows) } end
+	local lines = {}
+	for _, row in ipairs(rows) do
+		if (row.header ~= nil) then
+			table.insert(lines, "== " .. row.header)
+		else
+			table.insert(lines, "   " .. row.text .. (row.chosen and " [chosen]" or "") .. (row.disabled and " [disabled]" or ""))
+		end
+	end
+	return lines
 end
 
 -- The panel works with a squad (WTO.parseName, buildName, priceOf) or with a vehicle

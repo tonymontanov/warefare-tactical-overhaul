@@ -15,7 +15,7 @@ use utf8;
 
 my $GUNS   = 'basis/scripts/species/guns.xml';
 my $MOUNTS = 'basis/scripts/species/gun_mounts.xml';
-my @RIFLES = qw(inf_m16 inf_m4 inf_hk41);     # the options of the slot "rifle" in wto.lua
+my @RIFLES = qw(inf_m16 inf_m4 inf_hk41 inf_ak101);   # the options of the slot "rifle" in wto.lua
 my $FACTOR = 0.8;                             # scattering of the copy relative to the rifle
 my $SUFFIX = ' с оптикой';
 

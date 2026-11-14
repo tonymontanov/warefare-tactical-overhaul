@@ -36,18 +36,25 @@ my @FAMILIES = (
 my @WEAPONS = (
     [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi'  ],
     [ m249  => 'inf_minimi_optics', 'ammo_556:500',                 'us_mg_team_m249'        ],
-    [ m24   => 'inf_m24',           'ammo_762x51:120',              'us_rangers_01_m24'      ],
+    [ m24   => 'inf_m24',           'ammo_762x51s:120',             'us_rangers_01_m24'      ],
     [ m99   => 'inf_barret',        'ammo_50cal_s2:100',            'us_rangers_sniper_m99'  ],
     [ smaw  => 'inf_bazooka',       'inf_bazooka:6 inf_bazooka2:6', 'us_infantry_01_bazooka' ],
     [ mm1   => 'inf_hand_gl',       'inf_hand_gl:120',              'us_rangers_01_gl'       ],
     [ rpo   => 'inf_rpo',           'inf_rpo:4',                    'us_bunker_trooper_01'   ],
     [ jav   => 'inf_atr',           'inf_atr:4',                    'us_infantry_01_ptur'    ],
     [ sting => 'inf_stinger',       'inf_aam:4',                    'us_infantry_01_pzrk'    ],
+    # weapons of W3 (2026-11-14): PKM, SVDM, M16 with a laser designator
+    [ pkm    => 'inf_pkm',          'sw_ammo_762x54:500',           'us_infantry_01_minimi'    ],
+    [ svdm   => 'inf_svdm',         'sw_ammo_762x54s:120',          'us_rangers_sniper_svdm'   ],
+    [ m16lcu => 'inf_m16lcu',       'ammo_556:240 ammo_556_s:120',  'us_rangers_sniper_m16lcu' ],
 );
+# The sniper rifles M24, M99, SVDM fire cartridges with a minimum distance of 40 m (decision of the user, 2026-11-14).
 
 # the fire support group: special weapons of its specialist and his auxiliary weapons
-# (id => gun mount, ammunition); the squad itself is a copy of the row of $FS_SOURCE in squads.xml
-my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99);
+# (id => gun mount, ammunition); the squad itself is a copy of the row of $FS_SOURCE in squads.xml.
+# Since 2026-11-14 the panel no longer offers jav, sting, m24, m99 to the group, nor jav, sting to grenadiers
+# (`legacy` in wto.lua); their rows stay here for the saves that already have such fighters.
+my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm);
 my @FS_AUX = ( [ m9 => 'inf_beretta9mm', 'ammo_9mm:75' ], [ mp5 => 'inf_hkmp5', 'ammo_9mm:225' ], [ hk => 'inf_hk41', 'ammo_556:120' ] );
 my ($FS_SQUAD, $FS_SOURCE) = ('wto_fire_support', 'us_smaw_team_01');
 my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
@@ -61,6 +68,20 @@ sub spit  { open(my $h, '>:raw', $_[0]) or die "$_[0]: $!\n"; print $h $_[1]; cl
 
 my $text = slurp($HUMANS);
 my $eol = $text =~ /\r\n/ ? "\r\n" : "\n";
+
+# every gun mount and every ammunition must exist in its table (a new weapon may not be carried by anyone yet)
+{
+    my $mounts = slurp('basis/scripts/species/gun_mounts.xml');
+    my $ammunition = slurp('basis/scripts/species/ammunition.xml');
+    for my $w (@WEAPONS, @FS_AUX) {
+        my (undef, $mount, $ammo) = @$w;
+        index($mounts, ">$mount</Data>") >= 0 or die "gun mount $mount is not in gun_mounts.xml\n";
+        for my $item (split / /, $ammo) {
+            my ($name) = $item =~ /^([^:]+):\d+$/ or die "ammunition '$item' is not <name>:<count>\n";
+            index($ammunition, ">$name</Data>") >= 0 or die "ammunition $name is not in ammunition.xml\n";
+        }
+    }
+}
 
 # the row (from "<Row" up to and including "</Row>") of $$t whose first cell holds $name
 sub find_row {
@@ -126,7 +147,6 @@ for my $fam (@FAMILIES) {
         my ($ss, $slen) = find_row(\$text, $source);
         my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/
             or die "$source: no animation set\n";
-        index($text, $mount) >= 0 or die "gun mount $mount is not used by any human\n";
 
         my $model = $models->[$n++ % scalar @$models];
         my $row = $template;
