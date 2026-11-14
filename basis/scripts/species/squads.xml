@@ -462,6 +462,21 @@
     <Cell><Data ss:Type="String">royal_family</Data></Cell>
    <Cell><Data ss:Type="Number">1</Data></Cell></Row>
    <Row>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">ar_mortar_team_01</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_05_mortar</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_ak</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">talib_infantry</Data></Cell>
+    <Cell ss:Index="20"><Data ss:Type="String">UnitTypeIcon\taliban</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">royal_family</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row>
     <Cell><Data ss:Type="String">ar_mojahed_pzrk_squad_01</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_06_igla</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_06_igla</Data></Cell>
@@ -978,6 +993,22 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">200</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_mortar_team_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
+    <Cell><Data ss:Type="String">us_mortar_01</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_infantry_rifle2</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_mg_team_01</Data></Cell>

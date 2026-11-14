@@ -348,7 +348,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="134" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="140" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="289.5"/>
@@ -2137,17 +2137,17 @@
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_m16lcu</Data></Cell>
     <Cell ss:StyleID="s72"><Data ss:Type="String">М-16 с ЛЦУ</Data></Cell>
-    <Cell ss:StyleID="s87"><Data ss:Type="String">0.075</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_m16lcu</Data></Cell>
-    <Cell><Data ss:Type="String">1-6</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">inf_m24</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">0</Data></Cell>
+    <Cell><Data ss:Type="String">1</Data></Cell>
     <Cell><Data ss:Type="String">0.1</Data></Cell>
     <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
     <Cell ss:Index="10"><Data ss:Type="String">gun/av/m16_s</Data></Cell>
-    <Cell ss:StyleID="s79"><Data ss:Type="String">srifle_80</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">srifle_s</Data></Cell>
     <Cell><Data ss:Type="String">1-3</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="Number">0.125</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="Number">0.125</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="Number">1.25</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
     <Cell><Data ss:Type="String">no</Data></Cell>
     <Cell><Data ss:Type="String">ammo_556:240 ammo_556_s:120</Data></Cell>
@@ -2222,6 +2222,28 @@
     <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
     <Cell ss:Index="22"><Data ss:Type="String">models/other/javelin.mld</Data></Cell>
     <Cell><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell><Data ss:Type="String">bazooka</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_metis</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ПТУР Метис (W3: из Syrian Warfare)</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_atr</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.2</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/new/rocket_laucnhers/ptur</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">ptur</Data></Cell>
+    <Cell><Data ss:Type="String">1-4</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/metis.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_metis.txt</Data></Cell>
     <Cell><Data ss:Type="String">bazooka</Data></Cell>
    </Row>
    <Row>
@@ -2448,6 +2470,50 @@
     <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
    </Row>
    <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_ak101</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">АК-101 (W3: характеристики M4, модель АК)</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">0.065</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_m4</Data></Cell>
+    <Cell><Data ss:Type="String">1-6</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/av/ak74_s</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">arifle</Data></Cell>
+    <Cell><Data ss:Type="String">1-3</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240</Data></Cell>
+    <Cell><Data ss:Type="String">move</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/ak.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">wto_inf_ak101_opt</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">АК-101 (W3: характеристики M4, модель АК) с оптикой</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">0.065</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_m4</Data></Cell>
+    <Cell><Data ss:Type="String">1-6</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/av/ak74_s</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">arifle</Data></Cell>
+    <Cell><Data ss:Type="String">1-3</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">13</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">13</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240</Data></Cell>
+    <Cell><Data ss:Type="String">move</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/ak.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+   </Row>
+   <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_val</Data></Cell>
     <Cell ss:StyleID="s72"><Data ss:Type="String">Автомат ВАЛ</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">0.07</Data></Cell>
@@ -2473,23 +2539,45 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_mortar</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">Мортира</Data></Cell>
-    <Cell><Data ss:Type="String">0.2</Data></Cell>
-    <Cell ss:StyleID="s63"><Data ss:Type="String">2-4</Data></Cell>
-    <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell><Data ss:Type="String">0.2</Data></Cell>
-    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
-    <Cell ss:Index="10"><Data ss:Type="String">gun/av/cal_556x45</Data></Cell>
-    <Cell><Data ss:Type="String">grenade</Data></Cell>
-    <Cell><Data ss:Type="String">1-4</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="Number">12</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="Number">12</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
-    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Миномёт 82 мм 2Б14 (W3: из Syrian Warfare)</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">0</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.5</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_big</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/new/grenade_launchers/mina2</Data></Cell>
+    <Cell><Data ss:Type="String">mortar</Data></Cell>
+    <Cell><Data ss:Type="String">3-4</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="16" ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
     <Cell><Data ss:Type="String">no</Data></Cell>
-    <Cell><Data ss:Type="String">inf_mortar:12</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar:30</Data></Cell>
     <Cell><Data ss:Type="String">stay</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/podnos.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_mortar.txt</Data></Cell>
+    <Cell><Data ss:Type="String">hand_grenade_launcher</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_mortar_us</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Миномёт США M252 (W3)</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">0</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.5</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_big</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/new/grenade_launchers/mina2</Data></Cell>
+    <Cell><Data ss:Type="String">mortar</Data></Cell>
+    <Cell><Data ss:Type="String">3-4</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="16" ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar_us:30</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/podnos.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_mortar.txt</Data></Cell>
+    <Cell><Data ss:Type="String">hand_grenade_launcher</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_ak47</Data></Cell>
@@ -2574,6 +2662,29 @@
     <Cell ss:StyleID="s110"><Data ss:Type="Number">0</Data></Cell>
     <Cell ss:Index="23" ss:StyleID="s112"/>
     <Cell ss:StyleID="s100"/>
+   </Row>
+   <Row ss:StyleID="s103">
+    <Cell ss:StyleID="s111"><Data ss:Type="String">inf_svdm</Data></Cell>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">СВДМ (W3: по Syrian Warfare)</Data></Cell>
+    <Cell ss:StyleID="s111"><Data ss:Type="String">inf_svd</Data></Cell>
+    <Cell ss:StyleID="s104"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s104"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s107"><Data ss:Type="String">0.2</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/sv/svd_s</Data></Cell>
+    <Cell ss:StyleID="s108"><Data ss:Type="String">srifle</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">1-3</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s109"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:120 sw_ammo_762x54s:120</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s110"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/svd.mld</Data></Cell>
+    <Cell ss:StyleID="s112"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="s100"><Data ss:Type="String">sniper_rifle</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_beretta9mm</Data></Cell>
@@ -2702,6 +2813,29 @@
     <Cell><Data ss:Type="String">stay</Data></Cell>
     <Cell ss:StyleID="s99"><Data ss:Type="String">0.5</Data></Cell>
     <Cell ss:Index="24" ss:StyleID="s100"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_pkm</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ПКМ (W3: по Syrian Warfare)</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">0.09</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_pk</Data></Cell>
+    <Cell><Data ss:Type="String">3-10</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_medium</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/av/pk_s</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">arifle</Data></Cell>
+    <Cell><Data ss:Type="String">1-4</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="Number">18</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:500</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s99"><Data ss:Type="String">0.5</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/pk.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="s100"><Data ss:Type="String">machinegun</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_rpk</Data></Cell>

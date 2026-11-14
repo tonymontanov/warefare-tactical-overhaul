@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="37" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="58" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -326,6 +326,78 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_striker_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_pkm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт ПКМ</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_pkm_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный единый 7,62-мм пулемёт Калашникова под патрон 7,62x54R.&#10;Может использоваться пулемётчиками отрядов и группой огневой поддержки.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_pkm_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_svdm</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперская винтовка СВДМ</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svdm_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированная самозарядная снайперская винтовка Драгунова под патрон 7,62x54R.&#10;Может использоваться снайперами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svdm_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_metis</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">ПТРК «Метис»</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_metis_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Переносной противотанковый ракетный комплекс.&#10;Используется противотанковыми расчётами противника.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_metis_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_mortar</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Миномёт 2Б14 «Поднос»</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">82-мм миномёт. Ведёт навесной огонь осколочными минами, по близким целям стрелять не может.&#10;Используется миномётными расчётами противника.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_mortar_us</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Миномёт M252</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_us_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">81-мм основной миномёт армии США. Ведёт навесной огонь осколочными минами, по близким целям стрелять не может.&#10;Используется миномётным расчётом морской пехоты.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_us_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_rpo</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">РПО-А «Шмель»</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpo_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Реактивный пехотный огнемёт с термобарическим зарядом.&#10;Эффективен против пехоты в зданиях и укрытиях.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpo_add</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>

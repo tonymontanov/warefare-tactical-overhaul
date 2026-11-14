@@ -251,7 +251,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="85" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="90" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="89.25"/>
    <Column ss:StyleID="s62" ss:Width="60.75"/>
@@ -734,10 +734,24 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">sw_ammo_762x54</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x54R</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 7.62x54R</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Патроны для пулемёта ПКМ и винтовки СВДМ.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_762x54_s</Data></Cell>
     <Cell><Data ss:Type="String">7.62x54(С)</Data></Cell>
     <Cell><Data ss:Type="String">Снайперские патроны калибра 7.62x54</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s81"><Data ss:Type="String">sw_ammo_762x54s</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x54R(С)</Data></Cell>
+    <Cell><Data ss:Type="String">Снайперские патроны калибра 7.62x54R</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для винтовки СВДМ.&#10;Эффективны против пехоты и лёгкой техники. Не применяются по близким целям.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
@@ -860,11 +874,32 @@
     <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для 40-мм револьверного гранатомёта MM-1. &#10;Эффективны против пехоты и лёгкой техники.&#10;Стрельба ведётся с места.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_mortar</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">82мм ОМ</Data></Cell>
+    <Cell><Data ss:Type="String">82мм осколочные мины для миномёта</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Мины для 82-мм миномёта 2Б14.&#10;Эффективны против пехоты и лёгкой техники. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места, по близким целям невозможна.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_mortar_us</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">81мм ОМ</Data></Cell>
+    <Cell><Data ss:Type="String">81мм осколочные мины для миномёта</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Мины для 81-мм миномёта M252.&#10;Эффективны против пехоты и лёгкой техники. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места, по близким целям невозможна.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">
     <Cell ss:StyleID="s82"><Data ss:Type="String">inf_rpg7a</Data></Cell>
     <Cell ss:StyleID="s81"><Data ss:Type="String">КГ (РПГ)</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">Кумулятивные гранаты для РПГ-7</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для гранатомёта РПГ-7.&#10;Наиболее эффективны против бронированной техники и пехоты внутри зданий. Неэффективны при наличии у цели динамической защиты.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="51">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_rpo</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">РПО</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">Термобарический выстрел</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Выстрелы для реактивного пехотного огнемёта.&#10;Наиболее эффективны против пехоты в зданиях и укрытиях. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">

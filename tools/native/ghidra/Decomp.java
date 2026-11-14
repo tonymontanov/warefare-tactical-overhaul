@@ -5,6 +5,7 @@
 //   xref:<hex address> list code references to this address (with the containing function)
 //   str:<text>         find defined strings containing <text>, with their references
 //   vt:<hex address>:<n>  dump n pointers of a virtual method table
+//   insn:<regex>       instructions whose text matches the regex (use "." for spaces), with the function
 //
 // Run:  analyzeHeadless <projectDir> wto -process game.dll -noanalysis -scriptPath <this dir> -postScript Decomp.java out.txt 100352B0
 //@category WTO
@@ -93,6 +94,21 @@ public class Decomp extends GhidraScript {
                         long v = getInt(slot) & 0xFFFFFFFFL;
                         Function f = getFunctionAt(toAddr(v));
                         out.println(String.format("//  [%2d] +0x%02X  %08X  %s", k, 4 * k, v, f == null ? "" : f.getName()));
+                    }
+                } else if (item.startsWith("insn:")) {
+                    // insn:<regex>  instructions whose text matches the regex, e.g. "insn:PUSH 0x2b$"
+                    // or "insn:CMP dword ptr \[E.X \+ 0xe8\],0x0$", with the containing function
+                    java.util.regex.Pattern re = java.util.regex.Pattern.compile(item.substring(5));
+                    out.println("// ----- instructions matching " + re);
+                    ghidra.program.model.listing.InstructionIterator it =
+                        currentProgram.getListing().getInstructions(true);
+                    int n = 0;
+                    while (it.hasNext() && n < 400) {
+                        ghidra.program.model.listing.Instruction ins = it.next();
+                        if (re.matcher(ins.toString()).find()) {
+                            out.println("//   " + ins.getAddress() + "  " + ins + "  in " + where(ins.getAddress()));
+                            n++;
+                        }
                     }
                 } else {
                     decompile(toAddr(item));
