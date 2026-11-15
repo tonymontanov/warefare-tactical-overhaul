@@ -1,0 +1,17 @@
+/*******tex_alpha_g128*******/
+tex_alpha_g128 transparent/tex_alpha
+Texture = vehicle/blade_chinook
+.
+/*******vertik*******/
+vertik simple/tex_color_mask_specular_map
+Texture = vehicle/vertolet_uh1h
+SpecularMap = vehicle/vertolet_uh1v_spec
+MaskColor={1,1,1,0}
+SpecularPower=40
+SpecularIntensity=1
+.
+/*******glass*******/
+glass simple/tex_ref_cube
+Texture = vehicle/vertolet_uh1h
+Reflection = ref_maps/desert
+.

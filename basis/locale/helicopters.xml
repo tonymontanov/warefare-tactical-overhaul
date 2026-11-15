@@ -129,7 +129,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="28" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="29" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s63">
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s63" ss:Width="126"/>
@@ -309,6 +309,11 @@
     <Cell><Data ss:Type="String">vertolet_uh1v</Data></Cell>
     <Cell><Data ss:Type="String">«Хьюи»</Data></Cell>
     <Cell><Data ss:Type="String">UH-1V Хьюи</Data></Cell>
+   </Row>
+  <Row>
+    <Cell><Data ss:Type="String">vertolet_uh1h</Data></Cell>
+    <Cell><Data ss:Type="String">«Хьюи»</Data></Cell>
+    <Cell><Data ss:Type="String">UH-1H «Ирокез», которого все зовут «Хьюи», — символ войны во Вьетнаме и самый массовый вертолёт в истории: построено больше 16 тысяч машин. Простой и надёжный «рабочий конь» армейской авиации: высаживает до 14 десантников, вывозит раненых, подвозит грузы. Брони и собственного оружия у этой модификации нет, только отстрел тепловых ловушек, поэтому в горячую зону высадки он идёт под прикрытием «Кобр» и «Апачей». Дешевле «Блэк Хока», но и медленнее его.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

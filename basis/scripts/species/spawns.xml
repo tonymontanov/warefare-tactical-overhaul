@@ -123,8 +123,8 @@
    <Row>
     <Cell ss:StyleID="s67"><Data ss:Type="String">mission_camp</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_7</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:1,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:3,tank:0,helicopter:1,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
     <Cell><Data ss:Type="Number">500</Data></Cell>
     <Cell><Data ss:Type="Number">500</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>

@@ -189,7 +189,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="voices">
-  <Table ss:ExpandedColumnCount="22" ss:ExpandedRowCount="197" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="22" ss:ExpandedRowCount="199" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="144.75"/>
    <Column ss:Width="164.25"/>
@@ -2773,6 +2773,45 @@
     <Cell><Data ss:Type="String">blackhawk_voices_enemy</Data></Cell>
     <Cell><Data ss:Type="String">tech/helicopter/heli2/sound_chassis</Data></Cell>
     <Cell><Data ss:Type="String">tech/helicopter/heli2/sound_engine</Data></Cell>
+    <Cell ss:Index="9" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:Index="18" ss:StyleID="s76"><Data ss:Type="String">voices/ar_mi8/enemy_sighted_3d_001,voices/ar_mi8/enemy_sighted_3d_002,voices/ar_mi8/enemy_sighted_3d_003=2%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_mi8/shooting_3d_001,voices/ar_mi8/shooting_3d_002,voices/ar_mi8/shooting_3d_003=1%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_mi8/under_attack_3d_001,voices/ar_mi8/under_attack_3d_002,voices/ar_mi8/under_attack_3d_003=50%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_mi8/die_3d_001,voices/ar_mi8/die_3d_002,voices/ar_mi8/die_3d_003=50%</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">uh1h_voices</Data></Cell>
+    <Cell><Data ss:Type="String">tech/helicopter/heli3/sound_chassis</Data></Cell>
+    <Cell><Data ss:Type="String">tech/helicopter/heli3/sound_engine</Data></Cell>
+    <Cell ss:Index="5"><Data ss:Type="String">voices/uh1h/ack_salute_001,voices/uh1h/ack_salute_002,voices/uh1h/ack_salute_003,voices/uh1h/ack_salute_004,voices/uh1h/ack_salute_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/uh1h/ack_move_001,voices/uh1h/ack_move_002,voices/uh1h/ack_move_003,voices/uh1h/ack_move_004,voices/uh1h/ack_move_005</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/uh1h/ack_attack_001,voices/uh1h/ack_attack_002,voices/uh1h/ack_attack_003,voices/uh1h/ack_attack_004,voices/uh1h/ack_attack_005</Data></Cell>
+    <Cell><Data ss:Type="String">10:voices/uh1h/ack_underfire_001,voices/uh1h/ack_underfire_002,voices/uh1h/ack_underfire_003,voices/uh1h/ack_underfire_004,voices/uh1h/ack_underfire_005</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/uh1h/ack_die_001,voices/uh1h/ack_die_002,voices/uh1h/ack_die_003,voices/uh1h/ack_die_004,voices/uh1h/ack_die_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/uh1h/enemy_sighted_3d_001,voices/uh1h/enemy_sighted_3d_002,voices/uh1h/enemy_sighted_3d_003,voices/uh1h/enemy_sighted_3d_004,voices/uh1h/enemy_sighted_3d_005=2%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/uh1h/shooting_3d_001,voices/uh1h/shooting_3d_002,voices/uh1h/shooting_3d_003,voices/uh1h/shooting_3d_004,voices/uh1h/shooting_3d_005=1%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/uh1h/under_attack_3d_001,voices/uh1h/under_attack_3d_002,voices/uh1h/under_attack_3d_003,voices/uh1h/under_attack_3d_004,voices/uh1h/under_attack_3d_005=50%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/uh1h/die_3d_001,voices/uh1h/die_3d_002,voices/uh1h/die_3d_003,voices/uh1h/die_3d_004,voices/uh1h/die_3d_005=50%</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s74">
+    <Cell><Data ss:Type="String">uh1h_voices_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">tech/helicopter/heli3/sound_chassis</Data></Cell>
+    <Cell><Data ss:Type="String">tech/helicopter/heli3/sound_engine</Data></Cell>
     <Cell ss:Index="9" ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>

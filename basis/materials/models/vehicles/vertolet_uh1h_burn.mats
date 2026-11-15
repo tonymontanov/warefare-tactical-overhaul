@@ -1,0 +1,26 @@
+/*************************************************************************************
+uh_1v_burn_9
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  vehicle/vertolet_uh1h_burn.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+uh_1v_burn_9	simple/tex_only
+Texture = vehicle/vertolet_uh1h_burn
+.
+
+#uh_1v_burn_9
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+
