@@ -6,15 +6,15 @@
 Reserves = 
 {
 	intro = function()
-		addCar("car_dpv", 1) -- W0: DPV and the ATGM team only (decisions of the user, 2026-11-15); W3: 150 + 270 = 420 command points
+		addCar("car_dpv", 1) -- W0: DPV and the ATGM team only (decisions of the user, 2026-11-15); W3: 150 + 270 = 420 command points; W0: base_points 600 in spawns.xml, a margin for the men lost before the reinforcement (-50 each; decision of the user, 2026-11-16)
 		addSquad("us_pmc_atgm_01", 1) -- W3: the PMC ATGM team instead of the army one (W0: instead of the marines; decision of the user, 2026-11-15)
 
 	end,
 	mission_camp = function()
-		addTank("tank_m113_m240_arm", 1)
+		-- addTank("tank_m113_m240_arm", 1) -- W0: only the PMC on the first missions (decision of the user, 2026-11-16)
 		-- addSquad("us_rangers_01", 1) -- W3: the PMC fight here instead of the rangers and the marines (decision of the user, 2026-11-15)
-		addSquad("wto_fire_support", 1) -- W6: instead of the SMAW and MG teams below (decisions of the user, 2026-11-11, 2026-11-14)
-		addSquad("us_infantry_ptur_squad_01", 1)
+		-- addSquad("wto_fire_support", 1) -- W6: instead of the SMAW and MG teams below (decisions of the user, 2026-11-11, 2026-11-14); -- W0: only the PMC on the first missions (decision of the user, 2026-11-16)
+		-- addSquad("us_infantry_ptur_squad_01", 1) -- W0: only the PMC on the first missions (decision of the user, 2026-11-16)
 		-- addSquad("us_infantry_01", 3) -- W3: see the rangers above
 		addSquad("us_pmc_team_01", 2) -- W3: the PMC (decision of the user, 2026-11-15)
 		addSquad("us_pmc_fs_01", 1) -- W3: the PMC (decision of the user, 2026-11-15)

@@ -517,7 +517,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp1</Param>
             <Param>squad</Param>
-            <Param>us_smaw_team_01</Param>
+            <Param>us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -527,7 +527,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp1b</Param>
             <Param>squad</Param>
-            <Param>us_infantry_ptur_squad_01</Param>
+            <Param>us_pmc_atgm_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -537,7 +537,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp2</Param>
             <Param>squad</Param>
-            <Param>us_mg_team_01</Param>
+            <Param>us_pmc_fs_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -547,7 +547,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp2b</Param>
             <Param>squad</Param>
-            <Param>us_mg_team_01</Param>
+            <Param>us_pmc_fs_01__c50__m3__twto_pmcfs_m249_m9</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -943,7 +943,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp3</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_pmc_team_01</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -953,7 +953,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp31</Param>
             <Param>squad</Param>
-            <Param>us_mg_team_01</Param>
+            <Param>us_pmc_fs_01</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -963,7 +963,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp32</Param>
             <Param>squad</Param>
-            <Param>us_infantry_pzrk_squad_01</Param>
+            <Param>us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>
@@ -1085,7 +1085,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp3</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_pmc_team_01</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -1095,7 +1095,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp31</Param>
             <Param>squad</Param>
-            <Param>us_mg_team_01</Param>
+            <Param>us_pmc_fs_01</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -1105,7 +1105,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp32</Param>
             <Param>squad</Param>
-            <Param>us_infantry_pzrk_squad_01</Param>
+            <Param>us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
             <Param>garrison</Param>

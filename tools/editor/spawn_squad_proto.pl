@@ -5,8 +5,11 @@
 #   perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map> <prototype>
 #     -n   show what would change, write nothing
 #
-# Example (squad "us_pmc_team_01" of the map gets a sniper with M16 LCU and a machine gunner with M240):
-#   perl spawn_squad_proto.pl D:\Games\Warfare\basis\spawns\intro.spawn us_pmc_team_01 us_pmc_team_01__c180__m5__twto_pmc_m16lcu__m6__twto_pmc_m240
+# Example (squad "us_pmc_team_01" of the map gets C-4, a sniper with M16 LCU and a machine gunner with M240 in places
+# 3 and 4 of the 4-man base us_pmc_team_01):
+#   perl spawn_squad_proto.pl D:\Games\Warfare\basis\spawns\intro.spawn us_pmc_team_01 us_pmc_team_01__v95__c240__b1__ginf_c4__m3__twto_pmc_m16lcu__m4__twto_pmc_m240
+# The squad on the map must have as many men as the base row, and m<i> must be a place of the base: wto.dll builds the
+# squad from the base and only replaces men, it never adds them (a pair m5 on a 4-man base is ignored in the game).
 #
 # Why: a squad placed in the map editor stores its men one by one (records humans.txt#<man> linked by squad_id), so the
 # composition is fixed on the map; default states of the upgrade panel (WTO.DEFAULTS) touch only the reserve of a shop.

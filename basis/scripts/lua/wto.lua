@@ -533,9 +533,9 @@ WTO.SQUADS =
 -- price of the roles and options by the panel) always match the panel.
 -- Only the reserve of a shop gets these states; a squad placed on a map keeps the men written in the .spawn
 -- (give it a prototype with roles by tools\editor\spawn_squad_proto.pl). «Отряд ЧВК» us_pmc_team_01 comes plain,
--- without roles and C-4 (decision of the user, 2026-11-15); its two squads on the map «Нить судьбы» have the
--- prototype us_pmc_team_01__v95__c240__b1__ginf_c4__m5__twto_pmc_m16lcu__m6__twto_pmc_m240 (rows of squads.xml and,
--- for its men with C-4, humans.xml).
+-- without roles and C-4 (decision of the user, 2026-11-15); its two 4-man squads on the map «Нить судьбы» have the
+-- prototype us_pmc_team_01__v95__c240__b1__ginf_c4__m3__twto_pmc_m16lcu__m4__twto_pmc_m240 (decision of the user,
+-- 2026-11-16; rows of squads.xml and, for its men with C-4, humans.xml).
 WTO.DEFAULTS =
 {
 	us_pmc_escort_01 = { comp = { mg = { "m249" }, sn = { "m16lcu" } } },

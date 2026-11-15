@@ -1759,6 +1759,16 @@
             <Name>c_triggerTimeOut</Name>
             <Param>620</Param>
         </Condition>
+        <Action guid="5318">
+            <Name>a_changeGroupAiType</Name>
+            <Param>script</Param>
+            <Param>rebelion_reserve_01</Param>
+        </Action>
+        <Action guid="5319">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>rebelion_reserve_01</Param>
+            <Param>normal</Param>
+        </Action>
         <Action guid="4526">
             <Name>a_moveGroupToZone</Name>
             <Param>rebelion_reserve_01</Param>
@@ -1820,7 +1830,7 @@
         <Action guid="3708">
             <Name>a_changeGroupBehavior</Name>
             <Param>instartdestruction</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
     </Trigger>
     <Trigger any="1" active="0" cutsceneActive="0" guid="4016">
@@ -1919,22 +1929,36 @@
         <Action guid="5307">
             <Name>a_changeUnitBehavior</Name>
             <Param>mi24_palace_1</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
         <Action guid="5308">
             <Name>a_changeUnitBehavior</Name>
             <Param>mi24_palace_2</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
-        <Action guid="5311">
-            <Name>a_attackZone</Name>
+        <Action guid="5313">
+            <Name>a_setUnitPatrolZones</Name>
             <Param>mi24_palace_1</Param>
-            <Param>palace</Param>
+            <Param>attack_zone_02,killtower,gate_place,bmp3zone</Param>
         </Action>
-        <Action guid="5312">
-            <Name>a_attackZone</Name>
+        <Action guid="5314">
+            <Name>a_setUnitPatrolZones</Name>
             <Param>mi24_palace_2</Param>
-            <Param>palace</Param>
+            <Param>bmp3zone,gate_place,killtower,attack_zone_02</Param>
+        </Action>
+        <Action guid="5315">
+            <Name>a_changeUnitAiType</Name>
+            <Param>patrol</Param>
+            <Param>mi24_palace_1</Param>
+        </Action>
+        <Action guid="5316">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="5317">
+            <Name>a_changeUnitAiType</Name>
+            <Param>patrol</Param>
+            <Param>mi24_palace_2</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="4637">
