@@ -182,7 +182,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="humans">
-  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="297" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="349" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s63" ss:Width="124.5"/>
    <Column ss:StyleID="s64" ss:Width="90.75"/>
@@ -3140,7 +3140,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3154,8 +3154,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3182,7 +3182,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3196,8 +3196,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3224,7 +3224,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3238,8 +3238,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3266,7 +3266,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3280,8 +3280,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3308,7 +3308,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3322,8 +3322,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3350,7 +3350,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3364,8 +3364,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3392,7 +3392,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -3406,8 +3406,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -3419,6 +3419,33 @@
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_pmc_metis</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">health_spec_squad</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_pmc_02</Data></Cell>
+    <Cell><Data ss:Type="String">inf_metis inf_m16</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4 ammo_556:120</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_metis.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">70</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s93"><Data ss:Type="String">us_rangers_sniper_m24</Data></Cell>
@@ -4355,6 +4382,258 @@
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
     <Cell ss:StyleID="s92"><Data ss:Type="String">us_engineer</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01__v95__ginf_c4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02__v95__ginf_c4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_03__v95__ginf_c4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_04__v95__ginf_c4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m16lcu__v95__ginf_c4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m240__v95__ginf_c4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">wto_us_infantry_rifle2</Data></Cell>
@@ -6741,8 +7020,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -6783,8 +7062,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -6825,8 +7104,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -6867,8 +7146,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -6909,8 +7188,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -6951,8 +7230,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -6993,8 +7272,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7035,8 +7314,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7077,8 +7356,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7119,8 +7398,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7161,8 +7440,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7203,8 +7482,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7245,8 +7524,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7287,8 +7566,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7329,8 +7608,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7371,8 +7650,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7399,7 +7678,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m4 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -7413,8 +7692,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7441,7 +7720,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -7455,8 +7734,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7483,7 +7762,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -7497,8 +7776,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7539,8 +7818,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7581,8 +7860,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7623,8 +7902,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7665,8 +7944,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7707,8 +7986,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7749,8 +8028,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7791,8 +8070,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7833,8 +8112,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7875,8 +8154,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7917,8 +8196,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -7959,8 +8238,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -8001,8 +8280,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -8043,8 +8322,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -8085,8 +8364,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -8127,8 +8406,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -8169,8 +8448,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -8197,7 +8476,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_ak101 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
@@ -8211,8 +8490,8 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
@@ -9277,6 +9556,1896 @@
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m240_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m240_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m240_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m249_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:500 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m249_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:500 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m249_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_pkm_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_pkm_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_pkm_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpk74m_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpk74m_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpk74m_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_smaw_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_smaw_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_smaw_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_mm1_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_mm1_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_mm1_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpo_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpo_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpo_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpg29_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpg29_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_rpg29_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m72_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m72_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m72_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m24_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m24_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m24_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m99_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s2:100 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m99_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s2:100 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m99_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s2:100 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_svdm_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_svdm_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_svdm_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m16lcu_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 ammo_556_s:120 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m16lcu_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 ammo_556_s:120 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_m16lcu_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_osv96_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_127_s2:100 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_osv96_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_127_s2:100 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_osv96_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_127_s2:100 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_magnum_m9</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_beretta9mm inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_magnum_mp5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmcfs_magnum_hk</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hk41 inf_hg inf_sg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
    </Row>
    </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

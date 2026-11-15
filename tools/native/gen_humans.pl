@@ -36,8 +36,12 @@ my @FAMILIES = (
       [qw(eng_infantry_01 wto_uk_rifle2 wto_uk_rifle3 eng_infantry_02 eng_infantry_03)] ],
     # The PMC team of W3 (decision of the user, 2026-11-15): six men, each with a model of his own and the M4 by
     # default. Support fighters take their places from the last one, so they get the models of the last places.
+    # Since the rework of the PMC (W3, 2026-11-15) the squad is four men (us_pmc_01..04 in squads.xml) with up to one
+    # machine gunner and one sniper; the six models and the fighters below stay as they were (the squads on the map
+    # "Nit sudby" are six men with the fighters wto_pmc_m16lcu and wto_pmc_m240). All PMC carry the M16 by default
+    # since 2026-11-15 (decision of the user; was M4 here, AK-101 in pmc_escort and wto_pmcfs_).
     [ pmc         => 'us_pmc_01',          'us_pmc_team_01', [qw(us_pmc_01 us_pmc_02 us_pmc_03 us_pmc_04 us_pmc_05 us_pmc_06)],
-      undef, { rifle => 'inf_m4', own => 1, fighter_models => [qw(us_pmc_06 us_pmc_05 us_pmc_04 us_pmc_03)] } ],
+      undef, { own => 1, fighter_models => [qw(us_pmc_06 us_pmc_05 us_pmc_04 us_pmc_03)] } ],
     # W3: "Operativniki ChVK" (decision of the user, 2026-11-16): three riflemen with AK-101 (models: helmet, tan cap,
     # navy cap), up to one machine gunner and one sniper. The fighter models go round by the order of @WEAPONS: with
     # these eight every machine gun (m240 0, m249 1, pkm 9) gets the navy cap of place 3 and every sniper rifle
@@ -45,8 +49,9 @@ my @FAMILIES = (
     # W3, 2026-11-15: one model per weapon of @WEAPONS (no wrap-around), so the weapons added later keep the rule:
     # machine guns (rpk74m 12) - navy cap, sniper rifles (osv96 13, magnum 14) - tan cap; entries 0-11 are the models
     # the eight-model list gave before.
+    # Since 2026-11-15 the riflemen carry the M16 (the template us_pmc_escort_ak101 keeps its ID).
     [ pmc_escort  => 'us_pmc_escort_ak101', 'us_pmc_escort_01', [qw(us_pmc_01 us_pmc_05 us_pmc_04)],
-      undef, { rifle => 'inf_ak101', fighter_models => [qw(us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01 us_pmc_01 us_pmc_01
+      undef, { fighter_models => [qw(us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01 us_pmc_01 us_pmc_01
                                                            us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05
                                                            us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01)] } ],
 );
@@ -84,6 +89,18 @@ my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm rpk74m rpg29 m7
 my @FS_AUX = ( [ m9 => 'inf_beretta9mm', 'ammo_9mm:75' ], [ mp5 => 'inf_hkmp5', 'ammo_9mm:225' ], [ hk => 'inf_hk41', 'ammo_556:120' ] );
 my ($FS_SQUAD, $FS_SOURCE) = ('wto_fire_support', 'us_smaw_team_01');
 my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
+
+# Specialists: <prefix><weapon>_<aux> - the template rifleman (his rifle `rifle`; `model` [from, to] replaces his
+# model) with a special weapon and an auxiliary one (@FS_AUX).
+# W3: the specialist of the PMC fire support group us_pmc_fs_01 (decision of the user, 2026-11-15): the M16
+# rifleman of the PMC in the navy cap with any weapon of the roles mg, gl, sn of wto.lua (there the specialist has
+# roles = { "mg", "gl", "sn" }); ATGM and MANPADS are left out (`legacy` in wto.lua). A new weapon of these roles
+# has to be added to his list. The squad row us_pmc_fs_01 itself is in squads.xml (W3), not made here.
+my @FS_GROUPS = (
+    { prefix => 'wto_fs_',    template => 'us_infantry_01_m16',  rifle => 'inf_m16', weapons => \@FS_WEAPONS },   # $RIFLE_MOUNT
+    { prefix => 'wto_pmcfs_', template => 'us_pmc_escort_ak101', rifle => 'inf_m16', model => [qw(us_pmc_01 us_pmc_04)],
+      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum)] },
+);
 
 # what is replaced in the template row
 my $RIFLE_MOUNT = 'inf_m16';
@@ -156,7 +173,9 @@ while ((my $s = index($text, '<Row', $pos)) >= 0) {
     $e += length('</Row>');
     my $row = substr($text, $s, $e - $s);
     my ($first) = $row =~ /<Data[^>]*>(.*?)<\/Data>/s;
-    if (defined $first && $first =~ /^wto_/) {
+    # W3: a name with "__" is a fixed copy of a prototype with tags made by hand (the PMC squads on the map
+    # "Nit sudby", tools\editor\spawn_squad_proto.pl), not a generated row: it stays
+    if (defined $first && $first =~ /^wto_/ && index($first, '__') < 0) {
         my $ws = $s;                                    # take the indentation and the line end before the row too
         $ws-- while $ws > 0 && substr($text, $ws - 1, 1) =~ /[ \t\r\n]/;
         substr($text, $ws, $e - $ws) = '';
@@ -217,23 +236,29 @@ for my $fam (@FAMILIES) {
     }
 }
 
-# 2a. the specialist of the fire support group (squad wto_fire_support): wto_fs_<weapon>_<aux> - a marine
-# with a special weapon and an auxiliary one. The same ids live in wto.lua (WTO.SPECIAL_WEAPONS, WTO.AUX).
-{
-    my ($family, $rifleman, $squad, $models) = @{ $FAMILIES[0] };
+# 2a. the specialists (@FS_GROUPS): the fire support group of the marines (squad wto_fire_support), wto_fs_<weapon>_<aux>,
+# and since W3 (2026-11-15) the PMC group (us_pmc_fs_01), wto_pmcfs_<weapon>_<aux>. The same ids live in wto.lua
+# (WTO.SPECIAL_WEAPONS, WTO.ROLES, WTO.AUX).
+for my $g (@FS_GROUPS) {
+    my ($rifleman, $rifle) = ($g->{template}, $g->{rifle});
     my ($s, $len) = find_row(\$text, $rifleman);
     my $template = substr($text, $s, $len);
+    index($template, ">$rifle ") >= 0 or die "$rifleman: main gun mount is not $rifle\n";
+    if ($g->{model}) {
+        my ($from, $to) = @{ $g->{model} };
+        $template =~ s/>\Q$from\E<\/Data>/>$to<\/Data>/ or die "$rifleman: model is not $from\n";
+    }
     my %weapon = map { $_->[0] => $_ } @WEAPONS;
-    for my $id (@FS_WEAPONS) {
+    for my $id (@{ $g->{weapons} }) {
         my (undef, $mount, $ammo, $source, $wopt) = @{ $weapon{$id} or die "unknown weapon $id\n" };
         my ($ss, $slen) = find_row(\$text, $source);
         my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/ or die "$source: no animation set\n";
-        ($mount, $ammo) = ("$mount $RIFLE_MOUNT", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};   # W3: keeps his M16
+        ($mount, $ammo) = ("$mount $rifle", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};   # W3: keeps his rifle
         for my $aux (@FS_AUX) {
             my ($aid, $amount, $aammo) = @$aux;
             my $row = $template;
-            $row =~ s/>\Q$rifleman\E<\/Data>/>wto_fs_${id}_$aid<\/Data>/ or die "name of $rifleman\n";
-            $row =~ s/>\Q$RIFLE_MOUNT\E />$mount $amount / or die "mount in $rifleman\n";
+            $row =~ s/>\Q$rifleman\E<\/Data>/>$g->{prefix}${id}_$aid<\/Data>/ or die "name of $rifleman\n";
+            $row =~ s/>\Q$rifle\E />$mount $amount / or die "mount in $rifleman\n";
             my ($atype) = $aammo =~ /^([^:]+):/;
             my $all = ($ammo =~ /(?:^| )\Q$atype\E:/) ? $ammo : "$ammo $aammo";     # the same ammunition is not listed twice
             $row =~ s/>\Q$RIFLE_AMMO\E />$all / or die "ammo in $rifleman\n";

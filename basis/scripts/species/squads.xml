@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="68" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="73" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -904,18 +904,16 @@
     <Cell><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
-    <Cell><Data ss:Type="String">none</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">commando</Data></Cell>
-    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell><Data ss:Type="String">pmc</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
     <Cell><Data ss:Type="String"></Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">180</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_pmc_escort_01</Data></Cell>
@@ -925,13 +923,44 @@
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">commando</Data></Cell>
-    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell><Data ss:Type="String">pmc</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
     <Cell><Data ss:Type="String"></Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">200</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmcfs_m240_m9</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">pmc</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">180</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_metis</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">pmc_at</Data></Cell>
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell ss:Index="20"><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">270</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_delta_01</Data></Cell>
@@ -1242,7 +1271,7 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row>
-   <Row ss:Index="63">
+   <Row ss:Index="65">
     <Cell ss:Index="14" ss:StyleID="s87" />
    </Row>
    <Row>
@@ -1285,6 +1314,59 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">350</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_pmc_team_01__c180__m5__twto_pmc_m16lcu__m6__twto_pmc_m240</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_02</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_03</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_04</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_m16lcu</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_m240</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell><Data ss:Type="String">none</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">480</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_pmc_team_01__v95__c240__b1__ginf_c4__m5__twto_pmc_m16lcu__m6__twto_pmc_m240</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_01__v95__ginf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_02__v95__ginf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_03__v95__ginf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">us_pmc_04__v95__ginf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_m16lcu__v95__ginf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_m240__v95__ginf_c4</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">pmc</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">420</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_rangers_sniper_01__m2__tus_rangers_sniper_magnum</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_m24</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_magnum</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\rangers_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row></Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>

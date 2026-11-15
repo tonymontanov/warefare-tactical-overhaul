@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="207" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="213" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -590,6 +590,13 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">Похоже, экипаж этой БМП-3 решил устроить пикничок, но вы ему помешали. Ха-ха! Используйте её, если будет такая необходимость!</Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_intro\m_intro_d03_005.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="30.75">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">wto_intro_mines$</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">С севера к вам приближается бронетехника противника. Советую заминировать ущелье.</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_intro\wto_intro_mines.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="35.25">
@@ -874,6 +881,41 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="13.5">
     <Cell ss:StyleID="s68"><Data ss:Type="String">tank_ahead_2$5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">Принято, База! Начинаем действовать!</Data></Cell>
+    <Cell><Data ss:Type="String">Чарли-2</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_intro\m_intro_d16_068.wav</Data></Cell>
+    <Cell><Data ss:Type="String">charlie2</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="16.5">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">wto_tank_ahead_2$1</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">База, это патруль &quot;Чарли-2&quot;, я вошёл в сектор, жду дальнейших указаний!</Data></Cell>
+    <Cell><Data ss:Type="String">Чарли-2</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_intro\m_intro_d16_064.wav</Data></Cell>
+    <Cell><Data ss:Type="String">charlie2</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">wto_tank_ahead_2$2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">Отлично, &quot;Чарли-2&quot;! Ваша задача - оказать содействие продвижению кортежа Короля. В вашем арсенале есть противотанковые средства?</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_intro\m_intro_d16_065.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="29.25">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">wto_tank_ahead_2$3</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">Да, сэр!</Data></Cell>
+    <Cell><Data ss:Type="String">Чарли-2</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_intro\wto_intro_charlie_yes.wav</Data></Cell>
+    <Cell><Data ss:Type="String">charlie2</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">wto_tank_ahead_2$4</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Это хорошие новости! Приступайте к выполнению задачи!</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">База</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">dialogs\Mission_intro\m_intro_d16_067.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="13.5">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">wto_tank_ahead_2$5</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">Принято, База! Начинаем действовать!</Data></Cell>
     <Cell><Data ss:Type="String">Чарли-2</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_intro\m_intro_d16_068.wav</Data></Cell>

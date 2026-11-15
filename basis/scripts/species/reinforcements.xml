@@ -133,8 +133,8 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">intro_reinf</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">artillery:0,infantry:1,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">artillery:0,infantry:1,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">artillery:0,infantry:1,tank:0,helicopter:0,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">artillery:0,infantry:1,tank:0,helicopter:0,light_vehicle:1,armored_transport:0,combat_vehicle:0</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">reinf1_3c2</Data></Cell>

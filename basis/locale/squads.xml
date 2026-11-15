@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="60" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="62" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -424,12 +424,22 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд частной военной компании: шесть бывших военных в гражданской одежде, бронежилетах и касках с карабинами M4. Можно усилить пулемётчиками и снайперами, до двух каждого. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд частной военной компании: четыре бывших военных в гражданской одежде, бронежилетах и касках. Снабжаются хуже армии и заметнее армейской пехоты, зато быстрее набирают опыт. Вооружение настраивается в панели улучшений, кроме армейского есть трофейное и импортное; одного стрелка можно заменить пулемётчиком, другого — снайпером. Может водить лёгкую технику. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_escort_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа оперативников частной военной компании: три бывших военных с карабинами M4 для охраны людей и колонн. Небольшая и подвижная, может водить лёгкую технику. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа оперативников частной военной компании: три бывших военных для охраны людей и колонн. Небольшая и подвижная, может водить лёгкую технику. Вооружение настраивается в панели улучшений, в группе может быть пулемётчик и снайпер. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Группа огневой поддержки ЧВК</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа огневой поддержки частной военной компании: два стрелка и специалист с тяжёлым оружием — пулемётом, гранатомётом или снайперской винтовкой на выбор в панели улучшений, включая трофейные и импортные образцы. Снабжается хуже армии, зато быстрее набирает опыт. Может водить лёгкую технику.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Расчёт ПТРК ЧВК</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковый расчёт частной военной компании: два стрелка и оператор трофейного ПТРК «Метис». Из-за ограниченного боезапаса и долгой подготовки выстрела лучше вести огонь из укрытия. Снабжается хуже армии, зато быстрее набирает опыт. Может водить лёгкую технику.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">wto_fire_support</Data></Cell>

@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="189" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="190" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -1212,6 +1212,11 @@
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell><Data ss:Type="String">intro_miss1$</Data></Cell>
     <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: В вашем &quot;Брэдли&quot; практически полностью закончились топливо и боеприпасы. Сейчас нет возможности перезарядить и дозаправить машину. А потому целесообразнее покинуть её, а экипаж использовать для захвата вражеского БМП-3. Высадите экипаж из &quot;Брэдли&quot; и отправьте его в оставленную врагом БМП-3!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell><Data ss:Type="String">wto_intro_c4$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: У ЧВК в инвентаре есть C-4. Используйте его для минирования ущелья.</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">15</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">

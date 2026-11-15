@@ -444,7 +444,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="74" ss:ExpandedRowCount="64" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="74" ss:ExpandedRowCount="65" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="138"/>
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="31.5"/>
@@ -1612,6 +1612,81 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">5</Data></Cell>
     <Cell><Data ss:Type="String">heavy</Data></Cell>
     <Cell ss:Index="70"><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tank_paladin</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="Number">28.85</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">3.6</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">10.19</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">0.6</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="Number">6.2036666666666669</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="Number">3.6</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+    <Cell ss:StyleID="s71"/>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">artillery</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">directed</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">240</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">800</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s80"/>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="Number">1000</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell ss:StyleID="s93"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">paladin_main_gun,paladin_machine_gun</Data></Cell>
+    <Cell ss:StyleID="s104"><Data ss:Type="String">shell_155conv_frag:14,shell_155he:14,ammo_50cal:500</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">paladin_tracks,paladin_turret,paladin_gun,paladin_engine,paladin_base</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">usa.tank</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">medium_vehicle</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">artillery</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tank</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">models/vehicles/tank_paladin.mld</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">crusader_voices</Data></Cell>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">tank</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">dust_tank_medium</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02,korpus.st_wheel03,korpus.st_wheel04,korpus.st_wheel05,korpus.st_wheel06,korpus.st_wheel07,korpus.st_wheel08,korpus.st_wheel09,korpus.st_wheel10,korpus.st_wheel11,korpus.st_wheel12,korpus.st_wheel13,korpus.st_wheel14,korpus.st_wheel15,korpus.st_wheel16,korpus.st_wheel17,korpus.st_wheel18</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">blast/destroy_sound/4</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">spots/Plague_spot_e</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">390</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-5:he400</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">heavy</Data></Cell>
+    <Cell><Data ss:Type="String">animations\vehicles\tank_paladin_hatch01_open.mld; animations\vehicles\tank_paladin_hatch01_close.mld</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">burn_tank_medium</Data></Cell>

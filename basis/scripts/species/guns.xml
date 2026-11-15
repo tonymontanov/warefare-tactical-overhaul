@@ -348,7 +348,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="147" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="148" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="289.5"/>
@@ -622,6 +622,28 @@
     <Cell ss:StyleID="s78"><Data ss:Type="String">howitzer_xm2001</Data></Cell>
     <Cell ss:StyleID="s72"><Data ss:Type="String">155мм установка Крусадера</Data></Cell>
     <Cell ss:StyleID="s78"><Data ss:Type="String">howitzer_xm2001</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.5</Data></Cell>
+    <Cell><Data ss:Type="String">artillery_shot</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">0.5</Data></Cell>
+    <Cell><Data ss:Type="String">tank_gun/crusader_howitzer_gun</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">howitzers</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">1-5</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:20</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">shell_155conv_frag:48, shell_155he:48, shell_155sadarm:48</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">howitzer_m284</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">155мм установка Паладина</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">15</Data></Cell>
     <Cell><Data ss:Type="Number">0</Data></Cell>
     <Cell><Data ss:Type="Number">1</Data></Cell>
     <Cell><Data ss:Type="String">0.5</Data></Cell>

@@ -114,8 +114,8 @@
    <Row>
     <Cell ss:StyleID="s64"><Data ss:Type="String">intro</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_11</Data></Cell>
-    <Cell ss:Index="5" ss:StyleID="s65"><Data ss:Type="Number">1750</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="Number">1750</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="s65"><Data ss:Type="Number">420</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="Number">420</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">600</Data></Cell>
     <Cell><Data ss:Type="Number">60</Data></Cell>
     <Cell><Data ss:Type="String">sword01</Data></Cell>

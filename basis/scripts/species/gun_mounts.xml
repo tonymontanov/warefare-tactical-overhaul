@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="244" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="246" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -443,6 +443,19 @@
     <Cell ss:StyleID="s67"><Data ss:Type="String">mg_browning_m2</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">crusader_machine_gun_hor,crusader_machine_gun_ver</Data></Cell>
     <Cell><Data ss:Type="String">korpus.bashnya.turretbase01.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">paladin_main_gun</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">howitzer_m284</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">paladin_main_gun_hor,paladin_main_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">paladin_machine_gun</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">mg_browning_m2</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">paladin_machine_gun_hor,paladin_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret02.sight02</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.man01</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">gvozdika_gun</Data></Cell>

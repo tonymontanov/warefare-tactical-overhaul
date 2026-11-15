@@ -180,7 +180,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="129" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="131" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="102"/>
    <Column ss:Width="183.75"/>
@@ -278,6 +278,26 @@
     <Cell ss:StyleID="s66"><Data ss:Type="Number">1000</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">2000</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">4000</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">pmc</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">33</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">133</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">400</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">800</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1333</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">pmc_at</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">333</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">667</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">1333</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="Number">2667</Data></Cell>
     <Cell ss:StyleID="s63"/>
    </Row>
    <Row ss:StyleID="s63">
