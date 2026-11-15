@@ -38,9 +38,21 @@ my @FAMILIES = (
     # default. Support fighters take their places from the last one, so they get the models of the last places.
     [ pmc         => 'us_pmc_01',          'us_pmc_team_01', [qw(us_pmc_01 us_pmc_02 us_pmc_03 us_pmc_04 us_pmc_05 us_pmc_06)],
       undef, { rifle => 'inf_m4', own => 1, fighter_models => [qw(us_pmc_06 us_pmc_05 us_pmc_04 us_pmc_03)] } ],
+    # W3: "Operativniki ChVK" (decision of the user, 2026-11-16): three riflemen with AK-101 (models: helmet, tan cap,
+    # navy cap), up to one machine gunner and one sniper. The fighter models go round by the order of @WEAPONS: with
+    # these eight every machine gun (m240 0, m249 1, pkm 9) gets the navy cap of place 3 and every sniper rifle
+    # (m24 2, m99 3, svdm 10, m16lcu 11) the tan cap of place 2 - the places the roles take.
+    # W3, 2026-11-15: one model per weapon of @WEAPONS (no wrap-around), so the weapons added later keep the rule:
+    # machine guns (rpk74m 12) - navy cap, sniper rifles (osv96 13, magnum 14) - tan cap; entries 0-11 are the models
+    # the eight-model list gave before.
+    [ pmc_escort  => 'us_pmc_escort_ak101', 'us_pmc_escort_01', [qw(us_pmc_01 us_pmc_05 us_pmc_04)],
+      undef, { rifle => 'inf_ak101', fighter_models => [qw(us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01 us_pmc_01 us_pmc_01
+                                                           us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05
+                                                           us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01)] } ],
 );
 
-# weapon id => [ gun mount, ammunition, existing human whose animation set is used ]
+# weapon id => [ gun mount, ammunition, existing human whose animation set is used, {options} ]
+# options: rifle => 1 - the man keeps the rifle of his family (and its ammunition) as the second weapon
 my @WEAPONS = (
     [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi'  ],
     [ m249  => 'inf_minimi_optics', 'ammo_556:500',                 'us_mg_team_m249'        ],
@@ -55,6 +67,12 @@ my @WEAPONS = (
     [ pkm    => 'inf_pkm',          'sw_ammo_762x54:500',           'us_infantry_01_minimi'    ],
     [ svdm   => 'inf_svdm',         'sw_ammo_762x54s:120',          'us_rangers_sniper_svdm'   ],
     [ m16lcu => 'inf_m16lcu',       'ammo_556:240 ammo_556_s:120',  'us_rangers_sniper_m16lcu' ],
+    # weapons of W3 (2026-11-15): RPK-74M, OSV-96, "Magnum", RPG-29; M72 LAW is carried along with the rifle
+    [ rpk74m => 'inf_rpkm74',       'sw_ammo_545_rpk:360',          'us_infantry_01_minimi'    ],
+    [ osv96  => 'inf_osv96',        'sw_ammo_127_s2:100',           'us_rangers_sniper_m99'    ],
+    [ magnum => 'inf_magnum',       'wto_ammo_338:120',             'us_rangers_sniper_m24'    ],
+    [ rpg29  => 'inf_rpg29',        'sw_inf_bazooka4:6 sw_inf_bazooka5:6', 'us_infantry_01_bazooka' ],
+    [ m72    => 'inf_m72',          'wto_m72_heat:5',               'us_infantry_01_bazooka', { rifle => 1 } ],
 );
 # The sniper rifles M24, M99, SVDM fire cartridges with a minimum distance of 40 m (decision of the user, 2026-11-14).
 
@@ -62,7 +80,7 @@ my @WEAPONS = (
 # (id => gun mount, ammunition); the squad itself is a copy of the row of $FS_SOURCE in squads.xml.
 # Since 2026-11-14 the panel no longer offers jav, sting, m24, m99 to the group, nor jav, sting to grenadiers
 # (`legacy` in wto.lua); their rows stay here for the saves that already have such fighters.
-my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm);
+my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm rpk74m rpg29 m72);      # W3: rpk74m rpg29 m72
 my @FS_AUX = ( [ m9 => 'inf_beretta9mm', 'ammo_9mm:75' ], [ mp5 => 'inf_hkmp5', 'ammo_9mm:225' ], [ hk => 'inf_hk41', 'ammo_556:120' ] );
 my ($FS_SQUAD, $FS_SOURCE) = ('wto_fire_support', 'us_smaw_team_01');
 my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
@@ -182,10 +200,11 @@ for my $fam (@FAMILIES) {
     # support fighters; the models go round by weapon
     my $n = 0;
     for my $w (@WEAPONS) {
-        my ($id, $mount, $ammo, $source) = @$w;
+        my ($id, $mount, $ammo, $source, $wopt) = @$w;
         my ($ss, $slen) = find_row(\$text, $source);
         my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/
             or die "$source: no animation set\n";
+        ($mount, $ammo) = ("$mount $rifle", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};    # W3: keeps his rifle
 
         my $model = $fighter_models->[$n++ % scalar @$fighter_models];
         my $row = $template;
@@ -206,9 +225,10 @@ for my $fam (@FAMILIES) {
     my $template = substr($text, $s, $len);
     my %weapon = map { $_->[0] => $_ } @WEAPONS;
     for my $id (@FS_WEAPONS) {
-        my (undef, $mount, $ammo, $source) = @{ $weapon{$id} or die "unknown weapon $id\n" };
+        my (undef, $mount, $ammo, $source, $wopt) = @{ $weapon{$id} or die "unknown weapon $id\n" };
         my ($ss, $slen) = find_row(\$text, $source);
         my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/ or die "$source: no animation set\n";
+        ($mount, $ammo) = ("$mount $RIFLE_MOUNT", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};   # W3: keeps his M16
         for my $aux (@FS_AUX) {
             my ($aid, $amount, $aammo) = @$aux;
             my $row = $template;

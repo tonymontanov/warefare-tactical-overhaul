@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="240" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="244" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -1531,6 +1531,18 @@
     <Cell><Data ss:Type="String">sight01</Data></Cell>
    </Row>
    <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_rpg29</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_rpg29</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_m72</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_m72</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_enfield</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_enfield</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
@@ -1593,6 +1605,12 @@
    <Row>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_barret</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_barret</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_osv96</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_osv96</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">sight01</Data></Cell>
    </Row>
@@ -1767,6 +1785,12 @@
    <Row>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_pkm</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_pkm</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_rpkm74</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">inf_rpkm74</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">sight01</Data></Cell>
    </Row>

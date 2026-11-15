@@ -464,11 +464,15 @@ WTO.ROLES =
 		{ id = "m240", title = "M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм." },
 		{ id = "m249", title = "M249 с оптикой", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм с оптическим прицелом. Чуть точнее M240." },
 		{ id = "pkm",  title = "ПКМ", cost = 40, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
+		-- W3, 2026-11-15: RPK-74M, OSV-96, RPG-29 from Syrian Warfare; M72 LAW and "Magnum" - vanilla models
+		{ id = "rpk74m", title = "РПК-74М", cost = 30, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
 	} },
 	{ id = "gl", title = "Гранатомётчик", plural = "Гранатомётчики", cost = 80, weapons = {
 		{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт." },
 		{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
-		{ id = "rpo",   title = "РПО", cost = 60, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
+		{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
+		{ id = "rpg29", title = "РПГ-29", cost = 100, desc = "Противотанковый гранатомёт со 105-мм тандемной кумулятивной и термобарической гранатами: пробиваемость почти вдвое выше, чем у SMAW." },
+		{ id = "m72",   title = "M72 LAW", cost = 20, desc = "Пять лёгких одноразовых 66-мм гранатомётов: слабее SMAW и бьют ближе, но боец сохраняет свою винтовку." },
 		{ id = "jav",   title = "«Джавелин»", cost = 150, legacy = true, desc = "Противотанковый ракетный комплекс. Больше не выдаётся: ПТРК есть только у расчётов ПТРК." },
 		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
 	} },
@@ -477,6 +481,8 @@ WTO.ROLES =
 		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
 		{ id = "svdm", title = "СВДМ", cost = 60, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
 		{ id = "m16lcu", title = "M16 с ЛЦУ", cost = 40, desc = "Снайперский вариант M16 с лазерным целеуказателем: темп и точность снайперской винтовки, патрон 5,56 мм." },
+		{ id = "osv96", title = "ОСВ-96", cost = 100, desc = "Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм. По характеристикам равна M99." },
+		{ id = "magnum", title = "«Магнум»", cost = 70, desc = "Снайперская винтовка под патрон .338 Lapua Magnum: мощнее M24 и СВДМ, слабее M99." },
 	} },
 }
 
@@ -489,6 +495,9 @@ WTO.SQUADS =
 	-- the PMC team of W3: six men with M4 and models of their own, up to two machine gunners and two snipers,
 	-- no grenadiers (decision of the user, 2026-11-15)
 	us_pmc_team_01 = { family = "pmc",         caps = { mg = 2, sn = 2 } },
+	-- W3: «Оперативники ЧВК» - three riflemen with AK-101, up to one machine gunner and one sniper (decision of the
+	-- user, 2026-11-16); they come to a shop with both, see WTO.DEFAULTS
+	us_pmc_escort_01 = { family = "pmc_escort", caps = { mg = 1, sn = 1 } },
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
@@ -502,6 +511,17 @@ WTO.SQUADS =
 	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_rangers_sniper_" },
 }
 
+-- W3: the state a squad has when it comes to a shop (decision of the user, 2026-11-16). By default squads have
+-- no support fighters and no special equipment; the squads listed here come with them. Keys as in the state of
+-- the panel: `special` - an option of the slot "special"; `comp` - weapon ids by role, one per fighter. The name is
+-- built by WTO.buildName when a mission shop opens (WTO.applyDefaults), so the tags and the price (c<N>: the
+-- price of the roles and options by the panel) always match the panel.
+WTO.DEFAULTS =
+{
+	us_pmc_team_01   = { special = "c4", comp = { mg = { "m240" }, sn = { "m16lcu" } } },
+	us_pmc_escort_01 = { comp = { mg = { "m249" }, sn = { "m16lcu" } } },
+}
+
 -- Special weapons of the specialist of the fire support group (ids as in WTO.ROLES and gen_humans.pl).
 -- The prices are counted from the default, SMAW. `legacy` as in WTO.ROLES: sniper rifles, ATGM and MANPADS
 -- are no longer offered to the group (decision of the user, 2026-11-14).
@@ -512,7 +532,11 @@ WTO.SPECIAL_WEAPONS =
 	{ id = "m249",  title = "пулемёт M249 с оптикой", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм с оптическим прицелом." },
 	{ id = "pkm",   title = "пулемёт ПКМ", cost = 40, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
 	{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
-	{ id = "rpo",   title = "РПО", cost = 60, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
+	{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
+	-- W3, 2026-11-15
+	{ id = "rpk74m", title = "пулемёт РПК-74М", cost = 30, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: группа становится пулемётным расчётом." },
+	{ id = "rpg29", title = "РПГ-29", cost = 100, desc = "Противотанковый гранатомёт со 105-мм тандемной кумулятивной и термобарической гранатами." },
+	{ id = "m72",   title = "M72 LAW", cost = 20, desc = "Пять лёгких одноразовых 66-мм гранатомётов: слабее SMAW, но специалист сохраняет винтовку M16." },
 	{ id = "m24",   title = "снайперская винтовка M24", cost = 0, legacy = true, desc = "Снайперская винтовка под патрон 7,62 мм. Группе больше не выдаётся." },
 	{ id = "m99",   title = "снайперская винтовка M99", cost = 100, legacy = true, desc = "Крупнокалиберная снайперская винтовка. Группе больше не выдаётся." },
 	{ id = "sting", title = "ПЗРК «Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
@@ -2000,8 +2024,33 @@ local function safeCall(f, name, a, b)
 	if not(ok) then WTO.log("error in hook " .. name .. ": " .. tostring(err)) end
 end
 
+-- W3: gives the squads of the mission reserve their default state (WTO.DEFAULTS). Only a squad with the plain
+-- name of the tables is changed; a name the engine does not take leaves the squad as it is (logged).
+function WTO.applyDefaults()
+	if not(WTO.loadNative()) then return end
+	local pool = wto.getPool()
+	if (pool == nil or pool.reserve == nil) then return end
+	for i, unit in ipairs(pool.reserve) do
+		local d = WTO.DEFAULTS[unit.sysname]
+		if (d ~= nil and unit.type == 3) then
+			local base, state, other = WTO.parseName(unit.sysname)
+			if (d.special ~= nil) then state.special = d.special end
+			for roleId, list in pairs(d.comp or {}) do
+				for k, weapon in ipairs(list) do state.comp[roleId][k] = weapon end
+			end
+			local name = WTO.buildName(base, state, other)
+			if (name ~= unit.sysname) then
+				local ok, err = WTO.setPrototype("reserve", i, name)
+				if not(ok) then WTO.log("default state of " .. unit.sysname .. " not applied: " .. tostring(err)) end
+			end
+		end
+	end
+end
+
 function WTO.after.addMissionReserve(missionName)
 	WTO.runCommandFile()
+	local ok, err = pcall(WTO.applyDefaults)                               -- W3: default states of squads
+	if not(ok) then WTO.log("error in applyDefaults: " .. tostring(err)) end
 	if (WTO.USE_KITS) then WTO.offerKits() end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("shop opened: " .. tostring(missionName)) end
 end
