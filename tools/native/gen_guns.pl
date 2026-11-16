@@ -18,6 +18,8 @@ my $MOUNTS = 'basis/scripts/species/gun_mounts.xml';
 my @RIFLES = qw(inf_m16 inf_m4 inf_hk41 inf_ak101);   # the options of the slot "rifle" in wto.lua
 my $FACTOR = 0.8;                             # scattering of the copy relative to the rifle
 my $SUFFIX = ' с оптикой';
+# W3, 2026-11-17 (user): the copy with optics may have its own model (column 22 "mesh"); otherwise the rifle's one
+my %MESH = (inf_m16 => 'models/other/m16lcu.mld', inf_m4 => 'models/other/m4lcu.mld');
 
 sub slurp { open(my $h, '<:raw', $_[0]) or die "$_[0]: $!\n"; local $/; my $t = <$h>; close $h; $t }
 sub spit  { open(my $h, '>:raw', $_[0]) or die "$_[0]: $!\n"; print $h $_[1]; close $h }
@@ -94,7 +96,8 @@ my $removed = remove_generated(\$guns);
 for my $rifle (@RIFLES) {
     my ($s, $len) = find_row(\$guns, $rifle);
     my $row = edit_cells(substr($guns, $s, $len), {
-        1 => sub { "wto_${rifle}_opt" }, 2 => sub { $_[0] . $suffix }, 13 => $scale, 14 => $scale });
+        1 => sub { "wto_${rifle}_opt" }, 2 => sub { $_[0] . $suffix }, 13 => $scale, 14 => $scale,
+        ($MESH{$rifle} ? (22 => sub { $MESH{$rifle} }) : ()) });   # W3
     substr($guns, $s + $len, 0) = indent_before(\$guns, $s) . $row;
 }
 my $count = fix_count(\$guns);

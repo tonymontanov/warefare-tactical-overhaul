@@ -540,7 +540,7 @@
             <Param>us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5201">
@@ -550,7 +550,7 @@
             <Param>us_pmc_atgm_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="239">
@@ -560,7 +560,7 @@
             <Param>us_pmc_fs_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5202">
@@ -570,7 +570,7 @@
             <Param>us_pmc_fs_01__c50__m3__twto_pmcfs_m249_m9</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="242">
@@ -1116,7 +1116,7 @@
             <Param>car_hummer_pulemet</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2247">
@@ -1126,7 +1126,7 @@
             <Param>us_pmc_team_01</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2251">
@@ -1136,7 +1136,7 @@
             <Param>us_pmc_fs_01</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5020">
@@ -1146,7 +1146,7 @@
             <Param>us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1450">
@@ -1156,7 +1156,7 @@
             <Param>car_hummer_m240</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2418">
@@ -1166,7 +1166,7 @@
             <Param>car_m817_truck</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="523">
@@ -1258,7 +1258,7 @@
             <Param>car_hummer_pulemet</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2346">
@@ -1268,7 +1268,7 @@
             <Param>us_pmc_team_01</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2347">
@@ -1278,7 +1278,7 @@
             <Param>us_pmc_fs_01</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5023">
@@ -1288,7 +1288,7 @@
             <Param>us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2349">
@@ -1298,7 +1298,7 @@
             <Param>car_hummer_m240</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2354">
@@ -1336,7 +1336,7 @@
             <Param>car_m817_truck</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2358">
