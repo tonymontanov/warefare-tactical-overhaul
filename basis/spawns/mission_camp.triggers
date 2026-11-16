@@ -497,7 +497,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>heli1</Param>
             <Param>helicopter</Param>
-            <Param>vertolet_blackhawk_nurs</Param>
+            <Param>vertolet_uh1h</Param>
             <Param>zone_spawn_heli2</Param>
             <Param>royal_family</Param>
             <Param>none</Param>
@@ -507,8 +507,28 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>heli2</Param>
             <Param>helicopter</Param>
-            <Param>vertolet_blackhawk_nurs</Param>
+            <Param>vertolet_uh1h</Param>
             <Param>zone_spawn_heli3</Param>
+            <Param>royal_family</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5207">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>cobra1</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_supercobra</Param>
+            <Param>zone_spawn_heli</Param>
+            <Param>royal_family</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5208">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>cobra2</Param>
+            <Param>helicopter</Param>
+            <Param>vertolet_supercobra</Param>
+            <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
             <Param>none</Param>
             <Param>prm=?</Param>
@@ -592,13 +612,23 @@
         </Condition>
         <Action guid="255">
             <Name>a_attackZone</Name>
-            <Param>heli1</Param>
+            <Param>cobra1</Param>
             <Param>zone_flag_01</Param>
         </Action>
         <Action guid="1398">
             <Name>a_attackZone</Name>
-            <Param>heli2</Param>
+            <Param>cobra2</Param>
             <Param>zone_flag_01</Param>
+        </Action>
+        <Action guid="5209">
+            <Name>a_moveUnitToZone</Name>
+            <Param>heli1</Param>
+            <Param>helizone</Param>
+        </Action>
+        <Action guid="5210">
+            <Name>a_moveUnitToZone</Name>
+            <Param>heli2</Param>
+            <Param>helizone</Param>
         </Action>
         <Action guid="2743">
             <Name>a_waitTime</Name>
@@ -614,12 +644,12 @@
         </Action>
         <Action guid="2901">
             <Name>a_setUnitAmmoQuantity</Name>
-            <Param>heli1</Param>
+            <Param>cobra1</Param>
             <Param>0</Param>
         </Action>
         <Action guid="2902">
             <Name>a_setUnitAmmoQuantity</Name>
-            <Param>heli2</Param>
+            <Param>cobra2</Param>
             <Param>0</Param>
         </Action>
         <Action guid="2913">
@@ -664,6 +694,44 @@
             <Param>heli2</Param>
             <Param>helizone</Param>
         </Action>
+        <Action guid="5211">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>cobra1</Param>
+            <Param>defensive</Param>
+        </Action>
+        <Action guid="5212">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>cobra2</Param>
+            <Param>defensive</Param>
+        </Action>
+        <Action guid="5213">
+            <Name>a_stopUnit</Name>
+            <Param>cobra1</Param>
+        </Action>
+        <Action guid="5214">
+            <Name>a_stopUnit</Name>
+            <Param>cobra2</Param>
+        </Action>
+        <Action guid="5215">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cobra1</Param>
+            <Param>def1111</Param>
+        </Action>
+        <Action guid="5216">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cobra2</Param>
+            <Param>attack11</Param>
+        </Action>
+        <Action guid="5217">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5227</Param>
+        </Action>
+        <Action guid="5218">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5232</Param>
+        </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="2708">
         <Name>suppstart</Name>
@@ -699,6 +767,11 @@
             <Param>heli1</Param>
             <Param>normal</Param>
         </Condition>
+        <Action guid="5219">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5227</Param>
+        </Action>
         <Action guid="2890">
             <Name>a_setHeliDontStopBlades</Name>
             <Param>heli1</Param>
@@ -743,6 +816,20 @@
             <Param>heli1</Param>
             <Param>zone_spawn_heli2</Param>
         </Action>
+        <Action guid="5220">
+            <Name>a_stopUnit</Name>
+            <Param>cobra1</Param>
+        </Action>
+        <Action guid="5221">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cobra1</Param>
+            <Param>zone_spawn_heli2</Param>
+        </Action>
+        <Action guid="5222">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5237</Param>
+        </Action>
         <Action guid="2067">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -763,6 +850,11 @@
             <Param>heli2</Param>
             <Param>normal</Param>
         </Condition>
+        <Action guid="5223">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5232</Param>
+        </Action>
         <Action guid="2892">
             <Name>a_setHeliDontStopBlades</Name>
             <Param>heli2</Param>
@@ -807,6 +899,20 @@
             <Param>heli2</Param>
             <Param>zone_spawn_heli3</Param>
         </Action>
+        <Action guid="5224">
+            <Name>a_stopUnit</Name>
+            <Param>cobra2</Param>
+        </Action>
+        <Action guid="5225">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cobra2</Param>
+            <Param>zone_spawn_heli3</Param>
+        </Action>
+        <Action guid="5226">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5240</Param>
+        </Action>
         <Action guid="2069">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -844,6 +950,80 @@
         <Action guid="903">
             <Name>a_deleteUnit</Name>
             <Param>heli2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5227">
+        <Name>cobra1_home</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5228">
+            <Name>c_killedUnit</Name>
+            <Param>heli1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5229">
+            <Name>a_stopUnit</Name>
+            <Param>cobra1</Param>
+        </Action>
+        <Action guid="5230">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cobra1</Param>
+            <Param>zone_spawn_heli2</Param>
+        </Action>
+        <Action guid="5231">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5237</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5232">
+        <Name>cobra2_home</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5233">
+            <Name>c_killedUnit</Name>
+            <Param>heli2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5234">
+            <Name>a_stopUnit</Name>
+            <Param>cobra2</Param>
+        </Action>
+        <Action guid="5235">
+            <Name>a_moveUnitToZone</Name>
+            <Param>cobra2</Param>
+            <Param>zone_spawn_heli3</Param>
+        </Action>
+        <Action guid="5236">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5240</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5237">
+        <Name>cobra1_del</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5238">
+            <Name>c_unitInZone</Name>
+            <Param>zone_spawn_heli</Param>
+            <Param>cobra1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5239">
+            <Name>a_deleteUnit</Name>
+            <Param>cobra1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5240">
+        <Name>cobra2_del</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5241">
+            <Name>c_unitInZone</Name>
+            <Param>zone_spawn_heli</Param>
+            <Param>cobra2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5242">
+            <Name>a_deleteUnit</Name>
+            <Param>cobra2</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="1699">

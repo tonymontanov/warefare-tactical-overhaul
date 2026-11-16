@@ -22,7 +22,6 @@ Reserves =
 		-- addSquad("us_smaw_team_01", 1)
 		addCar("car_hummer_m240", 1)
 		addCar("car_hummer_pulemet", 1)
-		addHeli("vertolet_uh1h", 1) -- W3: test of the UH-1H Huey in Klad (request of the user, 2026-11-16); remove after the test
 	end,
 	a3_region = function()
 		addTank("tank_bradley_base", 3)
