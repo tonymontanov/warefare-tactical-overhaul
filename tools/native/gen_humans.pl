@@ -32,8 +32,10 @@ my @FAMILIES = (
     # is the full list of members; only the riflemen differ in models.
     [ us_delta    => 'us_delta_01_m16',    'us_delta_01',    [qw(us_delta_03 us_delta_01 us_delta_02 us_delta_04)],
       [qw(us_delta_01_m16 wto_us_delta_rifle2 wto_us_delta_rifle3 us_delta_01_barret us_delta_01_minimi us_delta_01_gl)] ],
+    # W0: "Pekhota soyuznikov" is five riflemen; a machine gunner and a grenadier come from the panel (decision of
+    # the user, 2026-11-17; was three riflemen, the machine gunner eng_infantry_02 and the sniper eng_infantry_03)
     [ uk          => 'eng_infantry_01',    'uk_infantry',    [qw(uk_infantry_01 uk_infantry_02 uk_infantry_03)],
-      [qw(eng_infantry_01 wto_uk_rifle2 wto_uk_rifle3 eng_infantry_02 eng_infantry_03)] ],
+      [qw(eng_infantry_01 wto_uk_rifle2 wto_uk_rifle3 eng_infantry_01 wto_uk_rifle2)] ],
     # The PMC team of W3 (decision of the user, 2026-11-15): six men, each with a model of his own and the M4 by
     # default. Support fighters take their places from the last one, so they get the models of the last places.
     # Since the rework of the PMC (W3, 2026-11-15) the squad is four men (us_pmc_01..04 in squads.xml) with up to one

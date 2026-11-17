@@ -29,7 +29,7 @@ Reserves =
 		addTank("tank_m113_m240", 2)
 		addTank("tank_m113_base", 1)
 		addTank("tank_abrams_base",1)
-		addSquad("us_rangers_01", 1)
+		-- addSquad("us_rangers_01", 1) -- W0: no rangers in the shop of the mission a3_region (decision of the user, 2026-11-17)
 		addSquad("us_pmc_team_01", 2) -- W3: the PMC (decision of the user, 2026-11-15)
 		addSquad("us_pmc_fs_01", 2) -- W3: the PMC (decision of the user, 2026-11-15)
 		addSquad("us_pmc_atgm_01", 1) -- W3: the PMC (decision of the user, 2026-11-15)

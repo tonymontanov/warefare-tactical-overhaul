@@ -400,8 +400,8 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">uk_infantry</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Пехота союзников</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Войска НАТО, приданные экспедиционному корпусу в качестве союзной пехоты. Отделение из пяти бойцов: трое стрелков с винтовками М-16, пулемётчик с M249 с оптикой и снайпер с винтовкой M24. У всех есть пистолет M9, осколочные и дымовые гранаты. Универсальное пехотное отделение для поддержки основных сил.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">NATO troops attached to the expeditionary force as allied infantry. A five-man squad: three riflemen with M-16s, a machine gunner with an M249 with optics, and a sniper with an M24. All carry an M9 pistol, frag and smoke grenades. A versatile infantry squad for supporting the main force.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Войска НАТО, приданные экспедиционному корпусу в качестве союзной пехоты. Отделение из пяти стрелков с винтовками М-16; в панели улучшений одного стрелка можно заменить пулемётчиком, другого — гранатомётчиком. У всех есть пистолет M9, осколочные и дымовые гранаты. Универсальное пехотное отделение для поддержки основных сил.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">NATO troops attached to the expeditionary force as allied infantry. A squad of five riflemen with M-16s; in the upgrade panel one rifleman can be replaced with a machine gunner and another with a grenadier. All carry an M9 pistol, frag and smoke grenades. A versatile infantry squad for supporting the main force.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pathfinders</Data></Cell>

@@ -516,7 +516,10 @@ WTO.SQUADS =
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
-	uk_infantry    = { family = "uk",          caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
+	-- W0: «Пехота союзников» - five riflemen; up to one machine gunner and one grenadier (decision of the user,
+	-- 2026-11-17; was a fixed squad with a machine gunner and a sniper). The Black Hawks of «Змея» bring it with both:
+	-- uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249 (a3_region.triggers, a row of squads.xml)
+	uk_infantry    = { family = "uk",          caps = { mg = 1, gl = 1 } },
 	-- the fire support group: two riflemen and a specialist on place 3, who is the prototype
 	-- wto_fs_<special weapon>_<auxiliary weapon> of humans.xml (tools\native\gen_humans.pl)
 	wto_fire_support = { family = "us_infantry", caps = {}, fixed = true, specialist = { place = 3, weapon = "smaw", aux = "m9" } },
