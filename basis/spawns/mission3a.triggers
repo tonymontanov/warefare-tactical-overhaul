@@ -439,14 +439,9 @@
             <Param>prm=?</Param>
         </Action>
         <Action guid="357">
-            <Name>a_spawnGroupToZone</Name>
-            <Param>heli_infantry_01</Param>
-            <Param>squad</Param>
-            <Param>us_green_berets</Param>
-            <Param>spawn_heli</Param>
+            <Name>a_changeGroupTeam</Name>
             <Param>usa</Param>
-            <Param>garrison</Param>
-            <Param>prm=?</Param>
+            <Param>heli_infantry_01</Param>
         </Action>
         <Action guid="344">
             <Name>a_enterGroupToTech</Name>
@@ -464,14 +459,9 @@
             <Param>prm=?</Param>
         </Action>
         <Action guid="358">
-            <Name>a_spawnGroupToZone</Name>
-            <Param>heli_infantry_02</Param>
-            <Param>squad</Param>
-            <Param>us_green_berets_group</Param>
-            <Param>spawn_heli</Param>
+            <Name>a_changeGroupTeam</Name>
             <Param>usa</Param>
-            <Param>garrison</Param>
-            <Param>prm=?</Param>
+            <Param>heli_infantry_02</Param>
         </Action>
         <Action guid="345">
             <Name>a_enterGroupToTech</Name>
