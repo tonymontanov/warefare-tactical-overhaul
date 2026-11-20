@@ -91,8 +91,8 @@ Reserves =
 		addCar("car_hummer_40mm_arm2", 1)
 		addCar("car_hummer_ptur", 1)
 		addCar("car_hummer_m240", 2)
-		addTank("tank_crusader", 1)
-		addTank("tank_mlrs", 1)
+		-- addTank("tank_crusader", 1) -- W0: no artillery in the shop of region1 (decision of the user, 2026-11-21)
+		-- addTank("tank_mlrs", 1) -- W0: no artillery in the shop of region1 (decision of the user, 2026-11-21)
 	end,
 	mission11a = function()
 		addTank("tank_m113_40mm_arm2", 2)

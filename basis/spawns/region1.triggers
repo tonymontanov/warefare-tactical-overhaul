@@ -632,6 +632,11 @@
             <Param>usa</Param>
             <Param>polbtr3crew</Param>
         </Action>
+        <Action guid="3223">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3220</Param>
+        </Action>
         <Action guid="779">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -1365,20 +1370,20 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>chinookdes</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c240__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m249</Param>
             <Param>zonehelidel</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1148">
             <Name>a_spawnGroupToZone</Name>
             <Param>chinookdes</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c240__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m249</Param>
             <Param>zonehelidel</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1151">
@@ -2674,7 +2679,7 @@
             <Param>car_m817_truck</Param>
             <Param>heligo</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1620">
@@ -2794,6 +2799,313 @@
             <Name>a_enterBuildingUnit</Name>
             <Param>squad_121</Param>
             <Param>house_121</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3200">
+        <Name>counterattack_board</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3201">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="3202">
+            <Name>a_enterUnitToTech</Name>
+            <Param>Counterattack_01_squad_01</Param>
+            <Param>Counterattack_01_bpm1_01</Param>
+        </Action>
+        <Action guid="3203">
+            <Name>a_enterUnitToTech</Name>
+            <Param>Counterattack_01_squad_02</Param>
+            <Param>Counterattack_01_bpm1_02</Param>
+        </Action>
+        <Action guid="3204">
+            <Name>a_enterUnitToTech</Name>
+            <Param>Counterattack_02_squad_01</Param>
+            <Param>Counterattack_02_bmp3_01</Param>
+        </Action>
+        <Action guid="3205">
+            <Name>a_enterUnitToTech</Name>
+            <Param>Counterattack_02_squad_02</Param>
+            <Param>Counterattack_02_bmp3_02</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3220">
+        <Name>counterattack_0</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3221">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="3222">
+            <Name>a_moveGroupToZone</Name>
+            <Param>Counterattack_0</Param>
+            <Param>zone_police</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3240">
+        <Name>counterattack_01</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3241">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ar_flagsquad1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3242">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_t72_01</Param>
+            <Param>point3</Param>
+        </Action>
+        <Action guid="3243">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_t72_02</Param>
+            <Param>point3</Param>
+        </Action>
+        <Action guid="3244">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+            <Param>point3</Param>
+        </Action>
+        <Action guid="3245">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+            <Param>point3</Param>
+        </Action>
+        <Action guid="3246">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3260</Param>
+        </Action>
+        <Action guid="3247">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3280</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="3260">
+        <Name>counterattack_01_bmp1_01_unload</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3261">
+            <Name>c_enemySightedUnit</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3262">
+            <Name>c_unitChassisBreak</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3263">
+            <Name>c_killedUnit</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3264">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3265">
+            <Name>a_stopUnit</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+        </Action>
+        <Action guid="3266">
+            <Name>a_unloadFromTransport</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+        </Action>
+        <Action guid="3267">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="3268">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_squad_01</Param>
+            <Param>point3</Param>
+        </Action>
+        <Action guid="3269">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_bpm1_01</Param>
+            <Param>point3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="3280">
+        <Name>counterattack_01_bmp1_02_unload</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3281">
+            <Name>c_enemySightedUnit</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3282">
+            <Name>c_unitChassisBreak</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3283">
+            <Name>c_killedUnit</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3284">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3285">
+            <Name>a_stopUnit</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+        </Action>
+        <Action guid="3286">
+            <Name>a_unloadFromTransport</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+        </Action>
+        <Action guid="3287">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="3288">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_squad_02</Param>
+            <Param>point3</Param>
+        </Action>
+        <Action guid="3289">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+            <Param>point3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="3300">
+        <Name>counterattack_02</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3301">
+            <Name>c_variableOperations</Name>
+            <Param>flag2</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="3302">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_t72_01</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="3303">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="3304">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="3305">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3320</Param>
+        </Action>
+        <Action guid="3306">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3340</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="3320">
+        <Name>counterattack_02_bmp3_01_unload</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3321">
+            <Name>c_enemySightedUnit</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3322">
+            <Name>c_unitChassisBreak</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3323">
+            <Name>c_killedUnit</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3324">
+            <Name>c_unitInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>Counterattack_02_bmp3_01</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3325">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3326">
+            <Name>a_stopUnit</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+        </Action>
+        <Action guid="3327">
+            <Name>a_unloadFromTransport</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+        </Action>
+        <Action guid="3328">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="3329">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_squad_01</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="3330">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_bmp3_01</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="3340">
+        <Name>counterattack_02_bmp3_02_unload</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="3341">
+            <Name>c_enemySightedUnit</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3342">
+            <Name>c_unitChassisBreak</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3343">
+            <Name>c_killedUnit</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3344">
+            <Name>c_unitInZone</Name>
+            <Param>zoneflag2</Param>
+            <Param>Counterattack_02_bmp3_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3345">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="3346">
+            <Name>a_stopUnit</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+        </Action>
+        <Action guid="3347">
+            <Name>a_unloadFromTransport</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+        </Action>
+        <Action guid="3348">
+            <Name>a_waitTime</Name>
+            <Param>7</Param>
+        </Action>
+        <Action guid="3349">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_squad_02</Param>
+            <Param>zoneflag2</Param>
+        </Action>
+        <Action guid="3350">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_02_bmp3_02</Param>
+            <Param>zoneflag2</Param>
         </Action>
     </Trigger>
 </Root>
