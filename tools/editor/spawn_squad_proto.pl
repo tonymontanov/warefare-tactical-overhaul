@@ -4,8 +4,13 @@
 #
 #   perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map> <prototype>
 #   perl spawn_squad_proto.pl [-n] <file.spawn> group=<group name of the squad> <prototype>
+#   perl spawn_squad_proto.pl [-n] <file.spawn> proto=<prototype the squads have now> <prototype>
 #     -n   show what would change, write nothing
+#     -x   a squad may have more men on the map than the base row (a squad of the map editor, e.g. the 7 rangers of
+#          mission11a): the extra men get the men of the base row in turn, from the first one; the engine keeps all
+#          the men of the map. Without -x such a squad is an error. Fewer men than the base is always an error.
 #     group=...  for a squad without a name (it must be the only squad of the group)
+#     proto=...  every squad of the map with this prototype, e.g. proto=us_infantry_01 (the plain marines)
 #
 # Example (squad "us_pmc_team_01" of the map gets C-4, a sniper with M16 LCU and a machine gunner with M240 in places
 # 3 and 4 of the 4-man base us_pmc_team_01):
@@ -27,9 +32,9 @@
 # u32 count + fields) and the value. There is no table of offsets, so strings may change their length.
 use strict; use warnings;
 
-my $dry = 0;
-if (@ARGV && $ARGV[0] eq '-n') { $dry = 1; shift @ARGV }
-die "usage: perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map | group=<group>> <prototype>\n" unless @ARGV == 3;
+my ($dry, $extra) = (0, 0);
+while (@ARGV && $ARGV[0] =~ /^-[nx]$/) { my $o = shift @ARGV; $dry = 1 if $o eq '-n'; $extra = 1 if $o eq '-x' }
+die "usage: perl spawn_squad_proto.pl [-n] [-x] <file.spawn> <squad name on the map | group=<group> | proto=<prototype>> <prototype>\n" unless @ARGV == 3;
 my ($file, $squadName, $proto) = @ARGV;
 die "bad prototype name: $proto\n" unless $proto =~ /^[A-Za-z0-9_]+$/;
 
@@ -58,6 +63,7 @@ my %human;
 close $hx;
 my @members = grep { defined $_ && $human{$_} } @{ $rows{$base} }[1 .. 12];
 die "no members found for $base\n" unless @members;
+my @baseMen = @members;    # for the extra men of -x
 my @tags = split /__/, $proto; shift @tags;
 for (my $i = 0; $i < $#tags; $i++) {
     if ($tags[$i] =~ /^m(\d+)$/ && $tags[$i + 1] =~ /^t(.+)$/) {
@@ -78,7 +84,7 @@ for (my $i = 0; $i < @tags; $i++) {
     $pass .= "__$tags[$i]";
 }
 if ($pass ne '') {
-    $_ .= $pass for @members;
+    $_ .= $pass for @members, @baseMen;
     for (@members) { warn "WARNING: $_ is not a row of humans.xml: the game builds it (wto.dll), the map editor will not know it\n" unless $human{$_} }
 }
 
@@ -132,29 +138,41 @@ sub parse {
 
 my ($ver, $count, $recs) = parse($data);
 my $sid = sub { my ($r) = @_; $r->{script_id} ? $r->{script_id}{value} : '' };
-# the squad by its name on the map or, as "group=<group_name>", by its group (W3, 2026-11-25: the rangers of the Black
-# Hawks of mission3a have no name, only the groups heli_infantry_01/02)
-my ($byField, $key) = $squadName =~ /^group=(.+)$/ ? ('group_name', $1) : ('name', $squadName);
+# the squad by its name on the map; "group=<group_name>" - by its group (W3, 2026-11-25: the rangers of the Black Hawks
+# of mission3a have no name, only the groups heli_infantry_01/02); "proto=<prototype>" - every squad of the map that has
+# this prototype now (W3, 2026-11-25: the plain marines and rangers of the maps get the default composition)
+my ($byField, $key, $all) = $squadName =~ /^group=(.+)$/ ? ('group_name', $1, 0)
+                          : $squadName =~ /^proto=(.+)$/ ? ('script_id', "scripts/species/squads.txt#$1", 1)
+                          : ('name', $squadName, 0);
 my @squad = grep { $sid->($_) =~ m{^scripts/species/squads\.txt#} && $_->{$byField} && $_->{$byField}{value} eq $key } @$recs;
 die "no squad with $byField '$key' on the map\n" unless @squad;
-die scalar(@squad) . " squads with $byField '$key' on the map\n" if @squad > 1;
-my $sq = $squad[0];
-my $id = $sq->{squad_id}{value};
-my @men = grep { $sid->($_) =~ m{^scripts/species/humans\.txt#} && $_->{squad_id} && $_->{squad_id}{value} == $id } @$recs;
-die "squad '$squadName' has " . scalar(@men) . " men on the map, $base has " . scalar(@members) . "\n" if @men != @members;
+die scalar(@squad) . " squads with $byField '$key' on the map\n" if @squad > 1 && !$all;
 
 my @edits;    # [offset, length, new text, label]
 my $newSquad = "scripts/species/squads.txt#$proto";
-push @edits, [ $sq->{script_id}{at}, $sq->{script_id}{len}, $newSquad, 'squad' ] if $sq->{script_id}{value} ne $newSquad;
-for my $i (0 .. $#men) {
-    my $new = "scripts/species/humans.txt#$members[$i]";
-    push @edits, [ $men[$i]{script_id}{at}, $men[$i]{script_id}{len}, $new, 'man ' . ($i + 1) ] if $men[$i]{script_id}{value} ne $new;
+for my $sq (@squad) {
+    my $id = $sq->{squad_id}{value};
+    my $str = sub { my ($f) = @_; ($sq->{$f} && defined $sq->{$f}{value}) ? $sq->{$f}{value} : '' };
+    my $label = $str->('name') ne '' ? $str->('name') : $str->('group_name') ne '' ? 'group ' . $str->('group_name') : "squad_id $id";
+    my @men = grep { $sid->($_) =~ m{^scripts/species/humans\.txt#} && $_->{squad_id} && $_->{squad_id}{value} == $id } @$recs;
+    die "squad '$label' has " . scalar(@men) . " men on the map, $base has " . scalar(@members) . "\n"
+        if @men < @members || (@men > @members && !$extra);
+    my @mine;
+    push @mine, [ $sq->{script_id}{at}, $sq->{script_id}{len}, $newSquad, 'squad' ] if $sq->{script_id}{value} ne $newSquad;
+    for my $i (0 .. $#men) {
+        # -x: a man beyond the base gets the men of the base row in turn, from the first one
+        my $new = "scripts/species/humans.txt#" . ($i < @members ? $members[$i] : $baseMen[($i - @members) % @baseMen]);
+        push @mine, [ $men[$i]{script_id}{at}, $men[$i]{script_id}{len}, $new, 'man ' . ($i + 1) ] if $men[$i]{script_id}{value} ne $new;
+    }
+    printf "%s: squad '%s', team %s, level %s, %d men\n", $file, $label, ($str->('team') || '?'),
+        ($sq->{level} ? $sq->{level}{value} : '?'), scalar(@men);
+    for my $e (sort { $a->[0] <=> $b->[0] } @mine) {
+        printf "  %-6s %s -> %s\n", $e->[3], substr($data, $e->[0], $e->[1]), $e->[2];
+    }
+    print "  nothing to change\n" unless @mine;
+    push @edits, @mine;
 }
-printf "%s: squad '%s', level %s, %d men\n", $file, $squadName, ($sq->{level} ? $sq->{level}{value} : '?'), scalar(@men);
-for my $e (sort { $a->[0] <=> $b->[0] } @edits) {
-    printf "  %-6s %s -> %s\n", $e->[3], substr($data, $e->[0], $e->[1]), $e->[2];
-}
-if (!@edits) { print "  nothing to change\n"; exit 0 }
+if (!@edits) { exit 0 }
 
 my $out = $data;
 substr($out, $_->[0], $_->[1]) = $_->[2] for sort { $b->[0] <=> $a->[0] } @edits;

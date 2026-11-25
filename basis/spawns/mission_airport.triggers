@@ -4422,7 +4422,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>rrangers1</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr1</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -4437,7 +4437,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>rrangers2</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr2</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -4452,7 +4452,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>rrangers3</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr3</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -4467,7 +4467,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>rrangers4</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr1</Param>
             <Param>usa</Param>
             <Param>garrison</Param>
@@ -12370,7 +12370,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>evac1</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spawnevac</Param>
             <Param>royal_family</Param>
             <Param>prm=?</Param>
@@ -12414,7 +12414,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>evac4</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
             <Param>spawnevac</Param>
             <Param>royal_family</Param>
             <Param>prm=?</Param>
@@ -12442,7 +12442,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>evac2</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spawnevac2</Param>
             <Param>royal_family</Param>
             <Param>prm=?</Param>
@@ -12471,7 +12471,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>evac3</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
             <Param>spawnevac2</Param>
             <Param>royal_family</Param>
             <Param>prm=?</Param>

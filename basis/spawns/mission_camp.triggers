@@ -1594,7 +1594,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>caravan_truckteam</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
             <Param>prm=?</Param>
@@ -2459,7 +2459,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>chinok_team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
             <Param>garrison</Param>

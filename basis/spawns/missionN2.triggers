@@ -1464,7 +1464,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>usbtr2crew</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
             <Param>prm=?</Param>
@@ -1508,7 +1508,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>usbtr1crew</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
             <Param>prm=?</Param>
@@ -1542,7 +1542,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>ustruck2crew</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01</Param>
+            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
             <Param>prm=?</Param>
