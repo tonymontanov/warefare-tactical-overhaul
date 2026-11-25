@@ -3,7 +3,9 @@
 # name, group, team...).
 #
 #   perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map> <prototype>
+#   perl spawn_squad_proto.pl [-n] <file.spawn> group=<group name of the squad> <prototype>
 #     -n   show what would change, write nothing
+#     group=...  for a squad without a name (it must be the only squad of the group)
 #
 # Example (squad "us_pmc_team_01" of the map gets C-4, a sniper with M16 LCU and a machine gunner with M240 in places
 # 3 and 4 of the 4-man base us_pmc_team_01):
@@ -27,7 +29,7 @@ use strict; use warnings;
 
 my $dry = 0;
 if (@ARGV && $ARGV[0] eq '-n') { $dry = 1; shift @ARGV }
-die "usage: perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map> <prototype>\n" unless @ARGV == 3;
+die "usage: perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map | group=<group>> <prototype>\n" unless @ARGV == 3;
 my ($file, $squadName, $proto) = @ARGV;
 die "bad prototype name: $proto\n" unless $proto =~ /^[A-Za-z0-9_]+$/;
 
@@ -130,9 +132,12 @@ sub parse {
 
 my ($ver, $count, $recs) = parse($data);
 my $sid = sub { my ($r) = @_; $r->{script_id} ? $r->{script_id}{value} : '' };
-my @squad = grep { $sid->($_) =~ m{^scripts/species/squads\.txt#} && $_->{name} && $_->{name}{value} eq $squadName } @$recs;
-die "no squad named '$squadName' on the map\n" unless @squad;
-die scalar(@squad) . " squads named '$squadName' on the map\n" if @squad > 1;
+# the squad by its name on the map or, as "group=<group_name>", by its group (W3, 2026-11-25: the rangers of the Black
+# Hawks of mission3a have no name, only the groups heli_infantry_01/02)
+my ($byField, $key) = $squadName =~ /^group=(.+)$/ ? ('group_name', $1) : ('name', $squadName);
+my @squad = grep { $sid->($_) =~ m{^scripts/species/squads\.txt#} && $_->{$byField} && $_->{$byField}{value} eq $key } @$recs;
+die "no squad with $byField '$key' on the map\n" unless @squad;
+die scalar(@squad) . " squads with $byField '$key' on the map\n" if @squad > 1;
 my $sq = $squad[0];
 my $id = $sq->{squad_id}{value};
 my @men = grep { $sid->($_) =~ m{^scripts/species/humans\.txt#} && $_->{squad_id} && $_->{squad_id}{value} == $id } @$recs;

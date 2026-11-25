@@ -492,11 +492,18 @@ WTO.ROLES =
 }
 
 -- Squads that can take support fighters: the family of their men and the limit of every role.
+-- W3: `mins` - how many fighters of a role the squad keeps at least: the panel offers no fewer (decision of the user,
+-- 2026-11-25). The squad gets them in a shop by WTO.DEFAULTS; a squad that has fewer (bought earlier, placed on a map,
+-- brought by a trigger) is offered "fewer" until it takes more.
 WTO.SQUADS =
 {
-	-- marines take no sniper (decision of the user, 2026-11-14); a sniper bought earlier can only be removed
-	us_infantry_01 = { family = "us_infantry", caps = { mg = 1, gl = 1 } },
-	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gl = 2, sn = 1 } },
+	-- W3, 2026-11-25 (user): the marines have one machine gunner with M240 by default and keep at least one; one more
+	-- machine gunner and one grenadier can be taken. No sniper (decision of the user, 2026-11-14); a sniper bought
+	-- earlier can only be removed.
+	us_infantry_01 = { family = "us_infantry", caps = { mg = 2, gl = 1 }, mins = { mg = 1 } },
+	-- W3, 2026-11-25 (user): the rangers have a machine gunner with M240 and a grenadier with MM-1 by default and keep
+	-- at least one of each; one more of each can be taken. No snipers: a sniper bought earlier can only be removed.
+	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gl = 2 }, mins = { mg = 1, gl = 1 } },
 	-- W3: the PMC (decisions of the user, 2026-11-15). `imports = true`: the panel offers them the trophy and
 	-- imported weapons too (`import` in WTO.SLOTS, WTO.ROLES, WTO.SPECIAL_WEAPONS); the army gets only its own.
 	-- All PMC carry the M16 by default (decision of the user, 2026-11-15); other rifles are chosen in the panel.
@@ -547,6 +554,9 @@ WTO.SQUADS =
 WTO.DEFAULTS =
 {
 	us_pmc_escort_01 = { comp = { mg = { "m249" }, sn = { "m16lcu" } } },
+	-- W3, 2026-11-25 (user): the marines and the rangers, see `mins` in WTO.SQUADS
+	us_infantry_01   = { comp = { mg = { "m240" } } },
+	us_rangers_01    = { comp = { mg = { "m240" }, gl = { "mm1" } } },
 }
 
 -- Special weapons of the specialist of the fire support group (ids as in WTO.ROLES and gen_humans.pl).
@@ -1736,17 +1746,22 @@ local function panelRows(unit)
 			local offered = squad.caps[role.id] or 0
 			-- fighters bought before the role was closed for this squad can be removed, not added
 			local cap = math.max(offered, table.getn(applied.comp[role.id]))
+			-- W3: no fewer than `mins` of the squad, unless the squad has fewer now (user, 2026-11-25)
+			local least = (squad.mins or {})[role.id] or 0
+			local floor = math.min(least, table.getn(applied.comp[role.id]))
 			local have = table.getn(state.comp[role.id])
 			local others = compCount(state) - have
 			if (cap > 0) then
-				table.insert(rows, { header = role.plural .. ((offered > 0) and (" (не больше " .. cap .. ")") or " (новые не выдаются)") })
-				for n = 0, cap do
+				local limits = (floor > 0) and (" (от " .. floor .. " до " .. cap .. ")") or (" (не больше " .. cap .. ")")
+				table.insert(rows, { header = role.plural .. ((offered > 0) and limits or " (новые не выдаются)") })
+				for n = floor, cap do
 					local count = n
 					local tooMany = (others + n > size - 1)                  -- at least one rifleman stays
 					table.insert(rows, {
 						text = (n == 0) and "нет" or tostring(n),
 						title = role.plural .. ": " .. ((n == 0) and "нет" or tostring(n)),
 						desc = role.title .. " заменяет одного стрелка отряда. Цена за каждого: " .. role.cost .. " КО. Оружие выбирается на вкладке «Оружие»."
+							.. ((least > 0) and (" В этом отряде их не меньше " .. least .. ": меньше выбрать нельзя.") or "")
 							.. (tooMany and " В отряде должен остаться хотя бы один стрелок." or ""),
 						chosen = (n == have),
 						disabled = tooMany,
