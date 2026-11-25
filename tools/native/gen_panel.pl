@@ -1,10 +1,12 @@
 #!/usr/bin/perl
-# W6: generates the widgets of the upgrade panel at the end of basis\scripts\ui\GlobalShop.txt.
+# W6: generates the widgets of the upgrade panel at the end of basis\scripts\ui\GlobalShop.txt (the shop
+# before a mission) and basis\scripts\ui\ReinforcementShop.txt (the call of reinforcements in a battle).
 #
 #   perl tools/native/gen_panel.pl            (run from the repository root)
 #
-# Everything from the widget "wto_Back" to the end of the file is replaced, so the script can be run
-# again after the layout below is changed. The button "wto_Upgrade" (next to "Manage") is not touched.
+# Everything from the widget "wto_Back" to the end of a file is replaced (a file without it gets the widgets
+# at the end), so the script can be run again after the layout below is changed. The button "wto_Upgrade"
+# (next to "Manage") is not touched.
 # The widgets are driven by basis\scripts\lua\wto.lua; WTO.ROWS there must equal $ROWS here.
 # Design: docs\framework\design\upgrade_panel_spec.md, section 4.
 #
@@ -15,7 +17,7 @@
 use strict;
 use warnings;
 
-my $FILE = 'basis/scripts/ui/GlobalShop.txt';
+my @FILES = ('basis/scripts/ui/GlobalShop.txt', 'basis/scripts/ui/ReinforcementShop.txt');
 my $ROWS = 10;
 my ($TITLE_LINES, $DESC_LINES) = (2, 17);       # WTO.TITLE_LINES, WTO.DESC_LINES in wto.lua
 my $FONT = 'D:/Games/Warfare/basis/fonts/tahoma16b.fnt';   # the font of the panel texts
@@ -83,17 +85,20 @@ for my $k (1 .. $DESC_LINES)  { my $y = 198 + ($k - 1) * 18; $out .= text("wto_D
 # status line at the bottom
 $out .= text('wto_Info', '21, 570, 785, 614', $WHITE, 'left|top', 0);
 
-open(my $in, '<:raw', $FILE) or die "$FILE: $!\n";
-my $text = do { local $/; <$in> };
-close $in;
-my $at = index($text, $CRLF . 'wto_Back' . $TAB);
-die "widget wto_Back not found in $FILE\n" if $at < 0;
-substr($text, $at + 2) = $out;
-open(my $o, '>:raw', $FILE) or die "$FILE: $!\n";
-print $o $text;
-close $o;
-my $n = () = $out =~ /^wto_/mg;
-print "GlobalShop.txt: $n panel widgets written, $ROWS rows\n";
+for my $file (@FILES) {
+    open(my $in, '<:raw', $file) or die "$file: $!\n";
+    my $text = do { local $/; <$in> };
+    close $in;
+    index($text, $CRLF . 'wto_Upgrade' . $TAB) >= 0 or die "button wto_Upgrade not found in $file\n";
+    my $at = index($text, $CRLF . 'wto_Back' . $TAB);
+    if ($at >= 0) { substr($text, $at + 2) = $out }
+    else          { $text .= $CRLF if substr($text, -2) ne $CRLF; $text .= $out }
+    open(my $o, '>:raw', $file) or die "$file: $!\n";
+    print $o $text;
+    close $o;
+    my $n = () = $out =~ /^wto_/mg;
+    print "$file: $n panel widgets written, $ROWS rows\n";
+}
 
 # widths of the characters of the font, for splitting the description into lines in wto.lua
 open(my $fh, '<', $FONT) or die "$FONT: $!\n";

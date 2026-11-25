@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.32"
+#define WTO_VERSION "0.33"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -685,7 +685,9 @@ __declspec(dllexport) int wto_open(lua_State *L)
     reg(L, "uiText", l_ui_text);
     reg(L, "uiDisable", l_ui_disable);
     reg(L, "uiCheck", l_ui_check);
+    reg(L, "uiVisible", l_ui_visible);
     reg(L, "shopOpen", l_shop_open);
+    reg(L, "shopKind", l_shop_kind);
     reg(L, "shopPool", l_shop_pool);
     reg(L, "shopSetPrototype", l_shop_set_prototype);
     reg(L, "shopSelected", l_shop_selected);

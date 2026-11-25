@@ -131,7 +131,7 @@ warfare.exe (из мода, без защиты)
 | Путь | Что это |
 |---|---|
 | `tools\native\src\wto.c` | основной файл DLL: журнал, MD5, пул, замена типа, исследовательские функции |
-| `tools\native\src\shop.inc` | перехват меню магазина, функции `wto.shop*` и `wto.ui*` |
+| `tools\native\src\shop.inc` | перехват меню магазина глобальной карты и меню подкреплений в бою (R6 §4.33), функции `wto.shop*` и `wto.ui*` |
 | `tools\native\src\dyn.inc` | динамические прототипы |
 | `tools\native\src\lua50.h`, `md5.c`, `md5.h` | объявления Lua 5.0.2 и MD5 |
 | `tools\native\build.ps1` | сборка `wto.dll` (TinyCC) |
@@ -145,9 +145,10 @@ warfare.exe (из мода, без защиты)
 | `tools\native\gen_humans.pl` | генератор: бойцы поддержки `wto_<семейство>_<оружие>` и стрелки с другими моделями `wto_<семейство>_rifle<k>` в `humans.xml`, расстановка стрелков в `squads.xml`; каталог оружия дублируется в `wto.lua` |
 | `tools\native\pe_dump.pl` | разборщик PE: секции, экспорт, импорт, дампы, поиск ссылок |
 | `tools\native\ghidra\Decomp.java` | скрипт Ghidra: декомпиляция по адресу, `xref:`, `str:`, `vt:` |
-| `bin\outrelease\wto.dll` | собранная DLL (сейчас версия 0.32) |
+| `bin\outrelease\wto.dll` | собранная DLL (сейчас версия 0.33) |
 | `basis\scripts\lua\wto.lua` | Lua-часть: журнал, пул, каталог, панель, перехват колбэков, тестовые команды |
 | `basis\scripts\ui\GlobalShop.txt` | копия ванильной раскладки + кнопка `wto_Upgrade` + 31 виджет панели |
+| `basis\scripts\ui\ReinforcementShop.txt` | меню подкреплений в бою: копия ванильной раскладки + кнопка `wto_Upgrade` + та же панель (с 2026-11-25) |
 | `basis\textures\ui\pictures\tech_pic\wto_kit_rangers.tga` | картинка карточки-комплекта (комплекты отключены) |
 | `docs\framework\design\upgrade_concept.md` | концепт пользователя и цены |
 | `docs\framework\research\R6_engine_notes.md` | журнал реверса |
@@ -183,16 +184,16 @@ warfare.exe (из мода, без защиты)
 | `wto.getPool()` | живой пул: `{reserve, garrison, vanguard}`; юнит: `sysname, type, exp, ints, firstname, surname, callsign, crew, passengers` |
 | `wto.getCommandPoints()`, `wto.addCommandPoints(n)` | накопленные КО живого пула |
 | `wto.setPrototype(list, i, sysname)`, `wto.removeUnit(list, i)` | живой пул |
-| `wto.shopOpen()`, `wto.shopPool()`, `wto.shopSetPrototype(list, i, sysname)` | рабочая копия магазина |
+| `wto.shopOpen()`, `wto.shopKind()` (`"global"` / `"battle"`), `wto.shopPool()`, `wto.shopSetPrototype(list, i, sysname)` | рабочая копия магазина |
 | `wto.shopSelected()` | выделенный отряд: имя списка и номер |
 | `wto.shopPoints([delta])`, `wto.shopRefresh()`, `wto.shopConfirm(text)` | КО на экране, перестройка списков, окно «да/нет» |
-| `wto.uiButton(name)`, `wto.uiShow(name, bool)`, `wto.uiText(name, text)`, `wto.uiDisable(name, bool)`, `wto.uiCheck(name, bool)` | виджеты диалога магазина |
+| `wto.uiButton(name)`, `wto.uiShow(name, bool)`, `wto.uiText(name, text)`, `wto.uiDisable(name, bool)`, `wto.uiCheck(name, bool)`, `wto.uiVisible(name)` | виджеты диалога магазина |
 | `wto.squadInfo(sysname)` | состав отряда и крепления оружия бойцов из описаний движка |
 | `wto.vehicleInfo(sysname, type)` | техника из описаний движка: цена, десант, скорость, обзор, модули, орудия (тип: 0 танк, 1 вертолёт, 2 машина) |
 | `wto.debugUnitSet(list, index)` | класс юнита живого пула для лимитов боевой группы: через перехват и без него (R6 §4.29) |
 | `wto.debug*` | исследовательские: `debugPool`, `debugRepo`, `debugTables`, `debugInfo(id, size)`, `debugVec(id, offset)`, `debugAddUnit(list, sysname, type)` |
 
-Движок зовёт в Lua: `WTO.onShopShown()`, `WTO.onClick(name)`, `WTO.onConfirm(yes)`.
+Движок зовёт в Lua: `WTO.onShopShown()`, `WTO.onShopHidden()`, `WTO.onClick(name)`, `WTO.onConfirm(yes)` — из обоих меню.
 Индексы списков и юнитов в Lua — с единицы.
 
 ## 8. Сборка, установка, проверка

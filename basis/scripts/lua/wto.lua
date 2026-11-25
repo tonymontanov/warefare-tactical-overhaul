@@ -378,15 +378,19 @@ function WTO.applyKits()
 end
 
 -------------------------------------------------------------------------
--- upgrade panel (stage D): button "wto_Upgrade" on the mission shop screen
+-- upgrade panel (stage D): button "wto_Upgrade" on the mission shop screen and on the reinforcement
+-- screen of a battle (decision of the user, 2026-11-25)
 --
--- The panel lives inside the shop dialog (widgets wto_* in scripts\ui\GlobalShop.txt). While it is
--- open, the three unit lists are hidden. wto.dll calls:
+-- The panel lives inside the shop dialog (widgets wto_* in scripts\ui\GlobalShop.txt and the same in
+-- scripts\ui\ReinforcementShop.txt, tools\native\gen_panel.pl). While it is open, the three unit lists are
+-- hidden. wto.dll calls:
 --     WTO.onShopShown()   every time the shop screen is shown
+--     WTO.onShopHidden()  when it is being closed
 --     WTO.onClick(name)   when a subscribed button is pressed
 --     WTO.onConfirm(yes)  when the player answers the yes/no box
--- Everything is done on the working copy of the shop, so an upgrade and its price are rolled
--- back by the game itself if the mission is cancelled.
+-- Everything is done on the working copy of the screen (wto.shopKind(): "global" or "battle"), so an
+-- upgrade and its price are rolled back by the game itself if the mission is cancelled or the
+-- reinforcement screen is closed with "Cancel".
 --
 -- Upgrades are stored in the prototype name of the unit: <base>__<tag>__<tag>... (see dyn.inc).
 -- The concept and the specification: docs\framework\design\upgrade_concept.md, upgrade_panel_spec.md.
@@ -1167,12 +1171,14 @@ end
 -- c<N> raises the price of the squad by the total price of its upgrades.
 function WTO.buildName(base, state, other)
 	local health, speed, ammo, vision = 100, 100, 100, 100
-	local own = WTO.SQUADS[base] and WTO.SQUADS[base].special              -- W3: the SEAL demining kit
+	local own = baseSpecial(base)
 	for _, slot in ipairs(WTO.SLOTS) do
 		if (slotApplies(slot, base)) then
 			local option = optionById(slot, state[slot.id])
-			-- W3: the option the squad has by the tables (`special` of WTO.SQUADS) is in its numbers already
-			if (slot.special and own ~= nil and option.id == own) then option = {} end
+			-- the special equipment the squad has by the tables is in its numbers already: C-4 of the engineers
+			-- (green berets, sappers), the demining kit of the SEAL (`special` of WTO.SQUADS, W3). Without this
+			-- every upgrade of such a squad added __v95 (found by W3, 2026-11-26).
+			if (slot.special and option.id == own) then option = {} end
 			health = health * (option.health or 100) / 100
 			speed = speed * (option.speed or 100) / 100
 			ammo = ammo * (option.ammo or 100) / 100
@@ -1550,11 +1556,31 @@ local function showPanelWidgets(visible)
 	end
 end
 
+-- Buttons of the reinforcement screen in a battle that change the working copy under the panel (switching
+-- the zone returns the battle group to the garrison). The game shows them only when there is more than one
+-- zone, so the panel hides them and puts back only those that were shown.
+local ZONE_BUTTONS = { "ZoneSwitchLeft", "ZoneSwitchRight" }
+
+local function hideZoneButtons()
+	local p = WTO.panel
+	p.hiddenZone = p.hiddenZone or {}             -- emptied only by WTO.panelClose
+	if (wto.uiVisible == nil) then return end
+	for _, name in ipairs(ZONE_BUTTONS) do
+		if (wto.uiVisible(name)) then
+			wto.uiShow(name, false)
+			table.insert(p.hiddenZone, name)
+		end
+	end
+end
+
 function WTO.panelClose()
-	WTO.panel.open = false
+	local p = WTO.panel
+	p.open = false
 	if (wto.uiWheel ~= nil) then wto.uiWheel(false) end
 	showPanelWidgets(false)
 	for _, name in ipairs(SHOP_LISTS) do wto.uiShow(name, true) end
+	for _, name in ipairs(p.hiddenZone or {}) do wto.uiShow(name, true) end
+	p.hiddenZone = {}
 end
 
 -- " Цена варианта: N КО." for the description of a composition row
@@ -1992,6 +2018,7 @@ function WTO.panelOpen(listName, index)
 	p.scroll = 0
 	p.desc = nil
 	for _, name in ipairs(SHOP_LISTS) do wto.uiShow(name, false) end
+	hideZoneButtons()
 	showPanelWidgets(true)
 
 	-- applied: what the unit has now; state: the pending choice, starts as a copy
@@ -2045,7 +2072,7 @@ function WTO.panelApply()
 	end
 	if (price ~= 0) then wto.shopPoints(-price) end
 	wto.shopRefresh()
-	WTO.log("upgrade: " .. p.list .. "[" .. p.index .. "] '" .. tostring(unit.callsign) .. "' " .. unit.sysname .. " -> " .. newName .. ", price " .. price)
+	WTO.log("upgrade (" .. tostring(wto.shopKind and wto.shopKind()) .. " shop): " .. p.list .. "[" .. p.index .. "] '" .. tostring(unit.callsign) .. "' " .. unit.sysname .. " -> " .. newName .. ", price " .. price)
 
 	p.applied = modelCopy(p.state)
 	WTO.panelRender()
@@ -2067,6 +2094,12 @@ function WTO.onShopShown()
 		WTO.panel.scroll = test.scroll
 		WTO.panelRender()
 	end
+end
+
+-- the shop screen is being closed ("Ok", "Cancel", the crew window): the panel closes with it, while its
+-- widgets can still be found on the screen
+function WTO.onShopHidden()
+	if (WTO.panel.open) then WTO.panelClose() end
 end
 
 -- mouse wheel over the game window (wto.dll): scrolls the rows of the panel
