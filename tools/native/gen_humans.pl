@@ -66,9 +66,13 @@ my @FAMILIES = (
 # options: rifle => 1 - the man keeps the rifle of his family (and its ammunition) as the second weapon
 #          stealth => k - W3: a shot gives the man away by the share k of what it adds with the rifle of the template
 #                     row: detection_radius_shoot = stay + k * (shoot - stay) of that row
+#          optic => 1 - W3, 2026-11-26 (user): the gun has a copy with optics wto_<mount>_opt (gen_guns.pl, @MGS); a second
+#                     fighter <id>o carries it, with the model of the fighter <id> (the panel buys the optics of a
+#                     machine gunner by replacing him with the fighter <id>o: wto.lua, WTO.OPTIC_MG)
 my @WEAPONS = (
-    [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi'  ],
-    [ m249  => 'inf_minimi_optics', 'ammo_556:500',                 'us_mg_team_m249'        ],
+    [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi', { optic => 1 } ],
+    # W3, 2026-11-26: M249 - twice the ammunition of M240
+    [ m249  => 'inf_minimi_optics', 'ammo_556:1000',                'us_mg_team_m249',       { optic => 1 } ],
     [ m24   => 'inf_m24',           'ammo_762x51s:120',             'us_rangers_01_m24'      ],
     [ m99   => 'inf_barret',        'ammo_50cal_s2:100',            'us_rangers_sniper_m99'  ],
     [ smaw  => 'inf_bazooka',       'inf_bazooka:6 inf_bazooka2:6', 'us_infantry_01_bazooka' ],
@@ -77,11 +81,11 @@ my @WEAPONS = (
     [ jav   => 'inf_atr',           'inf_atr:4',                    'us_infantry_01_ptur'    ],
     [ sting => 'inf_stinger',       'inf_aam:4',                    'us_infantry_01_pzrk'    ],
     # weapons of W3 (2026-11-14): PKM, SVDM, M16 with a laser designator
-    [ pkm    => 'inf_pkm',          'sw_ammo_762x54:500',           'us_infantry_01_minimi'    ],
+    [ pkm    => 'inf_pkm',          'sw_ammo_762x54:500',           'us_infantry_01_minimi',   { optic => 1 } ],
     [ svdm   => 'inf_svdm',         'sw_ammo_762x54s:120',          'us_rangers_sniper_svdm'   ],
     [ m16lcu => 'inf_m16lcu',       'ammo_556:240 ammo_556_s:120',  'us_rangers_sniper_m16lcu' ],
     # weapons of W3 (2026-11-15): RPK-74M, OSV-96, "Magnum", RPG-29; M72 LAW is carried along with the rifle
-    [ rpk74m => 'inf_rpkm74',       'sw_ammo_545_rpk:360',          'us_infantry_01_minimi'    ],
+    [ rpk74m => 'inf_rpkm74',       'sw_ammo_545_rpk:360',          'us_infantry_01_minimi',   { optic => 1 } ],
     [ osv96  => 'inf_osv96',        'sw_ammo_127_s2:100',           'us_rangers_sniper_m99'    ],
     [ magnum => 'inf_magnum',       'wto_ammo_338:120',             'us_rangers_sniper_m24'    ],
     [ rpg29  => 'inf_rpg29',        'sw_inf_bazooka4:6 sw_inf_bazooka5:6', 'us_infantry_01_bazooka' ],
@@ -127,8 +131,10 @@ my $eol = $text =~ /\r\n/ ? "\r\n" : "\n";
     my $mounts = slurp('basis/scripts/species/gun_mounts.xml');
     my $ammunition = slurp('basis/scripts/species/ammunition.xml');
     for my $w (@WEAPONS, @FS_AUX) {
-        my (undef, $mount, $ammo) = @$w;
+        my (undef, $mount, $ammo, undef, $wopt) = @$w;
         index($mounts, ">$mount</Data>") >= 0 or die "gun mount $mount is not in gun_mounts.xml\n";
+        index($mounts, ">wto_${mount}_opt</Data>") >= 0 or die "gun mount wto_${mount}_opt is not in gun_mounts.xml (run gen_guns.pl first)\n"
+            if $wopt && $wopt->{optic};                                                         # W3
         for my $item (split / /, $ammo) {
             my ($name) = $item =~ /^([^:]+):\d+$/ or die "ammunition '$item' is not <name>:<count>\n";
             index($ammunition, ">$name</Data>") >= 0 or die "ammunition $name is not in ammunition.xml\n";
@@ -212,6 +218,16 @@ sub stealth {
     return $row;
 }
 
+# W3, 2026-11-26: the option `optic` of @WEAPONS - the copy of a fighter row with the gun mount wto_<mount>_opt;
+# its name is <name>o unless given
+sub optic_copy {
+    my ($row, $name, $mount, $new) = @_;
+    $new = "${name}o" unless defined $new;
+    $row =~ s/>\Q$name\E<\/Data>/>$new<\/Data>/ or die "name of $name\n";
+    $row =~ s/>\Q$mount\E />wto_${mount}_opt / or die "mount $mount in $name\n";
+    return $row;
+}
+
 # 1. remove the rows generated earlier
 my $removed = 0;
 my $pos = 0;
@@ -282,6 +298,7 @@ for my $fam (@FAMILIES) {
         $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
         $row = stealth($row, $wopt->{stealth}) if $wopt && $wopt->{stealth};                  # W3
         push @rows, $row;
+        push @rows, optic_copy($row, "wto_${family}_$id", $mount) if $wopt && $wopt->{optic};   # W3
     }
 }
 
@@ -314,6 +331,8 @@ for my $g (@FS_GROUPS) {
             $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
             $row = stealth($row, $wopt->{stealth}) if $wopt && $wopt->{stealth};              # W3
             push @rows, $row;
+            push @rows, optic_copy($row, "$g->{prefix}${id}_$aid", $mount, "$g->{prefix}${id}o_$aid")      # W3
+                if $wopt && $wopt->{optic};
         }
     }
 }

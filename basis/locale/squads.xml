@@ -386,14 +386,14 @@
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mg_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Пулемётная команда</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пулемётная команда морской пехоты из четырёх бойцов: двое с M249 с оптикой и двое с M240. Специализируется на подавлении пехоты и лёгкой техники. Могут управлять лёгкой наземной техникой.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine machine gun team — four fighters: two with M249 optics and two with M240. Specialized in suppressing infantry and light vehicles. Can drive light ground vehicles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пулемётная команда морской пехоты из четырёх бойцов: двое с M249 и двое с M240. Специализируется на подавлении пехоты и лёгкой техники. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine machine gun team — four fighters: two with M249 and two with M240. Specialized in suppressing infantry and light vehicles. Can drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_green_berets</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Зелёные береты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд сил специального назначения США «Зелёные береты»: четыре бойца с ПТУР «Джавелин», револьверным АГС ММ-1, снайперской винтовкой М-99 и пулемётом М249 с оптикой. У всех, кроме пулемётчика, есть винтовка М16. Максимальные навыки спецназа. Могут управлять лёгкой наземной техникой.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Special Forces Green Berets — four operators: Javelin ATGM, MM-1 grenade launcher, M99 sniper rifle and M249 with optics. All except the machine gunner also carry M16. Maximum special forces skills. Can drive light ground vehicles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд сил специального назначения США «Зелёные береты»: четыре бойца с ПТУР «Джавелин», револьверным АГС ММ-1, снайперской винтовкой М-99 и пулемётом М249. У всех, кроме пулемётчика, есть винтовка М16. Максимальные навыки спецназа. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Special Forces Green Berets — four operators: Javelin ATGM, MM-1 grenade launcher, M99 sniper rifle and M249. All except the machine gunner also carry M16. Maximum special forces skills. Can drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">wto_kit_rangers</Data></Cell>

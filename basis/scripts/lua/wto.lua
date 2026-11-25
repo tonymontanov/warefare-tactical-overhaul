@@ -429,7 +429,8 @@ WTO.SLOTS =
 	-- (tools\native\gen_guns.pl: the same rifle with 20% less scattering of bullets).
 	{ id = "sight", tab = "equipment", title = "Прицельные приспособления", sight = true, options = {
 		{ id = "mech",  title = "механические", cost = 0, desc = "Штатный механический прицел винтовок." },
-		{ id = "optic", title = "оптика", cost = 40, speed = 95, desc = "Оптические прицелы на винтовках стрелков: разброс пуль меньше на 20%. -5% к скорости перемещения отряда." },
+		-- W3, 2026-11-26 (user): the machine gunners too (WTO.OPTIC_MG); every rifle and machine gun shows a scope
+		{ id = "optic", title = "оптика", cost = 40, speed = 95, desc = "Оптические прицелы на винтовках стрелков и на пулемётах: разброс пуль меньше на 20%. -5% к скорости перемещения отряда." },
 	} },
 	-- Special equipment: one slot, the options exclude each other (`spec` is the specialty of the squad:
 	-- 0 none, 1 engineer, 2 may call air support). A C-4 charge works through the gun mount inf_c4 of
@@ -469,7 +470,8 @@ WTO.ROLES =
 {
 	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 60, weapons = {
 		{ id = "m240", title = "M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм." },
-		{ id = "m249", title = "M249 с оптикой", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм с оптическим прицелом. Чуть точнее M240." },
+		-- W3, 2026-11-26 (user): no longer "with optics"; its own model, a little weaker than M240, longer bursts, more ammunition
+		{ id = "m249", title = "M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше." },
 		{ id = "pkm",  title = "ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
 		-- W3, 2026-11-15: RPK-74M, OSV-96, RPG-29 from Syrian Warfare; M72 LAW and "Magnum" - vanilla models
 		{ id = "rpk74m", title = "РПК-74М", cost = 30, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
@@ -493,6 +495,20 @@ WTO.ROLES =
 		-- W3, 2026-11-25 (user): Q Mini Fix - fighters wto_<family>_qmf, us_rangers_sniper_qmf, wto_pmcfs_qmf_<aux>
 		{ id = "qmf", title = "Q Mini Fix", cost = 60, desc = "Компактная снайперская винтовка под патрон 5,56 мм с глушителем: точность M24, убойность и дальность M16. Выстрел почти не выдаёт снайпера." },
 	} },
+}
+
+-- W3, 2026-11-26 (user): machine guns with the optical sight of the slot "sight". Weapon id of WTO.ROLES /
+-- WTO.SPECIAL_WEAPONS and its gun mount; the copy with optics wto_<mount>_opt comes from tools\native\gen_guns.pl
+-- (@MGS). A machine gunner of the panel gets it as the fighter <id>o (wto_<family>_<id>o, <prefix><id>o_<aux>,
+-- tools\native\gen_humans.pl, option `optic`): one letter more in the name instead of a pair r/t per gun - the names
+-- of big squads would not fit the 256 characters of wto.dll. A man who carries such a mount by the tables (the
+-- machine gunner of Delta) gets the pair r<mount> t wto_<mount>_opt.
+WTO.OPTIC_MG =
+{
+	{ id = "m240", mount = "inf_minimi" },
+	{ id = "m249", mount = "inf_minimi_optics" },
+	{ id = "pkm", mount = "inf_pkm" },
+	{ id = "rpk74m", mount = "inf_rpkm74" },
 }
 
 -- Squads that can take support fighters: the family of their men and the limit of every role.
@@ -577,7 +593,7 @@ WTO.SPECIAL_WEAPONS =
 {
 	{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт. Штатное оружие группы." },
 	{ id = "m240",  title = "пулемёт M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм: группа становится пулемётным расчётом." },
-	{ id = "m249",  title = "пулемёт M249 с оптикой", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм с оптическим прицелом." },
+	{ id = "m249",  title = "пулемёт M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее M240, зато очередь вдвое длиннее и патронов вдвое больше." },   -- W3, 2026-11-26
 	{ id = "pkm",   title = "пулемёт ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
 	{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
 	{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
@@ -860,6 +876,36 @@ local function weaponById(id)
 	return nil
 end
 
+-- W3: the gun mount of machine gun `id` that has a copy with optics (WTO.OPTIC_MG), or nil
+local function opticMount(id)
+	for _, item in ipairs(WTO.OPTIC_MG) do
+		if (item.id == id) then return item.mount end
+	end
+	return nil
+end
+
+-- W3: is `mount` a machine gun mount with a copy with optics?
+local function opticMountKnown(mount)
+	for _, item in ipairs(WTO.OPTIC_MG) do
+		if (item.mount == mount) then return true end
+	end
+	return false
+end
+
+-- W3: the weapon id of a fighter without the letter of the optics: "m240o" -> "m240"; other ids as they are
+local function plainWeapon(id)
+	if (string.len(id) > 1 and string.sub(id, -1) == "o" and opticMount(string.sub(id, 1, -2)) ~= nil) then
+		return string.sub(id, 1, -2)
+	end
+	return id
+end
+
+-- W3: the weapon id a fighter carries: with the letter of the optics if the squad has them and the gun has a copy
+local function fighterWeapon(id, optic)
+	if (optic and opticMount(id) ~= nil) then return id .. "o" end
+	return id
+end
+
 -- W3: may the panel offer `item` (an option of a slot, a weapon of a role or of a specialist) to squad `base`?
 -- `legacy` - to nobody any more; `import` - only to the squads with `imports` in WTO.SQUADS (the PMC, decision of
 -- the user, 2026-11-15). What a unit already has stays visible anyway: the callers check that themselves.
@@ -1058,6 +1104,8 @@ function WTO.parseName(sysname)
 			skip = true
 		elseif (kind == "k" and squad ~= nil and squad.aux ~= nil) then
 			-- ammunition of the auxiliary weapon, derived
+		elseif (kind == "r" and nextIsTarget and string.sub(nextTag, 2) == "wto_" .. rest .. "_opt" and opticMountKnown(rest)) then
+			skip = true            -- W3: optics of a machine gunner of the tables, derived from the sight
 		elseif (kind == "r" and nextIsTarget and isRifle(rest) and isRifle(rifleOfMount(string.sub(nextTag, 2)))) then
 			local target = string.sub(nextTag, 2)
 			state.rifle = rifleOfMount(target)
@@ -1079,6 +1127,7 @@ function WTO.parseName(sysname)
 				if (string.sub(human, 1, string.len(prefix)) == prefix) then
 					s, e, w, a = string.find(string.sub(human, string.len(prefix) + 1), "^(.+)_([^_]+)$")
 				end
+				if (w ~= nil) then w = plainWeapon(w) end                -- W3: with optics "<id>o"
 				if (w ~= nil and listById(specialWeapons(squad), w) ~= nil and listById(WTO.AUX, a) ~= nil) then spWeapon, spAux = w, a end
 			end
 			if (spWeapon ~= nil) then
@@ -1086,7 +1135,7 @@ function WTO.parseName(sysname)
 			elseif (squad ~= nil and squad.family ~= nil) then
 				local prefix = "wto_" .. squad.family .. "_"
 				if (string.sub(human, 1, string.len(prefix)) == prefix) then
-					role, weapon = weaponById(string.sub(human, string.len(prefix) + 1))
+					role, weapon = weaponById(plainWeapon(string.sub(human, string.len(prefix) + 1)))   -- W3: "<id>o"
 				end
 			end
 			if (spWeapon ~= nil) then
@@ -1211,6 +1260,9 @@ function WTO.buildName(base, state, other)
 		if (state.sight == "optic") then target = "wto_" .. target .. "_opt" end
 		if (target ~= default) then name = name .. "__r" .. default .. "__t" .. target end
 	end
+	-- W3, 2026-11-26: optics of the machine gunners (WTO.OPTIC_MG); `replaced` - places taken by fighters of the panel
+	local optic = (default ~= nil and state.sight == "optic")
+	local replaced = {}
 
 	-- support fighters: machine gunners first, on the last places of the squad
 	local squad = WTO.SQUADS[base]
@@ -1226,14 +1278,17 @@ function WTO.buildName(base, state, other)
 		for place = 1, baseSize(base) do
 			if (defaults[place] ~= nil and state.snw[place] ~= nil and state.snw[place] ~= defaults[place]) then
 				name = name .. "__m" .. place .. "__t" .. squad.snipers .. state.snw[place]
+				replaced[place] = true
 			end
 		end
 	end
 	-- the specialist of the fire support group
 	if (squad ~= nil and squad.specialist ~= nil and state.spw ~= nil) then
 		local sp = squad.specialist
-		if (state.spw ~= sp.weapon or state.spaux ~= sp.aux) then
-			name = name .. "__m" .. sp.place .. "__t" .. specialistPrefix(squad) .. state.spw .. "_" .. state.spaux
+		local spw = fighterWeapon(state.spw, optic)                          -- W3: a machine gun with optics
+		if (spw ~= sp.weapon or state.spaux ~= sp.aux) then
+			name = name .. "__m" .. sp.place .. "__t" .. specialistPrefix(squad) .. spw .. "_" .. state.spaux
+			replaced[sp.place] = true
 		end
 	end
 	if (squad ~= nil and squad.family ~= nil) then
@@ -1246,8 +1301,24 @@ function WTO.buildName(base, state, other)
 		for j = count, 1, -1 do                       -- ascending places
 			local place = size - j + 1
 			if (place >= 1) then
-				name = name .. "__m" .. place .. "__twto_" .. squad.family .. "_" .. list[j]
+				name = name .. "__m" .. place .. "__twto_" .. squad.family .. "_" .. fighterWeapon(list[j], optic)   -- W3
+				replaced[place] = true
 			end
+		end
+	end
+	-- W3: men who carry a machine gun with a copy with optics by the tables and stay in the squad
+	if (optic) then
+		local info = baseInfo(base)
+		for _, item in ipairs(WTO.OPTIC_MG) do
+			local has = false
+			for place, member in ipairs((info and info.members) or {}) do
+				if (not(replaced[place])) then
+					for _, mount in ipairs(member.mounts) do
+						if (mount == item.mount) then has = true end
+					end
+				end
+			end
+			if (has) then name = name .. "__r" .. item.mount .. "__twto_" .. item.mount .. "_opt" end
 		end
 	end
 

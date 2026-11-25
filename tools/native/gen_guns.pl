@@ -16,10 +16,17 @@ use utf8;
 my $GUNS   = 'basis/scripts/species/guns.xml';
 my $MOUNTS = 'basis/scripts/species/gun_mounts.xml';
 my @RIFLES = qw(inf_m16 inf_m4 inf_hk41 inf_ak101);   # the options of the slot "rifle" in wto.lua
+# W3, 2026-11-26 (user): the machine guns get optics too - mounts of WTO.OPTIC_MG in wto.lua (M240, M249, PKM, RPK-74M);
+# their gunners with optics are the fighters <id>o of tools/native/gen_humans.pl (option `optic`)
+my @MGS = qw(inf_minimi inf_minimi_optics inf_pkm inf_rpkm74);
 my $FACTOR = 0.8;                             # scattering of the copy relative to the rifle
 my $SUFFIX = ' с оптикой';
 # W3, 2026-11-17 (user): the copy with optics may have its own model (column 22 "mesh"); otherwise the rifle's one
-my %MESH = (inf_m16 => 'models/other/m16lcu.mld', inf_m4 => 'models/other/m4lcu.mld');
+my %MESH = (inf_m16 => 'models/other/m16lcu.mld', inf_m4 => 'models/other/m4lcu.mld',
+    # W3, 2026-11-26: the models with a scope added by D:/Games/_wto_tools/w3_weapons/make_optics.py
+    inf_hk41 => 'models/other/wto_hk41_opt.mld', inf_ak101 => 'models/other/wto_ak74m_opt.mld',
+    inf_minimi => 'models/other/wto_m240_opt.mld', inf_minimi_optics => 'models/other/wto_m249_opt.mld',
+    inf_pkm => 'models/other/wto_pkm_opt.mld', inf_rpkm74 => 'models/other/wto_rpk74_opt.mld');
 
 sub slurp { open(my $h, '<:raw', $_[0]) or die "$_[0]: $!\n"; local $/; my $t = <$h>; close $h; $t }
 sub spit  { open(my $h, '>:raw', $_[0]) or die "$_[0]: $!\n"; print $h $_[1]; close $h }
@@ -93,7 +100,7 @@ my $scale = sub { my $v = $_[0]; $v =~ /^\d+(\.\d+)?$/ or die "scattering '$v' i
 
 my $guns = slurp($GUNS);
 my $removed = remove_generated(\$guns);
-for my $rifle (@RIFLES) {
+for my $rifle (@RIFLES, @MGS) {                        # W3: @MGS
     my ($s, $len) = find_row(\$guns, $rifle);
     my $row = edit_cells(substr($guns, $s, $len), {
         1 => sub { "wto_${rifle}_opt" }, 2 => sub { $_[0] . $suffix }, 13 => $scale, 14 => $scale,
@@ -102,15 +109,15 @@ for my $rifle (@RIFLES) {
 }
 my $count = fix_count(\$guns);
 spit($GUNS, $guns);
-printf "guns.xml: removed %d old rows, added %d; rows in the table: %d\n", $removed, scalar @RIFLES, $count;
+printf "guns.xml: removed %d old rows, added %d; rows in the table: %d\n", $removed, scalar(@RIFLES) + scalar(@MGS), $count;
 
 my $mounts = slurp($MOUNTS);
 $removed = remove_generated(\$mounts);
-for my $rifle (@RIFLES) {
+for my $rifle (@RIFLES, @MGS) {                        # W3: @MGS
     my ($s, $len) = find_row(\$mounts, $rifle);
     my $row = edit_cells(substr($mounts, $s, $len), { 1 => sub { "wto_${rifle}_opt" }, 2 => sub { "wto_${rifle}_opt" } });
     substr($mounts, $s + $len, 0) = indent_before(\$mounts, $s) . $row;
 }
 $count = fix_count(\$mounts);
 spit($MOUNTS, $mounts);
-printf "gun_mounts.xml: removed %d old rows, added %d; rows in the table: %d\n", $removed, scalar @RIFLES, $count;
+printf "gun_mounts.xml: removed %d old rows, added %d; rows in the table: %d\n", $removed, scalar(@RIFLES) + scalar(@MGS), $count;

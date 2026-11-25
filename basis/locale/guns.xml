@@ -199,11 +199,11 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s64"><Data ss:Type="String">inf_minimi_optics</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт M249 с оптикой</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт M249</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="63.75">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_optics_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Стандартный 5.56-мм пулемёт.&#10;Имеет установленный оптический прицел для более высокой точности прицеливания.&#10;Может использоваться морской пехотой, отрядами &quot;Дельта&quot; и саудовскими гвардейцами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Ручной 5.56-мм пулемёт: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше.&#10;Может использоваться морской пехотой, отрядами &quot;Дельта&quot;, &quot;Зелёными беретами&quot;, саудовскими гвардейцами, пулемётчиками отрядов и группой огневой поддержки.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_optics_add</Data></Cell>
