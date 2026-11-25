@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="76" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="79" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -470,6 +470,18 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_qmf_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_m16lcu</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Винтовка SDM-R</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m16lcu_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Используется армией США как винтовка для стрелка-марксмана отделения. Основана на платформе M16A4, оснащена более точным стволом, свободно вывешенным цевьём и улучшенной оптикой.&#10;Может использоваться снайперами, спецназом SEAL, снайперами отрядов и следопытами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m16lcu_add</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>

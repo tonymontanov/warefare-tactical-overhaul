@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="82" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="84" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -866,8 +866,8 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_rangers_sniper_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_rangers_sniper_m24</Data></Cell>
-    <Cell><Data ss:Type="String">us_rangers_sniper_m99</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_m16lcu</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_m16lcu</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -881,6 +881,21 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_seal_team_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_seal_m16lcu</Data></Cell>
+    <Cell><Data ss:Type="String">us_seal_m16lcu</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\seal_team6</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_seal_team_01__c120__m1__tus_seal_qmf__m2__tus_seal_qmf</Data></Cell>
     <Cell><Data ss:Type="String">us_seal_qmf</Data></Cell>
     <Cell><Data ss:Type="String">us_seal_qmf</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
@@ -892,7 +907,7 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\seal_team6</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">420</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_rangers_01</Data></Cell>
@@ -1341,7 +1356,7 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row>
-   <Row ss:Index="69">
+   <Row ss:Index="70">
     <Cell ss:Index="14" ss:StyleID="s87" />
    </Row>
    <Row>
@@ -1448,6 +1463,21 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_rangers_sniper_01__c110__m1__tus_rangers_sniper_m24__m2__tus_rangers_sniper_magnum</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_m24</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_magnum</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\rangers_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">410</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249</Data></Cell>

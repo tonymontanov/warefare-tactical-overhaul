@@ -358,13 +358,13 @@
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_sniper_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США: один с винтовкой M24, второй с Barrett M99. У обоих пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Крайне уязвимы к пехоте и технике вблизи. Высокая маскировка. Могут управлять лёгкой техникой и запрашивать авиаподдержку.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps sniper pair: one with an M24 rifle, the other with a Barrett M99. Both carry MP-5 submachine guns for close combat, plus frag and smoke grenades. Extremely vulnerable to enemy infantry and vehicles in close quarters. High disguise. Can drive light vehicles and request air support.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США: оба с винтовками SDM-R (в панели улучшений их можно сменить на M24, M99 и другие снайперские винтовки). У обоих пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Крайне уязвимы к пехоте и технике вблизи. Высокая маскировка. Могут управлять лёгкой техникой и запрашивать авиаподдержку.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps sniper pair: both with SDM-R marksman rifles (the upgrade panel can swap them for M24, M99 and other sniper rifles). Both carry MP-5 submachine guns for close combat, plus frag and smoke grenades. Extremely vulnerable to enemy infantry and vehicles in close quarters. High disguise. Can drive light vehicles and request air support.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_seal_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Спецназ SEAL</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара сил специальных операций ВМС США. У обоих бойцов бесшумные снайперские винтовки Q Mini Fix, пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Подготовка уровня «Дельты»: живучее снайперов, сильны в ближнем бою, могут обнаруживать и обезвреживать мины. Высокая маскировка. Могут управлять лёгкой техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара сил специальных операций ВМС США. У обоих бойцов винтовки SDM-R (в панели улучшений их можно сменить на бесшумные Q Mini Fix и другие снайперские винтовки), пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Подготовка уровня «Дельты»: живучее снайперов, сильны в ближнем бою, могут обнаруживать и обезвреживать мины. Высокая маскировка. Могут управлять лёгкой техникой.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_01</Data></Cell>
@@ -416,8 +416,8 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pathfinders</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Следопыты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Разведотряд Следопытов армии США. Специализируются на глубинной разведке и обнаружении мин. Вооружены винтовками М16 с ЛЦУ, пистолетами-пулемётами МП-5, осколочными и дымовыми гранатами, зарядами С-4. Высокая маскировка и обзор. Обнаруживают и обезвреживают мины.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Pathfinders recon team. Specialize in deep reconnaissance and mine detection. Armed with M16 rifles with laser designators, MP5 submachine guns, frag and smoke grenades, and C4 charges. High stealth and vision. Can detect and clear mines.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Разведотряд Следопытов армии США. Специализируются на глубинной разведке и обнаружении мин. Вооружены винтовками SDM-R, пистолетами-пулемётами МП-5, осколочными и дымовыми гранатами, зарядами С-4. Высокая маскировка и обзор. Обнаруживают и обезвреживают мины.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Pathfinders recon team. Specialize in deep reconnaissance and mine detection. Armed with SDM-R marksman rifles, MP5 submachine guns, frag and smoke grenades, and C4 charges. High stealth and vision. Can detect and clear mines.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_smaw_team_01</Data></Cell>

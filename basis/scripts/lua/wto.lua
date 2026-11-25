@@ -486,10 +486,12 @@ WTO.ROLES =
 		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
 	} },
 	{ id = "sn", title = "Снайпер", plural = "Снайперы", cost = 80, weapons = {
-		{ id = "m24", title = "M24", cost = 0, desc = "Снайперская винтовка под патрон 7,62 мм." },
+		-- W3, 2026-11-26 (user): SDM-R (the former "M16 with LCU", the id stays for the fighters and the saves) is the
+		-- default rifle of every sniper; M24 now costs 40 on top of it (was the default, 0)
+		{ id = "m16lcu", title = "SDM-R", cost = 0, desc = "Используется армией США как винтовка для стрелка-марксмана отделения. Основана на платформе M16A4, оснащена более точным стволом, свободно вывешенным цевьём и улучшенной оптикой. Точность чуть хуже M24, темп стрельбы чуть выше, убойность как у M16." },
+		{ id = "m24", title = "M24", cost = 40, desc = "Снайперская винтовка под патрон 7,62 мм." },
 		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
 		{ id = "svdm", title = "СВДМ", cost = 60, import = true, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
-		{ id = "m16lcu", title = "M16 с ЛЦУ", cost = 40, desc = "Снайперский вариант M16 с лазерным целеуказателем: темп и точность снайперской винтовки, патрон 5,56 мм." },
 		{ id = "osv96", title = "ОСВ-96", cost = 100, import = true, desc = "Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм. По характеристикам равна M99." },
 		{ id = "magnum", title = "«Магнум»", cost = 70, desc = "Снайперская винтовка под патрон .338 Lapua Magnum: мощнее M24 и СВДМ, слабее M99." },
 		-- W3, 2026-11-25 (user): Q Mini Fix - fighters wto_<family>_qmf, us_rangers_sniper_qmf, wto_pmcfs_qmf_<aux>
@@ -557,10 +559,12 @@ WTO.SQUADS =
 	wto_fire_support = { family = "us_infantry", caps = {}, fixed = true, specialist = { place = 3, weapon = "smaw", aux = "m9" } },
 	-- snipers: every man carries the auxiliary weapon `aux`; it is replaced for the whole squad.
 	-- The rifle of every sniper is chosen separately (decision of the user, 2026-11-12): the man becomes the
-	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99)
+	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99).
+	-- W3, 2026-11-26 (user): by the tables both snipers have SDM-R (us_rangers_sniper_m16lcu; were M24 and M99)
 	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_rangers_sniper_" },
 	-- W3: «Спецназ SEAL» (user, 2026-11-25) - the snipers without their debuffs; rifles and the auxiliary weapon as
-	-- the snipers have them, by default two Q Mini Fix (us_seal_qmf); fighters us_seal_<id>, army rifles only.
+	-- the snipers have them, by default two SDM-R (us_seal_m16lcu; two Q Mini Fix us_seal_qmf before 2026-11-26,
+	-- decision of the user); fighters us_seal_<id>, army rifles only.
 	-- `special` (W3, user 2026-11-26): the option of the slot "special" the squad has by the tables - the SEAL clear
 	-- mines by default (specialty engineer, unit type engineer, mines seen from 4 m in squads.xml/humans.xml), so the
 	-- panel shows the demining kit as theirs: no price, no -5% speed; another option is paid against it
