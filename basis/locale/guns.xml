@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="73" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="76" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -458,6 +458,18 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m72_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_qmf</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперская винтовка Q Mini Fix</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_qmf_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Компактная магазинная снайперская винтовка под патрон 5,56 мм с глушителем: точность M24, убойность и дальность M16. Выстрел почти не выдаёт стрелка.&#10;Может использоваться снайперами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_qmf_add</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>

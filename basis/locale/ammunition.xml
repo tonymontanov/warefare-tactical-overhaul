@@ -251,7 +251,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="96" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="97" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="89.25"/>
    <Column ss:StyleID="s62" ss:Width="60.75"/>
@@ -731,6 +731,13 @@
     <Cell><Data ss:Type="String">.338 (С)</Data></Cell>
     <Cell ss:StyleID="s83"><Data ss:Type="String">Снайперские патроны .338 Lapua Magnum</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для винтовки «Магнум».&#10;Эффективны против пехоты и лёгкой техники. Не применяются по близким целям.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">wto_ammo_556_qmf</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">5.56мм (С)</Data></Cell>
+    <Cell><Data ss:Type="String">Снайперские патроны калибра 5.56 мм</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для винтовки Q Mini Fix.&#10;Эффективны против пехоты. Не применяются по близким целям.&#10;Стрельба ведётся с места.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">

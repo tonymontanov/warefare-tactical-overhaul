@@ -49,17 +49,20 @@ my @FAMILIES = (
     # these eight every machine gun (m240 0, m249 1, pkm 9) gets the navy cap of place 3 and every sniper rifle
     # (m24 2, m99 3, svdm 10, m16lcu 11) the tan cap of place 2 - the places the roles take.
     # W3, 2026-11-15: one model per weapon of @WEAPONS (no wrap-around), so the weapons added later keep the rule:
-    # machine guns (rpk74m 12) - navy cap, sniper rifles (osv96 13, magnum 14) - tan cap; entries 0-11 are the models
-    # the eight-model list gave before.
+    # machine guns (rpk74m 12) - navy cap, sniper rifles (osv96 13, magnum 14; W3, 2026-11-25: qmf 17) - tan cap;
+    # entries 0-11 are the models the eight-model list gave before.
     # Since 2026-11-15 the riflemen carry the M16 (the template us_pmc_escort_ak101 keeps its ID).
     [ pmc_escort  => 'us_pmc_escort_ak101', 'us_pmc_escort_01', [qw(us_pmc_01 us_pmc_05 us_pmc_04)],
       undef, { fighter_models => [qw(us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01 us_pmc_01 us_pmc_01
                                                            us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05
-                                                           us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01)] } ],
+                                                           us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01
+                                                           us_pmc_05)] } ],
 );
 
 # weapon id => [ gun mount, ammunition, existing human whose animation set is used, {options} ]
 # options: rifle => 1 - the man keeps the rifle of his family (and its ammunition) as the second weapon
+#          stealth => k - W3: a shot gives the man away by the share k of what it adds with the rifle of the template
+#                     row: detection_radius_shoot = stay + k * (shoot - stay) of that row
 my @WEAPONS = (
     [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi'  ],
     [ m249  => 'inf_minimi_optics', 'ammo_556:500',                 'us_mg_team_m249'        ],
@@ -80,6 +83,8 @@ my @WEAPONS = (
     [ magnum => 'inf_magnum',       'wto_ammo_338:120',             'us_rangers_sniper_m24'    ],
     [ rpg29  => 'inf_rpg29',        'sw_inf_bazooka4:6 sw_inf_bazooka5:6', 'us_infantry_01_bazooka' ],
     [ m72    => 'inf_m72',          'wto_m72_heat:5',               'us_infantry_01_bazooka', { rifle => 1 } ],
+    # W3, 2026-11-25 (user): sniper rifle Q Mini Fix with a suppressor - a shot gives the man away by 40% of the M-16
+    [ qmf    => 'inf_qmf',          'wto_ammo_556_qmf:120',         'us_rangers_sniper_m16lcu', { stealth => 0.4 } ],
 );
 # The sniper rifles M24, M99, SVDM fire cartridges with a minimum distance of 40 m (decision of the user, 2026-11-14).
 
@@ -101,7 +106,7 @@ my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
 my @FS_GROUPS = (
     { prefix => 'wto_fs_',    template => 'us_infantry_01_m16',  rifle => 'inf_m16', weapons => \@FS_WEAPONS },   # $RIFLE_MOUNT
     { prefix => 'wto_pmcfs_', template => 'us_pmc_escort_ak101', rifle => 'inf_m16', model => [qw(us_pmc_01 us_pmc_04)],
-      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum)] },
+      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum qmf)] },   # W3: qmf
 );
 
 # what is replaced in the template row
@@ -164,6 +169,44 @@ sub fix_row_count {
     my $last = last_row_number($$t, $file);
     $$t =~ s/(ss:ExpandedRowCount=")(\d+)(")/$1 . ($2 > $last ? $2 : $last) . $3/e or die "$file: no ss:ExpandedRowCount\n";
     return $last;
+}
+
+# W3, 2026-11-25: column numbers of humans.xml by the header (first row), for the option `stealth`
+my %HCOL;
+{
+    my $hs = index($text, '<Row');
+    my $hrow = substr($text, $hs, index($text, '</Row>', $hs) - $hs);
+    my $col = 0;
+    while ($hrow =~ /<Cell\b([^>]*?)(?:\/>|>(.*?)<\/Cell>)/gs) {
+        my ($attr, $inner) = ($1, $2);
+        $col = ($attr =~ /ss:Index="(\d+)"/) ? $1 : $col + 1;
+        next unless defined $inner && $inner =~ /<Data[^>]*>([^<]*)<\/Data>/;
+        $HCOL{$1} = $col unless exists $HCOL{$1};
+    }
+    for (qw(detection_radius_stay detection_radius_shoot)) { die "humans.xml: no column $_\n" unless $HCOL{$_} }
+}
+
+# W3, 2026-11-25: the option `stealth` of @WEAPONS - detection_radius_shoot = stay + k * (shoot - stay) of the row
+sub stealth {
+    my ($row, $k) = @_;
+    my ($col, %value) = (0);
+    while ($row =~ /<Cell\b([^>]*?)(?:\/>|>(.*?)<\/Cell>)/gs) {
+        my ($attr, $inner) = ($1, $2);
+        $col = ($attr =~ /ss:Index="(\d+)"/) ? $1 : $col + 1;
+        $value{$col} = $1 if defined $inner && $inner =~ /<Data[^>]*>([^<]*)<\/Data>/;
+    }
+    my ($stay, $shoot) = map { $value{ $HCOL{$_} } } qw(detection_radius_stay detection_radius_shoot);
+    for ($stay, $shoot) { die "detection radius '" . ($_ // '') . "' is not a number\n" unless defined($_) && /^\d+(?:\.\d+)?$/ }
+    my $new = int($stay + $k * ($shoot - $stay) + 0.5);
+    ($col, my $done) = (0, 0);
+    $row =~ s{(<Cell\b([^>]*?)(?:/>|>(.*?)</Cell>))}{
+        my ($cell, $attr) = ($1, $2);
+        $col = ($attr =~ /ss:Index="(\d+)"/) ? $1 : $col + 1;
+        $done = 1 if $col == $HCOL{detection_radius_shoot} && $cell =~ s/(<Data[^>]*>)[^<]*(<\/Data>)/$1$new$2/;
+        $cell
+    }gse;
+    die "no cell detection_radius_shoot\n" unless $done;
+    return $row;
 }
 
 # 1. remove the rows generated earlier
@@ -234,6 +277,7 @@ for my $fam (@FAMILIES) {
         $row =~ s/>\Q$rifle\E />$mount / or die "mount in $rifleman\n";
         $row =~ s/>\Q$RIFLE_AMMO\E />$ammo / or die "ammo in $rifleman\n";
         $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
+        $row = stealth($row, $wopt->{stealth}) if $wopt && $wopt->{stealth};                  # W3
         push @rows, $row;
     }
 }
@@ -265,6 +309,7 @@ for my $g (@FS_GROUPS) {
             my $all = ($ammo =~ /(?:^| )\Q$atype\E:/) ? $ammo : "$ammo $aammo";     # the same ammunition is not listed twice
             $row =~ s/>\Q$RIFLE_AMMO\E />$all / or die "ammo in $rifleman\n";
             $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
+            $row = stealth($row, $wopt->{stealth}) if $wopt && $wopt->{stealth};              # W3
             push @rows, $row;
         }
     }

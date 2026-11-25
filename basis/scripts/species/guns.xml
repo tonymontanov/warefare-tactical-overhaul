@@ -348,7 +348,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="149" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="150" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="289.5"/>
@@ -2601,6 +2601,31 @@
     <Cell ss:StyleID="s110"><Data ss:Type="Number">0</Data></Cell>
     <Cell ss:Index="22" ss:StyleID="Default"><Data ss:Type="String">models/other/wto_magnum.mld</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sniper_rifle</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s103">
+    <Cell ss:StyleID="s105"><Data ss:Type="String">inf_qmf</Data></Cell>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">Снайперская винтовка Q Mini Fix 5,56 с глушителем (W3: точность M24, урон и дальность M-16; модель ВАЛ из Syrian Warfare)</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="String">inf_m24</Data></Cell>
+    <Cell ss:StyleID="s104"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s104"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s107"><Data ss:Type="String">0.2</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="String">gun/av/val_s</Data></Cell>
+    <Cell ss:StyleID="s108"><Data ss:Type="String">srifle_s</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">1-3</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell ss:StyleID="s101"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s109"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s108"><Data ss:Type="String">wto_ammo_556_qmf:120</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s110"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="22" ss:StyleID="Default"><Data ss:Type="String">models/other/wto_qmf.mld</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">sniper_rifle</Data></Cell>
    </Row>
    <Row>
