@@ -518,6 +518,9 @@ WTO.SQUADS =
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
+	-- W3: «Оперативники ЦРУ» - three riflemen (us_cia_op_01); a sniper, a machine gunner and a grenadier, up to one
+	-- of each, replace riflemen; only the army weapons of the USA, no `imports` (decisions of the user, 2026-11-25)
+	us_cia_team_01 = { family = "cia",         caps = { mg = 1, gl = 1, sn = 1 } },
 	-- W0: «Пехота союзников» - five riflemen; up to one machine gunner and one grenadier (decision of the user,
 	-- 2026-11-17; was a fixed squad with a machine gunner and a sniper). The Black Hawks of «Змея» bring it with both:
 	-- uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249 (a3_region.triggers, a row of squads.xml)

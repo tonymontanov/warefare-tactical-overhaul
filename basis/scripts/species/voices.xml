@@ -3033,6 +3033,29 @@
     <Cell><Data ss:Type="String">voices/us_green_berets/die_3d_001,voices/us_green_berets/die_3d_002,voices/us_green_berets/die_3d_003,voices/us_green_berets/die_3d_004,voices/us_green_berets/die_3d_005,voices/us_green_berets/die_3d_006,voices/us_green_berets/die_3d_007,voices/us_green_berets/die_3d_008,voices/us_green_berets/die_3d_009,voices/us_green_berets/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
    </Row>
    <Row>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">us_cia_voices</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_salute_001,voices/us_cia/ack_salute_002,voices/us_cia/ack_salute_003,voices/us_cia/ack_salute_004,voices/us_cia/ack_salute_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_move_001,voices/us_cia/ack_move_002,voices/us_cia/ack_move_003,voices/us_cia/ack_move_004,voices/us_cia/ack_move_005</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/us_cia/ack_attack_001,voices/us_cia/ack_attack_002,voices/us_cia/ack_attack_003,voices/us_cia/ack_attack_004,voices/us_cia/ack_attack_005</Data></Cell>
+    <Cell><Data ss:Type="String">10:voices/us_cia/ack_underfire_001,voices/us_cia/ack_underfire_002,voices/us_cia/ack_underfire_003,voices/us_cia/ack_underfire_004,voices/us_cia/ack_underfire_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_smoke_001,voices/us_cia/ack_smoke_002,voices/us_cia/ack_smoke_003,voices/us_cia/ack_smoke_004,voices/us_cia/ack_smoke_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_mine_001,voices/us_cia/ack_mine_002,voices/us_cia/ack_mine_003,voices/us_cia/ack_mine_004,voices/us_cia/ack_mine_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_unmine_001,voices/us_cia/ack_unmine_002,voices/us_cia/ack_unmine_003,voices/us_cia/ack_unmine_004,voices/us_cia/ack_unmine_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_cover_001,voices/us_cia/ack_cover_002,voices/us_cia/ack_cover_003,voices/us_cia/ack_cover_004,voices/us_cia/ack_cover_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/ack_assault_001,voices/us_cia/ack_assault_002,voices/us_cia/ack_assault_003,voices/us_cia/ack_assault_004,voices/us_cia/ack_assault_005</Data></Cell>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s63"/>
+    <Cell><Data ss:Type="String">voices/us_cia/enemy_sighted_3d_001,voices/us_cia/enemy_sighted_3d_002,voices/us_cia/enemy_sighted_3d_003,voices/us_cia/enemy_sighted_3d_004,voices/us_cia/enemy_sighted_3d_005=2%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/shooting_3d_001,voices/us_cia/shooting_3d_002,voices/us_cia/shooting_3d_003,voices/us_cia/shooting_3d_004,voices/us_cia/shooting_3d_005=1%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/under_attack_3d_001,voices/us_cia/under_attack_3d_002,voices/us_cia/under_attack_3d_003,voices/us_cia/under_attack_3d_004,voices/us_cia/under_attack_3d_005=50%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_cia/die_3d_001,voices/us_cia/die_3d_002,voices/us_cia/die_3d_003,voices/us_cia/die_3d_004,voices/us_cia/die_3d_005,voices/us_cia/die_3d_006,voices/us_cia/die_3d_007,voices/us_cia/die_3d_008,voices/us_cia/die_3d_009,voices/us_cia/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
+   </Row>
+   <Row>
     <Cell ss:StyleID="s72"><Data ss:Type="String">us_engineer</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>

@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="62" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="63" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -372,6 +372,11 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд «Дельта»</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд &quot;Дельта&quot; - элита спецназа. Каждый оперативник &quot;Дельты&quot; квалифицированно владеет всеми видами стрелкового оружия - в отделении есть и автоматический револьверный гранатомёт, пулемёт и винтовка 50-го калибра, радиоуправляемая взрывчатка для диверсионных мероприятий. Бойцы отряда &quot;Дельта&quot; крайне эффективны при штурме зданий. Могут обнаруживать и обезвреживать мины.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Delta force is an elite task force unit. Every specialist of Delta is qualified to handle all kinds of firearms - the unit carries revolver grenade machine gun, machine gun, 50th caliber rifle and remotely detonated explosives for sabotage actions. The fighters of Delta are extremely effective on building assault. They can detect and disarm mines.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_cia_team_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЦРУ</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Оперативники Центрального разведывательного управления: три бойца с подготовкой уровня «Дельты» для тайных операций. Малозаметны, эффективны при штурме зданий, могут обнаруживать и обезвреживать мины, водят лёгкую технику и танки. Вооружение настраивается в панели улучшений, по умолчанию — винтовки M16; стрелков можно заменить снайпером, пулемётчиком и гранатомётчиком. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mg_team_01</Data></Cell>

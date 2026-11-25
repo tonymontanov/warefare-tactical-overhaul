@@ -182,7 +182,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="humans">
-  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="357" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="376" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s63" ss:Width="124.5"/>
    <Column ss:StyleID="s64" ss:Width="90.75"/>
@@ -2560,6 +2560,34 @@
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:Index="34"><Data ss:Type="String">us_ranger_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
    </Row>
       <Row>
     <Cell><Data ss:Type="String">us_delta_01_barret</Data></Cell>
@@ -8669,6 +8697,510 @@
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_m240</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_m249</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_m24</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_m99</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s2:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_smaw</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_mm1</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_rpo</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpo inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpo:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_jav</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_sting</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_stinger inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_aam:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_pkm</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_svdm</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_m16lcu</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_rpk74m</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_osv96</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_127_s2:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_magnum</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_rpg29</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpg29 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_m72</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_cia_qmf</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">64</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_cia_voices</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">wto_fs_smaw_m9</Data></Cell>

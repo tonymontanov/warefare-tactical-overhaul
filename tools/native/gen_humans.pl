@@ -57,6 +57,9 @@ my @FAMILIES = (
                                                            us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05
                                                            us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01
                                                            us_pmc_05)] } ],
+    # W3: "Operativniki TsRU" (decision of the user, 2026-11-25): three riflemen of one model (the row us_cia_op_01 is
+    # a copy of the Delta rifleman), a sniper, a machine gunner and a grenadier from the panel replace them
+    [ cia         => 'us_cia_op_01',       'us_cia_team_01', [qw(us_cia_op_01)] ],
 );
 
 # weapon id => [ gun mount, ammunition, existing human whose animation set is used, {options} ]

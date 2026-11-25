@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="77" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="78" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -981,6 +981,22 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">500</Data></Cell>
    </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_cia_team_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_cia_op_01</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_cia_voices</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle,tank</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\cia</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">500</Data></Cell>
+   </Row>
       <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
     <Cell ss:StyleID="s64"><Data ss:Type="String">us_delta_01_engineer</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_delta_01_m16:us_delta_01_hk41</Data></Cell>
@@ -1271,7 +1287,7 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row>
-   <Row ss:Index="65">
+   <Row ss:Index="66">
     <Cell ss:Index="14" ss:StyleID="s87" />
    </Row>
    <Row>
