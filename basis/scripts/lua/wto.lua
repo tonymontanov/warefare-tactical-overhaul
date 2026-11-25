@@ -539,6 +539,12 @@ WTO.SQUADS =
 	-- The rifle of every sniper is chosen separately (decision of the user, 2026-11-12): the man becomes the
 	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99)
 	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_rangers_sniper_" },
+	-- W3: «Спецназ SEAL» (user, 2026-11-25) - the snipers without their debuffs; rifles and the auxiliary weapon as
+	-- the snipers have them, by default two Q Mini Fix (us_seal_qmf); fighters us_seal_<id>, army rifles only.
+	-- `special` (W3, user 2026-11-26): the option of the slot "special" the squad has by the tables - the SEAL clear
+	-- mines by default (specialty engineer, unit type engineer, mines seen from 4 m in squads.xml/humans.xml), so the
+	-- panel shows the demining kit as theirs: no price, no -5% speed; another option is paid against it
+	us_seal_team_01      = { caps = {}, fixed = true, aux = "mp5", snipers = "us_seal_", special = "mines" },
 }
 
 -- W3: the state a squad has when it comes to a shop (decision of the user, 2026-11-16). By default squads have
@@ -938,6 +944,8 @@ end
 
 -- id of the special equipment a squad has by the tables
 local function baseSpecial(base)
+	local squad = WTO.SQUADS[base]                                          -- W3: `special` of WTO.SQUADS (SEAL)
+	if (squad ~= nil and squad.special ~= nil) then return squad.special end
 	local spec = WTO.baseSpecialty(base)
 	for _, option in ipairs(slotByFlag("special").options) do
 		if (option.spec == spec and option.mines == nil) then return option.id end
@@ -1159,9 +1167,12 @@ end
 -- c<N> raises the price of the squad by the total price of its upgrades.
 function WTO.buildName(base, state, other)
 	local health, speed, ammo, vision = 100, 100, 100, 100
+	local own = WTO.SQUADS[base] and WTO.SQUADS[base].special              -- W3: the SEAL demining kit
 	for _, slot in ipairs(WTO.SLOTS) do
 		if (slotApplies(slot, base)) then
 			local option = optionById(slot, state[slot.id])
+			-- W3: the option the squad has by the tables (`special` of WTO.SQUADS) is in its numbers already
+			if (slot.special and own ~= nil and option.id == own) then option = {} end
 			health = health * (option.health or 100) / 100
 			speed = speed * (option.speed or 100) / 100
 			ammo = ammo * (option.ammo or 100) / 100
@@ -1654,8 +1665,9 @@ local function panelRows(unit)
 			for _, option in ipairs(slot.options) do
 				local id = option.id
 				-- engineers by the tables (sappers) already see mines farther than the demining kit;
-				-- W3: an imported rifle only for the PMC, or while the unit has it
-				if ((option.mines == nil or WTO.baseSpecialty(base) ~= 1 or option == chosen)
+				-- W3: an imported rifle only for the PMC, or while the unit has it; the kit the squad has by
+				-- the tables (SEAL, `special` of WTO.SQUADS) stays in the list
+				if ((option.mines == nil or WTO.baseSpecialty(base) ~= 1 or option == chosen or id == baseSpecial(base))
 				    and (offered(option, base) or option.id == applied[slotId] or option == chosen)) then
 					table.insert(rows, {
 						text = option.title,

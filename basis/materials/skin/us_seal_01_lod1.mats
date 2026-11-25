@@ -1,0 +1,26 @@
+/*************************************************************************************
+wto_seals_01
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/wto_seals_01.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+wto_seals_01	simple/tex_only
+Texture = people/wto_seals_01
+
+.
+
+#wto_seals_01
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}

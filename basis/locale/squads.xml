@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="63" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="64" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -360,6 +360,11 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США: один с винтовкой M24, второй с Barrett M99. У обоих пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Крайне уязвимы к пехоте и технике вблизи. Высокая маскировка. Могут управлять лёгкой техникой и запрашивать авиаподдержку.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps sniper pair: one with an M24 rifle, the other with a Barrett M99. Both carry MP-5 submachine guns for close combat, plus frag and smoke grenades. Extremely vulnerable to enemy infantry and vehicles in close quarters. High disguise. Can drive light vehicles and request air support.</Data></Cell>
+   </Row>
+      <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_seal_team_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Спецназ SEAL</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара сил специальных операций ВМС США. У обоих бойцов бесшумные снайперские винтовки Q Mini Fix, пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Подготовка уровня «Дельты»: живучее снайперов, сильны в ближнем бою, могут обнаруживать и обезвреживать мины. Высокая маскировка. Могут управлять лёгкой техникой.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_01</Data></Cell>
