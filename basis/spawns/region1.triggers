@@ -2837,8 +2837,33 @@
             <Param>1</Param>
         </Condition>
         <Action guid="3222">
-            <Name>a_moveGroupToZone</Name>
-            <Param>Counterattack_0</Param>
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_0_toyota_01</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="3224">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_0_toyota_02</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="3225">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_0_toyota_03</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="3226">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_0_squad_01</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="3227">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_0_squad_02</Param>
+            <Param>zone_police</Param>
+        </Action>
+        <Action guid="3228">
+            <Name>a_moveUnitToZone</Name>
+            <Param>Counterattack_0_squad_03</Param>
             <Param>zone_police</Param>
         </Action>
     </Trigger>
@@ -2846,29 +2871,36 @@
         <Name>counterattack_01</Name>
         <ExecNumber>1</ExecNumber>
         <Condition guid="3241">
-            <Name>c_killedUnitGroup</Name>
-            <Param>ar_flagsquad1</Param>
+            <Name>c_teamInZone</Name>
+            <Param>atk2</Param>
+            <Param>usa</Param>
             <Param>normal</Param>
+        </Condition>
+        <Condition guid="3248">
+            <Name>c_teamInZone</Name>
+            <Param>atk2</Param>
+            <Param>terrorists</Param>
+            <Param>invert</Param>
         </Condition>
         <Action guid="3242">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_t72_01</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
         <Action guid="3243">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_t72_02</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
         <Action guid="3244">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_bpm1_01</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
         <Action guid="3245">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_bpm1_02</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
         <Action guid="3246">
             <Name>a_switchTriggerState</Name>
@@ -2899,6 +2931,12 @@
             <Param>Counterattack_01_bpm1_01</Param>
             <Param>normal</Param>
         </Condition>
+        <Condition guid="3270">
+            <Name>c_unitInZone</Name>
+            <Param>atk2</Param>
+            <Param>Counterattack_01_bpm1_01</Param>
+            <Param>normal</Param>
+        </Condition>
         <Action guid="3264">
             <Name>a_waitTime</Name>
             <Param>5</Param>
@@ -2918,12 +2956,12 @@
         <Action guid="3268">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_squad_01</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
         <Action guid="3269">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_bpm1_01</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
     </Trigger>
     <Trigger any="1" active="0" cutsceneActive="0" guid="3280">
@@ -2941,6 +2979,12 @@
         </Condition>
         <Condition guid="3283">
             <Name>c_killedUnit</Name>
+            <Param>Counterattack_01_bpm1_02</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="3290">
+            <Name>c_unitInZone</Name>
+            <Param>atk2</Param>
             <Param>Counterattack_01_bpm1_02</Param>
             <Param>normal</Param>
         </Condition>
@@ -2963,12 +3007,12 @@
         <Action guid="3288">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_squad_02</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
         <Action guid="3289">
             <Name>a_moveUnitToZone</Name>
             <Param>Counterattack_01_bpm1_02</Param>
-            <Param>point3</Param>
+            <Param>atk2</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="3300">
