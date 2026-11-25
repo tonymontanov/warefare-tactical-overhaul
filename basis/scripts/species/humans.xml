@@ -3833,8 +3833,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_9mm:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -3860,8 +3860,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_9mm:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -3887,8 +3887,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_03</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_9mm:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -3914,8 +3914,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_tank_crew_04</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hkmp5 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_9mm:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
