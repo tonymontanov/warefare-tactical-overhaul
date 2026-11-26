@@ -8862,6 +8862,74 @@
             <Param>mi24_city</Param>
             <Param>100</Param>
         </Action>
+        <Action guid="5414">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5570</Param>
+        </Action>
+        <Action guid="5415">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5575</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5570">
+        <Name>refuel_mi24_frontline</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="5571">
+            <Name>c_unitTeam</Name>
+            <Param>mi24_frontline</Param>
+            <Param>terrorists</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5572">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5570</Param>
+        </Action>
+        <Action guid="5573">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>mi24_frontline</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="5574">
+            <Name>a_waitTime</Name>
+            <Param>250</Param>
+        </Action>
+        <Action guid="5569">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5570</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5575">
+        <Name>refuel_mi24_city</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="5576">
+            <Name>c_unitTeam</Name>
+            <Param>mi24_city</Param>
+            <Param>terrorists</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5577">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5575</Param>
+        </Action>
+        <Action guid="5578">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>mi24_city</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="5579">
+            <Name>a_waitTime</Name>
+            <Param>250</Param>
+        </Action>
+        <Action guid="5568">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5575</Param>
+        </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="5500">
         <Name>squad_1xx_enter_buildings</Name>
