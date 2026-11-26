@@ -2365,5 +2365,10 @@ if (type(io) == "table" and type(loadlib) == "function") then
 	if (WTO.loadNative()) then
 		WTO.installHooks()
 		WTO.log("wto.lua loaded, hooks installed: " .. tostring(WTO.hooksInstalled))
+		-- AIR: air support (session "Air support", 2026-11-27), next to this file
+		if (type(SCRIPTS_PATH) == "string") then
+			local ok, err = pcall(dofile, SCRIPTS_PATH .. "wto_air.lua")
+			if not(ok) then WTO.log("wto_air.lua: " .. tostring(err)) end
+		end
 	end
 end

@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.33"
+#define WTO_VERSION "0.34"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -613,6 +613,7 @@ static int l_get_points(lua_State *L)
 
 #include "shop.inc"
 #include "dyn.inc"
+#include "air.inc"     /* air support (session "Air support", 2026-11-27) */
 
 /* ---- Lua functions ------------------------------------------------------------------------ */
 
@@ -658,6 +659,7 @@ __declspec(dllexport) int wto_open(lua_State *L)
     }
     install_shop_hooks();
     install_dyn_hooks();
+    install_air_hooks();   /* air support */
     wto_logf("version %s loaded; engine access: %s (game.dll at %p, logic.dll at %p)",
              WTO_VERSION, g_reason, g_game_base, g_logic_base);
 
@@ -694,6 +696,13 @@ __declspec(dllexport) int wto_open(lua_State *L)
     reg(L, "shopPoints", l_shop_points);
     reg(L, "shopRefresh", l_shop_refresh);
     reg(L, "shopConfirm", l_shop_confirm);
+    reg(L, "airStrike", l_air_strike);            /* air support */
+    reg(L, "airEngineStrike", l_air_engine_strike);
+    reg(L, "airStatus", l_air_status);
+    reg(L, "airClock", l_air_clock);
+    reg(L, "airProbe", l_air_probe);
+    reg(L, "airGunConfig", l_air_gun_config);
+    reg(L, "airGunRuns", l_air_gun_runs);
     lua_settable(L, LUA_GLOBALSINDEX);
     return 0;
 }

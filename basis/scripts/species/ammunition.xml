@@ -353,7 +353,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="48" ss:ExpandedRowCount="123" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="48" ss:ExpandedRowCount="124" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="232.5"/>
@@ -2730,6 +2730,51 @@
     <Cell ss:StyleID="s77"/>
     <Cell><Data ss:Type="Number">5</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">9000</Data></Cell>
+    <Cell><Data ss:Type="Number">8000</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_auto_big_red</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">line</Data></Cell>
+    <Cell><Data ss:Type="String">heavy_bullet</Data></Cell>
+    <Cell ss:Index="24"><Data ss:Type="String">models\vehicles\ammo\boolet.mld</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell><Data ss:Type="String">exp_he_30mm_earth</Data></Cell>
+    <Cell><Data ss:Type="String">exp_he_30mm_stone</Data></Cell>
+    <Cell><Data ss:Type="String">exp_he_30mm_metal</Data></Cell>
+    <Cell><Data ss:Type="String">exp_he_30mm_stone</Data></Cell>
+    <Cell><Data ss:Type="String">hit_water_auto</Data></Cell>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+    <Cell><Data ss:Type="String">blast_grenade</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s78"/>
+    <Cell ss:StyleID="s78"/>
+    <Cell ss:StyleID="s78"/>
+    <Cell><Data ss:Type="String">Ammunition/he30mm_off</Data></Cell>
+    <Cell><Data ss:Type="String">Ammunition/he30mm_off</Data></Cell>
+    <Cell><Data ss:Type="String">Ammunition/he30mm</Data></Cell>
+    <Cell><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell ss:Index="48"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">wto_shell_30_mix</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">30мм смешанная лента А-10: бронебойно-зажигательные с обеднённым ураном и осколочно-фугасные (удар с автопушки)</Data></Cell>
+    <Cell><Data ss:Type="String">10:infantry,10:light_vehicle,10:medium_vehicle,10:heavy_vehicle,10:tank,8:building,8:light_building,6:helicopter,10:ground</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">ap90 0.5-1:fl50 1-3:he41</Data></Cell>
+    <Cell><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell><Data ss:Type="Number">0.5</Data></Cell>
+    <Cell><Data ss:Type="String">0.3:0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
     <Cell><Data ss:Type="Number">1</Data></Cell>
     <Cell><Data ss:Type="Number">9000</Data></Cell>
     <Cell><Data ss:Type="Number">8000</Data></Cell>

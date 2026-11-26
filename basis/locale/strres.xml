@@ -490,7 +490,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="613" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="616" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:Width="184.5"/>
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="820.5"/>
@@ -1650,6 +1650,18 @@
     <Cell ss:StyleID="s73"><Data ss:Type="String">Неуправляемые ракеты эффективны против скоплений пехоты и слабобронированной техники.</Data></Cell>
    </Row>
    <Row>
+    <Cell><Data ss:Type="String">order_airstrike_gun</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Удар с автопушки</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_gun_desc</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Вызывает А-10, который даёт по указанной точке длинную очередь из 30-мм пушки GAU-8.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">order_airstrike_gun_add</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">Смешанная лента: бронебойно-зажигательные снаряды с обеднённым ураном и осколочно-фугасные — очередь опасна и для пехоты, и для бронетехники.</Data></Cell>
+   </Row>
+   <Row>
     <Cell><Data ss:Type="String">order_ap_mine</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противопехотные мины (Q)</Data></Cell>
    </Row>
@@ -2514,7 +2526,7 @@
     <Cell><Data ss:Type="String">loading_press_any_key</Data></Cell>
     <Cell><Data ss:Type="String">Нажмите любую клавишу…</Data></Cell>
    </Row>
-   <Row ss:Index="383" ss:AutoFitHeight="0" ss:Height="13.5">
+   <Row ss:Index="386" ss:AutoFitHeight="0" ss:Height="13.5">
     <Cell ss:Index="2" ss:StyleID="s68"/>
    </Row>
    <Row>
@@ -3351,7 +3363,7 @@
     <Cell><Data ss:Type="String">tooltip_globalshop_vanguard</Data></Cell>
     <Cell ss:StyleID="s117"><Data ss:Type="String">Боевая группа - это те силы, которые вы назначите для выполнения операции.&#10;Состав и количество членов боевой группы ограничены директивами командования. &#10;В процессе операции командование может давать указание на формирование дополнительных боевых групп.&#10;После завершения операции силы боевых групп возвратятся в гарнизон.</Data></Cell>
    </Row>
-   <Row ss:Index="607">
+   <Row ss:Index="610">
     <Cell ss:StyleID="s119"><Data ss:Type="String">tooltip_unitinfo_health</Data></Cell>
     <Cell ss:StyleID="s118"><Data ss:Type="String">Живучесть</Data></Cell>
    </Row>

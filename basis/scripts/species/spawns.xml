@@ -163,9 +163,9 @@
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">sword05</Data></Cell>
-    <Cell><Data ss:Type="String">pl_a10_nurs:6</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f117_bombs:8</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f16_ptur:4</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_a10_nurs:6</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f117_bmb:8</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f16_ptur:4</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s64"><Data ss:Type="String">mission11a</Data></Cell>
@@ -195,9 +195,9 @@
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">sword14</Data></Cell>
-    <Cell><Data ss:Type="String">pl_a10_nurs:7</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f117_bombs:3</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f16_ptur:3</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_a10_nurs:7</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f117_bmb:3</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f16_ptur:3</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s67"><Data ss:Type="String">missionN3</Data></Cell>
@@ -207,9 +207,9 @@
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">sword09</Data></Cell>
-    <Cell><Data ss:Type="String">pl_a10_nurs:2</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f117_bombs:2</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f16_ptur:2</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_a10_nurs:2</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f117_bmb:2</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f16_ptur:2</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s64"><Data ss:Type="String">mission3c</Data></Cell>
@@ -239,9 +239,9 @@
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">sword07</Data></Cell>
-    <Cell><Data ss:Type="String">pl_a10_nurs:6</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f117_bombs:6</Data></Cell>
-    <Cell><Data ss:Type="String">pl_f16_ptur:4</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_a10_nurs:6</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f117_bmb:6</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f16_ptur:4</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s70"><Data ss:Type="String">missionN</Data></Cell>

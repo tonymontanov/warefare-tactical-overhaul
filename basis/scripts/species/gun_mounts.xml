@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="252" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="256" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -670,6 +670,12 @@
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">korpus.sight01</Data></Cell>
    </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="11.25">
+    <Cell><Data ss:Type="String">wto_a10_gau8_run</Data></Cell>
+    <Cell><Data ss:Type="String">wto_cg_gau8_run</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.sight01</Data></Cell>
+   </Row>
    <Row>
     <Cell><Data ss:Type="String">a10_bombs</Data></Cell>
     <Cell><Data ss:Type="String">b_mk82</Data></Cell>
@@ -693,6 +699,12 @@
     <Cell><Data ss:Type="String">light_flare_launcher</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">korpus.flare01,korpus.flare02,korpus.flare03,korpus.flare04</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_flare_react</Data></Cell>
+    <Cell><Data ss:Type="String">light_flare_launcher</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.flare01,korpus.flare02</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">b52_bombs</Data></Cell>
@@ -772,9 +784,63 @@
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">korpus.sight02,korpus.sight03</Data></Cell>
    </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_su25_s5</Data></Cell>
+    <Cell><Data ss:Type="String">rl_uv3257</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.sight02,korpus.sight03</Data></Cell>
+   </Row>
    <Row ss:StyleID="s65">
     <Cell ss:StyleID="s62"><Data ss:Type="String">su25_bombs</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">b_bl755</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">korpus.sight04,korpus.sight05</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row ss:StyleID="s65">
+    <Cell ss:StyleID="s62"><Data ss:Type="String">wto_su25_fab</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">b_mk82</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">korpus.sight04,korpus.sight05</Data></Cell>
     <Cell ss:StyleID="Default"/>

@@ -348,7 +348,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="154" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="155" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="289.5"/>
@@ -1411,6 +1411,28 @@
     <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
     <Cell><Data ss:Type="String">no</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">shell_30hei:200, shell_30du:200, shell_30hedp:200</Data></Cell>
+    <Cell><Data ss:Type="String">move</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">wto_cg_gau8_run</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">7x30мм пушка GAU-8 А-10 для удара с автопушки: длинная очередь смешанной лентой</Data></Cell>
+    <Cell><Data ss:Type="String">0.03</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">150-200</Data></Cell>
+    <Cell><Data ss:Type="String">0.2</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_big</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="Number">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">gun/btr_80/btr_80_s</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">chainguns</Data></Cell>
+    <Cell><Data ss:Type="String">2-5</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">14</Data></Cell>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">wto_shell_30_mix:300</Data></Cell>
     <Cell><Data ss:Type="String">move</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
    </Row>
