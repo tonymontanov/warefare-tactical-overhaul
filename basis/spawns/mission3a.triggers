@@ -2442,6 +2442,74 @@
             <Param>heli_04</Param>
             <Param>100</Param>
         </Action>
+        <Action guid="3012">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3020</Param>
+        </Action>
+        <Action guid="3013">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3030</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3020">
+        <Name>refuel_heli_03</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="3021">
+            <Name>c_unitTeam</Name>
+            <Param>heli_03</Param>
+            <Param>taliban</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3022">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>3020</Param>
+        </Action>
+        <Action guid="3023">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>heli_03</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="3024">
+            <Name>a_waitTime</Name>
+            <Param>250</Param>
+        </Action>
+        <Action guid="3025">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3020</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="3030">
+        <Name>refuel_heli_04</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="3031">
+            <Name>c_unitTeam</Name>
+            <Param>heli_04</Param>
+            <Param>taliban</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="3032">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>3030</Param>
+        </Action>
+        <Action guid="3033">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>heli_04</Param>
+            <Param>100</Param>
+        </Action>
+        <Action guid="3034">
+            <Name>a_waitTime</Name>
+            <Param>250</Param>
+        </Action>
+        <Action guid="3035">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>3030</Param>
+        </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="3100">
         <Name>infantry_1xx_enter_buildings</Name>
