@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="213" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="217" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -1494,6 +1494,34 @@
     <Cell ss:StyleID="s90"><Data ss:Type="String">Мы приняли короля, выводите остальных. Не буду заставлять вас бегать по минному полю: выходите к одной из ближайших точек подбора. Конец связи.</Data></Cell>
     <Cell ss:StyleID="s122"><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_N2\m_N2_SAVING PRIVATE ALI_d13_042.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="30.75">
+    <Cell ss:StyleID="s121"><Data ss:Type="String">wto_n2_heli_assault$</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">&quot;Дельта&quot;, внимание! Три вертолёта противника идут к вашим точкам высадки. Ждите десант на крышах!</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\wto_n2_heli_assault.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="30.75">
+    <Cell ss:StyleID="s121"><Data ss:Type="String">wto_n2_btr_columns$</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">&quot;Дельта&quot;, с юга и запада в город вошли бронетранспортёры с пехотой. Идут к местам вашей высадки.</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\wto_n2_btr_columns.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="30.75">
+    <Cell ss:StyleID="s121"><Data ss:Type="String">wto_n2_blockade$</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Подошли основные силы хунты: танки и БМП входят в город со стороны вокзала. Север города перекрыт – поторапливайтесь!</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\wto_n2_blockade.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="30.75">
+    <Cell ss:StyleID="s121"><Data ss:Type="String">wto_n2_bmp_block$</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">&quot;Дельта&quot;, противник выставил БМП на двух перекрёстках восточной дороги – прямой путь к точке эвакуации перекрыт. Пробивайтесь или ищите объезд.</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_N2\wto_n2_bmp_block.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0">

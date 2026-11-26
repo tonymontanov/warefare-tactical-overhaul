@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="87" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="88" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -1572,6 +1572,25 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">600</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_delta_01__h110__v77__a110__c180__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_01_m16__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_delta_rifle2__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_delta_rifle3__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_01_barret__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_01_minimi__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_01_gl__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_delta_voices</Data></Cell>
+    <Cell><Data ss:Type="String">none</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\delta</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">680</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
     <Cell ss:StyleID="s64"><Data ss:Type="String">us_delta_01_engineer__v95__c40__ginf_c4__rinf_m16__twto_inf_m16_opt</Data></Cell>

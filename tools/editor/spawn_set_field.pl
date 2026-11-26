@@ -1,8 +1,9 @@
 #!/usr/bin/perl
 # Sets text fields of records of a map (.spawn): the group, the name and other text fields of units placed on the map.
 #
-#   perl spawn_set_field.pl [-n] <file.spawn> <selector> <field>=<value> [<field>=<value> ...]
+#   perl spawn_set_field.pl [-n] [-t <type>] <file.spawn> <selector> <field>=<value> [<field>=<value> ...]
 #     -n        show what would change, write nothing
+#     -t        only the records of this type (the part of script_id after '#': ar_house_glass_wall_01, us_delta_01...)
 #     selector  <field>=<value> - the records whose text field has this value (several records may match);
 #               @<x>,<y>        - the unit (squad, car, tank, helicopter, airplane) standing within 1 m of the point
 #                                 (position x, y of the record, as the map editor shows them); exactly one must match
@@ -12,6 +13,9 @@
 # Examples (map «Пилигрим», 2026-11-20: a T-72 placed without a group and a name):
 #   perl spawn_set_field.pl D:\Games\Warfare\basis\spawns\region1.spawn @613.2,826.0 group_name=Counterattack_02 name=Counterattack_02_t72_01
 #   perl spawn_set_field.pl -n D:\Games\Warfare\basis\spawns\region1.spawn group_name=police1 behavior_mode=normal
+# A building assembled from parts (missionN2, 2026-11-26: the glass house house_130 - floor, foundation, 4 walls - had its
+# name on every part; the squad enters only the floor, the part with entries in its .lbox): the name off the other parts
+#   perl spawn_set_field.pl -t ar_house_glass_wall_01 D:\Games\Warfare\basis\spawns\missionN2.spawn name=house_130 name=
 #
 # A unit is referred to by triggers by its name (a_moveUnitToZone, a_enterUnitToTech...) or by its group
 # (a_moveGroupToZone...), so a name must be unique on the map: the tool refuses a name another record already has.
@@ -20,8 +24,12 @@
 use strict; use warnings;
 
 my $dry = 0;
-if (@ARGV && $ARGV[0] eq '-n') { $dry = 1; shift @ARGV }
-die "usage: perl spawn_set_field.pl [-n] <file.spawn> <field>=<value>|\@<x>,<y> <field>=<value> [...]\n" unless @ARGV >= 3;
+my $type;
+while (@ARGV && $ARGV[0] =~ /^-[nt]$/) {
+    my $o = shift @ARGV;
+    if ($o eq '-n') { $dry = 1 } else { $type = shift @ARGV; die "-t needs a type\n" unless defined $type && $type ne '' }
+}
+die "usage: perl spawn_set_field.pl [-n] [-t <type>] <file.spawn> <field>=<value>|\@<x>,<y> <field>=<value> [...]\n" unless @ARGV >= 3;
 my ($file, $sel, @sets) = @ARGV;
 my %set;
 for (@sets) {
@@ -94,6 +102,10 @@ if ($sel =~ /^@(-?[\d.]+),(-?[\d.]+)$/) {
     @hit = grep { defined text($_, $field) && text($_, $field) eq $value } @$recs;
     die "no record with $field=$value\n" unless @hit;
 } else { die "selector must be <field>=<value> or \@<x>,<y>\n" }
+if (defined $type) {
+    @hit = grep { (text($_, 'script_id') // '') =~ /#\Q$type\E$/ } @hit;
+    die "no record of type $type matches the selector\n" unless @hit;
+}
 
 if (exists $set{name} && $set{name} ne '') {
     die "a name is set to one record only, the selector matches " . scalar(@hit) . "\n" if @hit > 1;
