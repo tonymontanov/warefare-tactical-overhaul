@@ -95,33 +95,25 @@ Reserves =
 		-- addTank("tank_mlrs", 1) -- W0: no artillery in the shop of region1 (decision of the user, 2026-11-21)
 	end,
 	mission11a = function()
-		addTank("tank_m113_40mm_arm2", 2)
-		addTank("tank_m113_arm2", 2)
-		addTank("tank_abrams_arm", 3)
-		addTank("tank_abrams_muss", 2)
-		addTank("tank_abrams_base", 4)
-		addTank("tank_bradley_muss", 3)
-		addTank("tank_bradley_arm", 3)
+		-- W0: vehicles - only the stock variant of a family (base armour, the cheapest weapon); the player upgrades it in the panel for command points; a small reserve: the player keeps his army, bonus units come to the reserve (decision of the user, 2026-11-26)
+		addTank("tank_m113_m240", 2) -- W0: was tank_m113_40mm_arm2 2, tank_m113_arm2 2
+		addTank("tank_abrams_base", 2) -- W0: was tank_abrams_arm 3, tank_abrams_muss 2, tank_abrams_base 4
+		addTank("tank_bradley_base", 2) -- W0: was tank_bradley_muss 3, tank_bradley_arm 3
 		addTank("tank_crusader", 3)
 		addTank("tank_mlrs", 1)
 		addTank("tank_paladin", 1) -- W3: M109A6 Paladin where artillery can join the battle group (decision of the user, 2026-11-15)
-		addHeli("vertolet_blackhawk_nurs", 2)
-		addHeli("vertolet_apache_nurs", 2)
-		addHeli("vertolet_apache_ptur", 2)
-		addSquad("us_rangers_01", 4)
+		addHeli("vertolet_apache_base", 2) -- W0: was vertolet_apache_nurs 2, vertolet_apache_ptur 2
+		addHeli("vertolet_blackhawk_base", 1) -- W0: was vertolet_blackhawk_nurs 2
+		addSquad("us_rangers_01", 2) -- W0: was 4
 		-- addSquad("us_rangers_sniper_01", 3) -- W0: no snipers in the shop up to missionN2: the only sniper squad is Green-1 of intro (decision of the user, 2026-11-20)
 		addSquad("wto_fire_support", 2) -- W6: instead of the SMAW and MG teams below (decisions of the user, 2026-11-11, 2026-11-14)
-		addSquad("us_infantry_ptur_squad_01", 3)
-		addSquad("us_infantry_01", 7)
+		addSquad("us_infantry_ptur_squad_01", 2) -- W0: was 3
+		addSquad("us_infantry_01", 3) -- W0: was 7
 		-- addSquad("us_mg_team_01", 2)
 		-- addSquad("us_smaw_team_01", 2)
-		addSquad("us_engineer", 4)
-		addCar("car_hummer_pulemet_arm2", 2)
-		addCar("car_hummer_40mm_arm2", 2)
-		addCar("car_hummer_ptur", 2)
-		addCar("car_arv_40mm_base", 2)
-		addCar("car_arv_arm", 2)
-		addCar("car_arv_base", 2)
+		addSquad("us_engineer", 2) -- W0: was 4
+		addCar("car_hummer_m240", 2) -- W0: was car_hummer_pulemet_arm2 2, car_hummer_40mm_arm2 2, car_hummer_ptur 2
+		addCar("car_arv_base", 2) -- W0: was car_arv_40mm_base 2, car_arv_arm 2, car_arv_base 2
 	end,
 	missionN2 = function()
 		addTank("tank_m113_arm2", 1)

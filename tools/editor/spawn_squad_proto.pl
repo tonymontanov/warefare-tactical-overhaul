@@ -61,7 +61,9 @@ my %human;
 { local $/ = '</Row>';
   while (my $row = <$hx>) { my ($n) = $row =~ /<Data[^>]*>([^<]*)</; $human{$n} = 1 if defined $n } }
 close $hx;
-my @members = grep { defined $_ && $human{$_} } @{ $rows{$base} }[1 .. 12];
+# a member written as "a:b" (us_delta_01_engineer: us_delta_01_m16:us_delta_01_hk41) is the man "a" in the engine
+# (R6 section 4.18); W0, 2026-11-26
+my @members = grep { defined $_ && $human{$_} } map { my $m = $_; $m =~ s/:.*// if defined $m; $m } @{ $rows{$base} }[1 .. 12];
 die "no members found for $base\n" unless @members;
 my @baseMen = @members;    # for the extra men of -x
 my @tags = split /__/, $proto; shift @tags;

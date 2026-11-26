@@ -182,7 +182,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="humans">
-  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="435" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="442" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s63" ss:Width="124.5"/>
    <Column ss:StyleID="s64" ss:Width="90.75"/>
@@ -14330,6 +14330,202 @@
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_delta_01_m16__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_03</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m16_opt inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_delta_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_us_delta_rifle2__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_01</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m16_opt inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_delta_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_us_delta_rifle3__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_02</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m16_opt inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_delta_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_delta_01_barret__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_01</Data></Cell>
+    <Cell><Data ss:Type="String">inf_barret inf_hk41 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s2:100 inf_hg:6 light_sg:3 ammo_556:120 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_sniper</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_delta_01_minimi__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_04</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_minimi_optics_opt inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_delta_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_delta_01_gl__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_02</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">inf_hand_gl inf_hk41 inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">inf_hand_gl:120 light_sg:3 ammo_556:120 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_ranger_voices</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">us_delta_01_m16__v95__ginf_c4__rinf_m16__twto_inf_m16_opt</Data></Cell>
+    <Cell><Data ss:Type="String">health_us</Data></Cell>
+    <Cell><Data ss:Type="String">0.1</Data></Cell>
+    <Cell><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">0.6</Data></Cell>
+    <Cell><Data ss:Type="String">1.7</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">1.0</Data></Cell>
+    <Cell><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">us_delta_03</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m16_opt inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell ss:Index="25"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">engineer</Data></Cell>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_delta_voices</Data></Cell>
    </Row>
    </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

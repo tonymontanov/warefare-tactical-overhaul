@@ -8872,7 +8872,12 @@
         </Condition>
         <Action guid="5502">
             <Name>a_enterBuildingUnit</Name>
-            <Param>squad_101</Param>
+            <Param>squad_101-01</Param>
+            <Param>house_101</Param>
+        </Action>
+        <Action guid="5560">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_101-02</Param>
             <Param>house_101</Param>
         </Action>
         <Action guid="5503">
@@ -8887,7 +8892,12 @@
         </Action>
         <Action guid="5505">
             <Name>a_enterBuildingUnit</Name>
-            <Param>squad_104</Param>
+            <Param>squad_104-01</Param>
+            <Param>house_104</Param>
+        </Action>
+        <Action guid="5561">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_104-02</Param>
             <Param>house_104</Param>
         </Action>
         <Action guid="5506">
@@ -9009,6 +9019,11 @@
             <Name>a_enterBuildingUnit</Name>
             <Param>squad_128</Param>
             <Param>house_128</Param>
+        </Action>
+        <Action guid="5562">
+            <Name>a_enterBuildingUnit</Name>
+            <Param>squad_129</Param>
+            <Param>house_129</Param>
         </Action>
         <Action guid="5530">
             <Name>a_enterBuildingUnit</Name>
