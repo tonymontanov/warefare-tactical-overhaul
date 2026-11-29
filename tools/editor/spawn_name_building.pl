@@ -9,6 +9,9 @@
 #            of this type must stand within 1 m of the point
 #     name   letters, digits, _ ; no other record of the map may have it
 #
+# The record is found by the end of its script_id, so the tool names units placed by the map editor without a name as
+# well (cars.txt#car_grad, squads.txt#ar_mortar_team_01: "Magic Lamp", 2026-11-30, for a_attackZone).
+#
 # Example ("Dead Man", 2026-11-27: houses north of the lake of the oasis for the enemy posts of the village):
 #   perl spawn_name_building.pl D:\Games\Warfare\basis\spawns\mission_airport.spawn ar_chenini_house_04 728.8 156.6 wto_house_n1
 #

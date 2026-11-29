@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="192" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="197" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -811,6 +811,31 @@
     <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Мне докладывают, что в окрестностях бензоколонки нет наших сил! Немедленно восстановите контроль! От этого зависит дальнейший ход операции.</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_N3\m_N3_MIRACLE LAMP_d08_015.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_n3_convoy1$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Майор, разведка засекла колонну танков: она идёт от границы к Хаклю по дороге с северо-запада. Если танки войдут в город, штурм обойдётся нам очень дорого. Перехватите их на дороге!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_n3_convoy2$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Колонна пересекла границу. Через пару минут танки будут в городе.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_n3_convoy_city$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Танки противника вошли в Хакль и занимают оборону. Штурм будет тяжёлым.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_n3_convoy_dead$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Колонна уничтожена. Отличная работа: город остался без подкрепления.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_n3_art$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Внимание! Подступы к городу накрывает артиллерия противника: «Грады» и миномёты в западной части Хакля. Не задерживайтесь на открытой местности.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">12</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="25.5">
     <Cell ss:StyleID="s84"/>
