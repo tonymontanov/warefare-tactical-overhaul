@@ -1,0 +1,79 @@
+/* ---- medkit: faster healing of the wounded (W6, decision of the user, 2026-11-29) ------------------------------
+ *
+ * Included by wto.c after fixes.inc (uses fix_call from there).
+ *
+ * Healing of a wounded fighter is logic.dll FUN_101D9BC0, thiscall(heal, float dt) "ret 4" (R6 4.34). The heal
+ * object lives at +0xA0 of a part of the human that HumanActiveFacet keeps at +0x28; its update FUN_100B7000 is the
+ * only caller (call at 0x100B702B, dt in seconds). The heal object counts the time the fighter stands (heal+0x0C)
+ * and, once it is longer than stayBeforeHealTime of scripts\invs.xml (10 s), adds humanHealSpeed (1 hp/s) * dt to
+ * the health (the fraction is kept in heal+0x10); moving or fighting resets the count.
+ *
+ * A fighter whose prototype name has the tag x<N> (N percent; x200 = twice as fast) gets dt * N / 100 in this
+ * function: the wait before the healing and the healing itself both run N/100 times faster. Nothing else uses dt
+ * there (an animation timer only). The name: heal+0 is the entity of the fighter; its virtual method +0x4C gives
+ * the table of its facets (+0x3C HumanActiveFacet), +0x20 the prototype id "scripts/species/humans.txt#<name>" (as
+ * in game.getPrototypeName, game.dll FUN_10033F20). The name is asked only if the entity really owns this heal object.
+ * The tag comes from the squad name: dyn.inc gives every member the tags of its squad, and ignores 'x' itself.
+ */
+#define LOGIC_FN_HEAL         0x101D9BC0u   /* thiscall(heal, float dt) "ret 4" */
+#define LOGIC_CALL_HEAL       0x100B702Bu   /* E8 rel32 in FUN_100B7000 */
+#define HEAL_IN_PART          0xA0          /* the heal object in the part of the human */
+#define ENTITY_VT_FACETS      0x4C          /* entity: table of facets */
+#define ENTITY_VT_PROTOTYPE   0x20          /* entity: const std::string *, "table#sysname" */
+#define FACETS_HUMAN_ACTIVE   0x3C          /* table of facets: HumanActiveFacet */
+#define ACTIVE_HEAL_PART      0x28          /* HumanActiveFacet: the part with the heal object */
+
+/* the float argument is passed as its bits: the same 4 bytes on the stack, no floating point conventions involved */
+typedef void (__attribute__((fastcall)) *heal_fn)(void *heal, int unused, unsigned dt_bits);
+typedef char *(__attribute__((fastcall)) *entity_get_fn)(void *entity);
+
+static heal_fn g_heal = 0;
+static int g_heal_hooks = 0, g_heal_logged = 0, g_heal_mismatch = 0;
+
+/* Percent of the healing speed of the fighter behind `heal`: the tag x<N> of its prototype name, 100 without it. */
+static int heal_percent(char *heal)
+{
+    char *entity, *facets, *active, *part, name[DYN_NAME_MAX + 64];
+    void **vt;
+    const char *t;
+    int pct;
+    entity = readable(heal, 4) ? *(char **)heal : 0;
+    vt = readable(entity, 4) ? *(void ***)entity : 0;
+    if (!readable(vt, ENTITY_VT_FACETS + 4)) return 100;
+    /* the entity must own this heal object: entity -> facets -> HumanActiveFacet -> part + 0xA0 */
+    facets = ((entity_get_fn)vt[ENTITY_VT_FACETS / 4])(entity);
+    active = readable(facets, FACETS_HUMAN_ACTIVE + 4) ? *(char **)(facets + FACETS_HUMAN_ACTIVE) : 0;
+    part = readable(active, ACTIVE_HEAL_PART + 4) ? *(char **)(active + ACTIVE_HEAL_PART) : 0;
+    if (!part || part + HEAL_IN_PART != heal) {
+        if (g_heal_mismatch++ < 3) wto_logf("heal: %p is not the heal object of its entity, left as it is", heal);
+        return 100;
+    }
+    if (!read_string(((entity_get_fn)vt[ENTITY_VT_PROTOTYPE / 4])(entity), name, sizeof name)) return 100;
+    t = strstr(name, "__x");
+    if (!t || t[3] < '0' || t[3] > '9') return 100;
+    pct = atoi(t + 3);
+    if (pct <= 0 || pct > 1000) return 100;
+    if (g_heal_logged < 5) { g_heal_logged++; wto_logf("heal: %s heals at %d%%", name, pct); }
+    return pct;
+}
+
+static void __attribute__((fastcall)) heal_hook(char *heal, int unused, unsigned dt_bits)
+{
+    int pct = heal_percent(heal);
+    if (pct != 100) {
+        float dt;
+        memcpy(&dt, &dt_bits, 4);
+        dt = dt * (float)pct / 100.0f;
+        memcpy(&dt_bits, &dt, 4);
+    }
+    g_heal(heal, 0, dt_bits);
+}
+
+static void install_heal_hooks(void)
+{
+    if (g_heal_hooks || !g_engine_ok) return;
+    g_heal_hooks = 1;
+    g_heal = (heal_fn)logic_addr(LOGIC_FN_HEAL);
+    wto_logf("heal: medkit hook %s",
+             fix_call(LOGIC_CALL_HEAL, LOGIC_FN_HEAL, (void *)heal_hook) ? "installed" : "NOT installed (code does not match)");
+}

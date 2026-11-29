@@ -102,6 +102,7 @@ warfare.exe (из мода, без защиты)
 | `g<крепление>` | выдать бойцу ещё одно оружие с одним зарядом того же имени (C-4: `ginf_c4`) |
 | `e<N>` | радиус обнаружения мин N дециметров (`e40` = 4 м; колонка `detection_radius_mine`) |
 | `u<N>` | тип бойца (колонка `unit_type`): `u0` — `engineer` |
+| `x<N>` | скорость лечения бойца N% (`x200` — вдвое быстрее и вдвое раньше); читает `heal.inc` по имени прототипа (R6 §4.34) |
 
 Правила:
 
@@ -133,6 +134,7 @@ warfare.exe (из мода, без защиты)
 | `tools\native\src\wto.c` | основной файл DLL: журнал, MD5, пул, замена типа, исследовательские функции |
 | `tools\native\src\shop.inc` | перехват меню магазина глобальной карты и меню подкреплений в бою (R6 §4.33), функции `wto.shop*` и `wto.ui*` |
 | `tools\native\src\dyn.inc` | динамические прототипы |
+| `tools\native\src\heal.inc` | аптечка: обёртка над лечением бойцов, тег `x<N>` (R6 §4.34) |
 | `tools\native\src\lua50.h`, `md5.c`, `md5.h` | объявления Lua 5.0.2 и MD5 |
 | `tools\native\build.ps1` | сборка `wto.dll` (TinyCC) |
 | `tools\native\install.ps1` | патч `lua.dll`, установка `wto.dll`; ключи `-Status`, `-DryRun`, `-Restore`, `-SelfTestOn/Off`, `-TestExeOn/Off` |
@@ -145,7 +147,7 @@ warfare.exe (из мода, без защиты)
 | `tools\native\gen_humans.pl` | генератор: бойцы поддержки `wto_<семейство>_<оружие>` и стрелки с другими моделями `wto_<семейство>_rifle<k>` в `humans.xml`, расстановка стрелков в `squads.xml`; каталог оружия дублируется в `wto.lua` |
 | `tools\native\pe_dump.pl` | разборщик PE: секции, экспорт, импорт, дампы, поиск ссылок |
 | `tools\native\ghidra\Decomp.java` | скрипт Ghidra: декомпиляция по адресу, `xref:`, `str:`, `vt:` |
-| `bin\outrelease\wto.dll` | собранная DLL (сейчас версия 0.33) |
+| `bin\outrelease\wto.dll` | собранная DLL (сейчас версия 0.36) |
 | `basis\scripts\lua\wto.lua` | Lua-часть: журнал, пул, каталог, панель, перехват колбэков, тестовые команды |
 | `basis\scripts\ui\GlobalShop.txt` | копия ванильной раскладки + кнопка `wto_Upgrade` + 31 виджет панели |
 | `basis\scripts\ui\ReinforcementShop.txt` | меню подкреплений в бою: копия ванильной раскладки + кнопка `wto_Upgrade` + та же панель (с 2026-11-25) |

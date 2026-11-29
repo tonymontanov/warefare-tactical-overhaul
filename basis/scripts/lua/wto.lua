@@ -441,9 +441,12 @@ WTO.SLOTS =
 	-- It is not offered to squads that are engineers by the tables (sappers, green berets).
 	{ id = "special", tab = "equipment", title = "Спецснаряжение (одно на выбор)", special = true, options = {
 		{ id = "none",  title = "нет", cost = 0, spec = 0, desc = "Отряд не несёт спецснаряжения." },
-		{ id = "radio", title = "радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Не совмещается с зарядами C-4 и комплектом разминирования." },
-		{ id = "c4",    title = "заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Не совмещаются с радиостанцией и комплектом разминирования." },
-		{ id = "mines", title = "комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией и зарядами C-4." },
+		{ id = "radio", title = "радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Не совмещается с зарядами C-4, комплектом разминирования и аптечкой." },
+		{ id = "c4",    title = "заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Не совмещаются с радиостанцией, комплектом разминирования и аптечкой." },
+		{ id = "mines", title = "комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией, зарядами C-4 и аптечкой." },
+		-- the medkit (decision of the user, 2026-11-29): `heal` - the tag x<N> of every fighter, wto.dll runs his
+		-- healing N/100 times faster (heal.inc: the wait before it and the healing itself); `health` as the armor
+		{ id = "medkit", title = "аптечка", cost = 60, spec = 0, heal = 200, health = 110, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
 	} },
 	-- Assault rifles: the id of an option is the gun mount (gun_mounts.xml). All of them use the same
 	-- ammunition (ammo_556) and animations, so only the mount is replaced. The optics variants
@@ -1002,7 +1005,7 @@ local function baseSpecial(base)
 	if (squad ~= nil and squad.special ~= nil) then return squad.special end
 	local spec = WTO.baseSpecialty(base)
 	for _, option in ipairs(slotByFlag("special").options) do
-		if (option.spec == spec and option.mines == nil) then return option.id end
+		if (option.spec == spec and option.mines == nil and option.heal == nil) then return option.id end
 	end
 	return "none"
 end
@@ -1094,6 +1097,7 @@ function WTO.parseName(sysname)
 	if (squad ~= nil and squad.aux ~= nil) then state.aux = squad.aux end
 	if (squad ~= nil and squad.snipers ~= nil) then state.snw = sniperDefaults(base) end
 	local skip = false
+	local health = nil                  -- value of the tag h
 	for index, tag in ipairs(tags) do
 		local kind = string.sub(tag, 1, 1)
 		local rest = string.sub(tag, 2)
@@ -1157,16 +1161,21 @@ function WTO.parseName(sysname)
 			-- the first option with this specialty; the demining kit is told by its tag e
 			local found = false
 			for _, option in ipairs(slotByFlag("special").options) do
-				if (not(found) and option.spec == value and option.mines == nil) then state.special = option.id found = true end
+				if (not(found) and option.spec == value and option.mines == nil and option.heal == nil) then state.special = option.id found = true end
 			end
 		elseif (kind == "e" and value ~= nil) then
 			state.special = "mines"
+		elseif (kind == "x" and value ~= nil) then
+			-- the medkit: the option with this speed of healing (comes after b0)
+			for _, option in ipairs(slotByFlag("special").options) do
+				if (option.heal == value) then state.special = option.id end
+			end
 		elseif (kind == "u" and value ~= nil) then
 			-- unit type, comes with the demining kit
 		elseif (kind == "a" and value ~= nil) then
 			if (value > 100) then state.vest = "heavy" elseif (value < 100) then state.vest = "light" end
 		elseif (kind == "h" and value ~= nil) then
-			if (value > 100) then state.armor = "heavy" elseif (value < 100) then state.armor = "light" end
+			health = value                  -- the armor is told after the loop: the medkit adds to it
 		elseif (kind == "s" and value ~= nil) then
 			if (value > 100) then state.optics = "better" end
 		elseif ((kind == "v" or kind == "c") and value ~= nil) then
@@ -1174,6 +1183,13 @@ function WTO.parseName(sysname)
 		else
 			table.insert(other, tag)
 		end
+	end
+	-- the armor from h: the health of the special equipment (the medkit, +10%) taken out first, as buildName counts
+	-- it (not for the option the squad has by the tables)
+	if (health ~= nil) then
+		local option = optionById(slotByFlag("special"), state.special)
+		if (option ~= nil and option.health ~= nil and state.special ~= baseSpecial(base)) then health = health * 100 / option.health end
+		if (health > 102) then state.armor = "heavy" elseif (health < 98) then state.armor = "light" end
 	end
 	-- fighters stand on the last places of the squad, the first of them on the very last one
 	table.sort(fighters, function(a, b) return a.place > b.place end)
@@ -1256,6 +1272,7 @@ function WTO.buildName(base, state, other)
 		name = name .. "__b" .. option.spec
 		if (option.give ~= nil) then name = name .. "__g" .. option.give end
 		if (option.mines ~= nil) then name = name .. "__e" .. option.mines .. "__u0" end
+		if (option.heal ~= nil) then name = name .. "__x" .. option.heal end
 	end
 
 	local default = WTO.baseRifle(base)
