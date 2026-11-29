@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.34"
+#define WTO_VERSION "0.35"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -614,6 +614,7 @@ static int l_get_points(lua_State *L)
 #include "shop.inc"
 #include "dyn.inc"
 #include "air.inc"     /* air support (session "Air support", 2026-11-27) */
+#include "fixes.inc"   /* W0: fixes of engine crashes (mines without a visual facet, 2026-11-29) */
 
 /* ---- Lua functions ------------------------------------------------------------------------ */
 
@@ -660,6 +661,7 @@ __declspec(dllexport) int wto_open(lua_State *L)
     install_shop_hooks();
     install_dyn_hooks();
     install_air_hooks();   /* air support */
+    install_fix_hooks();   /* W0: engine crash fixes */
     wto_logf("version %s loaded; engine access: %s (game.dll at %p, logic.dll at %p)",
              WTO_VERSION, g_reason, g_game_base, g_logic_base);
 

@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="217" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="219" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -1661,6 +1661,20 @@
     <Cell ss:StyleID="s124"><Data ss:Type="String">&quot;Объект&quot; улетел. Всем – отступить на подготовленные &quot;Пантерой&quot; позиции. У врага не осталось сил для городских боёв. Поторапливайтесь!  </Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_airport\m_airport_PILGRIM_d16_041.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">wto_airport_air1$</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">Внимание, воздух! Штурмовики противника заходят на деревню у оазиса. Всем, кто там остался, – немедленно уходить!</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\wto_airport_air1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">wto_airport_air2$</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">Внимание, воздух! Штурмовики противника бомбят старую линию обороны. Не задерживайтесь на позициях – отходите к &quot;Пантере&quot;!</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_airport\wto_airport_air2.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="17.25">

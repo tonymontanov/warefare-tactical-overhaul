@@ -2040,6 +2040,11 @@
             <Param>activate</Param>
             <Param>6139</Param>
         </Action>
+        <Action guid="9201">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9200</Param>
+        </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="6139">
         <Name>myspawmart</Name>
@@ -2247,6 +2252,26 @@
             <Name>a_moveUnitToBuilding</Name>
             <Param>house4sq</Param>
             <Param>h4</Param>
+        </Action>
+        <Action guid="9305">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9310</Param>
+        </Action>
+        <Action guid="9306">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9320</Param>
+        </Action>
+        <Action guid="9307">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9330</Param>
+        </Action>
+        <Action guid="9308">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9340</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="6586">
@@ -4425,7 +4450,7 @@
             <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr1</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2000">
@@ -4440,7 +4465,7 @@
             <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr2</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2001">
@@ -4455,7 +4480,7 @@
             <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr3</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2003">
@@ -4470,7 +4495,7 @@
             <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
             <Param>spr1</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="7304">
@@ -4479,19 +4504,38 @@
             <Param>spr1go</Param>
         </Action>
         <Action guid="1985">
-            <Name>a_spawnGroupToZone</Name>
+            <Name>a_spawnUnitToZone</Name>
             <Param>rpilots</Param>
             <Param>squad</Param>
             <Param>us_heli_crew_01</Param>
             <Param>spr1</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1981">
-            <Name>a_moveGroupToZone</Name>
+            <Name>a_loadCrewToTransport</Name>
             <Param>rpilots</Param>
-            <Param>spr1go</Param>
+            <Param>chinook</Param>
+        </Action>
+        <Action guid="9301">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="9302">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>rstinger</Param>
+            <Param>car</Param>
+            <Param>car_hummer_stinger</Param>
+            <Param>spr2</Param>
+            <Param>usa</Param>
+            <Param>reserve</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="9303">
+            <Name>a_moveUnitToZone</Name>
+            <Param>rstinger</Param>
+            <Param>spr2go</Param>
         </Action>
         <Action guid="2006">
             <Name>a_waitTime</Name>
@@ -8770,6 +8814,11 @@
             <Param>activate</Param>
             <Param>5009</Param>
         </Action>
+        <Action guid="9351">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9350</Param>
+        </Action>
         <Action guid="3510">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -8777,7 +8826,7 @@
         </Action>
         <Action guid="7003">
             <Name>a_waitTime</Name>
-            <Param>200</Param>
+            <Param>60</Param>
         </Action>
         <Action guid="3409">
             <Name>a_switchTriggerState</Name>
@@ -8967,12 +9016,12 @@
         <Action guid="5854">
             <Name>a_switchTriggerState</Name>
             <Param>deactivate</Param>
-            <Param>4950</Param>
+            <Param>4952</Param>
         </Action>
         <Action guid="5855">
             <Name>a_switchTriggerState</Name>
             <Param>deactivate</Param>
-            <Param>4950</Param>
+            <Param>4954</Param>
         </Action>
         <Action guid="5830">
             <Name>a_stopUnit</Name>
@@ -12891,6 +12940,11 @@
         <Action guid="3562">
             <Name>a_setUserCamera</Name>
         </Action>
+        <Action guid="9231">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9230</Param>
+        </Action>
         <Action guid="3574">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -15166,7 +15220,7 @@
         </Action>
         <Action guid="3760">
             <Name>a_changeGroupBehavior</Name>
-            <Param>loopattack4</Param>
+            <Param>loopattack4n</Param>
             <Param>aggressive</Param>
         </Action>
         <Action guid="3761">
@@ -17630,12 +17684,7 @@
         <Action guid="6622">
             <Name>a_moveUnitToZone</Name>
             <Param>badheli1</Param>
-            <Param>p82</Param>
-        </Action>
-        <Action guid="6626">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>6621</Param>
+            <Param>flag1</Param>
         </Action>
         <Action guid="5990">
             <Name>a_waitTime</Name>
@@ -17654,7 +17703,7 @@
         <Action guid="6623">
             <Name>a_moveUnitToZone</Name>
             <Param>badheli2</Param>
-            <Param>p81</Param>
+            <Param>flag2</Param>
         </Action>
         <Action guid="6564">
             <Name>a_waitTime</Name>
@@ -17673,30 +17722,30 @@
         <Action guid="6624">
             <Name>a_moveUnitToZone</Name>
             <Param>baheli3</Param>
-            <Param>p82</Param>
+            <Param>flag3</Param>
         </Action>
         <Action guid="5994">
             <Name>a_waitTime</Name>
-            <Param>90</Param>
+            <Param>35</Param>
         </Action>
         <Action guid="5995">
             <Name>a_changeUnitBehavior</Name>
             <Param>badheli1</Param>
-            <Param>aggressive</Param>
+            <Param>defensive</Param>
         </Action>
         <Action guid="5996">
             <Name>a_changeUnitBehavior</Name>
             <Param>badheli2</Param>
-            <Param>aggressive</Param>
+            <Param>defensive</Param>
         </Action>
         <Action guid="6568">
             <Name>a_changeUnitBehavior</Name>
             <Param>baheli3</Param>
-            <Param>aggressive</Param>
+            <Param>defensive</Param>
         </Action>
         <Action guid="5997">
             <Name>a_waitTime</Name>
-            <Param>100</Param>
+            <Param>2</Param>
         </Action>
         <Action guid="5998">
             <Name>a_changeUnitBehavior</Name>
@@ -18962,7 +19011,7 @@
             <Param>car_m978_truck</Param>
             <Param>ammotruckspawn</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="7293">
@@ -19331,6 +19380,359 @@
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
             <Param>7271</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9200">
+        <Name>wto_air_village</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="9202">
+            <Name>c_triggerTimeOut</Name>
+            <Param>8</Param>
+        </Condition>
+        <Action guid="9203">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="9204">
+            <Name>a_showDialog</Name>
+            <Param>wto_airport_air1</Param>
+        </Action>
+        <Action guid="9205">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="9206">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="9207">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab wto_air_village_w n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9208">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab wto_air_village_e n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9209">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fb1 wto_air_b1 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9210">
+            <Name>a_waitTime</Name>
+            <Param>4</Param>
+        </Action>
+        <Action guid="9211">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fb1 wto_air_b2 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9212">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="9213">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 wto_air_village_w n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9214">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 wto_air_village_e n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9215">
+            <Name>a_waitTime</Name>
+            <Param>14</Param>
+        </Action>
+        <Action guid="9216">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab wto_air_village_out n=2 every=6 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9217">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 wto_air_village_out n=2 every=6 course=0 side=terrorists</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9230">
+        <Name>wto_air_retreat</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="9232">
+            <Name>c_triggerTimeOut</Name>
+            <Param>25</Param>
+        </Condition>
+        <Action guid="9233">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="9234">
+            <Name>a_showDialog</Name>
+            <Param>wto_airport_air2</Param>
+        </Action>
+        <Action guid="9235">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="9236">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="9237">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions1 n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9238">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions2 n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9239">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions3 n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9240">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab radar n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9241">
+            <Name>a_waitTime</Name>
+            <Param>14</Param>
+        </Action>
+        <Action guid="9242">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions1 n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9243">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions2 n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9244">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions3 n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9245">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 radar n=2 every=5 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9246">
+            <Name>a_waitTime</Name>
+            <Param>14</Param>
+        </Action>
+        <Action guid="9247">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab wto_air_b1 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9248">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab wto_air_b2 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9249">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9260</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9260">
+        <Name>wto_air_raids</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="9262">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="9263">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>9260</Param>
+        </Action>
+        <Action guid="9264">
+            <Name>a_waitTime</Name>
+            <Param>80</Param>
+        </Action>
+        <Action guid="9281">
+            <Name>a_showMessage</Name>
+            <Param>wto_airport_raid</Param>
+        </Action>
+        <Action guid="9282">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="9265">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions1 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9266">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions2 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9267">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 radar course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9268">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="9269">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions2 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9270">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions3 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9271">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab radar course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9272">
+            <Name>a_waitTime</Name>
+            <Param>80</Param>
+        </Action>
+        <Action guid="9283">
+            <Name>a_showMessage</Name>
+            <Param>wto_airport_raid</Param>
+        </Action>
+        <Action guid="9284">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="9273">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions1 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9274">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions2 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9275">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions3 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9276">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 radar course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9277">
+            <Name>a_waitTime</Name>
+            <Param>6</Param>
+        </Action>
+        <Action guid="9278">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab positions1 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9279">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 positions3 course=0 side=terrorists</Param>
+        </Action>
+        <Action guid="9280">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9260</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9310">
+        <Name>wto_house1sq_north</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="9311">
+            <Name>c_triggerTimeOut</Name>
+            <Param>240</Param>
+        </Condition>
+        <Condition guid="9312">
+            <Name>c_unitInZone</Name>
+            <Param>wto_air_village_out</Param>
+            <Param>house1sq</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="9313">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>house1sq</Param>
+            <Param>wto_house_n1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9320">
+        <Name>wto_house2sq_north</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="9321">
+            <Name>c_triggerTimeOut</Name>
+            <Param>240</Param>
+        </Condition>
+        <Condition guid="9322">
+            <Name>c_unitInZone</Name>
+            <Param>wto_air_village_out</Param>
+            <Param>house2sq</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="9323">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>house2sq</Param>
+            <Param>wto_house_n2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9330">
+        <Name>wto_house3sq_north</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="9331">
+            <Name>c_triggerTimeOut</Name>
+            <Param>240</Param>
+        </Condition>
+        <Condition guid="9332">
+            <Name>c_unitInZone</Name>
+            <Param>wto_air_village_out</Param>
+            <Param>house3sq</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="9333">
+            <Name>a_moveUnitToZone</Name>
+            <Param>house3sq</Param>
+            <Param>shilkazone</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="9340">
+        <Name>wto_house4sq_north</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="9341">
+            <Name>c_triggerTimeOut</Name>
+            <Param>240</Param>
+        </Condition>
+        <Condition guid="9342">
+            <Name>c_unitInZone</Name>
+            <Param>wto_air_village_out</Param>
+            <Param>house4sq</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="9343">
+            <Name>a_moveUnitToBuilding</Name>
+            <Param>house4sq</Param>
+            <Param>wto_house_n1</Param>
+        </Action>
+    </Trigger>
+        <Trigger any="0" active="0" cutsceneActive="0" guid="9350">
+        <Name>wto_airfield_hint</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="9352">
+            <Name>c_triggerTimeOut</Name>
+            <Param>10</Param>
+        </Condition>
+        <Condition guid="9353">
+            <Name>c_variableOperations</Name>
+            <Param>canfly2</Param>
+            <Param>greater</Param>
+            <Param>0</Param>
+        </Condition>
+        <Condition guid="9354">
+            <Name>c_variableOperations</Name>
+            <Param>airplaneleftzone</Param>
+            <Param>equal</Param>
+            <Param>0</Param>
+        </Condition>
+        <Action guid="9356">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>9350</Param>
+        </Action>
+        <Action guid="9355">
+            <Name>a_showMessage</Name>
+            <Param>wto_airport_airfield</Param>
+        </Action>
+        <Action guid="9357">
+            <Name>a_waitTime</Name>
+            <Param>240</Param>
+        </Action>
+        <Action guid="9358">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>9350</Param>
         </Action>
     </Trigger>
 </Root>

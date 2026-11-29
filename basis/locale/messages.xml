@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="190" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="192" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -1201,6 +1201,16 @@
    <Row>
     <Cell><Data ss:Type="String">airport_miss12$</Data></Cell>
     <Cell ss:StyleID="s81"><Data ss:Type="String">Самолёт уничтожен. Вы не смогли удержать наступление противника.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_airport_airfield$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">«Пилот»: - У взлётной полосы или у терминала противник! Очистите аэродром, иначе вылет «объекта» сорвётся.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_airport_raid$</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">«База»: - Воздух! Штурмовики противника снова заходят на старые позиции!</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="25.5">

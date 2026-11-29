@@ -2,8 +2,10 @@
 # Sets the pool of units placed on a map (.spawn): where a unit goes after the mission. Units are chosen by the value
 # of a text field.
 #
-#   perl spawn_set_pool.pl [-n] <file.spawn> <field>=<value> <pool>
+#   perl spawn_set_pool.pl [-n] [-a] <file.spawn> <field>=<value> <pool>
 #     -n        show what would change, write nothing
+#     -a        a squad or a vehicle without the field reserve gets it (W0, "Dead Man", 2026-11-29: three trucks of
+#               the player had none); without -a such records are skipped. The field is added at the end of the record.
 #     field     a text field of the record: name (name on the map), group_name, crew, team...
 #     pool      garrison - the unit stays with the player (garrison of the next operations);
 #               reserve  - the unit goes to the reserve: it is offered in the shop of the next operation and is lost
@@ -19,9 +21,9 @@
 # changes its length: the format has no table of offsets (spawn_squad_proto.pl). The file is checked by parsing it again.
 use strict; use warnings;
 
-my $dry = 0;
-if (@ARGV && $ARGV[0] eq '-n') { $dry = 1; shift @ARGV }
-die "usage: perl spawn_set_pool.pl [-n] <file.spawn> <field>=<value> <garrison|reserve|false|none>\n" unless @ARGV == 3;
+my ($dry, $add) = (0, 0);
+while (@ARGV && $ARGV[0] =~ /^-[na]$/) { my $o = shift @ARGV; if ($o eq '-n') { $dry = 1 } else { $add = 1 } }
+die "usage: perl spawn_set_pool.pl [-n] [-a] <file.spawn> <field>=<value> <garrison|reserve|false|none>\n" unless @ARGV == 3;
 my ($file, $sel, $pool) = @ARGV;
 my ($field, $value) = $sel =~ /^([A-Za-z_]+)=(.*)$/ or die "selector must be <field>=<value>\n";
 die "pool must be garrison, reserve, false or none\n" unless $pool =~ /^(garrison|reserve|false|none)$/;
@@ -61,11 +63,13 @@ sub parse {
     };
     while ($p < length $d) {
         die "no record at $p\n" unless substr($d, $p, 8) eq "\0\0\0\0DTA\0";
+        my $start = $p;
         $p += 8;
         my $k = unpack('V', substr($d, $p, 4));
         $p += 4;
         my %fields;
         $p = $fieldsub->($p, \%fields) for 1 .. $k;
+        $fields{_rec} = { start => $start, end => $p, n => $k };   # where the record is, for -a
         push @recs, \%fields;
     }
     die "parsed past the end of the file\n" if $p != length $d;
@@ -76,18 +80,26 @@ sub parse {
 my $recs = parse($data);
 my @hit = grep { $_->{$field} && $_->{$field}{type} == 2 && $_->{$field}{value} eq $value } @$recs;
 die "no record with $field=$value\n" unless @hit;
-my @edits;
+my @edits;   # { at, len, text }: replace len bytes at offset at
 for my $r (@hit) {
     my ($sid) = ($r->{script_id} ? $r->{script_id}{value} : '?') =~ /([^#\/]+)$/;
-    unless ($r->{reserve} && $r->{reserve}{type} == 2) { print "  $sid: no field reserve, skipped\n"; next }
+    unless ($r->{reserve} && $r->{reserve}{type} == 2) {
+        my $unit = ($r->{script_id} ? $r->{script_id}{value} : '') =~ m{species/(squads|cars|tanks|helicopters|airplanes)\.txt#};
+        if ($add && $unit) {
+            print "  $sid: no field reserve, added: $pool\n";
+            push @edits, { at => $r->{_rec}{start} + 8, len => 4, text => pack('V', $r->{_rec}{n} + 1) },
+                         { at => $r->{_rec}{end}, len => 0, text => "reserve\0" . pack('V', 2) . "$pool\0" };
+        } else { print "  $sid: no field reserve, skipped\n" }
+        next;
+    }
     my $old = $r->{reserve}{value};
     print "  $sid: reserve $old -> $pool\n";
-    push @edits, $r->{reserve} if $old ne $pool;
+    push @edits, { at => $r->{reserve}{at}, len => $r->{reserve}{len}, text => $pool } if $old ne $pool;
 }
 if (!@edits) { print "nothing to change\n"; exit 0 }
 my $out = $data;
-# from the end of the file, so that the offsets of the earlier strings stay valid
-substr($out, $_->{at}, $_->{len}) = $pool for sort { $b->{at} <=> $a->{at} } @edits;
+# from the end of the file, so that the offsets of the earlier edits stay valid
+substr($out, $_->{at}, $_->{len}) = $_->{text} for sort { $b->{at} <=> $a->{at} } @edits;
 my $check = parse($out);
 die "check failed: number of records changed\n" if @$check != @$recs;
 my @after = grep { $_->{$field} && $_->{$field}{type} == 2 && $_->{$field}{value} eq $value } @$check;

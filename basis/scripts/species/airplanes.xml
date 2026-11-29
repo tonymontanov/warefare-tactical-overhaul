@@ -183,7 +183,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="airplanes">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="43" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="44" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:Width="129"/>
    <Column ss:StyleID="s62" ss:Width="29.25"/>
@@ -1109,6 +1109,44 @@
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell><Data ss:Type="String">korpus.flare01,korpus.flare02</Data></Cell>
+    <Cell><Data ss:Type="String">tracer_flares_01</Data></Cell>
+    <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-15:he500 ap90</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">pl_wto_su25_fb1</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">65</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:Index="18" ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">aircraft</Data></Cell>
+    <Cell><Data ss:Type="String">wto_su25_fab,wto_flare_react</Data></Cell>
+    <Cell><Data ss:Type="String">bomb_mk82:1,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">p_su25_base</Data></Cell>
+    <Cell><Data ss:Type="String">ar</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/pl_su25_bomb.mld</Data></Cell>
+    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.flare01,korpus.flare02</Data></Cell>
     <Cell><Data ss:Type="String">tracer_flares_01</Data></Cell>
     <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
     <Cell><Data ss:Type="Number">5</Data></Cell>
