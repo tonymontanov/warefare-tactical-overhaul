@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.36"
+#define WTO_VERSION "0.37"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -616,6 +616,7 @@ static int l_get_points(lua_State *L)
 #include "air.inc"     /* air support (session "Air support", 2026-11-27) */
 #include "fixes.inc"   /* W0: fixes of engine crashes (mines without a visual facet, 2026-11-29) */
 #include "heal.inc"    /* W6: medkit - faster healing of the fighters with the tag x<N> (2026-11-29) */
+#include "brem.inc"    /* W6: BREM - deploy button that switches its spare parts hand-out (2026-11-30) */
 
 /* ---- Lua functions ------------------------------------------------------------------------ */
 
@@ -664,6 +665,7 @@ __declspec(dllexport) int wto_open(lua_State *L)
     install_air_hooks();   /* air support */
     install_fix_hooks();   /* W0: engine crash fixes */
     install_heal_hooks();  /* W6: medkit */
+    install_brem_hooks();  /* W6: BREM deploy button */
     wto_logf("version %s loaded; engine access: %s (game.dll at %p, logic.dll at %p)",
              WTO_VERSION, g_reason, g_game_base, g_logic_base);
 

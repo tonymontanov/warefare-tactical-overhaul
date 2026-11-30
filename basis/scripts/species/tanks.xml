@@ -1402,7 +1402,7 @@
     <Cell ss:StyleID="s76"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="s71"/>
     <Cell ss:StyleID="s71"/>
-    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">support</Data></Cell>
     <Cell ss:StyleID="s73"/>
     <Cell ss:StyleID="s73"/>
     <Cell ss:StyleID="s73"/>
@@ -1419,9 +1419,9 @@
     <Cell ss:Index="29" ss:StyleID="s81"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s83"><Data ss:Type="Number">250</Data></Cell>
-    <Cell ss:StyleID="s83"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">20000</Data></Cell>
     <Cell ss:StyleID="s76"/>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s76"/>
     <Cell ss:StyleID="s76"/>
     <Cell ss:StyleID="s76"/>
     <Cell ss:StyleID="s76"/>
@@ -1431,7 +1431,7 @@
     <Cell ss:StyleID="s76"><Data ss:Type="String">usa.brem</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="Number">12</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">tank</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">armored_transport</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
@@ -1479,7 +1479,7 @@
     <Cell ss:StyleID="s76"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="s71"/>
     <Cell ss:StyleID="s71"/>
-    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">support</Data></Cell>
     <Cell ss:StyleID="s73"/>
     <Cell ss:StyleID="s73"/>
     <Cell ss:StyleID="s73"/>
@@ -1496,9 +1496,9 @@
     <Cell ss:Index="29" ss:StyleID="s81"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="Number">25</Data></Cell>
     <Cell ss:StyleID="s83"><Data ss:Type="Number">250</Data></Cell>
-    <Cell ss:StyleID="s83"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">20000</Data></Cell>
     <Cell ss:StyleID="s75"/>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s76"/>
     <Cell ss:StyleID="s76"/>
     <Cell ss:StyleID="s76"/>
     <Cell ss:StyleID="s75"/>
@@ -1508,7 +1508,7 @@
     <Cell ss:StyleID="s76"><Data ss:Type="String">ar.brem</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="Number">12</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">tank</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">armored_transport</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">ar_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
