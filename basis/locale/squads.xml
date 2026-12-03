@@ -381,7 +381,7 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_cia_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЦРУ</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Оперативники Центрального разведывательного управления: три бойца с подготовкой уровня «Дельты» для тайных операций. Малозаметны, эффективны при штурме зданий, могут обнаруживать и обезвреживать мины, водят лёгкую технику и танки. Вооружение настраивается в панели улучшений, по умолчанию — винтовки M16; стрелков можно заменить снайпером, пулемётчиком и гранатомётчиком. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Оперативники Центрального разведывательного управления: три бойца с подготовкой уровня «Дельты» для тайных операций. Малозаметны, эффективны при штурме зданий, могут обнаруживать и обезвреживать мины, водят лёгкую технику и танки. Вооружение настраивается в панели улучшений, по умолчанию — винтовки M16; стрелков можно заменить снайпером, пулемётчиком и гранатомётчиком. У каждого есть пистолет M9, осколочные и дымовые гранаты.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mg_team_01</Data></Cell>
@@ -410,7 +410,7 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">uk_infantry</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Пехота союзников</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Войска НАТО, приданные экспедиционному корпусу в качестве союзной пехоты. Отделение из пяти стрелков с винтовками М-16; в панели улучшений одного стрелка можно заменить пулемётчиком, другого — гранатомётчиком. У всех есть пистолет M9, осколочные и дымовые гранаты. Универсальное пехотное отделение для поддержки основных сил.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Войска НАТО, приданные экспедиционному корпусу в качестве союзной пехоты. Отделение из пяти стрелков с винтовками М-16; в панели улучшений одного стрелка можно заменить пулемётчиком, другого — гранатомётчиком. У всех есть осколочные и дымовые гранаты. Универсальное пехотное отделение для поддержки основных сил.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">NATO troops attached to the expeditionary force as allied infantry. A squad of five riflemen with M-16s; in the upgrade panel one rifleman can be replaced with a machine gunner and another with a grenadier. All carry an M9 pistol, frag and smoke grenades. A versatile infantry squad for supporting the main force.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">

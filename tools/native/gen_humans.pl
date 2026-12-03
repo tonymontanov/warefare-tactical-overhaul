@@ -83,7 +83,9 @@ my @WEAPONS = (
     # weapons of W3 (2026-11-14): PKM, SVDM, M16 with a laser designator
     [ pkm    => 'inf_pkm',          'sw_ammo_762x54:500',           'us_infantry_01_minimi',   { optic => 1 } ],
     [ svdm   => 'inf_svdm',         'sw_ammo_762x54s:120',          'us_rangers_sniper_svdm'   ],
-    [ m16lcu => 'inf_m16lcu',       'ammo_556:240 ammo_556_s:120',  'us_rangers_sniper_m16lcu' ],
+    # W3, 2026-12-03 (user): the SDM-R (inf_m16lcu since 2026-11-26) carries only its cartridge, without the close
+    # combat ammo_556_s "5.56мм (д)" of the M-16 - a sniper has the ammunition of his rifle and of the auxiliary weapon
+    [ m16lcu => 'inf_m16lcu',       'ammo_556:240',                 'us_rangers_sniper_m16lcu' ],
     # weapons of W3 (2026-11-15): RPK-74M, OSV-96, "Magnum", RPG-29; M72 LAW is carried along with the rifle
     [ rpk74m => 'inf_rpkm74',       'sw_ammo_545_rpk:360',          'us_infantry_01_minimi',   { optic => 1 } ],
     [ osv96  => 'inf_osv96',        'sw_ammo_127_s2:100',           'us_rangers_sniper_m99'    ],

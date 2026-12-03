@@ -21,7 +21,10 @@
  *     h<N>   health, percent of the base            v<N>   movement speed, percent
  *     a<N>   ammunition of the main weapon, percent  s<N>   vision radius, percent
  *     d<N>   detection radii, percent (lower = harder to notice)
- *     r<old> t<new>  two tags in a row: replace gun mount <old> with <new> (only if the human has <old>)
+ *     r<old> t<new>  two tags in a row: replace gun mount <old> with <new> (only if the human has <old>); the
+ *                    ammunition only the old gun fired goes too (W3, 0.38: an auxiliary MP5 replaced by an HK no
+ *                    longer leaves its 9 mm); ammunition another gun of the human fires stays
+ *     k<N>_<ammo>    add N rounds of ammunition <ammo> unless the human has it (comes after a pair r/t)
  *     g<mount>       give one more gun mount and one piece of ammunition of the same name (used for C-4:
  *                    mount inf_c4, ammunition inf_c4); nothing happens if the human already has the mount
  * Tags of a squad:
@@ -71,6 +74,8 @@
 #define GUN_SCATTER          0x64          /* float bullet_scattering, then float penalty_bullet_scattering */
 #define GUN_BURST_PERIOD     0xCC          /* vector of 6 { float, float }: one range per experience level */
 #define GUN_SHOT_PERIOD      0xD8
+#define GUN_AMMO             0xC0          /* vector of { ammunition*, int count }: column "ammunition" (W3, loader
+                                              FUN_10027500 pushes the pairs at +0xC4, capacity +0xC8) */
 
 #define SQUAD_SIZE           0xB8
 #define SQUAD_MEMBERS        0x2C          /* vector of 0x24-byte elements: member name (string) + 12 bytes */
@@ -222,6 +227,57 @@ static char *dyn_grow_vector(char *vec, int extra)
     return copy + size;
 }
 
+/* W3, 0.38: does the gun of gun mount `mount` fire ammunition `ammo_name`? (its column "ammunition") */
+static int dyn_gun_fires(char *mount, const char *ammo_name)
+{
+    char *gun, *buf, name[96];
+    int count, i;
+    if (!readable(mount, MOUNT_SIZE)) return 0;
+    gun = *(char **)(mount + MOUNT_GUN);
+    if (!readable(gun, GUN_SIZE)) return 0;
+    buf = *(char **)(gun + GUN_AMMO);
+    count = (int)(*(char **)(gun + GUN_AMMO + 4) - buf) / 8;
+    if (count <= 0 || count > 64 || !readable(buf, count * 8)) return 0;
+    for (i = 0; i < count; i++) {
+        char *a = *(char **)(buf + i * 8);
+        if (readable(a, 0x20) && read_string(a + INFO_NAME, name, sizeof name) && strcmp(name, ammo_name) == 0) return 1;
+    }
+    return 0;
+}
+
+/* W3, 0.38: gun mount `old` of human `h` has just been replaced (its mounts vector already holds the new one):
+   the ammunition the old gun fired and no gun of the human fires now is dropped from his ammunition. The tag k
+   that follows the pair adds the ammunition of the new gun. Ammunition is compared by name. */
+static void dyn_drop_ammo_of(char *h, char *old)
+{
+    char *mounts = *(char **)(h + HUMAN_MOUNTS), *buf = *(char **)(h + HUMAN_AMMO), name[96];
+    int mcount = (int)(*(char **)(h + HUMAN_MOUNTS + 4) - mounts) / 4;
+    int count = (int)(*(char **)(h + HUMAN_AMMO + 4) - buf) / 8;
+    int i, j, kept = 0, drop = 0;
+    if (mcount < 0 || mcount > 64 || (mcount && !readable(mounts, mcount * 4))) return;
+    if (count <= 0 || count > 64 || !readable(buf, count * 8)) return;
+    for (i = 0; i < count; i++) {                 /* anything to drop? the base object is not touched otherwise */
+        char *a = *(char **)(buf + i * 8);
+        if (!readable(a, 0x20) || !read_string(a + INFO_NAME, name, sizeof name) || !dyn_gun_fires(old, name)) continue;
+        for (j = 0; j < mcount && !dyn_gun_fires(((char **)mounts)[j], name); j++) ;
+        if (j == mcount) drop++;
+    }
+    if (!drop || (buf = dyn_own_vector(h + HUMAN_AMMO, 0)) == 0) return;
+    for (i = 0; i < count; i++) {
+        char *a = *(char **)(buf + i * 8);
+        int keep = 1;
+        if (readable(a, 0x20) && read_string(a + INFO_NAME, name, sizeof name) && dyn_gun_fires(old, name)) {
+            for (j = 0; j < mcount && !dyn_gun_fires(((char **)mounts)[j], name); j++) ;
+            keep = (j < mcount);
+        }
+        if (keep) {
+            if (kept != i) memcpy(buf + kept * 8, buf + i * 8, 8);
+            kept++;
+        }
+    }
+    *(char **)(h + HUMAN_AMMO + 4) = buf + kept * 8;      /* end; the capacity stays behind it */
+}
+
 /* Applies one tag to a copied human. */
 static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next)
 {
@@ -321,7 +377,10 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
             mount = dyn_lookup(repo, "scripts/species/gun_mounts.txt", new_name);
             if (!mount || !dyn_is_named(mount, new_name)) { wto_logf("dyn: gun mount %s not found", new_name); break; }
             buf = dyn_own_vector(h + HUMAN_MOUNTS, 0);
-            if (buf) ((void **)buf)[i] = mount;
+            if (buf) {
+                ((void **)buf)[i] = mount;
+                dyn_drop_ammo_of(h, m);                    /* W3, 0.38: the old gun's own ammunition goes */
+            }
             break;
         }
         break;
