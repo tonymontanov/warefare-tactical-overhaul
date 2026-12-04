@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="197" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="201" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -951,6 +951,26 @@
     <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Casio? Это же советская техника! Экипаж, немедленно покиньте &quot;Ураган&quot;. Он заминирован!</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_3c\m_3c_anti-aircraft_d07_023.wav</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_3c_carammo$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«Дельта-1»: - Майор, рядом брошенная «Тойота», и она на ходу. Заберите её – на ней быстро перебросите людей.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_3c_air$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - Внимание, воздух! Штурмовики противника заходят на зону высадки. Всем, кто там остался, – немедленно уходить!</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_3c_convoy$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, с запада к блокпосту вышла колонна снабжения противника: БМП, БТР, заправщик и грузовики, за ними машины с пехотой. Везут горючее и боеприпасы для ПВО – перехватите их.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="25.5">
+    <Cell><Data ss:Type="String">wto_3c_heli$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">«База»: - 70-2-30, над позициями ПВО барражирует пара Ми-24. Технику без прикрытия на открытое место не выводите.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="25.5">
     <Cell ss:StyleID="s84"/>

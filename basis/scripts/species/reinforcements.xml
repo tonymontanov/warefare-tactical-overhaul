@@ -168,8 +168,8 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">reinf1_3c</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:2</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:3,armored_transport:2,combat_vehicle:2</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:1</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

@@ -208,38 +208,21 @@ Reserves =
 		addHeli("vertolet_apache_stinger", 2)
 	end,
 	mission3c = function()
-		addTank("tank_bradley_base", 3)
-		addTank("tank_bradley_arm", 1)
-		addTank("tank_bradley_muss", 1)
-		addTank("tank_abrams_base", 3)
-		addTank("tank_abrams_arm", 1)
-		addTank("tank_abrams_muss", 1)
-		addTank("tank_m113_40mm_arm2", 1)
-		addTank("tank_m113_arm2", 1)
-		addTank("tank_m113_missile", 1)
-		addTank("tank_m113_base", 3)
-		addTank("tank_m163_arm", 1)
-		addTank("tank_m163_arm2", 1)
-		addTank("tank_m163_stinger", 1)
-		addSquad("us_rangers_01", 3)
-		addSquad("us_rangers_sniper_01", 2)
+		-- W0: vehicles - only the stock variant of a family, a small reserve (principle of the user, 2026-11-26; "Clear Sky", decisions of the user, 2026-12-03, 2026-12-04). Vehicles come only with the reinforcement reinf1_3c: tank 1, combat vehicle 1, armoured transport 1, light vehicle 1
+		addTank("tank_bradley_base", 1) -- W0: was tank_bradley_base 3, tank_bradley_arm 1, tank_bradley_muss 1
+		addTank("tank_abrams_base", 1) -- W0: was tank_abrams_base 3, tank_abrams_arm 1, tank_abrams_muss 1
+		addTank("tank_m113_m240", 1) -- W0: was tank_m113_40mm_arm2 1, tank_m113_arm2 1, tank_m113_missile 1, tank_m113_base 3, tank_m163_arm 1, tank_m163_arm2 1, tank_m163_stinger 1 (M163 - in the panel of the M113)
+		addSquad("us_rangers_01", 2) -- W0: was 3
+		addSquad("us_rangers_sniper_01", 1) -- W0: was 2
 		addSquad("wto_fire_support", 2) -- W6: instead of the SMAW and MG teams below (decisions of the user, 2026-11-11, 2026-11-14)
 		addSquad("us_infantry_ptur_squad_01", 2)
 		addSquad("us_mortar_team_01", 1) -- W3: mortar team of the marines (decision of the user, 2026-11-14)
-		addSquad("us_infantry_01", 6)
+		addSquad("us_infantry_01", 3) -- W0: was 6
 		-- addSquad("us_mg_team_01", 2)
 		-- addSquad("us_smaw_team_01", 2)
 		addSquad("us_engineer", 2)
-		addCar("car_hummer_pulemet_arm2", 2)
-		addCar("car_hummer_40mm_arm2", 2)
-		addCar("car_hummer_ptur", 2)
-		addCar("car_arv_gun", 1)
-		addCar("car_arv_gun_muss", 1)
-		addCar("car_arv_40mm_arm", 1)
-		addCar("car_arv_40mm_base", 1)
-		addCar("car_arv_40mm_muss", 1)
-		addCar("car_arv_arm", 2)
-		addCar("car_arv_base", 2)
+		addCar("car_hummer_m240", 1) -- W0: one car for the player (decision of the user, 2026-12-04); was car_hummer_pulemet_arm2 2, car_hummer_40mm_arm2 2, car_hummer_ptur 2
+		addCar("car_arv_base", 1) -- W0: was car_arv_gun 1, car_arv_gun_muss 1, car_arv_40mm_arm 1, car_arv_40mm_base 1, car_arv_40mm_muss 1, car_arv_arm 2, car_arv_base 2
 	end,
 	mission3c2 = function()
 		addTank("tank_m113_40mm_arm2", 1)
