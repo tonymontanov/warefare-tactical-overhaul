@@ -1009,7 +1009,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>tank_1</Param>
             <Param>tank</Param>
-            <Param>tank_t72_base</Param>
+            <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>none</Param>
@@ -1019,7 +1019,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>tank_2</Param>
             <Param>tank</Param>
-            <Param>tank_t72_base</Param>
+            <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1039,7 +1039,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r_bmp_1</Param>
             <Param>tank</Param>
-            <Param>tank_bmp3</Param>
+            <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1049,7 +1049,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r_bmp_2</Param>
             <Param>tank</Param>
-            <Param>tank_bmp3</Param>
+            <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1059,7 +1059,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r_bmp_3</Param>
             <Param>tank</Param>
-            <Param>tank_bmp3</Param>
+            <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1125,6 +1125,26 @@
             <Param>prm=?</Param>
             <Param>prm=?</Param>
         </Action>
+        <Action guid="5320">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_inf_101</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5321">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>r_inf_102</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
         <Action guid="3366">
             <Name>a_pauseCutScene</Name>
         </Action>
@@ -1167,6 +1187,16 @@
             <Name>a_enterUnitToTech</Name>
             <Param>rbtrsq2</Param>
             <Param>rbtr</Param>
+        </Action>
+        <Action guid="5322">
+            <Name>a_enterUnitToTech</Name>
+            <Param>r_inf_101</Param>
+            <Param>tank_1</Param>
+        </Action>
+        <Action guid="5323">
+            <Name>a_enterUnitToTech</Name>
+            <Param>r_inf_102</Param>
+            <Param>tank_2</Param>
         </Action>
         <Action guid="3714">
             <Name>a_moveUnitToZone</Name>
@@ -1422,6 +1452,72 @@
         <Action guid="4542">
             <Name>a_stopUnit</Name>
             <Param>r_bmp_3</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5324">
+        <Name>wto_bmp1_out_101</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5325">
+            <Name>c_unitInZone</Name>
+            <Param>escort_02</Param>
+            <Param>tank_1</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5326">
+            <Name>a_stopUnit</Name>
+            <Param>tank_1</Param>
+        </Action>
+        <Action guid="5327">
+            <Name>a_unloadFromTransport</Name>
+            <Param>tank_1</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5328">
+        <Name>wto_bmp1_out_102</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5329">
+            <Name>c_unitInZone</Name>
+            <Param>attack_zone_02</Param>
+            <Param>tank_2</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5330">
+            <Name>a_stopUnit</Name>
+            <Param>tank_2</Param>
+        </Action>
+        <Action guid="5331">
+            <Name>a_unloadFromTransport</Name>
+            <Param>tank_2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5332">
+        <Name>wto_intro_air_raid</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5333">
+            <Name>c_unitInZone</Name>
+            <Param>escort_05</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5334">
+            <Name>a_showMessage</Name>
+            <Param>wto_intro_air</Param>
+        </Action>
+        <Action guid="5335">
+            <Name>a_waitTime</Name>
+            <Param>5</Param>
+        </Action>
+        <Action guid="5336">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_s5 palace n=2 every=5 course=270 side=terrorists</Param>
+        </Action>
+        <Action guid="5337">
+            <Name>a_waitTime</Name>
+            <Param>8</Param>
+        </Action>
+        <Action guid="5338">
+            <Name>a_placeLogMessage</Name>
+            <Param>wto strike pl_wto_su25_fab palace n=2 every=6 course=270 side=terrorists</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="4558">

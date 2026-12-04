@@ -409,17 +409,20 @@ WTO.ROWS = 10                                                         -- rows of
 -- upgrades is its default and is free, the others cost the difference to it (never below zero).
 -- Fields of an option: health, speed, ammo, vision - percent of the base value (100 if absent);
 -- title - short, shown in the row; desc - shown in the right part of the panel.
+-- `legacy = true` (as in WTO.ROLES): no longer offered; a unit that has the option keeps it and sees it in the panel
+-- until it takes another one. W3, 2026-12-04 (user): the light vest and the light armor are no longer offered -
+-- only the standard and the heavy ones; the names with them (a<100, h<100, v>100) are still read for the saves.
 WTO.SLOTS =
 {
 	{ id = "vest", tab = "equipment", title = "Разгрузка", options = {
 		{ id = "std",   title = "стандартная", cost = 0, desc = "Обычный боекомплект основного оружия, обычная скорость отряда." },
 		{ id = "heavy", title = "тяжёлая", cost = 30, ammo = 110, speed = 90, desc = "+10% к боекомплекту основного оружия. -10% к скорости перемещения отряда." },
-		{ id = "light", title = "лёгкая", cost = 30, ammo = 90, speed = 110, desc = "-10% к боекомплекту основного оружия. +10% к скорости перемещения отряда." },
+		{ id = "light", title = "лёгкая", cost = 30, ammo = 90, speed = 110, legacy = true, desc = "-10% к боекомплекту основного оружия. +10% к скорости перемещения отряда. Больше не выдаётся." },
 	} },
 	{ id = "armor", tab = "equipment", title = "Броня", options = {
 		{ id = "std",   title = "стандартная", cost = 0, desc = "Обычная живучесть отряда." },
 		{ id = "heavy", title = "тяжёлая", cost = 50, health = 110, speed = 90, desc = "+10% к живучести бойцов. -10% к скорости перемещения отряда." },
-		{ id = "light", title = "лёгкая", cost = 50, health = 90, speed = 110, desc = "-10% к живучести бойцов. +10% к скорости перемещения отряда." },
+		{ id = "light", title = "лёгкая", cost = 50, health = 90, speed = 110, legacy = true, desc = "-10% к живучести бойцов. +10% к скорости перемещения отряда. Больше не выдаётся." },
 	} },
 	{ id = "optics", tab = "equipment", title = "Средства наблюдения", options = {
 		{ id = "std",    title = "обычные", cost = 0, desc = "Обычный радиус обзора." },
