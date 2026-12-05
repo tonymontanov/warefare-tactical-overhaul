@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="219" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="223" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -1910,6 +1910,34 @@
     <Cell ss:StyleID="s112"><Data ss:Type="String">По завершению этой задачи выводите людей из города, это будет всё на сегодня.</Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_3c2\m_3c2_Caravan ambush_d07_016.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">wto_3c2_brdm_fuel$1</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">База, мы взяли БРДМ с ПТУР. Похоже, топлива в нём совсем нет – с места не сдвинется.</Data></Cell>
+    <Cell><Data ss:Type="String">70-2-30</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\wto_3c2_brdm_fuel1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">70_2_30</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">wto_3c2_brdm_fuel$2</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">Поищите топливозаправщик в округе, 70-2-30. Чем-то же талибы заправляют свою технику.</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\wto_3c2_brdm_fuel2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">wto_3c2_btr_fuel$1</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">База, у лагеря брошенный БТР-80. Бак сухой – похоже, поэтому его и бросили.</Data></Cell>
+    <Cell><Data ss:Type="String">70-2-30</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\wto_3c2_btr_fuel1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">70_2_30</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="28.5">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">wto_3c2_btr_fuel$2</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">Найдёте топливозаправщик – заправьте и его. Лишняя броня вам не помешает.</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_3c2\wto_3c2_btr_fuel2.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0">

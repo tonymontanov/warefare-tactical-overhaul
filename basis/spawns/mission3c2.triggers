@@ -521,7 +521,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>ctank</Param>
             <Param>tank</Param>
-            <Param>tank_leclerc</Param>
+            <Param>tank_t72_arm</Param>
             <Param>m10_4</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -1446,6 +1446,10 @@
             <Name>a_waitTime</Name>
             <Param>3</Param>
         </Action>
+        <Action guid="5200">
+            <Name>a_showMessage</Name>
+            <Param>mission3c2_miss7</Param>
+        </Action>
         <Action guid="482">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -1531,6 +1535,16 @@
         </Action>
         <Action guid="3334">
             <Name>a_unpauseCutScene</Name>
+        </Action>
+        <Action guid="5210">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>2702</Param>
+        </Action>
+        <Action guid="5211">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>2705</Param>
         </Action>
         <Action guid="3233">
             <Name>a_waitTime</Name>
@@ -1751,7 +1765,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>sr3</Param>
             <Param>car</Param>
-            <Param>car_hummer_40mm</Param>
+            <Param>car_toyota_40mm</Param>
             <Param>zone_escape2</Param>
             <Param>terrorists</Param>
             <Param>prm=?</Param>
@@ -4430,6 +4444,10 @@
             <Param>set</Param>
             <Param>1</Param>
         </Action>
+        <Action guid="5220">
+            <Name>a_hideZoneIcon</Name>
+            <Param>camp1</Param>
+        </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="3106">
         <Name>camp2dead</Name>
@@ -4445,6 +4463,10 @@
             <Param>camp2</Param>
             <Param>set</Param>
             <Param>1</Param>
+        </Action>
+        <Action guid="5221">
+            <Name>a_hideZoneIcon</Name>
+            <Param>camp2</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="2702">
@@ -5224,6 +5246,593 @@
             <Name>a_moveUnitToZone</Name>
             <Param>btr3</Param>
             <Param>town2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5000">
+        <Name>wto_trophies</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5001">
+            <Name>c_triggerTimeOut</Name>
+            <Param>1</Param>
+        </Condition>
+        <Action guid="5002">
+            <Name>a_setUnitFuelQuantity</Name>
+            <Param>missile</Param>
+            <Param>0</Param>
+        </Action>
+        <Action guid="5003">
+            <Name>a_unloadCrew</Name>
+            <Param>missile</Param>
+        </Action>
+        <Action guid="5004">
+            <Name>a_unloadCrew</Name>
+            <Param>tanker</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5010">
+        <Name>wto_missile_nofuel</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5011">
+            <Name>c_unitTeam</Name>
+            <Param>missile</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5012">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="5013">
+            <Name>a_showDialog</Name>
+            <Param>wto_3c2_brdm_fuel</Param>
+        </Action>
+        <Action guid="5014">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5020">
+        <Name>wto_btr_nofuel</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5021">
+            <Name>c_unitTeam</Name>
+            <Param>btr80_101</Param>
+            <Param>usa</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5022">
+            <Name>a_pauseCutScene</Name>
+        </Action>
+        <Action guid="5023">
+            <Name>a_showDialog</Name>
+            <Param>wto_3c2_btr_fuel</Param>
+        </Action>
+        <Action guid="5024">
+            <Name>a_unpauseCutScene</Name>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="1" cutsceneActive="0" guid="5100">
+        <Name>wto_garrison_1xx</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5101">
+            <Name>c_triggerTimeOut</Name>
+            <Param>4</Param>
+        </Condition>
+        <Action guid="5102">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_101</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>r14</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5103">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_101</Param>
+            <Param>house_101</Param>
+        </Action>
+        <Action guid="5104">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_102</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>z3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5105">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_102</Param>
+            <Param>house_102</Param>
+        </Action>
+        <Action guid="5106">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house12</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>z3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5107">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house12</Param>
+            <Param>house12</Param>
+        </Action>
+        <Action guid="5108">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_103</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>r15</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5109">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_103</Param>
+            <Param>house_103</Param>
+        </Action>
+        <Action guid="5110">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_104</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_01</Param>
+            <Param>r13</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5111">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_104</Param>
+            <Param>house_104</Param>
+        </Action>
+        <Action guid="5112">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_105</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>r13</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5113">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_105</Param>
+            <Param>house_105</Param>
+        </Action>
+        <Action guid="5114">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_106</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>r15</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5115">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_106</Param>
+            <Param>house_106</Param>
+        </Action>
+        <Action guid="5116">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_107</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>z5</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5117">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_107</Param>
+            <Param>house_107</Param>
+        </Action>
+        <Action guid="5118">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_108</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>z2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5119">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_108</Param>
+            <Param>house_108</Param>
+        </Action>
+        <Action guid="5120">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_sheikhs</Param>
+            <Param>squad</Param>
+            <Param>ar_mercenary_01</Param>
+            <Param>r11</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5121">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_sheikhs</Param>
+            <Param>sheikhs</Param>
+        </Action>
+        <Action guid="5122">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_109</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>town1</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5123">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_109</Param>
+            <Param>house_109</Param>
+        </Action>
+        <Action guid="5124">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_110</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>r10</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5125">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_110</Param>
+            <Param>house_110</Param>
+        </Action>
+        <Action guid="5126">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house7</Param>
+            <Param>squad</Param>
+            <Param>ar_commando_01</Param>
+            <Param>r11</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5127">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house7</Param>
+            <Param>house7</Param>
+        </Action>
+        <Action guid="5128">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_111</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>r10</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5129">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_111</Param>
+            <Param>house_111</Param>
+        </Action>
+        <Action guid="5130">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="5131">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_112</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>p2</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5132">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_112</Param>
+            <Param>house_112</Param>
+        </Action>
+        <Action guid="5133">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_113</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>p3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5134">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_113</Param>
+            <Param>house_113</Param>
+        </Action>
+        <Action guid="5135">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_114</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>p3</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5136">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_114</Param>
+            <Param>house_114</Param>
+        </Action>
+        <Action guid="5137">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_115</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>p4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5138">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_115</Param>
+            <Param>house_115</Param>
+        </Action>
+        <Action guid="5139">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_116</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>def4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5140">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_116</Param>
+            <Param>house_116</Param>
+        </Action>
+        <Action guid="5141">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_ca1build</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>def4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5142">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_ca1build</Param>
+            <Param>ca1build</Param>
+        </Action>
+        <Action guid="5143">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_117</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>def4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5144">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_117</Param>
+            <Param>house_117</Param>
+        </Action>
+        <Action guid="5145">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_118</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>def4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5146">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_118</Param>
+            <Param>house_118</Param>
+        </Action>
+        <Action guid="5147">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_119</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>def4</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5148">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_119</Param>
+            <Param>house_119</Param>
+        </Action>
+        <Action guid="5149">
+            <Name>a_waitTime</Name>
+            <Param>10</Param>
+        </Action>
+        <Action guid="5150">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_120</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>secondvillage</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5151">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_120</Param>
+            <Param>house_120</Param>
+        </Action>
+        <Action guid="5152">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house10</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_rpg_squad_01</Param>
+            <Param>secondvillage</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5153">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house10</Param>
+            <Param>house10</Param>
+        </Action>
+        <Action guid="5154">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_121</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>attack5</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5155">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_121</Param>
+            <Param>house_121</Param>
+        </Action>
+        <Action guid="5156">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_122</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_rpg_squad_01</Param>
+            <Param>r5</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5157">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_122</Param>
+            <Param>house_122</Param>
+        </Action>
+        <Action guid="5158">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_123</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>secondvillage</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5159">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_123</Param>
+            <Param>house_123</Param>
+        </Action>
+        <Action guid="5160">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_124</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>attack5</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5161">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_124</Param>
+            <Param>house_124</Param>
+        </Action>
+        <Action guid="5162">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_125</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>def11</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5163">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_125</Param>
+            <Param>house_125</Param>
+        </Action>
+        <Action guid="5164">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_126</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>attack5</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5165">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_126</Param>
+            <Param>house_126</Param>
+        </Action>
+        <Action guid="5166">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_127</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>def11</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5167">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_127</Param>
+            <Param>house_127</Param>
+        </Action>
+        <Action guid="5168">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house14</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>def11</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5169">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house14</Param>
+            <Param>house14</Param>
+        </Action>
+        <Action guid="5170">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>ar_house_128</Param>
+            <Param>squad</Param>
+            <Param>ar_mojahed_pk</Param>
+            <Param>def11</Param>
+            <Param>terrorists</Param>
+            <Param>prm=?</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5171">
+            <Name>a_enterBuildingGroup</Name>
+            <Param>ar_house_128</Param>
+            <Param>house_128</Param>
         </Action>
     </Trigger>
 </Root>

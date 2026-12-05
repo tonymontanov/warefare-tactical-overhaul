@@ -225,28 +225,21 @@ Reserves =
 		addCar("car_arv_base", 1) -- W0: was car_arv_gun 1, car_arv_gun_muss 1, car_arv_40mm_arm 1, car_arv_40mm_base 1, car_arv_40mm_muss 1, car_arv_arm 2, car_arv_base 2
 	end,
 	mission3c2 = function()
-		addTank("tank_m113_40mm_arm2", 1)
-		addTank("tank_m113_arm2", 1)
-		addTank("tank_m163_base", 1)
-		addTank("tank_m163_arm", 1)
+		-- W0: vehicles - only the stock variant of a family, a small reserve (principle of the user, 2026-11-26; "Hot reception", decision of the user, 2026-12-05). Vehicles come only with the reinforcements: reinf1_3c2 - armoured transport 1, light vehicle 1; reinf2_3c2 - helicopter 1
+		addTank("tank_m113_m240", 1) -- W0: was tank_m113_40mm_arm2 1, tank_m113_arm2 1, tank_m163_base 1, tank_m163_arm 1 (M163 - in the panel of the M113)
 		addTank("tank_paladin", 1) -- W3: M109A6 Paladin where artillery can join the battle group (decision of the user, 2026-11-15)
-		addCar("car_arv_arm", 2)
-		addCar("car_arv_gun", 1)
-		addCar("car_arv_gun_muss", 1)
-		addSquad("us_rangers_01", 2)
-		addSquad("us_rangers_sniper_01",1)
+		addCar("car_arv_base", 1) -- W0: was car_arv_arm 2, car_arv_gun 1, car_arv_gun_muss 1
+		addSquad("us_rangers_01", 1) -- W0: was 2
+		-- addSquad("us_rangers_sniper_01",1) -- W0: no snipers in the shop, the snipers of the landing go to the reserve
 		addSquad("wto_fire_support", 1) -- W6: instead of the SMAW and MG teams below (decisions of the user, 2026-11-11, 2026-11-14)
-		addSquad("us_infantry_ptur_squad_01", 2)
+		addSquad("us_infantry_ptur_squad_01", 1) -- W0: was 2
 		addSquad("us_mortar_team_01", 1) -- W3: mortar team of the marines (decision of the user, 2026-11-14)
-		addSquad("us_infantry_01", 3)
+		addSquad("us_infantry_01", 2) -- W0: was 3
 		-- addSquad("us_mg_team_01", 1)
 		-- addSquad("us_smaw_team_01", 1)
 		addSquad("us_engineer",1)
-		addCar("car_hummer_pulemet_arm2", 1)
-		addCar("car_hummer_40mm_arm2", 1)
-		addCar("car_hummer_ptur", 1)
-		addHeli("vertolet_blackhawk_ptur", 1)
-		addHeli("vertolet_blackhawk_nurs", 1)
+		addCar("car_hummer_m240", 1) -- W0: was car_hummer_pulemet_arm2 1, car_hummer_40mm_arm2 1, car_hummer_ptur 1
+		addHeli("vertolet_blackhawk_base", 1) -- W0: was vertolet_blackhawk_ptur 1, vertolet_blackhawk_nurs 1
 	end,
 	mission_xxx = function()
 		addTank("tank_m113_40mm_arm2", 1)
