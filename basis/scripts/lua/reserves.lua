@@ -58,6 +58,7 @@ Reserves =
 		addCar("car_hummer_ptur", 1)
 	end,
 	region1 = function()
+		addTank("tank_brem88", 2) -- W6: field service, one pair to check overlapping zones
 		addTank("tank_bradley_base", 2)
 		addTank("tank_bradley_arm", 2)
 		addTank("tank_abrams_arm", 1)

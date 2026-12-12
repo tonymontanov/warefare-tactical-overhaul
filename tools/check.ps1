@@ -23,10 +23,17 @@ try {
         (Test-Path -LiteralPath (Join-Path $GameDir 'basis\textures\ui\pictures\tech_pic\UnitTypeIcon'))) {
         & (Join-Path $PSScriptRoot 'tests\badges.ps1') -GameDir $GameDir
     } else { Write-Warning 'Native badge checks skipped: TinyCC or game textures unavailable' }
+    $tcc = 'D:\Games\_wto_tools\tcc\tcc.exe'
+    if (Test-Path -LiteralPath $tcc -PathType Leaf) {
+        foreach ($test in 'brem','brem_ui','crew') {
+            & $tcc -m32 -Wall -I tools/native/src -run "tools/tests/$test.c"
+            if ($LASTEXITCODE) { throw "Native test failed: $test" }
+        }
+    } else { Write-Warning 'Native mechanics tests skipped: TinyCC unavailable' }
     if ($SkipLua) { Write-Warning 'Lua tests skipped'; return }
     if (!(Test-Path -LiteralPath $LuaHost -PathType Leaf)) { throw "Need a Lua 5.0 host: $LuaHost" }
     $env:PATH = (Join-Path $GameDir 'bin\outrelease') + ';' + $oldPath
-    foreach ($test in 'optics','panel','replay') {
+    foreach ($test in 'optics','panel','tradeoffs','shop_price','replay') {
         $result = & $LuaHost "tools/tests/$test.lua"
         $result
         if ($LASTEXITCODE -or !($result -match "\b$test OK$")) { throw "Lua test failed: $test" }

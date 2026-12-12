@@ -1,53 +1,27 @@
-/* ---- BREM: the deploy button of the repair vehicles (W6, decision of the user, 2026-11-30) ------------------
- *
- * Included by wto.c after heal.inc. Research: R6 4.35.
- *
- * The BREM (tank_brem88, tank_bremt72, ability "support") carries the engine's SparesRechargerFacet: when it is on,
- * every tick it finds the vehicles around it and hands spare parts from its own stock to those that have fewer than
- * their maximum (logic.dll FUN_101BF320 -> FUN_101BF170 -> FUN_101BEC50). The facet is made switched off, and the
- * engine never switches it on for the player: the buttons "pack"/"unpack" of the command panel are shown only to
- * units with a facet derived from IRechargerFacet (game.dll FUN_10069C40), and ISparesRechargerFacet is not one of
- * them. The deploy order of the engine (AiSwitchSpecialModeOrder -> AiRechargeState) also plays the deploy animation,
- * which the BREM does not have.
- *
- * So the BREM gets the two buttons from here, and they switch the facet itself:
- *  - FUN_1006AB30 (thiscall(menu) "ret") shows the buttons of the selected units. Its call of FUN_10069C40 for every
- *    selected unit goes to brem_vis_filter: a BREM is noted (on or off) and left out of the engine's check; after the
- *    function the hook shows "unpack" for a BREM that is off and "pack" for one that is on.
- *  - FUN_1006A420 (thiscall(menu, char unpack) "ret 4") is the press of the buttons (pack 0, unpack 1). Its call of
- *    FUN_10069C40 goes to brem_act_filter: a BREM switches its facet on or off (methods +0x34 / +0x30, the same code
- *    as the refueler's) and gets no engine order; then the buttons are shown again.
- * Other units keep the engine's own check and order.
- */
+/* Native deployment (0.43). The two command menu filters and the AI
+ * service state accept the spare parts component as an additional provider.
+ * The engine owns order 1A, movement, the supply circle and packing.
+ * The resource transfer remains specific to spare parts. */
 #define GAME_FN_RECHARGER        0x10069C40u   /* cdecl(entity) -> its facet derived from IRechargerFacet, or 0 */
 #define GAME_CALL_RECHARGER_ACT  0x1006A498u   /* E8 rel32 in FUN_1006A420 (press of pack / unpack) */
 #define GAME_CALL_RECHARGER_VIS  0x1006B0F1u   /* E8 rel32 in FUN_1006AB30 (buttons of the selection) */
-#define GAME_FN_PACK_PRESS       0x1006A420u   /* thiscall(menu, char unpack) "ret 4", starts 6A FF 68 */
-#define GAME_FN_MENU_BUTTONS     0x1006AB30u   /* thiscall(menu) "ret", starts 6A FF 68 */
 #define GAME_FN_SPARES_FACET     0x10019100u   /* cdecl(entity) -> its ISparesRechargerFacet facet, or 0 */
-#define GAME_FN_SHOW_WIDGET      0x100A14E0u   /* cdecl(widget, char show) */
-#define MENU_BUTTON_PACK         0x140         /* widget of Button_pack in the command menu */
-#define MENU_BUTTON_UNPACK       0x188         /* widget of Button_unpack */
+#define LOGIC_RECHARGER          0x101EB9C0u
+#define LOGIC_SERVICE_LOOKUP     0x101EBDDBu
+#define LOGIC_SERVICE_STEP       0x101EB0E0u
+#define LOGIC_SERVICE_EXIT       0x101EB040u
 #define LOGIC_VT_SPARES          0x10323A7Cu   /* methods of SparesRechargerFacet */
 #define SPARES_OFF               0x29          /* char: 1 - off (as made), 0 - working */
-#define SPARES_VT_ON             0x34          /* thiscall(facet): +0x28 = +0x29 = 0 */
 #define SPARES_VT_OFF            0x30          /* thiscall(facet): +0x29 = 1 */
 #define BREM_VT_PROTOTYPE        0x20          /* entity: const std::string *, "table#sysname" */
 
 typedef void *(__cdecl *brem_entity_fn)(void *entity);
-typedef void (__attribute__((fastcall)) *brem_press_fn)(void *menu, int unused, int unpack);
-typedef void (__attribute__((fastcall)) *brem_menu_fn)(void *menu);
-typedef void (__cdecl *brem_show_fn)(void *widget, int show);
 typedef void (__attribute__((fastcall)) *brem_facet_fn)(void *facet);
 typedef char *(__attribute__((fastcall)) *brem_name_fn)(void *entity);
 
 static brem_entity_fn g_brem_recharger = 0, g_brem_spares = 0;
-static brem_press_fn  g_brem_press = 0;
-static brem_menu_fn   g_brem_buttons = 0;
-static brem_show_fn   g_brem_show = 0;
-static int g_brem_hooks = 0, g_brem_ok = 0;
-static int g_brem_unpack = -1;                 /* inside a press: 1 unpack, 0 pack; -1 otherwise */
-static int g_brem_seen = 0, g_brem_on = 0, g_brem_switched = 0, g_brem_logged = 0;
+static brem_entity_fn g_brem_logic;
+static int g_brem_hooks, g_brem_ok, g_brem_logged;
 
 /* Points the call (E8 rel32) at game.dll `site` to `hook` if it calls `target` now. */
 static int brem_fix_call(unsigned site, unsigned target, void *hook)
@@ -85,72 +59,367 @@ static void brem_log(void *entity, const char *what)
     wto_logf("brem: %s %s", name[0] ? name : "(unit)", what);
 }
 
-/* FUN_1006AB30 asks this for every selected unit. */
-static void *__cdecl brem_vis_filter(void *entity)
+/* 10146610 is the common ground vehicle update (both motion models).
+ * Sample the actual recipient there. This path does not require the unused
+ * vanilla spare parts search or the selected unit to have an AI order.
+ * Active providers are unregistered before destruction, and their entity,
+ * generation and owner checked before using the live weak handles.
+ */
+#define BREM_UPDATE       0x101BF320u
+#define BREM_VEHICLE      0x10146610u
+#define BREM_DESTROY      0x101BEEA0u
+#define BREM_RADIUS       0x10323A34u
+#define BREM_MODULES      0x1006AC10u
+#define BREM_MAX_ACTIVE   32
+#define BREM_MAX_NEAR     128
+
+typedef void (__attribute__((fastcall)) *brem_tick_fn)(char *, int, const int *);
+typedef int (__attribute__((fastcall)) *brem_int_fn)(void *);
+typedef void (__attribute__((fastcall)) *brem_change_fn)(void *, int, int);
+typedef struct { unsigned key, id; } BremKey;
+typedef struct { BremKey unit; float credit; } BremRecipient;
+typedef struct {
+    unsigned facet, owner, service;
+    BremKey source;
+    BremRecipient recipients[BREM_MAX_NEAR];
+    unsigned next;
+    int reported;
+} BremArea;
+static BremArea g_brem_areas[BREM_MAX_ACTIVE];
+static brem_tick_fn g_brem_tick, g_brem_vehicle;
+static brem_facet_fn g_brem_destroy;
+static int g_brem_transfers, g_brem_active;
+
+static BremArea *brem_area(void *facet)
 {
-    char *f = brem_facet(entity);
-    if (f) {
-        if (!g_brem_seen++) g_brem_on = f[SPARES_OFF] == 0;
-        return 0;
-    }
-    return g_brem_recharger(entity);
+    int i;
+    for (i = 0; i < BREM_MAX_ACTIVE; ++i)
+        if (g_brem_areas[i].facet == (unsigned)facet) return &g_brem_areas[i];
+    return 0;
 }
 
-/* FUN_1006A420 asks this for every selected unit when pack / unpack is pressed. */
-static void *__cdecl brem_act_filter(void *entity)
+/* Entity +34 gives the owning player (see 1009B0D4); +40 is the
+ * identity used by the engine's entity cache at 10244150. */
+static char *brem_get(void *obj, int slot)
 {
-    char *f = brem_facet(entity);
-    if (f && g_brem_unpack >= 0) {
-        void **vt = *(void ***)f;
-        int was_on = f[SPARES_OFF] == 0;
-        if (g_brem_unpack && !was_on) {
-            ((brem_facet_fn)vt[SPARES_VT_ON / 4])(f);
-            g_brem_switched++;
-            brem_log(entity, "deployed: hands out spare parts");
-        } else if (!g_brem_unpack && was_on) {
-            ((brem_facet_fn)vt[SPARES_VT_OFF / 4])(f);
-            g_brem_switched++;
-            brem_log(entity, "packed");
+    void **vt = readable(obj, 4) ? *(void ***)obj : 0;
+    if (!readable(vt, slot + 4) || !vt[slot / 4]) return 0;
+    return ((entity_get_fn)vt[slot / 4])(obj);
+}
+
+static void *brem_ref(char *f, int offset)
+{
+    char *ref = *(char **)(f + offset);
+    return readable(ref, 12) ? *(void **)(ref + 8) : 0;
+}
+
+/* Same position as 102393A0 for ground vehicles. Use the horizontal
+ * distance so differences in elevation do not shrink the displayed zone. */
+static float *brem_position(void *entity)
+{
+    char *facets = brem_get(entity, 0x4C);
+    if (!readable(facets, 4)) return 0;
+    return (float *)brem_get(*(void **)facets, 0x24);
+}
+
+static void brem_clear(BremArea *a)
+{
+    if (a && a->facet) {
+        memset(a, 0, sizeof *a);
+        --g_brem_active;
+    }
+}
+
+static void brem_set_area(char *f, void *entity, int on)
+{
+    BremArea *a = brem_area(f);
+    brem_clear(a);
+    if (!on || !g_brem_tick || !g_brem_vehicle) return;
+    if (!a) a = brem_area(0);
+    if (!a) { brem_log(entity, "area limit reached"); return; }
+    a->owner = (unsigned)brem_get(entity, 0x34);
+    if (!a->owner) return;
+    a->source.key = (unsigned)entity;
+    a->source.id = (unsigned)brem_get(entity, 0x40);
+    a->facet = (unsigned)f;
+    ++g_brem_active;
+}
+
+static int brem_in_range(BremArea *a, void *target)
+{
+    char *f = (char *)a->facet;
+    void *source;
+    float *center, *pos, dx, dy, radius;
+    if (!f || a->source.key == (unsigned)target ||
+        a->owner != (unsigned)brem_get(target, 0x34)) return 0;
+    if (!readable(f, 0x34) || *(void **)f != logic_addr(LOGIC_VT_SPARES) || f[SPARES_OFF]) return 0;
+    source = brem_ref(f, 8);
+    if (!source || (unsigned)source != a->source.key ||
+        (unsigned)brem_get(source, 0x40) != a->source.id ||
+        (unsigned)brem_get(source, 0x34) != a->owner) return 0;
+    center = brem_position(source);
+    pos = brem_position(target);
+    if (!readable(center, 8) || !readable(pos, 8)) return 0;
+    dx = pos[0] - center[0];
+    dy = pos[1] - center[1];
+    radius = *(float *)logic_addr(BREM_RADIUS);
+    if (!(a->reported & 1)) {
+        a->reported |= 1;
+        wto_logf("brem: vehicle check at %.1f,%.1f radius %.1f speed %.1f",
+                 center[0], center[1], radius, *(float *)(f + 0x2C));
+    }
+    return dx * dx + dy * dy <= radius * radius;
+}
+
+static int brem_supports(void *entity)
+{
+    int i;
+    if (!g_brem_active) return 0;
+    for (i = 0; i < BREM_MAX_ACTIVE; ++i)
+        if (brem_in_range(&g_brem_areas[i], entity)) return 1;
+    return 0;
+}
+
+/* Fractional parts belong to the recipient, not to the render frame.
+ * The ring only stores identities and fractions, never live references. */
+static int brem_rate(BremArea *a, void *target, int dt)
+{
+    unsigned i, id = (unsigned)brem_get(target, 0x40);
+    BremRecipient *r;
+    float speed = *(float *)((char *)a->facet + 0x2C);
+    int n;
+    if (!(speed > 0 && speed <= 100000)) return 0;
+    for (i = 0; i < BREM_MAX_NEAR; ++i) {
+        r = &a->recipients[i];
+        if (!r->unit.key || (r->unit.key == (unsigned)target && r->unit.id == id)) break;
+    }
+    if (i == BREM_MAX_NEAR) {
+        r = &a->recipients[a->next++ % BREM_MAX_NEAR];
+        r->credit = 0;
+    }
+    r->unit.key = (unsigned)target;
+    r->unit.id = id;
+    r->credit += speed * (dt > 1000 ? 1000 : dt) / 1000.0f;
+    n = (int)r->credit;
+    r->credit -= n;
+    return n;
+}
+
+static int brem_amount(int available, int current, int capacity, int rate)
+{
+    int n;
+    if (available <= 0 || current < 0 || capacity <= current || rate <= 0) return 0;
+    n = capacity - current;
+    if (n > rate) n = rate;
+    return n > available ? available : n;
+}
+
+static void brem_supply(BremArea *a, void *target, int dt)
+{
+    char *facets;
+    void *to;
+    void **src, **dst;
+    int i, cap, have, stock, n, spent;
+    void *from = brem_ref((char *)a->facet, 0x24);
+    if (!readable(from, 4) || !readable(*(void ***)from, 0x68)) return;
+    facets = brem_get(target, 0x4C);
+    if (!readable(facets, 0x10) || !*(void **)(facets + 0xC)) return;
+    to = ((brem_entity_fn)logic_addr(BREM_MODULES))(*(void **)(facets + 0xC));
+    if (to == from || !readable(to, 4) || !readable(*(void ***)to, 0x68)) return;
+    src = *(void ***)from;
+    dst = *(void ***)to;
+    cap = ((brem_int_fn)dst[0x5C/4])(to);
+    if (cap <= 0) return;
+    /* Two deployed providers must not drain each other every tick. */
+    for (i = 0; i < BREM_MAX_ACTIVE; ++i)
+        if (g_brem_areas[i].source.key == (unsigned)target) return;
+    have = ((brem_int_fn)dst[0x58/4])(to);
+    stock = ((brem_int_fn)src[0x58/4])(from);
+    if (!(a->reported & 2)) {
+        a->reported |= 2;
+        wto_logf("brem: in range, stock %d recipient %d/%d dt %d", stock, have, cap, dt);
+    }
+    if (stock <= 0 || have >= cap) return;
+    n = brem_amount(stock, have, cap, brem_rate(a, target, dt));
+    if (n == 0) return;
+    ((brem_change_fn)src[0x60/4])(from, 0, n);
+    spent = stock - ((brem_int_fn)src[0x58/4])(from);
+    if (spent <= 0 || spent > n) return;
+    ((brem_change_fn)dst[0x64/4])(to, 0, spent);
+    if (g_brem_transfers < 20) {
+        ++g_brem_transfers;
+        wto_logf("brem: area spent %d, recipient %d -> %d", spent, have,
+                 ((brem_int_fn)dst[0x58/4])(to));
+    }
+}
+
+static void __attribute__((fastcall)) brem_vehicle_hook(char *vehicle, int unused, const int *dt)
+{
+    if (g_brem_active && dt && *dt > 0) {
+        void *target = brem_ref(vehicle, 8);
+        int i;
+        if (target) {
+            for (i = 0; i < BREM_MAX_ACTIVE; ++i) {
+                BremArea *a = &g_brem_areas[i];
+                if (!a->facet) continue;
+                if (a->source.key == (unsigned)target) {
+                    char *f = (char *)a->facet;
+                    if ((unsigned)brem_get(target, 0x40) != a->source.id ||
+                        (unsigned)brem_get(target, 0x34) != a->owner ||
+                        !readable(f, 0x34) || *(void **)f != logic_addr(LOGIC_VT_SPARES) ||
+                        brem_ref(f, 8) != target || f[SPARES_OFF]) brem_clear(a);
+                } else if (brem_in_range(a, target)) {
+                    brem_supply(a, target, *dt);
+                }
+            }
         }
-        return 0;                                  /* no engine order for it */
     }
-    return g_brem_recharger(entity);
+    g_brem_vehicle(vehicle, 0, dt);
 }
 
-static void __attribute__((fastcall)) brem_buttons_hook(void *menu)
+static void __attribute__((fastcall)) brem_tick_hook(char *f, int unused, const int *dt)
 {
-    g_brem_seen = 0;
-    g_brem_buttons(menu);
-    if (g_brem_seen) {
-        g_brem_show(*(void **)((char *)menu + MENU_BUTTON_UNPACK), !g_brem_on);
-        g_brem_show(*(void **)((char *)menu + MENU_BUTTON_PACK), g_brem_on);
+    if (!brem_area(f)) g_brem_tick(f, 0, dt);
+}
+
+static void __attribute__((fastcall)) brem_destroy_hook(void *facet)
+{
+    BremArea *a = brem_area(facet);
+    brem_clear(a);
+    g_brem_destroy(facet);
+}
+
+static void brem_install_area(void)
+{
+    static const unsigned char tick[] = {0x56,0x8B,0xF1,0x80,0x7E,0x29,0};
+    static const unsigned char vehicle[] = {0x80,0xB9,0x88,0x03,0,0,0};
+    unsigned char destroy[] = {0x6A,0xFF,0x68,0,0,0,0};
+    void *handler = logic_addr(0x102DD318u);
+    void *update = logic_addr(BREM_UPDATE), *release = logic_addr(BREM_DESTROY);
+    memcpy(destroy + 3, &handler, 4); /* relocated exception handler */
+    if (memcmp(logic_addr(BREM_VEHICLE), vehicle, sizeof vehicle)) return;
+    if (memcmp(update, tick, sizeof tick) || memcmp(release, destroy, sizeof destroy)) return;
+    g_brem_destroy = (brem_facet_fn)dyn_detour_n(release, (void *)brem_destroy_hook, destroy, sizeof destroy);
+    if (g_brem_destroy)
+        g_brem_vehicle = (brem_tick_fn)dyn_detour_n(logic_addr(BREM_VEHICLE), (void *)brem_vehicle_hook, vehicle, sizeof vehicle);
+    if (g_brem_vehicle)
+        g_brem_tick = (brem_tick_fn)dyn_detour_n(update, (void *)brem_tick_hook, tick, sizeof tick);
+}
+
+/* An interrupted move may still have a speed request. Do not block a
+ * recipient, a direct supply order or a different instance of this model. */
+static int brem_stationary(void *entity)
+{
+    int i;
+    if (!entity || !g_brem_active) return 0;
+    for (i = 0; i < BREM_MAX_ACTIVE; ++i) {
+        BremArea *a = &g_brem_areas[i];
+        char *f = (char *)a->facet;
+        if (a->source.key == (unsigned)entity && a->service &&
+            readable(f, 0x34) && *(void **)f == logic_addr(LOGIC_VT_SPARES) &&
+            !f[SPARES_OFF] && brem_ref(f, 8) == entity &&
+            a->source.id == (unsigned)brem_get(entity, 0x40) &&
+            a->owner == (unsigned)brem_get(entity, 0x34)) return 1;
+    }
+    return 0;
+}
+
+/* Native callers only test the result in the command menu. In logic,
+ * AiDoRechargeState uses the shared facet lifetime interface and virtual
+ * slots 2C/30/34 (active/pack/deploy), all implemented by SparesRecharger.
+ * Limit the fallback to that state. Another caller destroys providers. */
+static void *__cdecl brem_menu_provider(void *entity)
+{
+    void *provider = g_brem_recharger(entity);
+    char *f, *facets;
+    if (provider) return provider;
+    f = brem_facet(entity);
+    if (!f) return 0;
+    /* The native unpack state needs a frame controller, even on models
+     * with no special deployment clip. See 101D12F0 and 101D1450. */
+    facets = brem_get(entity, 0x4C);
+    if (!readable(facets, 0x30) ||
+        !((brem_entity_fn)logic_addr(0x101D1450u))(*(void **)(facets + 0x2C))) return 0;
+    return f;
+}
+
+static void *__cdecl brem_state_provider(void *entity)
+{
+    void *provider = g_brem_logic(entity);
+    return provider ? provider : brem_facet(entity);
+}
+
+typedef void *(__attribute__((fastcall)) *brem_exit_fn)(char *, int, unsigned);
+static brem_tick_fn g_brem_step;
+static brem_exit_fn g_brem_exit;
+
+/* Let the native state activate its provider first. This also covers a
+ * restored state. A direct order uses AiSparesRechargeState instead. */
+static void __attribute__((fastcall)) brem_step_hook(char *state, int unused, const int *dt)
+{
+    char *f;
+    void *entity;
+    BremArea *a;
+    g_brem_step(state, 0, dt);
+    if (!g_brem_ok) return;
+    f = brem_ref(state, 0x10);
+    if (!readable(f, 0x34) || *(void **)f != logic_addr(LOGIC_VT_SPARES) || f[SPARES_OFF]) return;
+    a = brem_area(f);
+    if (a && a->service == (unsigned)state) return;
+    entity = brem_ref(f, 8);
+    if (!entity) return;
+    brem_set_area(f, entity, 1);
+    a = brem_area(f);
+    if (a) {
+        a->service = (unsigned)state;
+        brem_log(entity, "native service active");
     }
 }
 
-static void __attribute__((fastcall)) brem_press_hook(void *menu, int unused, int unpack)
+/* Normal packing turns the provider off before state destruction. If
+ * interrupted, also close the area and prevent an unattended native tick. */
+static void *__attribute__((fastcall)) brem_exit_hook(char *state, int unused, unsigned flags)
 {
-    g_brem_unpack = (unpack & 0xFF) != 0;
-    g_brem_switched = 0;
-    g_brem_press(menu, 0, unpack);
-    g_brem_unpack = -1;
-    if (g_brem_switched) brem_buttons_hook(menu);  /* the other button now */
+    if (g_brem_active) {
+        char *f = brem_ref(state, 0x10);
+        BremArea *a = f ? brem_area(f) : 0;
+        if (a && a->service == (unsigned)state) {
+            brem_clear(a);
+            if (readable(f, 0x34) && *(void **)f == logic_addr(LOGIC_VT_SPARES) && !f[SPARES_OFF]) {
+                void **vt = *(void ***)f;
+                ((brem_facet_fn)vt[SPARES_VT_OFF / 4])(f);
+            }
+            wto_logf("brem: native service ended");
+        }
+    }
+    return g_brem_exit(state, 0, flags);
 }
 
 static void install_brem_hooks(void)
 {
-    static const unsigned char prologue[3] = { 0x6A, 0xFF, 0x68 };   /* push -1; push imm32 (7 bytes) */
-    int vis, act;
+    static const unsigned char step[] = {0x56,0x8B,0xF1,0x8B,0x46,0x10};
+    unsigned char release[] = {0x6A,0xFF,0x68,0,0,0,0};
+    void *handler, *end, *update;
     if (g_brem_hooks || !g_engine_ok) return;
     g_brem_hooks = 1;
     g_brem_recharger = (brem_entity_fn)game_addr(GAME_FN_RECHARGER);
     g_brem_spares = (brem_entity_fn)game_addr(GAME_FN_SPARES_FACET);
-    g_brem_show = (brem_show_fn)game_addr(GAME_FN_SHOW_WIDGET);
-    g_brem_ok = 1;
-    g_brem_buttons = (brem_menu_fn)dyn_detour_n(game_addr(GAME_FN_MENU_BUTTONS), (void *)brem_buttons_hook, prologue, 7);
-    g_brem_press = g_brem_buttons ? (brem_press_fn)dyn_detour_n(game_addr(GAME_FN_PACK_PRESS), (void *)brem_press_hook, prologue, 7) : 0;
-    vis = g_brem_press && brem_fix_call(GAME_CALL_RECHARGER_VIS, GAME_FN_RECHARGER, (void *)brem_vis_filter);
-    act = vis && brem_fix_call(GAME_CALL_RECHARGER_ACT, GAME_FN_RECHARGER, (void *)brem_act_filter);
-    wto_logf("brem: deploy buttons %s (buttons %s, press %s, show %s, act %s)",
-             act ? "installed" : "NOT installed",
-             g_brem_buttons ? "ok" : "no", g_brem_press ? "ok" : "no", vis ? "ok" : "no", act ? "ok" : "no");
+    g_brem_logic = (brem_entity_fn)logic_addr(LOGIC_RECHARGER);
+    handler = logic_addr(0x102E0568u);
+    memcpy(release + 3, &handler, 4);
+    end = logic_addr(LOGIC_SERVICE_EXIT);
+    update = logic_addr(LOGIC_SERVICE_STEP);
+    if (!memcmp(end, release, sizeof release) && !memcmp(update, step, sizeof step)) {
+        brem_install_area();
+        if (g_brem_tick)
+            g_brem_exit = (brem_exit_fn)dyn_detour_n(end, (void *)brem_exit_hook, release, sizeof release);
+        if (g_brem_exit)
+            g_brem_step = (brem_tick_fn)dyn_detour_n(update, (void *)brem_step_hook, step, sizeof step);
+    }
+    /* A partial installation leaves every lookup on the original path. */
+    g_brem_ok = g_brem_step &&
+        fix_call(LOGIC_SERVICE_LOOKUP, LOGIC_RECHARGER, (void *)brem_state_provider) &&
+        brem_fix_call(GAME_CALL_RECHARGER_ACT, GAME_FN_RECHARGER, (void *)brem_menu_provider) &&
+        brem_fix_call(GAME_CALL_RECHARGER_VIS, GAME_FN_RECHARGER, (void *)brem_menu_provider);
+    wto_logf("brem: native supply order %s", g_brem_ok ? "installed" : "NOT installed");
 }

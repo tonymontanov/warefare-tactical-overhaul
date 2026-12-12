@@ -7,6 +7,8 @@ local unit = { sysname = stock, callsign = "Alpha", type = 3 }
 local points, writes, title = 100, 0, ""
 local function noop() end
 wto = {
+    squadInfo = function(name) return { cost = name == upgraded and 210 or 180 } end,
+    vehicleInfo = function() return { cost = 1000 } end,
     uiShow = noop, uiCheck = noop, uiDisable = noop, shopRefresh = noop,
     uiText = function(id, value)
         if id == "wto_Title" then title = value end

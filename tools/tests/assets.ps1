@@ -108,4 +108,21 @@ foreach ($kind in $cards.Keys) {
         }
     }
 }
-Write-Host 'Assets OK: 14 models, 14 materials, 14 lboxes, 3 DDS, 29 localized units, 74 TGA'
+# Contours in ots must use the same projection as the portrait under them.
+$ui = Join-Path $Root 'textures\ui\pictures'
+$parts = @('tech_pic\{0}')
+foreach ($part in 'bash','engine','ekipazh','gun','shassi') {
+    foreach ($state in '','_black','_red') { $parts += "ots\{0}_$part$state" }
+}
+foreach ($pattern in $parts) {
+    $reference = Join-Path $ui (($pattern -f 'sw_tank_t55_base') + '.tga')
+    Test-Card ($pattern -f 'sw_tank_t55_base')
+    $expected = (Get-FileHash -LiteralPath $reference).Hash
+    foreach ($id in 'sw_tank_t55a','sw_tank_t55mv') {
+        $path = Join-Path $ui (($pattern -f $id) + '.tga')
+        if ((Get-FileHash -LiteralPath $path).Hash -ne $expected) {
+            throw "Check T-55 portrait and damage overlay alignment: $path"
+        }
+    }
+}
+Write-Host 'Assets OK: 14 models, 14 materials, 14 lboxes, 3 DDS, 29 localized units, 74 TGA plus 48 T-55 textures'

@@ -448,7 +448,7 @@ WTO.SLOTS =
 		{ id = "mines", title = "Комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией, зарядами C-4 и аптечкой." },
 		-- the medkit (decision of the user, 2026-11-29): `heal` - the tag x<N> of every fighter, wto.dll runs his
 		-- healing N/100 times faster (heal.inc: the wait before it and the healing itself); `health` as the armor
-		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
+		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, speed = 95, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. -5% к скорости отряда. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
 	} },
 	-- Assault rifles: the id of an option is the gun mount (gun_mounts.xml). All of them use the same
 	-- ammunition (ammo_556) and animations, so only the mount is replaced. The optics variants
@@ -800,20 +800,19 @@ WTO.VEHICLE_SLOTS =
 {
 	{ id = "fire", title = "Огневая мощь", options = {
 		{ id = "none",   title = "Штатное", pct = 0, desc = "Штатные прицелы и механизм заряжания." },
-		{ id = "sight",  title = "Улучшенный прицел", pct = 10, accuracy = 110, desc = "+10% к точности всего оружия машины: разброс снарядов и пуль меньше." },
-		{ id = "rammer", title = "Досылатель", pct = 10, rof = 110, desc = "+10% к скорострельности всего оружия машины." },
+		{ id = "sight",  title = "Улучшенный прицел", pct = 10, accuracy = 110, rof = 95, desc = "+10% к точности, -5% к скорострельности всего оружия машины." },
+		{ id = "rammer", title = "Досылатель", pct = 10, rof = 110, accuracy = 95, desc = "+10% к скорострельности, -5% к точности всего оружия машины." },
 	} },
 	{ id = "recon", title = "Разведка", options = {
 		{ id = "none",   title = "Штатное", pct = 0, desc = "Штатные приборы наблюдения и окраска." },
-		{ id = "optics", title = "Просветлённая оптика", pct = 10, vision = 110, desc = "+10% к радиусу обзора." },
-		{ id = "camo",   title = "Улучшенная маскировка", pct = 10, detect = 90, desc = "-10% к заметности: противник обнаруживает машину с меньшего расстояния." },
+		{ id = "optics", title = "Просветлённая оптика", pct = 10, vision = 110, detect = 105, desc = "+10% к радиусу обзора, +5% к заметности машины." },
+		{ id = "camo",   title = "Улучшенная маскировка", pct = 10, detect = 90, speed = 95, desc = "-10% к заметности, -5% к скорости машины." },
 	} },
 	{ id = "surv", title = "Живучесть", options = {
 		{ id = "none",  title = "Штатное", pct = 0, desc = "Штатное оборудование." },
-		{ id = "vent",  title = "Улучшенная вентиляция", pct = 15, accuracy = 105, rof = 105, vision = 105, detect = 95, speed = 105, health = 105,
-		  desc = "+5% ко всем характеристикам: точности, скорострельности, обзору, скорости, живучести; -5% к заметности." },
-		{ id = "turbo", title = "Турбонагнетатель", pct = 10, speed = 110, desc = "+10% к скорости перемещения." },
-		{ id = "liner", title = "Противокумулятивный подбой", pct = 10, health = 110, desc = "+10% к прочности всех модулей машины." },
+		{ id = "vent",  title = "Улучшенная вентиляция", pct = 15, accuracy = 105, rof = 105, detect = 105, desc = "+5% к точности и скорострельности, +5% к заметности машины." },
+		{ id = "turbo", title = "Турбонагнетатель", pct = 10, speed = 110, health = 95, desc = "+10% к скорости, -5% к прочности всех модулей машины." },
+		{ id = "liner", title = "Противокумулятивный подбой", pct = 10, health = 110, speed = 95, desc = "+10% к прочности всех модулей машины, -5% к скорости." },
 	} },
 }
 
@@ -1392,10 +1391,19 @@ end
 -- percent tags of an equipment state (100 = unchanged): h modules, v speed, s vision, d detection,
 -- p scattering of the guns, f periods of the guns
 local VEHICLE_TAGS = { "h", "v", "s", "d", "p", "f" }
-local function vehicleTagValues(state)
+-- Старые сохранения кодируют оборудование только значениями характеристик.
+-- Применяем прежние множители исключительно для распознавания названия.
+local legacyVehicleOptions = {
+	none = {}, sight = { accuracy = 110 }, rammer = { rof = 110 },
+	optics = { vision = 110 }, camo = { detect = 90 },
+	vent = { accuracy = 105, rof = 105, vision = 105, detect = 95, speed = 105, health = 105 },
+	turbo = { speed = 110 }, liner = { health = 110 }
+}
+local function vehicleTagValues(state, legacy)
 	local accuracy, rof, vision, detect, speed, health = 100, 100, 100, 100, 100, 100
 	for _, slot in ipairs(WTO.VEHICLE_SLOTS) do
 		local o = optionById(slot, state[slot.id])
+		if (legacy) then o = legacyVehicleOptions[o.id] or o end
 		accuracy = accuracy * (o.accuracy or 100) / 100
 		rof = rof * (o.rof or 100) / 100
 		vision = vision * (o.vision or 100) / 100
@@ -1450,25 +1458,26 @@ function WTO.parseVehicleName(sysname, utype)
 		end
 	end
 	local slots = WTO.VEHICLE_SLOTS
-	local matched = false
-	for _, a in ipairs(slots[1].options) do
-		for _, b in ipairs(slots[2].options) do
-			for _, c in ipairs(slots[3].options) do
-				if not(matched) then
-					local try = { [slots[1].id] = a.id, [slots[2].id] = b.id, [slots[3].id] = c.id }
-					local values = vehicleTagValues(try)
+	local function matchEquipment(legacy)
+		for _, a in ipairs(slots[1].options) do
+			for _, b in ipairs(slots[2].options) do
+				for _, c in ipairs(slots[3].options) do
+					local try = { fire = a.id, recon = b.id, surv = c.id }
+					local values = vehicleTagValues(try, legacy)
 					local same = true
 					for _, letter in ipairs(VEHICLE_TAGS) do
-						if ((found[letter] or 100) ~= values[letter]) then same = false end
+						if ((found[letter] or 100) ~= values[letter]) then same = false break end
 					end
 					if (same) then
-						matched = true
-						state[slots[1].id], state[slots[2].id], state[slots[3].id] = a.id, b.id, c.id
+						state.fire, state.recon, state.surv = a.id, b.id, c.id
+						return true
 					end
 				end
 			end
 		end
+		return false
 	end
+	local matched = matchEquipment(false) or matchEquipment(true)
 	if not(matched) then
 		-- tags written by something else: kept, the panel shows the standard equipment
 		for _, letter in ipairs(VEHICLE_TAGS) do
@@ -1953,14 +1962,28 @@ local function modelCopy(state)
 	return copy
 end
 
-local function pendingPrice()
-	local p = WTO.panel
-	return modelPrice(p.state) - modelPrice(p.applied)
-end
-
 local function pendingChanged()
 	local p = WTO.panel
 	return modelName(p.state) ~= modelName(p.applied)
+end
+
+-- Продажа и карточка используют цену прототипа из сохранения. Каталог мог
+-- измениться с прошлой покупки. У пехоты modelPrice учитывает только доплату.
+local function choicePrice(state)
+	local p = WTO.panel
+	if (p.repriced and modelName(state) == modelName(p.applied)) then return p.paid end
+	return modelPrice(state)
+end
+
+local function pendingPrice()
+	return choicePrice(WTO.panel.state) - WTO.panel.paid
+end
+
+local function prototypePrice(name, utype)
+	local info
+	if (utype == 3) then info = wto.squadInfo(name)
+	else info = wto.vehicleInfo(name, utype) end
+	return info and info.cost
 end
 
 -- what choosing the row would add to (or take from) the price of the pending choice
@@ -1968,7 +1991,7 @@ local function rowDelta(row)
 	local p = WTO.panel
 	local try = modelCopy(p.state)
 	row.select(try)
-	return modelPrice(try) - modelPrice(p.state)
+	return choicePrice(try) - choicePrice(p.state)
 end
 
 -- shows one of the three cost widgets of a row with the text, hides the other two
@@ -2115,9 +2138,17 @@ function WTO.panelOpen(listName, index)
 			base, state, other = WTO.parseName(unit.sysname)
 		end
 		p.base = base
+		if (base == nil) then WTO.panelClose() return end
 		p.applied = state
 		p.other = other
 		p.state = modelCopy(state)
+		p.original = unit.sysname
+		local current = prototypePrice(unit.sysname, unit.type)
+		local stock = 0
+		if (not p.vehicle) then stock = prototypePrice(base, unit.type) end
+		local catalog = modelPrice(state)
+		p.paid = (current and stock and current - stock) or catalog
+		p.repriced = p.paid ~= catalog
 	end
 	WTO.panelRender()
 end
@@ -2142,9 +2173,18 @@ function WTO.panelApply()
 	if (wto.shopPoints() < price) then return end
 
 	local newName = modelName(p.state)
-	if (newName == unit.sysname) then return end
+	if (newName == unit.sysname or unit.sysname ~= p.original) then return end
 	if not(WTO.isPrototype(newName, unit.type)) then
 		WTO.log("upgrade cancelled: the engine does not accept '" .. newName .. "'")
+		return
+	end
+	-- Экипаж и пассажиры при замене прототипа остаются прежними.
+	local before = prototypePrice(unit.sysname, unit.type)
+	local after = prototypePrice(newName, unit.type)
+	if (before == nil or after == nil or after - before ~= price) then
+		WTO.log("upgrade price mismatch: " .. unit.sysname .. "=" .. tostring(before)
+			.. " -> " .. newName .. "=" .. tostring(after) .. ", delta " .. price)
+		wto.uiText("wto_Info", "Цена на карточке не совпала с расчётом. Изменения отменены, КО сохранены.")
 		return
 	end
 	local ok, err = wto.shopSetPrototype(p.list, p.index, newName)
@@ -2157,6 +2197,9 @@ function WTO.panelApply()
 	WTO.log("upgrade (" .. tostring(wto.shopKind and wto.shopKind()) .. " shop): " .. p.list .. "[" .. p.index .. "] '" .. tostring(unit.callsign) .. "' " .. unit.sysname .. " -> " .. newName .. ", price " .. price)
 
 	p.applied = modelCopy(p.state)
+	p.original = newName
+	p.paid = p.paid + price
+	p.repriced = false
 	WTO.panelRender()
 end
 

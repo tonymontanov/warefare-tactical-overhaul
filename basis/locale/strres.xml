@@ -1679,7 +1679,7 @@
    </Row>
    <Row>
     <Cell ss:StyleID="Default"><Data ss:Type="String">order_assault_desc</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд начнёт штурм указанного вражеского здания и постарается захватить его, устранив врагов в ближнем бою.</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Отряд штурмует здание и вступает в ближний бой с защитниками.&#10;Если отряд застрял у свободного окопа, займите его (Q) и высадите бойцов с другой стороны.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">
     <Cell ss:StyleID="Default"><Data ss:Type="String">order_assault_add</Data></Cell>
@@ -1779,7 +1779,7 @@
    </Row>
    <Row>
     <Cell ss:StyleID="Default"><Data ss:Type="String">order_moving_fire_add</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Полезно запрещать приостанавливаться для стрельбы, если нужно проскочить опасный участок на максимальной скорости </Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Перед отходом отключите остановки клавишей D. Бойцы по-прежнему могут стрелять на ходу.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">order_open_hatch</Data></Cell>
@@ -1815,7 +1815,7 @@
    </Row>
    <Row>
     <Cell ss:StyleID="Default"><Data ss:Type="String">order_move_add</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Приказ полезно использовать для осуществления разведки и осторожного перемещения по неразведанной местности.</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Для отхода укажите точку обычным приказом движения. Приказ E остановит отряд при встрече с врагом.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">order_attack</Data></Cell>
@@ -1995,7 +1995,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">
     <Cell ss:StyleID="Default"><Data ss:Type="String">order_behavior_desc</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Жёлтый - стандартный режим. Атакует врага в зоне видимости, но не меняет свою позицию.&#10;Зелёный - «засадный» режим. Подпускает врага максимально близко и затем атакует его. Если юнит демаскировал себя, поведение становится аналогичным стандартному режиму, пока не восстановится маскировка.&#10;Красный - агрессивный режим. Атакует врага в зоне видимости, сближается для поиска линии огня.</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Жёлтый — атакует с текущей позиции. Если склон закрывает цель, смените позицию.&#10;Зелёный — подпускает врага ближе. После обнаружения действует как в жёлтом режиме, пока не восстановит маскировку.&#10;Красный — сближается с врагом в поисках линии огня. Может выйти из укрытия.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="Default"><Data ss:Type="String">order_behavior_add</Data></Cell>
