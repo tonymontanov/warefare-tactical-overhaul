@@ -66,9 +66,7 @@ my @FAMILIES = (
 # options: rifle => 1 - the man keeps the rifle of his family (and its ammunition) as the second weapon
 #          stealth => k - W3: a shot gives the man away by the share k of what it adds with the rifle of the template
 #                     row: detection_radius_shoot = stay + k * (shoot - stay) of that row
-#          optic => 1 - W3, 2026-11-26 (user): the gun has a copy with optics wto_<mount>_opt (gen_guns.pl, @MGS); a second
-#                     fighter <id>o carries it, with the model of the fighter <id> (the panel buys the optics of a
-#                     machine gunner by replacing him with the fighter <id>o: wto.lua, WTO.OPTIC_MG)
+#          optic => 1 - preserve legacy fighter IDs for existing saves.
 my @WEAPONS = (
     [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi', { optic => 1 } ],
     # W3, 2026-11-26: M249 - twice the ammunition of M240
@@ -220,13 +218,13 @@ sub stealth {
     return $row;
 }
 
-# W3, 2026-11-26: the option `optic` of @WEAPONS - the copy of a fighter row with the gun mount wto_<mount>_opt;
+# W3, 2026-11-26: the option `optic` of @WEAPONS - the legacy alias of a fighter row;
 # its name is <name>o unless given
 sub optic_copy {
     my ($row, $name, $mount, $new) = @_;
     $new = "${name}o" unless defined $new;
     $row =~ s/>\Q$name\E<\/Data>/>$new<\/Data>/ or die "name of $name\n";
-    $row =~ s/>\Q$mount\E />wto_${mount}_opt / or die "mount $mount in $name\n";
+    # Compatibility IDs use the normal item so drops keep their native metadata.
     return $row;
 }
 

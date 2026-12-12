@@ -1,0 +1,38 @@
+#requires -Version 5.1
+# Local acceptance suite. No game process is started.
+param(
+    [string]$LuaHost = 'D:\Games\_wto_tools\luahost\host.exe',
+    [string]$GameDir = 'D:\Games\Warfare',
+    [switch]$SkipLua
+)
+$ErrorActionPreference = 'Stop'
+$oldPath = $env:PATH
+Push-Location (Join-Path $PSScriptRoot '..')
+try {
+    foreach ($test in 'validate','tests\assets','tests\validation','tests\difficulty','tests\frame_times') {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
+        if ($LASTEXITCODE) { throw "Failed: $test" }
+    }
+    if (Test-Path -LiteralPath (Join-Path $GameDir 'basis\sounds') -PathType Container) {
+        & (Join-Path $PSScriptRoot 'tests\voices.ps1') -GameDir $GameDir
+    } else { Write-Warning 'Audio files skipped: the game sound directory is unavailable' }
+    if (Test-Path -LiteralPath (Join-Path $GameDir 'basis\animations\new\skin\us_delta_01.mld')) {
+        & (Join-Path $PSScriptRoot 'tests\delta_uv.ps1') -GameDir $GameDir
+    } else { Write-Warning 'Delta UV checks skipped: original models unavailable' }
+    if ((Test-Path -LiteralPath 'D:\Games\_wto_tools\tcc\tcc.exe') -and
+        (Test-Path -LiteralPath (Join-Path $GameDir 'basis\textures\ui\pictures\tech_pic\UnitTypeIcon'))) {
+        & (Join-Path $PSScriptRoot 'tests\badges.ps1') -GameDir $GameDir
+    } else { Write-Warning 'Native badge checks skipped: TinyCC or game textures unavailable' }
+    if ($SkipLua) { Write-Warning 'Lua tests skipped'; return }
+    if (!(Test-Path -LiteralPath $LuaHost -PathType Leaf)) { throw "Need a Lua 5.0 host: $LuaHost" }
+    $env:PATH = (Join-Path $GameDir 'bin\outrelease') + ';' + $oldPath
+    foreach ($test in 'optics','panel','replay') {
+        $result = & $LuaHost "tools/tests/$test.lua"
+        $result
+        if ($LASTEXITCODE -or !($result -match "\b$test OK$")) { throw "Lua test failed: $test" }
+    }
+    Write-Host 'Offline checks passed'
+} finally {
+    $env:PATH = $oldPath
+    Pop-Location
+}

@@ -9,7 +9,7 @@
 WTO = WTO or {}
 WTO.LOG_FILE = "wto_log.txt"
 WTO.DLL_PATH = "bin/outrelease/wto.dll"
-WTO.DUMP_POOL = true      -- write the unit pool to the log when the mission shop opens and on mission start
+WTO.DUMP_POOL = false     -- set true for shop, mission start and exit dumps, or use "dumppool" in wto_cmd.txt once
 
 -------------------------------------------------------------------------
 -- log
@@ -415,25 +415,24 @@ WTO.ROWS = 10                                                         -- rows of
 WTO.SLOTS =
 {
 	{ id = "vest", tab = "equipment", title = "Разгрузка", options = {
-		{ id = "std",   title = "стандартная", cost = 0, desc = "Обычный боекомплект основного оружия, обычная скорость отряда." },
-		{ id = "heavy", title = "тяжёлая", cost = 30, ammo = 110, speed = 90, desc = "+10% к боекомплекту основного оружия. -10% к скорости перемещения отряда." },
-		{ id = "light", title = "лёгкая", cost = 30, ammo = 90, speed = 110, legacy = true, desc = "-10% к боекомплекту основного оружия. +10% к скорости перемещения отряда. Больше не выдаётся." },
+		{ id = "std",   title = "Стандартная", cost = 0, desc = "Обычный боекомплект основного оружия, обычная скорость отряда." },
+		{ id = "heavy", title = "Тяжёлая", cost = 30, ammo = 110, speed = 90, desc = "+10% к боекомплекту основного оружия. -10% к скорости перемещения отряда." },
+		{ id = "light", title = "Лёгкая", cost = 30, ammo = 90, speed = 110, legacy = true, desc = "-10% к боекомплекту основного оружия. +10% к скорости перемещения отряда. Больше не выдаётся." },
 	} },
 	{ id = "armor", tab = "equipment", title = "Броня", options = {
-		{ id = "std",   title = "стандартная", cost = 0, desc = "Обычная живучесть отряда." },
-		{ id = "heavy", title = "тяжёлая", cost = 50, health = 110, speed = 90, desc = "+10% к живучести бойцов. -10% к скорости перемещения отряда." },
-		{ id = "light", title = "лёгкая", cost = 50, health = 90, speed = 110, legacy = true, desc = "-10% к живучести бойцов. +10% к скорости перемещения отряда. Больше не выдаётся." },
+		{ id = "std",   title = "Стандартная", cost = 0, desc = "Обычная живучесть отряда." },
+		{ id = "heavy", title = "Тяжёлая", cost = 50, health = 110, speed = 90, desc = "+10% к живучести бойцов. -10% к скорости перемещения отряда." },
+		{ id = "light", title = "Лёгкая", cost = 50, health = 90, speed = 110, legacy = true, desc = "-10% к живучести бойцов. +10% к скорости перемещения отряда. Больше не выдаётся." },
 	} },
 	{ id = "optics", tab = "equipment", title = "Средства наблюдения", options = {
-		{ id = "std",    title = "обычные", cost = 0, desc = "Обычный радиус обзора." },
-		{ id = "better", title = "улучшенные", cost = 40, vision = 110, speed = 95, desc = "+10% к радиусу обзора бойцов. -5% к скорости перемещения отряда." },
+		{ id = "std",    title = "Обычные", cost = 0, desc = "Обычный радиус обзора." },
+		{ id = "better", title = "Улучшенные", cost = 40, vision = 110, speed = 95, desc = "+10% к радиусу обзора бойцов. -5% к скорости перемещения отряда." },
 	} },
 	-- Sights of the assault rifles: "optic" replaces the rifle mount of the riflemen by wto_<rifle>_opt
 	-- (tools\native\gen_guns.pl: the same rifle with 20% less scattering of bullets).
 	{ id = "sight", tab = "equipment", title = "Прицельные приспособления", sight = true, options = {
-		{ id = "mech",  title = "механические", cost = 0, desc = "Штатный механический прицел винтовок." },
-		-- W3, 2026-11-26 (user): the machine gunners too (WTO.OPTIC_MG); every rifle and machine gun shows a scope
-		{ id = "optic", title = "оптика", cost = 40, speed = 95, desc = "Оптические прицелы на винтовках стрелков и на пулемётах: разброс пуль меньше на 20%. -5% к скорости перемещения отряда." },
+		{ id = "mech",  title = "Механические", cost = 0, desc = "Штатный механический прицел винтовок." },
+		{ id = "optic", title = "Оптика", cost = 40, speed = 95, desc = "Разброс штурмовых винтовок уменьшается на 20%. Скорость отряда снижается на 5%." },
 	} },
 	-- Special equipment: one slot, the options exclude each other (`spec` is the specialty of the squad:
 	-- 0 none, 1 engineer, 2 may call air support). A C-4 charge works through the gun mount inf_c4 of
@@ -443,13 +442,13 @@ WTO.SLOTS =
 	-- type "engineer" (tag u0), which, with the specialty 1, is expected to allow the demining order (R6 §4.31).
 	-- It is not offered to squads that are engineers by the tables (sappers, green berets).
 	{ id = "special", tab = "equipment", title = "Спецснаряжение (одно на выбор)", special = true, options = {
-		{ id = "none",  title = "нет", cost = 0, spec = 0, desc = "Отряд не несёт спецснаряжения." },
-		{ id = "radio", title = "радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Не совмещается с зарядами C-4, комплектом разминирования и аптечкой." },
-		{ id = "c4",    title = "заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Не совмещаются с радиостанцией, комплектом разминирования и аптечкой." },
-		{ id = "mines", title = "комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией, зарядами C-4 и аптечкой." },
+		{ id = "none",  title = "Нет", cost = 0, spec = 0, desc = "Отряд не несёт спецснаряжения." },
+		{ id = "radio", title = "Радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Не совмещается с зарядами C-4, комплектом разминирования и аптечкой." },
+		{ id = "c4",    title = "Заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Не совмещаются с радиостанцией, комплектом разминирования и аптечкой." },
+		{ id = "mines", title = "Комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией, зарядами C-4 и аптечкой." },
 		-- the medkit (decision of the user, 2026-11-29): `heal` - the tag x<N> of every fighter, wto.dll runs his
 		-- healing N/100 times faster (heal.inc: the wait before it and the healing itself); `health` as the armor
-		{ id = "medkit", title = "аптечка", cost = 60, spec = 0, heal = 200, health = 110, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
+		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
 	} },
 	-- Assault rifles: the id of an option is the gun mount (gun_mounts.xml). All of them use the same
 	-- ammunition (ammo_556) and animations, so only the mount is replaced. The optics variants
@@ -505,12 +504,7 @@ WTO.ROLES =
 	} },
 }
 
--- W3, 2026-11-26 (user): machine guns with the optical sight of the slot "sight". Weapon id of WTO.ROLES /
--- WTO.SPECIAL_WEAPONS and its gun mount; the copy with optics wto_<mount>_opt comes from tools\native\gen_guns.pl
--- (@MGS). A machine gunner of the panel gets it as the fighter <id>o (wto_<family>_<id>o, <prefix><id>o_<aux>,
--- tools\native\gen_humans.pl, option `optic`): one letter more in the name instead of a pair r/t per gun - the names
--- of big squads would not fit the 256 characters of wto.dll. A man who carries such a mount by the tables (the
--- machine gunner of Delta) gets the pair r<mount> t wto_<mount>_opt.
+-- Legacy save tags only. Never generate these mounts or the corresponding <id>o fighters.
 WTO.OPTIC_MG =
 {
 	{ id = "m240", mount = "inf_minimi" },
@@ -553,6 +547,8 @@ WTO.SQUADS =
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
+	-- W6 B-18: the engineer specialty alone does not give every Delta member the item.
+	us_delta_01_engineer = { caps = {}, fixed = true, special = "none" },
 	-- W3: «Оперативники ЦРУ» - three riflemen (us_cia_op_01); a sniper, a machine gunner and a grenadier, up to one
 	-- of each, replace riflemen; only the army weapons of the USA, no `imports` (decisions of the user, 2026-11-25)
 	-- W0, 2026-12-05 (user, "Hot reception"): no grenadier - a sniper and a machine gunner, up to one of each, the third
@@ -570,6 +566,7 @@ WTO.SQUADS =
 	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99).
 	-- W3, 2026-11-26 (user): by the tables both snipers have SDM-R (us_rangers_sniper_m16lcu; were M24 and M99)
 	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_rangers_sniper_" },
+	us_delta_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_delta_sniper_" },
 	-- W3: «Спецназ SEAL» (user, 2026-11-25) - the snipers without their debuffs; rifles and the auxiliary weapon as
 	-- the snipers have them, by default two SDM-R (us_seal_m16lcu; two Q Mini Fix us_seal_qmf before 2026-11-26,
 	-- decision of the user); fighters us_seal_<id>, army rifles only.
@@ -604,17 +601,17 @@ WTO.DEFAULTS =
 WTO.SPECIAL_WEAPONS =
 {
 	{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт. Штатное оружие группы." },
-	{ id = "m240",  title = "пулемёт M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм: группа становится пулемётным расчётом." },
-	{ id = "m249",  title = "пулемёт M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее M240, зато очередь вдвое длиннее и патронов вдвое больше." },   -- W3, 2026-11-26
-	{ id = "pkm",   title = "пулемёт ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
+	{ id = "m240",  title = "Пулемёт M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм: группа становится пулемётным расчётом." },
+	{ id = "m249",  title = "Пулемёт M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее M240, зато очередь вдвое длиннее и патронов вдвое больше." },   -- W3, 2026-11-26
+	{ id = "pkm",   title = "Пулемёт ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
 	{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
 	{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
 	-- W3, 2026-11-15
-	{ id = "rpk74m", title = "пулемёт РПК-74М", cost = 30, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: группа становится пулемётным расчётом." },
+	{ id = "rpk74m", title = "Пулемёт РПК-74М", cost = 30, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: группа становится пулемётным расчётом." },
 	{ id = "rpg29", title = "РПГ-29", cost = 100, import = true, desc = "Противотанковый гранатомёт со 105-мм тандемной кумулятивной и термобарической гранатами." },
 	{ id = "m72",   title = "M72 LAW", cost = 20, desc = "Пять лёгких одноразовых 66-мм гранатомётов: слабее SMAW, но специалист сохраняет винтовку M16." },
-	{ id = "m24",   title = "снайперская винтовка M24", cost = 0, legacy = true, desc = "Снайперская винтовка под патрон 7,62 мм. Группе больше не выдаётся." },
-	{ id = "m99",   title = "снайперская винтовка M99", cost = 100, legacy = true, desc = "Крупнокалиберная снайперская винтовка. Группе больше не выдаётся." },
+	{ id = "m24",   title = "Снайперская винтовка M24", cost = 0, legacy = true, desc = "Снайперская винтовка под патрон 7,62 мм. Группе больше не выдаётся." },
+	{ id = "m99",   title = "Снайперская винтовка M99", cost = 100, legacy = true, desc = "Крупнокалиберная снайперская винтовка. Группе больше не выдаётся." },
 	{ id = "sting", title = "ПЗРК «Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
 	{ id = "jav",   title = "ПТРК «Джавелин»", cost = 150, legacy = true, desc = "Противотанковый ракетный комплекс. Больше не выдаётся: ПТРК есть только у расчётов ПТРК." },
 }
@@ -622,9 +619,9 @@ WTO.SPECIAL_WEAPONS =
 -- Auxiliary weapons: gun mount, its ammunition and how much of it a man gets.
 WTO.AUX =
 {
-	{ id = "m9",  title = "пистолет M9", cost = 0, mount = "inf_beretta9mm", ammo = "ammo_9mm", count = 75, desc = "Пистолет «Беретта» калибра 9 мм." },
-	{ id = "mp5", title = "пистолет-пулемёт MP5K", cost = 30, mount = "inf_hkmp5", ammo = "ammo_9mm", count = 225, desc = "Пистолет-пулемёт калибра 9 мм." },
-	{ id = "hk",  title = "автомат HK", cost = 50, mount = "inf_hk41", ammo = "ammo_556", count = 120, desc = "Автомат под патрон 5,56 мм как второе оружие." },
+	{ id = "m9",  title = "Пистолет M9", cost = 0, mount = "inf_beretta9mm", ammo = "ammo_9mm", count = 75, desc = "Пистолет «Беретта» калибра 9 мм." },
+	{ id = "mp5", title = "Пистолет-пулемёт MP5K", cost = 30, mount = "inf_hkmp5", ammo = "ammo_9mm", count = 225, desc = "Пистолет-пулемёт калибра 9 мм." },
+	{ id = "hk",  title = "Автомат HK", cost = 50, mount = "inf_hk41", ammo = "ammo_556", count = 120, desc = "Автомат под патрон 5,56 мм как второе оружие." },
 }
 
 -------------------------------------------------------------------------
@@ -647,13 +644,13 @@ WTO.VEHICLE_FAMILIES =
 		"Бронированный корпус: борта и корма корпуса и моторного отсека толще, стрелок прикрыт щитком спереди.",
 		"Броня Мк.1, стрелок прикрыт щитками со всех сторон." },
 	  weapons = {
-		{ id = "truck",   title = "транспорт", desc = "Без вооружения. Берёт до 7 человек (боевые варианты — до 3).", variants = { "car_hummer_truck" } },
-		{ id = "m240",    title = "пулемёт M240", desc = "Единый пулемёт 7,62 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_m240", "car_hummer_m240_arm", "car_hummer_m240_arm2" } },
-		{ id = "m2",      title = "пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_pulemet", "car_hummer_pulemet_arm", "car_hummer_pulemet_arm2" } },
-		{ id = "mk19",    title = "гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт на турели и дымовые гранатомёты.", variants = { "car_hummer_40mm", "car_hummer_40mm_arm", "car_hummer_40mm_arm2" } },
+		{ id = "truck",   title = "Транспорт", desc = "Без вооружения. Берёт до 7 человек (боевые варианты — до 3).", variants = { "car_hummer_truck" } },
+		{ id = "m240",    title = "Пулемёт M240", desc = "Единый пулемёт 7,62 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_m240", "car_hummer_m240_arm", "car_hummer_m240_arm2" } },
+		{ id = "m2",      title = "Пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_pulemet", "car_hummer_pulemet_arm", "car_hummer_pulemet_arm2" } },
+		{ id = "mk19",    title = "Гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт на турели и дымовые гранатомёты.", variants = { "car_hummer_40mm", "car_hummer_40mm_arm", "car_hummer_40mm_arm2" } },
 		{ id = "tow",     title = "ПТУР TOW", desc = "Противотанковый ракетный комплекс TOW, 6 ракет, и дымовые гранатомёты.", variants = { "car_hummer_ptur" } },
 		{ id = "avenger", title = "ЗРК «Эвенджер»", desc = "Зенитный ракетный комплекс: 8 ракет «Стингер» и пулемёт M2.", variants = { "car_hummer_stinger" } },
-		{ id = "medical", title = "медицинский", desc = "«Хамви» M1035 медицинский, без вооружения. Берёт до 3 человек.", variants = { "car_hummer_medical" } },
+		{ id = "medical", title = "Медицинский", desc = "«Хамви» M1035 медицинский, без вооружения. Берёт до 3 человек.", variants = { "car_hummer_medical" } },
 	} },
 	-- M163 «Вулкан» is built on the M113 and has the same crew (decision of the user, 2026-11-12)
 	{ id = "m113", levels = {
@@ -661,10 +658,10 @@ WTO.VEHICLE_FAMILIES =
 		"Борта и лоб корпуса толще.",
 		"Решётчатые экраны на корпусе." },
 	  weapons = {
-		{ id = "m240", title = "пулемёт M240", desc = "Единый пулемёт 7,62 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_m240", "tank_m113_m240_arm", "tank_m113_m240_arm2" } },
-		{ id = "m2",   title = "пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_base", "tank_m113_arm", "tank_m113_arm2" } },
-		{ id = "mk19", title = "гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт. Берёт до 11 человек десанта.", variants = { "tank_m113_40mm_base", "tank_m113_40mm_arm", "tank_m113_40mm_arm2" } },
-		{ id = "tow",  title = "пулемёт M2 и ПТУР TOW", desc = "Крупнокалиберный пулемёт и пусковая установка TOW, 2 ракеты. Берёт до 11 человек десанта.", variants = { "tank_m113_missile" } },
+		{ id = "m240", title = "Пулемёт M240", desc = "Единый пулемёт 7,62 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_m240", "tank_m113_m240_arm", "tank_m113_m240_arm2" } },
+		{ id = "m2",   title = "Пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_base", "tank_m113_arm", "tank_m113_arm2" } },
+		{ id = "mk19", title = "Гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт. Берёт до 11 человек десанта.", variants = { "tank_m113_40mm_base", "tank_m113_40mm_arm", "tank_m113_40mm_arm2" } },
+		{ id = "tow",  title = "Пулемёт M2 и ПТУР TOW", desc = "Крупнокалиберный пулемёт и пусковая установка TOW, 2 ракеты. Берёт до 11 человек десанта.", variants = { "tank_m113_missile" } },
 		{ id = "vulcan",  title = "M163 «Вулкан»", desc = "Зенитная установка на шасси M113: шестиствольная 20-мм пушка. Десанта не берёт.", variants = { "tank_m163_base", "tank_m163_arm", "tank_m163_arm2" } },
 		{ id = "stinger", title = "M163 «Вулкан» и ЗРК", desc = "Шестиствольная 20-мм пушка и 4 ракеты «Стингер». Десанта не берёт. Только в модификации Мк.1.", variants = { nil, "tank_m163_stinger" } },
 	} },
@@ -674,8 +671,8 @@ WTO.VEHICLE_FAMILIES =
 		"Решётчатые экраны на корпусе.",
 		"Броня Мк.1 и комплекс активной защиты MUSS." },
 	  weapons = {
-		{ id = "m2",   title = "пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм и дымовые гранатомёты. Берёт до 10 человек десанта.", variants = { "car_arv_base", "car_arv_arm", "car_arv_muss" } },
-		{ id = "mk19", title = "гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт и дымовые гранатомёты. Берёт до 10 человек десанта.", variants = { "car_arv_40mm_base", "car_arv_40mm_arm", "car_arv_40mm_muss" } },
+		{ id = "m2",   title = "Пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм и дымовые гранатомёты. Берёт до 10 человек десанта.", variants = { "car_arv_base", "car_arv_arm", "car_arv_muss" } },
+		{ id = "mk19", title = "Гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт и дымовые гранатомёты. Берёт до 10 человек десанта.", variants = { "car_arv_40mm_base", "car_arv_40mm_arm", "car_arv_40mm_muss" } },
 		{ id = "mgs",  title = "MGS: 105-мм пушка", desc = "Артиллерийская система MGS: 105-мм пушка и дымовые гранатомёты. Десанта не берёт.", variants = { "car_arv_gun", "car_arv_gun_arm", "car_arv_gun_muss" } },
 	} },
 	{ id = "bradley", levels = {
@@ -693,50 +690,50 @@ WTO.VEHICLE_FAMILIES =
 		{ id = "gun", title = "120-мм пушка", desc = "Танковая пушка и пулемёты.", variants = { "tank_abrams_base", "tank_abrams_arm", "tank_abrams_muss" } },
 	} },
 	{ id = "apache", levels = {}, weapons = {
-		{ id = "base",    title = "пушка", desc = "Только 30-мм автоматическая пушка.", variants = { "vertolet_apache_base" } },
-		{ id = "multi",   title = "мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_nurs" } },
+		{ id = "base",    title = "Пушка", desc = "Только 30-мм автоматическая пушка.", variants = { "vertolet_apache_base" } },
+		{ id = "multi",   title = "Мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_nurs" } },
 		{ id = "ptur",    title = "ПТУР", desc = "Пушка и 16 ПТУР «Хеллфайр».", variants = { "vertolet_apache_ptur" } },
 		{ id = "ptur_aa", title = "ПТУР и РВВ", desc = "Пушка, 8 ПТУР «Хеллфайр» и 4 ракеты «воздух — воздух».", variants = { "vertolet_apache_stinger" } },
 	} },
 	{ id = "blackhawk", levels = {}, weapons = {
-		{ id = "base", title = "пулемёт", desc = "Только бортовой пулемёт. Транспортный вертолёт: до 14 человек.", variants = { "vertolet_blackhawk_base" } },
+		{ id = "base", title = "Пулемёт", desc = "Только бортовой пулемёт. Транспортный вертолёт: до 14 человек.", variants = { "vertolet_blackhawk_base" } },
 		{ id = "nurs", title = "НУРС и ПТУР", desc = "Пулемёт, 38 НУРС и 8 ПТУР «Хеллфайр». До 14 человек.", variants = { "vertolet_blackhawk_nurs" } },
 		{ id = "ptur", title = "ПТУР", desc = "Пулемёт и 16 ПТУР «Хеллфайр». До 14 человек.", variants = { "vertolet_blackhawk_ptur" } },
 	} },
 	{ id = "kiowa", levels = {}, weapons = {
-		{ id = "base", title = "без вооружения", desc = "Разведывательный вертолёт без вооружения.", variants = { "vertolet_kiowa_base" } },
+		{ id = "base", title = "Без вооружения", desc = "Разведывательный вертолёт без вооружения.", variants = { "vertolet_kiowa_base" } },
 		{ id = "nurs", title = "НУРС", desc = "14 неуправляемых ракет.", variants = { "vertolet_kiowa_nurs" } },
 	} },
 	{ id = "apache_longbow", levels = {}, weapons = {
-		{ id = "base",    title = "пушка", desc = "«Апач Лонгбоу»: только 30-мм автоматическая пушка.", variants = { "vertolet_apache_longbow_base" } },
-		{ id = "multi",   title = "мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_nurs" } },
+		{ id = "base",    title = "Пушка", desc = "«Апач Лонгбоу»: только 30-мм автоматическая пушка.", variants = { "vertolet_apache_longbow_base" } },
+		{ id = "multi",   title = "Мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_nurs" } },
 		{ id = "ptur",    title = "ПТУР", desc = "Пушка и 16 ПТУР «Хеллфайр».", variants = { "vertolet_apache_longbow_ptur" } },
 		{ id = "ptur_aa", title = "ПТУР и РВВ", desc = "Пушка, 8 ПТУР «Хеллфайр» и 4 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_stinger" } },
 	} },
 
 	-- supply vehicles of the US army (decision of the user, 2026-11-12): the 5-ton M813 and the heavy HEMTT
 	{ id = "m813", levels = {}, weapons = {
-		{ id = "supply",    title = "машина снабжения", desc = "M813 с грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_m817_truck" } },
-		{ id = "tanker",    title = "топливозаправщик", desc = "M49A2: цистерна топлива для заправки техники. Десанта не берёт.", variants = { "car_m817_tanker" } },
-		{ id = "transport", title = "транспорт", desc = "M813 с кузовом для людей: до 14 человек и небольшой запас боеприпасов.", variants = { "car_m817_passenger" } },
-		{ id = "gun",       title = "транспорт с пулемётом", desc = "То же с пулемётом M2 на кабине.", variants = { "car_m817_gun" } },
+		{ id = "supply",    title = "Машина снабжения", desc = "M813 с грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_m817_truck" } },
+		{ id = "tanker",    title = "Топливозаправщик", desc = "M49A2: цистерна топлива для заправки техники. Десанта не берёт.", variants = { "car_m817_tanker" } },
+		{ id = "transport", title = "Транспорт", desc = "M813 с кузовом для людей: до 14 человек и небольшой запас боеприпасов.", variants = { "car_m817_passenger" } },
+		{ id = "gun",       title = "Транспорт с пулемётом", desc = "То же с пулемётом M2 на кабине.", variants = { "car_m817_gun" } },
 	} },
 	{ id = "hemtt", levels = {}, weapons = {
-		{ id = "supply",    title = "машина снабжения", desc = "M1075 с большим грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_m978_truck" } },
-		{ id = "tanker",    title = "топливозаправщик", desc = "M978: цистерна топлива для заправки техники. Десанта не берёт.", variants = { "car_m978_tanker" } },
-		{ id = "transport", title = "транспорт", desc = "M977 с кузовом для людей: до 21 человека и запас боеприпасов.", variants = { "car_m978_passenger" } },
+		{ id = "supply",    title = "Машина снабжения", desc = "M1075 с большим грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_m978_truck" } },
+		{ id = "tanker",    title = "Топливозаправщик", desc = "M978: цистерна топлива для заправки техники. Десанта не берёт.", variants = { "car_m978_tanker" } },
+		{ id = "transport", title = "Транспорт", desc = "M977 с кузовом для людей: до 21 человека и запас боеприпасов.", variants = { "car_m978_passenger" } },
 	} },
 
 	-- vehicles of the enemy and of the allies (decision of the user, 2026-11-12: as many military vehicles as possible)
 	{ id = "ural", levels = {}, weapons = {
-		{ id = "supply",    title = "машина снабжения", desc = "«Урал» с грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_ural_truck" } },
-		{ id = "tanker",    title = "топливозаправщик", desc = "«Урал» с цистерной топлива для заправки техники. Десанта не берёт.", variants = { "car_ural_tanker" } },
-		{ id = "transport", title = "транспорт", desc = "«Урал» с кузовом для людей: до 14 человек и небольшой запас боеприпасов.", variants = { "car_ural" } },
+		{ id = "supply",    title = "Машина снабжения", desc = "«Урал» с грузом боеприпасов для пополнения. Десанта не берёт.", variants = { "car_ural_truck" } },
+		{ id = "tanker",    title = "Топливозаправщик", desc = "«Урал» с цистерной топлива для заправки техники. Десанта не берёт.", variants = { "car_ural_tanker" } },
+		{ id = "transport", title = "Транспорт", desc = "«Урал» с кузовом для людей: до 14 человек и небольшой запас боеприпасов.", variants = { "car_ural" } },
 	} },
 	{ id = "toyota", levels = {}, weapons = {
-		{ id = "transport", title = "транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "car_toyota_track" } },
-		{ id = "mg",        title = "пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "car_toyota_gun" } },
-		{ id = "gl",        title = "гранатомёт", desc = "Автоматический 40-мм гранатомёт в кузове.", variants = { "car_toyota_40mm" } },
+		{ id = "transport", title = "Транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "car_toyota_track" } },
+		{ id = "mg",        title = "Пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "car_toyota_gun" } },
+		{ id = "gl",        title = "Гранатомёт", desc = "Автоматический 40-мм гранатомёт в кузове.", variants = { "car_toyota_40mm" } },
 		{ id = "aa_mg",     title = "ЗРК и пулемёт", desc = "8 ракет «Стингер» и крупнокалиберный пулемёт.", variants = { "car_toyota_stinger" } },
 		{ id = "aa",        title = "ЗРК «Игла»", desc = "Пусковая установка: 2 ракеты «Игла».", variants = { "car_toyota_dzhigit" } },
 		{ id = "mrl",       title = "РСЗО", desc = "Реактивная система залпового огня Type 63: 24 107-мм ракеты.", variants = { "car_toyota_guntruck" } },
@@ -744,9 +741,9 @@ WTO.VEHICLE_FAMILIES =
 	-- W3: «Хайлакс» of the player: the vanilla pickup models with M2, numbers of Warfare, US drivers; «Такома» above has
 	-- the Syrian Warfare models (swap, decision of the user, 2026-11-15). A family of its own, it does not mix with «Такома»
 	{ id = "hilux", levels = {}, weapons = {
-		{ id = "transport", title = "транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "sw_car_toyota_track" } },
-		{ id = "mg",        title = "пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "sw_car_toyota_gun" } },
-		{ id = "gl",        title = "гранатомёт", desc = "Автоматический 40-мм гранатомёт в кузове.", variants = { "sw_car_toyota_40mm" } },
+		{ id = "transport", title = "Транспорт", desc = "Пикап без вооружения: до 8 человек.", variants = { "sw_car_toyota_track" } },
+		{ id = "mg",        title = "Пулемёт", desc = "Крупнокалиберный пулемёт 12,7 мм в кузове.", variants = { "sw_car_toyota_gun" } },
+		{ id = "gl",        title = "Гранатомёт", desc = "Автоматический 40-мм гранатомёт в кузове.", variants = { "sw_car_toyota_40mm" } },
 		{ id = "mrl",       title = "РСЗО", desc = "Реактивная система залпового огня Type 63: 24 107-мм ракеты.", variants = { "sw_car_toyota_guntruck" } },
 	} },
 	{ id = "t72", levelTitles = { "T-72M", "T-72МП" }, levels = {
@@ -766,31 +763,31 @@ WTO.VEHICLE_FAMILIES =
 	} },
 	{ id = "warrior", levels = {}, weapons = {
 		{ id = "gun",  title = "25-мм пушка", desc = "Автоматическая пушка и спаренный пулемёт. Берёт до 7 человек.", variants = { "tank_warrior" } },
-		{ id = "ptur", title = "пушка и ПТУР TOW", desc = "Автоматическая пушка, пулемёт и пусковая установка TOW, 6 ракет. Берёт до 7 человек.", variants = { "tank_warrior_ptur" } },
+		{ id = "ptur", title = "Пушка и ПТУР TOW", desc = "Автоматическая пушка, пулемёт и пусковая установка TOW, 6 ракет. Берёт до 7 человек.", variants = { "tank_warrior_ptur" } },
 	} },
 	{ id = "bmp1", levels = {}, weapons = {
 		{ id = "gun",  title = "73-мм пушка", desc = "Пушка «Гром» и спаренный пулемёт. Берёт до 8 человек.", variants = { "tank_bmp1_base" } },
-		{ id = "ptur", title = "пушка и ПТУР", desc = "Пушка, пулемёт и ПТУР «Малютка», 4 ракеты. Берёт до 8 человек.", variants = { "tank_bmp1_ptur" } },
+		{ id = "ptur", title = "Пушка и ПТУР", desc = "Пушка, пулемёт и ПТУР «Малютка», 4 ракеты. Берёт до 8 человек.", variants = { "tank_bmp1_ptur" } },
 	} },
 	{ id = "btr80", levels = {
 		"Обычная броня.",
 		"Решётчатые экраны на бортах." },
 	  weapons = {
-		{ id = "kpvt", title = "пулемёт КПВТ", desc = "Крупнокалиберный пулемёт 14,5 мм и спаренный пулемёт. Берёт до 8 человек.", variants = { "car_btr80_base", "car_btr80_arm" } },
+		{ id = "kpvt", title = "Пулемёт КПВТ", desc = "Крупнокалиберный пулемёт 14,5 мм и спаренный пулемёт. Берёт до 8 человек.", variants = { "car_btr80_base", "car_btr80_arm" } },
 		{ id = "gun",  title = "БТР-80А: 30-мм пушка", desc = "Автоматическая пушка 2А72 и спаренный пулемёт. Берёт до 8 человек. Только в модификации Мк.1.", variants = { nil, "car_btr80_gun" } },
 	} },
 	{ id = "brdm", levels = {}, weapons = {
-		{ id = "kpvt", title = "пулемёт КПВТ", desc = "Крупнокалиберный пулемёт 14,5 мм и спаренный пулемёт. Берёт до 4 человек.", variants = { "car_brdm" } },
+		{ id = "kpvt", title = "Пулемёт КПВТ", desc = "Крупнокалиберный пулемёт 14,5 мм и спаренный пулемёт. Берёт до 4 человек.", variants = { "car_brdm" } },
 		{ id = "ptur", title = "ПТУР «Малютка»", desc = "Пусковая установка: 12 ракет. Десанта не берёт.", variants = { "car_brdm_missile" } },
 	} },
 	{ id = "mi24", levels = {}, weapons = {
-		{ id = "gun",   title = "пушка", desc = "Только 30-мм пушка ГШ-30. Берёт до 8 человек.", variants = { "vertolet_mi24_base" } },
+		{ id = "gun",   title = "Пушка", desc = "Только 30-мм пушка ГШ-30. Берёт до 8 человек.", variants = { "vertolet_mi24_base" } },
 		{ id = "nurs",  title = "НУРС", desc = "Пушка и 64 НУРС. Берёт до 8 человек.", variants = { "vertolet_mi24_nurs" } },
 		{ id = "bombs", title = "НУРС и бомбы", desc = "Пушка, 64 НУРС и 2 бомбы. Берёт до 8 человек.", variants = { "vertolet_mi24_bombs" } },
-		{ id = "multi", title = "мульти", desc = "Пушка, 64 НУРС, 2 бомбы и 4 ПТУР «Штурм». Берёт до 8 человек.", variants = { "vertolet_mi24_ptur" } },
+		{ id = "multi", title = "Мульти", desc = "Пушка, 64 НУРС, 2 бомбы и 4 ПТУР «Штурм». Берёт до 8 человек.", variants = { "vertolet_mi24_ptur" } },
 	} },
 	{ id = "mi8", levels = {}, weapons = {
-		{ id = "base", title = "без вооружения", desc = "Транспортный вертолёт: до 32 человек.", variants = { "vertolet_mi8_base" } },
+		{ id = "base", title = "Без вооружения", desc = "Транспортный вертолёт: до 32 человек.", variants = { "vertolet_mi8_base" } },
 		{ id = "nurs", title = "НУРС и ПТУР", desc = "64 НУРС и 8 ПТУР «Фаланга». До 32 человек.", variants = { "vertolet_mi8_nurs" } },
 		{ id = "gun",  title = "НУРС, ПТУР и пулемёт", desc = "64 НУРС, 8 ПТУР «Фаланга» и пулемёт 12,7 мм. До 32 человек.", variants = { "vertolet_mi8_gun" } },
 	} },
@@ -801,22 +798,22 @@ WTO.VEHICLE_FAMILIES =
 -- distance at which the enemy notices the vehicle. `pct` is the price in percent of the price of the variant.
 WTO.VEHICLE_SLOTS =
 {
-	{ id = "fire", title = "огневая мощь", options = {
-		{ id = "none",   title = "штатное", pct = 0, desc = "Штатные прицелы и механизм заряжания." },
-		{ id = "sight",  title = "улучшенный прицел", pct = 10, accuracy = 110, desc = "+10% к точности всего оружия машины: разброс снарядов и пуль меньше." },
-		{ id = "rammer", title = "досылатель", pct = 10, rof = 110, desc = "+10% к скорострельности всего оружия машины." },
+	{ id = "fire", title = "Огневая мощь", options = {
+		{ id = "none",   title = "Штатное", pct = 0, desc = "Штатные прицелы и механизм заряжания." },
+		{ id = "sight",  title = "Улучшенный прицел", pct = 10, accuracy = 110, desc = "+10% к точности всего оружия машины: разброс снарядов и пуль меньше." },
+		{ id = "rammer", title = "Досылатель", pct = 10, rof = 110, desc = "+10% к скорострельности всего оружия машины." },
 	} },
-	{ id = "recon", title = "разведка", options = {
-		{ id = "none",   title = "штатное", pct = 0, desc = "Штатные приборы наблюдения и окраска." },
-		{ id = "optics", title = "просветлённая оптика", pct = 10, vision = 110, desc = "+10% к радиусу обзора." },
-		{ id = "camo",   title = "улучшенная маскировка", pct = 10, detect = 90, desc = "-10% к заметности: противник обнаруживает машину с меньшего расстояния." },
+	{ id = "recon", title = "Разведка", options = {
+		{ id = "none",   title = "Штатное", pct = 0, desc = "Штатные приборы наблюдения и окраска." },
+		{ id = "optics", title = "Просветлённая оптика", pct = 10, vision = 110, desc = "+10% к радиусу обзора." },
+		{ id = "camo",   title = "Улучшенная маскировка", pct = 10, detect = 90, desc = "-10% к заметности: противник обнаруживает машину с меньшего расстояния." },
 	} },
-	{ id = "surv", title = "живучесть", options = {
-		{ id = "none",  title = "штатное", pct = 0, desc = "Штатное оборудование." },
-		{ id = "vent",  title = "улучшенная вентиляция", pct = 15, accuracy = 105, rof = 105, vision = 105, detect = 95, speed = 105, health = 105,
+	{ id = "surv", title = "Живучесть", options = {
+		{ id = "none",  title = "Штатное", pct = 0, desc = "Штатное оборудование." },
+		{ id = "vent",  title = "Улучшенная вентиляция", pct = 15, accuracy = 105, rof = 105, vision = 105, detect = 95, speed = 105, health = 105,
 		  desc = "+5% ко всем характеристикам: точности, скорострельности, обзору, скорости, живучести; -5% к заметности." },
-		{ id = "turbo", title = "турбонагнетатель", pct = 10, speed = 110, desc = "+10% к скорости перемещения." },
-		{ id = "liner", title = "противокумулятивный подбой", pct = 10, health = 110, desc = "+10% к прочности всех модулей машины." },
+		{ id = "turbo", title = "Турбонагнетатель", pct = 10, speed = 110, desc = "+10% к скорости перемещения." },
+		{ id = "liner", title = "Противокумулятивный подбой", pct = 10, health = 110, desc = "+10% к прочности всех модулей машины." },
 	} },
 }
 
@@ -909,12 +906,6 @@ local function plainWeapon(id)
 	if (string.len(id) > 1 and string.sub(id, -1) == "o" and opticMount(string.sub(id, 1, -2)) ~= nil) then
 		return string.sub(id, 1, -2)
 	end
-	return id
-end
-
--- W3: the weapon id a fighter carries: with the letter of the optics if the squad has them and the gun has a copy
-local function fighterWeapon(id, optic)
-	if (optic and opticMount(id) ~= nil) then return id .. "o" end
 	return id
 end
 
@@ -1161,7 +1152,8 @@ function WTO.parseName(sysname)
 			end
 			skip = true
 		elseif (kind == "g" and rest == "inf_c4") then
-			-- comes with the C-4 option
+			-- W6 B-18: legacy mission11a squads have the item tag without b1.
+			if (base == "us_delta_01_engineer") then state.special = "c4" end
 		elseif (kind == "b" and value ~= nil) then
 			-- the first option with this specialty; the demining kit is told by its tag e
 			local found = false
@@ -1283,13 +1275,9 @@ function WTO.buildName(base, state, other)
 	local default = WTO.baseRifle(base)
 	if (default ~= nil and state.rifle ~= nil) then
 		local target = state.rifle
-		if (state.sight == "optic") then target = "wto_" .. target .. "_opt" end
+		if (state.sight == "optic" and isRifle(target)) then target = "wto_" .. target .. "_opt" end
 		if (target ~= default) then name = name .. "__r" .. default .. "__t" .. target end
 	end
-	-- W3, 2026-11-26: optics of the machine gunners (WTO.OPTIC_MG); `replaced` - places taken by fighters of the panel
-	local optic = (default ~= nil and state.sight == "optic")
-	local replaced = {}
-
 	-- support fighters: machine gunners first, on the last places of the squad
 	local squad = WTO.SQUADS[base]
 	-- the auxiliary weapon of every man: the mount is replaced, other ammunition is added
@@ -1304,17 +1292,15 @@ function WTO.buildName(base, state, other)
 		for place = 1, baseSize(base) do
 			if (defaults[place] ~= nil and state.snw[place] ~= nil and state.snw[place] ~= defaults[place]) then
 				name = name .. "__m" .. place .. "__t" .. squad.snipers .. state.snw[place]
-				replaced[place] = true
 			end
 		end
 	end
 	-- the specialist of the fire support group
 	if (squad ~= nil and squad.specialist ~= nil and state.spw ~= nil) then
 		local sp = squad.specialist
-		local spw = fighterWeapon(state.spw, optic)                          -- W3: a machine gun with optics
+		local spw = state.spw
 		if (spw ~= sp.weapon or state.spaux ~= sp.aux) then
 			name = name .. "__m" .. sp.place .. "__t" .. specialistPrefix(squad) .. spw .. "_" .. state.spaux
-			replaced[sp.place] = true
 		end
 	end
 	if (squad ~= nil and squad.family ~= nil) then
@@ -1327,27 +1313,10 @@ function WTO.buildName(base, state, other)
 		for j = count, 1, -1 do                       -- ascending places
 			local place = size - j + 1
 			if (place >= 1) then
-				name = name .. "__m" .. place .. "__twto_" .. squad.family .. "_" .. fighterWeapon(list[j], optic)   -- W3
-				replaced[place] = true
+				name = name .. "__m" .. place .. "__twto_" .. squad.family .. "_" .. list[j]
 			end
 		end
 	end
-	-- W3: men who carry a machine gun with a copy with optics by the tables and stay in the squad
-	if (optic) then
-		local info = baseInfo(base)
-		for _, item in ipairs(WTO.OPTIC_MG) do
-			local has = false
-			for place, member in ipairs((info and info.members) or {}) do
-				if (not(replaced[place])) then
-					for _, mount in ipairs(member.mounts) do
-						if (mount == item.mount) then has = true end
-					end
-				end
-			end
-			if (has) then name = name .. "__r" .. item.mount .. "__twto_" .. item.mount .. "_opt" end
-		end
-	end
-
 	for _, tag in ipairs(other or {}) do name = name .. "__" .. tag end
 	return name
 end
@@ -2012,6 +1981,22 @@ local function showCost(i, kind, text)
 	if (kind == "back") then wto.uiText("wto_CostG" .. i, text) end
 end
 
+-- W6: show committed configuration only, even when previewing another option.
+-- Unknown tags are preserved on purchase but do not count as panel upgrades.
+local function appliedMarker(p)
+	if (p.vehicle) then
+		local state = p.applied
+		local family, weapon, level = WTO.vehicleVariant(state.variant)
+		if ((level or 1) > 1 or (family and weapon ~= family.weapons[1])
+		    or state.fire ~= "none" or state.recon ~= "none" or state.surv ~= "none") then
+			return "[+] "
+		end
+	elseif (WTO.buildName(p.base, p.applied) ~= p.base) then
+		return "[+] "
+	end
+	return ""
+end
+
 function WTO.panelRender()
 	local p = WTO.panel
 	local unit = panelUnit()
@@ -2019,7 +2004,7 @@ function WTO.panelRender()
 
 	local points = wto.shopPoints()
 	local price = pendingPrice()
-	wto.uiText("wto_Title", (p.vehicle and "Улучшения машины " or "Улучшения отряда ") .. unitTitle(unit) .. "    Командные очки: " .. tostring(points))
+	wto.uiText("wto_Title", appliedMarker(p) .. (p.vehicle and "Машина " or "Отряд ") .. unitTitle(unit) .. "    КО: " .. tostring(points))
 	wto.uiShow("wto_TotalR", price > 0)
 	wto.uiShow("wto_TotalG", price < 0)
 	if (price > 0) then wto.uiText("wto_TotalR", "К оплате: " .. price .. " КО") end
@@ -2286,6 +2271,7 @@ function WTO.after.addMissionReserve(missionName)
 	local ok, err = pcall(WTO.applyDefaults)                               -- W3: default states of squads
 	if not(ok) then WTO.log("error in applyDefaults: " .. tostring(err)) end
 	if (WTO.USE_KITS) then WTO.offerKits() end
+	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "shop opened: " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("shop opened: " .. tostring(missionName)) end
 end
 
@@ -2295,6 +2281,7 @@ function WTO.after.mapOnLeaveTacticalMap(victory, missionName)
 		WTO.log("after mission: isproto " .. WTO.probeName .. ": " .. tostring(WTO.isPrototype(WTO.probeName, 3)))
 		WTO.probeName = nil
 	end
+	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "left mission " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("left mission " .. tostring(missionName) .. ", victory=" .. tostring(victory)) end
 end
 
@@ -2302,6 +2289,7 @@ function WTO.before.mapOnOkButton(missionName)
 	WTO.panel.open = false
 	if (WTO.loadNative() and wto.uiWheel ~= nil) then wto.uiWheel(false) end
 	WTO.applyKits()
+	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "mission start: " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("mission start: " .. tostring(missionName)) end
 end
 

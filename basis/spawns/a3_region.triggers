@@ -1639,7 +1639,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>blackhawk_rangers</Param>
             <Param>squad</Param>
-            <Param>uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249</Param>
+            <Param>us_infantry_01</Param>
             <Param>ar_car_spawn</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -1649,7 +1649,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>blackhawk_engi_and_ptur</Param>
             <Param>squad</Param>
-            <Param>uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249</Param>
+            <Param>us_infantry_01</Param>
             <Param>ar_car_spawn</Param>
             <Param>usa</Param>
             <Param>reserve</Param>

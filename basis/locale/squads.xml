@@ -197,10 +197,12 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж танка из трёх человек.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Два водителя лёгкой бронетехники.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_artillery_crew_01</Data></Cell>
@@ -209,6 +211,7 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж вертолёта из двух пилотов.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_vehicle_crew_01</Data></Cell>
@@ -217,90 +220,107 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пехотное отделение из двенадцати бойцов. В его составе семь стрелков, два пулемётчика, два гранатомётчика и снайпер.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Талибы</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа из двенадцати бойцов. Помимо стрелков в ней есть два пулемётчика, гранатомётчик и снайпер.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mercenary_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Наёмники</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд из семи наёмников.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_commando_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Коммандос</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа коммандос из семи бойцов.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_light_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Лёгкое отделение из восьми стрелков, двух гранатомётчиков и двух снайперов.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_medium_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пехотное отделение из двенадцати бойцов. Шесть стрелков, по два пулемётчика, гранатомётчика и снайпера.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_heavy_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Усиленное отделение из двенадцати бойцов. Шесть стрелков, по два пулемётчика, гранатомётчика и снайпера.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_pk</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Три пулемётчика и два стрелка.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_rpg_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковая группа из четырёх гранатомётчиков и двух стрелков.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_rpg_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковая группа из четырёх гранатомётчиков и двух стрелков.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_merc_ptur_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковый расчёт наёмников. В группе один оператор и два стрелка.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mortar_team_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Миномётный расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Миномётчик и два стрелка.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pzrk_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Расчёт противовоздушной обороны из двух операторов и четырёх стрелков.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_merc_pzrk_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Расчёт противовоздушной обороны наёмников. В группе один оператор и два стрелка.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_small_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Небольшая группа из трёх стрелков.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_sniper_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская группа из снайпера и двух стрелков.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pk</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пулемётчик и два стрелка.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_coucil</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Шейх</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Шейх, член саудовского совета.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s66">
     <Cell ss:StyleID="s70"><Data ss:Type="String">saudi_coucil_02</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Шейх</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Шейх, член саудовского совета.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_sniper</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
-   </Row>
-   <Row ss:StyleID="s66">
-    <Cell ss:StyleID="s67"><Data ss:Type="String">uk_infantry</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота союзников</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара из снайпера и стрелка.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_black_said</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">&quot;Чёрный Саид&quot;</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Чёрный Саид действует в одиночку. На карте отмечен отдельным персонажем.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_sheih</Data></Cell>
@@ -509,6 +529,12 @@
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Пилоты авиации США, обученные управлению любыми типами современных ударных и транспортных вертолётов. Могут также управлять при необходимости лёгкой наземной техникой. Личное вооружение - карабины М4А1.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Air Force pilots are trained to control all kinds of modern attack and transport helicopters. If needed, they can also drive light ground vehicles. Their personal weapons are M4A1 rifles.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s73">
+    <Cell ss:StyleID="s74"><Data ss:Type="String">us_delta_sniper_01</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы «Дельты»</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара отряда «Дельта». Отличается высокой маскировкой. Может управлять лёгкой техникой и запрашивать авиаподдержку. Снаряжение каждого бойца настраивается на панели улучшений.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Delta Force sniper pair with high concealment. Can drive light vehicles and request air support. Customize each member in the upgrades panel.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

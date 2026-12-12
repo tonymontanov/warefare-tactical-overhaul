@@ -78,6 +78,7 @@
                                               FUN_10027500 pushes the pairs at +0xC4, capacity +0xC8) */
 
 #define SQUAD_SIZE           0xB8
+#define SQUAD_HOVER          0x48          /* R6: hover_image, adjacent enemy image at 0x60 */
 #define SQUAD_MEMBERS        0x2C          /* vector of 0x24-byte elements: member name (string) + 12 bytes */
 #define SQUAD_MEMBER_SIZE    0x24
 #define SQUAD_COST            0xB4          /* int: price in command points */
@@ -96,6 +97,7 @@
 #define HUMAN_MINE_RADIUS    0x118         /* float: column "detection_radius_mine", metres */
 
 #define DYN_NAME_MAX         256
+#include "badges.h"
 #define DYN_CACHE_MAX        1024
 
 typedef void *(__cdecl *table_handler_fn)(void *repo, void *table, void *name, void *extra);
@@ -454,6 +456,17 @@ static void *dyn_make_squad(void *repo, void *table, const char *full, void *ext
         strcat(pass, tags[i]);
     }
 
+    {
+        char original[sizeof(HOVER_PREFIX)+CARD_BASE];
+        const char *s=base+SQUAD_HOVER;
+        if (read_string(s,original,sizeof original)) {
+            const char *start=(*(const char **)(s+0x14)==s+16) ? s : *(const char **)s;
+            if (*(const char **)(s+0x10)==start+strlen(original)) {
+                const char *pic=hover_picture(full,original);
+                if (pic) make_string(copy+SQUAD_HOVER,pic);
+            }
+        }
+    }
     members = dyn_own_vector(copy + SQUAD_MEMBERS, 1);
     if (!members) return copy;
     count = (int)(*(char **)(copy + SQUAD_MEMBERS + 4) - members) / SQUAD_MEMBER_SIZE;

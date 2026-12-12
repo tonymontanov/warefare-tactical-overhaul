@@ -127,14 +127,46 @@ if ($TestExeOff) {
 $WtoSrc = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll'
 $WtoDst = Join-Path $GameDir 'bin\outrelease\wto.dll'
 
+$state = Get-State
+Write-Host "lua.dll state: $state"
+if (Test-Path -LiteralPath $Backup) { Write-Host "backup present: $Backup" } else { Write-Host 'backup present: no' }
+
 if ($Status) {
     if (Test-Path -LiteralPath $WtoDst) { Write-Host 'wto.dll: installed' } else { Write-Host 'wto.dll: not installed' }
-} elseif ($Restore) {
+    return
+}
+
+if ($state -notin 'original','patched') { throw 'lua.dll is neither the known original nor the known patched file. Nothing changed.' }
+
+if ($Restore) {
+    if ((Test-Path -LiteralPath $WtoDst) -and !(Test-Path -LiteralPath $WtoDst -PathType Leaf)) {
+        throw "Expected a file at $WtoDst"
+    }
+    if ($state -eq 'patched') {
+        if (!(Test-Path -LiteralPath $Backup -PathType Leaf)) { throw "No backup at $Backup; cannot restore." }
+        $bytes = [System.IO.File]::ReadAllBytes($Backup)
+        if ((Get-Md5 $bytes) -ne $OrigMd5) { throw 'Backup MD5 does not match the known original; not restoring.' }
+        if ($DryRun) { Write-Host 'Would restore the original lua.dll.' }
+        else {
+            [System.IO.File]::WriteAllBytes($Target, $bytes)
+            if ((Get-State) -ne 'original') { throw 'Restore verification failed. Keeping wto.dll.' }
+            Write-Host 'Restored original lua.dll.'
+        }
+    }
     if (Test-Path -LiteralPath $WtoDst) {
         if ($DryRun) { Write-Host "Would remove $WtoDst" }
         else { Remove-Item -LiteralPath $WtoDst -Force -Confirm:$false; Write-Host 'wto.dll removed.' }
     }
-} elseif (Test-Path -LiteralPath $WtoSrc) {
+    return
+}
+
+if ($state -eq 'original' -and (Test-Path -LiteralPath $Backup)) {
+    if (!(Test-Path -LiteralPath $Backup -PathType Leaf) -or
+        (Get-Md5 ([System.IO.File]::ReadAllBytes($Backup))) -ne $OrigMd5) {
+        throw 'Existing lua.dll backup is invalid. No files copied.'
+    }
+}
+if (Test-Path -LiteralPath $WtoSrc) {
     $same = (Test-Path -LiteralPath $WtoDst) -and
             ((Get-Md5 ([System.IO.File]::ReadAllBytes($WtoSrc))) -eq (Get-Md5 ([System.IO.File]::ReadAllBytes($WtoDst))))
     if ($same) { Write-Host 'wto.dll: up to date' }
@@ -144,25 +176,7 @@ if ($Status) {
     Write-Host 'wto.dll: not built yet (run build.ps1), skipped'
 }
 
-$state = Get-State
-Write-Host "lua.dll state: $state"
-if (Test-Path -LiteralPath $Backup) { Write-Host "backup present: $Backup" } else { Write-Host 'backup present: no' }
-
-if ($Status) { return }
-
-if ($Restore) {
-    if ($state -eq 'original') { Write-Host 'Already original, nothing to do.'; return }
-    if (-not (Test-Path -LiteralPath $Backup)) { throw "No backup at $Backup; cannot restore." }
-    $bytes = [System.IO.File]::ReadAllBytes($Backup)
-    if ((Get-Md5 $bytes) -ne $OrigMd5) { throw 'Backup MD5 does not match the known original; not restoring.' }
-    if ($DryRun) { Write-Host 'Would restore the original lua.dll.'; return }
-    [System.IO.File]::WriteAllBytes($Target, $bytes)
-    Write-Host "Restored. lua.dll state: $(Get-State)"
-    return
-}
-
 if ($state -eq 'patched') { Write-Host 'Already patched, nothing to do.'; return }
-if ($state -ne 'original') { throw 'lua.dll is neither the known original nor the known patched file. Nothing changed.' }
 
 $bytes = [System.IO.File]::ReadAllBytes($Target)
 $patched = [byte[]]$bytes.Clone()

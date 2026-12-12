@@ -1,0 +1,27 @@
+/*************************************************************************************
+wt_delta_01_barret
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/wt_delta_01_high.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+wt_delta_01_barret	simple/tex_only
+Texture = people/wt_delta_01_high
+
+.
+
+#wt_delta_01_barret
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+

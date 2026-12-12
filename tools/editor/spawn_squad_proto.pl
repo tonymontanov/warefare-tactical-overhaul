@@ -4,12 +4,14 @@
 #
 #   perl spawn_squad_proto.pl [-n] <file.spawn> <squad name on the map> <prototype>
 #   perl spawn_squad_proto.pl [-n] <file.spawn> group=<group name of the squad> <prototype>
+#   perl spawn_squad_proto.pl [-n] <file.spawn> groups=<group name> <prototype>
 #   perl spawn_squad_proto.pl [-n] <file.spawn> proto=<prototype the squads have now> <prototype>
 #     -n   show what would change, write nothing
 #     -x   a squad may have more men on the map than the base row (a squad of the map editor, e.g. the 7 rangers of
 #          mission11a): the extra men get the men of the base row in turn, from the first one; the engine keeps all
 #          the men of the map. Without -x such a squad is an error. Fewer men than the base is always an error.
 #     group=...  for a squad without a name (it must be the only squad of the group)
+#     groups=...  all squads in one group, including unnamed squads (check with -n first)
 #     proto=...  every squad of the map with this prototype, e.g. proto=us_infantry_01 (the plain marines)
 #
 # Example (squad "us_pmc_team_01" of the map gets C-4, a sniper with M16 LCU and a machine gunner with M240 in places
@@ -34,7 +36,7 @@ use strict; use warnings;
 
 my ($dry, $extra) = (0, 0);
 while (@ARGV && $ARGV[0] =~ /^-[nx]$/) { my $o = shift @ARGV; $dry = 1 if $o eq '-n'; $extra = 1 if $o eq '-x' }
-die "usage: perl spawn_squad_proto.pl [-n] [-x] <file.spawn> <squad name on the map | group=<group> | proto=<prototype>> <prototype>\n" unless @ARGV == 3;
+die "usage: perl spawn_squad_proto.pl [-n] [-x] <file.spawn> <squad name on the map | group=<group> | groups=<group> | proto=<prototype>> <prototype>\n" unless @ARGV == 3;
 my ($file, $squadName, $proto) = @ARGV;
 die "bad prototype name: $proto\n" unless $proto =~ /^[A-Za-z0-9_]+$/;
 
@@ -144,6 +146,7 @@ my $sid = sub { my ($r) = @_; $r->{script_id} ? $r->{script_id}{value} : '' };
 # of mission3a have no name, only the groups heli_infantry_01/02); "proto=<prototype>" - every squad of the map that has
 # this prototype now (W3, 2026-11-25: the plain marines and rangers of the maps get the default composition)
 my ($byField, $key, $all) = $squadName =~ /^group=(.+)$/ ? ('group_name', $1, 0)
+                          : $squadName =~ /^groups=(.+)$/ ? ('group_name', $1, 1)
                           : $squadName =~ /^proto=(.+)$/ ? ('script_id', "scripts/species/squads.txt#$1", 1)
                           : ('name', $squadName, 0);
 my @squad = grep { $sid->($_) =~ m{^scripts/species/squads\.txt#} && $_->{$byField} && $_->{$byField}{value} eq $key } @$recs;

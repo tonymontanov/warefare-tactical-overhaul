@@ -1,0 +1,27 @@
+/*************************************************************************************
+wt_rangers_01_gl
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/wt_rangers_01_high.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+wt_rangers_01_gl	simple/tex_only
+Texture = people/wt_rangers_01_high
+
+.
+
+#wt_rangers_01_gl
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+

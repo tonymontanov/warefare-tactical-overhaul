@@ -1,0 +1,15 @@
+
+
+wt_rangers_01_m4_lod1	simple/tex_only
+Texture = people/wt_rangers_01_high
+
+.
+
+#wt_rangers_01_m4_lod1
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+

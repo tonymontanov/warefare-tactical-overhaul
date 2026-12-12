@@ -1,0 +1,193 @@
+--************************************************************************
+--* Вспомогательные функции и константы									 *
+--************************************************************************
+-- utility variables
+-- constants
+SCRIPTS_PATH = "basis/scripts/lua/"
+dofile(SCRIPTS_PATH.."constants.lua")
+-- соответствие объекта спауну
+dofile(SCRIPTS_PATH.."spawns.lua")
+-- соответстиве объекта резервам
+dofile(SCRIPTS_PATH.."reserves.lua")
+-- вспомогательные функции
+dofile(SCRIPTS_PATH.."tools.lua")
+--*****************************************************************************
+--* Global map: start event handler											  *
+--*****************************************************************************
+function mapOnStart()
+	dofile(SCRIPTS_PATH.."gm_effects.lua")
+	
+	local hide = function(mName, mission_too)
+		local objName = game.getObjectName(mName)
+		
+		game.hideObject(objName..OBJECT_DONE_SUFFIX)
+
+		if ((mission_too ~= nil) and (mission_too == true)) then
+			game.hideObject(objName)
+		end
+	end
+	
+	for index, missionName in pairs(Missions) do
+		hide(missionName, not(ALL_MISSIONS_AVAILABLE))
+	end
+	
+	for index, hiddenMissionName in pairs(HiddenMissions) do
+		hide(hiddenMissionName, true)
+	end
+	
+end
+
+function showNextMissionObjects(lastMission)
+	
+	local nextMission = nil
+	
+	if not(isValid(lastMission)) then
+		console.log("**********************************************************************")
+		console.log("*                      Starting New Campaign                         *")
+		
+		nextMission = Missions[1]
+	else
+		console.log("**********************************************************************")
+		if REPLAY_COMPLETED_MISSIONS then
+			-- W5: restore earlier missions in old campaigns without hiding later ones on replay.
+			for i = 1, table.getn(Missions) do
+				if Missions[i] == lastMission then
+					for j = 1, i do
+						local name = Missions[j]
+						game.hideObject(game.getObjectName(name)..OBJECT_DONE_SUFFIX)
+						game.showObject(name, true)
+					end
+					break
+				end
+			end
+		else
+			console.log(string.upper(lastMission), " >> hiding completed mission")
+			local objName = game.getObjectName(lastMission)
+			game.showObject(objName..OBJECT_DONE_SUFFIX)
+			game.hideObject(objName)
+		end
+		nextMission = getNextMission(lastMission)
+	end
+	
+	if (isValid(nextMission)) then
+		console.log("**********************************************************************")
+		console.log("Activating next mission >> ", string.upper(nextMission))
+		console.log("**********************************************************************")
+		
+		local object_pos = game.getObjectPos(nextMission, true)
+		
+		game.showObject(nextMission, true)	
+		game.setCameraPos(object_pos.x, object_pos.y)
+	else
+		console.log("WARNING::global_map.lua >> mapOnStartMissionSpecific() >> End of Campaign Reached")
+	end
+end
+
+--*****************************************************************************
+--* Global map: start event handler	for last mission						  *
+--*****************************************************************************
+function mapOnStartMissionSpecific(lastMission)
+	-- Покажем следующие объекты для продвижения по сюжету
+	if ((DEMO == true) and (DEMO_MISSIONS ~= nil)) then
+		for index, id in pairs(DEMO_MISSIONS) do
+			game.showObject(Missions[id], true)
+		end
+		
+		local pos = game.getObjectPos(Missions[DEMO_MISSIONS[1]], true)
+		
+		game.setCameraPos(pos.x, pos.y)
+		
+	else
+		showNextMissionObjects(lastMission)
+	end
+	-- Сохраним глобальную карту после изменений, для возврата на нее с тактической
+	game.autoSaveGlobalMap()
+end
+
+--*****************************************************************************
+--* Global map: mouse left click event handler								  *
+--*****************************************************************************
+function mapOnMouseLeftUp(missionName)
+
+	if not(isValid(missionName)) then
+		console.log("ERROR::global_map.lua >> mapOnMouseLeftUp() >> Wrong argument: ", missionName, ".")
+		return
+	end
+	
+	local object_pos = game.getObjectPos(missionName, true)
+	
+	game.setCameraPos(object_pos.x, object_pos.y)
+end
+
+--*****************************************************************************
+--* addMissionReserve														  *
+--*****************************************************************************
+function addMissionReserve(missionName)
+
+	if not(isValid(missionName)) then
+		console.log("ERROR::global_map.lua >> addMissionReserve >> Wrong argument: ", missionName, ".")
+		return
+	end
+
+	local setReserve = Reserves[missionName]
+	
+	if (isFunction(setReserve)) then
+		console.log("**********************************************************************")
+		console.log(string.upper(missionName), " >> setting reserve")
+		console.log("**********************************************************************")
+
+		setReserve()
+
+	else
+		console.log("ERROR::global_map.lua >> addMissionReserve() >> Nonmanaged or Wrong object name:", missionName)
+	end
+
+end
+
+--*****************************************************************************
+--* Global map briefing window: "OK"-button click event handler				  *
+--*****************************************************************************
+function mapOnOkButton(missionName)
+
+	if not(isValid(missionName)) then
+		console.log("ERROR::global_map.lua >> mapOnOkButton >> Wrong argument: ", missionName, ".")
+		return
+	end
+	
+	if (isValid(missionName)) then
+		local spawnName = "spawns/"..missionName..".spawn"
+		console.log("**********************************************************************")
+		console.log("loading spawn >> ", spawnName)
+		
+		game.enterTacticalMap(PLAYER, spawnName)
+	else
+		-- nonmanaged object_name
+		console.log("ERROR::global_map.lua >> mapOnOkButton() >> Nonmanaged or Wrong object name:", missionName)
+	end
+
+end
+
+--*****************************************************************************
+--* Global map: leave TacticalMap                                             *
+--*****************************************************************************
+function mapOnLeaveTacticalMap(victory, currentMission)
+	
+	if not(isValid(victory)) then
+		console.log("ERROR::global_map.lua >> mapOnLeaveTacticalMap >> Wrong argument: ", victory, ". ", "Setting to true")
+		victory = true
+	end
+	
+	-- Если больше миссий нет
+	if (victory and getNextMission(currentMission) == nil) then
+		game.enterEndVideo()
+	else
+		-- Выходим на сохраненную ранее глобальную карту
+		game.returnToGlobalMap()
+
+		if (victory) then
+			-- Если победили, то выполним действия для продвижения по сюжету
+			mapOnStartMissionSpecific(currentMission);
+		end
+	end
+
+end

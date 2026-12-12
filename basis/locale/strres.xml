@@ -613,7 +613,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">options_difficulty_normal</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Реалистичная</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Сложная</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">options_invertScroll</Data></Cell>

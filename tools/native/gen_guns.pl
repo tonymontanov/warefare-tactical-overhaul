@@ -16,8 +16,8 @@ use utf8;
 my $GUNS   = 'basis/scripts/species/guns.xml';
 my $MOUNTS = 'basis/scripts/species/gun_mounts.xml';
 my @RIFLES = qw(inf_m16 inf_m4 inf_hk41 inf_ak101);   # the options of the slot "rifle" in wto.lua
-# W3, 2026-11-26 (user): the machine guns get optics too - mounts of WTO.OPTIC_MG in wto.lua (M240, M249, PKM, RPK-74M);
-# their gunners with optics are the fighters <id>o of tools/native/gen_humans.pl (option `optic`)
+# Keep these legacy rows for saved squads and the <id>o variants of gen_humans.pl.
+# New panel purchases only select optical copies from @RIFLES.
 my @MGS = qw(inf_minimi inf_minimi_optics inf_pkm inf_rpkm74);
 my $FACTOR = 0.8;                             # scattering of the copy relative to the rifle
 my $SUFFIX = ' с оптикой';

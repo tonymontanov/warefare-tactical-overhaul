@@ -1,0 +1,39 @@
+#requires -Version 5.1
+# Synthetic CSV only. No ETW session or game process needed.
+$ErrorActionPreference = 'Stop'
+$scriptPath = Join-Path $PSScriptRoot '..\frame_times.ps1'
+$prefix = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
+$first = "$prefix-before.csv"
+$second = "$prefix-after.csv"
+function Assert-RejectedCsv([string[]]$Rows,[string]$Expected) {
+    Set-Content -LiteralPath $second -Value $Rows -Encoding ASCII
+    try { & $scriptPath -Csv $second | Out-Null }
+    catch {
+        if ($_.Exception.Message -like "$Expected*") { return }
+        throw
+    }
+    throw "Accepted malformed sample, expected $Expected"
+}
+try {
+    $rows = @('Application,ProcessID,SwapChainAddress,MsBetweenPresents','other.exe,1,1,999','warfare.exe,2,2,NA','warfare.exe,2,2,0')
+    $rows += 100..1 | ForEach-Object { "warfare.exe,2,2,$_" }
+    Set-Content -LiteralPath $first -Value $rows -Encoding ASCII
+    Set-Content -LiteralPath $second -Value @('FrameTime','10.5','9.0','20.5') -Encoding ASCII
+    $res = @(& $scriptPath -Csv $first -After $second)
+    if ($res.Count -ne 3 -or $res[0].Intervals -ne 100 -or $res[1].Intervals -ne 3) { throw 'Unexpected interval counts' }
+    if ($res[0].P50Ms -ne 50 -or $res[1].P50Ms -ne 10.5 -or $res[2].P50Ms -ne -39.5 -or
+        $res[0].P95Ms -ne 95 -or $res[1].P95Ms -ne 20.5 -or $res[2].P95Ms -ne -74.5 -or
+        $res[0].P99Ms -ne 99 -or $res[1].P99Ms -ne 20.5 -or $res[2].P99Ms -ne -78.5) {
+        throw "Incorrect percentiles or comparison $($res | Out-String)"
+    }
+    Assert-RejectedCsv @('FrameTime','-1','1','2') 'Invalid interval'
+    Assert-RejectedCsv @('FrameTime','1') 'Not enough'
+    Assert-RejectedCsv @('Other','1','2') 'Expected a comma'
+    Assert-RejectedCsv @('ProcessID,FrameTime','1,10','2,10') 'Multiple processes'
+    Assert-RejectedCsv @('SwapChainAddress,FrameTime','A,10','B,10') 'Multiple processes'
+    Write-Host 'Frame time CSV tests OK (synthetic only)'
+} finally {
+    foreach ($path in $first,$second) {
+        if (Test-Path -LiteralPath $path -PathType Leaf) { Remove-Item -LiteralPath $path -Force }
+    }
+}

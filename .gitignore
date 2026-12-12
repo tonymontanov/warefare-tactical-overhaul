@@ -1,2 +1,6 @@
 # Резервные копии, созданные вручную (правила CLAUDE.md: в репозиторий не коммитить)
 *.bak_*
+
+# Local copies of installers supplied with the user's game
+/Prerequisites/local/
+/wto_log.txt

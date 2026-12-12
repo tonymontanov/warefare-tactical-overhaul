@@ -292,7 +292,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="45" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="48" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="138"/>
@@ -591,6 +591,24 @@
     <Cell ss:StyleID="s66"><Data ss:Type="String">sw_tank_t55mv</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="String">T-55МВ</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Глубокая модернизация T-55: блоки динамической защиты на лобовой части корпуса и башни, на крыше, более мощный двигатель, усиленные борта башни. Вооружение как у T-55А: 100-мм пушка со всеми типами снарядов и пулемёт ДШКМ 12,7 мм. Лучшая версия старого танка.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_challenger2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Челленджер-2» (США)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Британский «Челленджер-2» с американским экипажем. Доступен для покупки в операциях «Змея» и «Оазис».</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_leclerc</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Леклерк» (США)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Французский «Леклерк» с американским экипажем. Союзная версия сохраняет характеристики исходной машины.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_warrior</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Десерт Уорриор» (США)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боевая машина пехоты «Десерт Уорриор» с американским экипажем. Вмещает до семи бойцов десанта. Доступна в операциях «Змея» и «Оазис».</Data></Cell>
     <Cell ss:StyleID="s69"/>
    </Row>
   </Table>

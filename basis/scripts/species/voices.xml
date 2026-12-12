@@ -307,7 +307,7 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:Index="18" ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/enemy_sighted_3d_001,voices/ar_bmp/enemy_sighted_3d_002,voices/ar_bmp/enemy_sighted_3d_003=2%</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_001,voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/under_attack_3d_001,voices/ar_bmp/under_attack_3d_002,voices/ar_bmp/under_attack_3d_003=50%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/die_3d_001,voices/ar_bmp/die_3d_002,voices/ar_bmp/die_3d_003=50%</Data></Cell>
    </Row>
@@ -354,7 +354,7 @@
     <Cell><Data ss:Type="String">voices/mrls/ack_move_001,voices/mrls/ack_move_002,voices/mrls/ack_move_003,voices/mrls/ack_move_004,voices/mrls/ack_move_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/mrls/ack_attack_001,voices/mrls/ack_attack_002,voices/mrls/ack_attack_003,voices/mrls/ack_attack_004,voices/mrls/ack_attack_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/mrls/ack_underfire_001,voices/mrls/ack_underfire_002,voices/mrls/ack_underfire_003,voices/mrls/ack_underfire_004,voices/mrls/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/mrls/ack_smoke_001,voices/mrls/ack_smoke_002,voices/mrls/ack_smoke_003,voices/mrls/ack_smoke_004,voices/mrls/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -412,7 +412,7 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:Index="18" ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/enemy_sighted_3d_001,voices/ar_bmp/enemy_sighted_3d_002,voices/ar_bmp/enemy_sighted_3d_003=2%</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_001,voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/under_attack_3d_001,voices/ar_bmp/under_attack_3d_002,voices/ar_bmp/under_attack_3d_003=50%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/die_3d_001,voices/ar_bmp/die_3d_002,voices/ar_bmp/die_3d_003=50%</Data></Cell>
    </Row>
@@ -448,7 +448,7 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:Index="18" ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/enemy_sighted_3d_001,voices/ar_bmp/enemy_sighted_3d_002,voices/ar_bmp/enemy_sighted_3d_003=2%</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_001,voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/under_attack_3d_001,voices/ar_bmp/under_attack_3d_002,voices/ar_bmp/under_attack_3d_003=50%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/die_3d_001,voices/ar_bmp/die_3d_002,voices/ar_bmp/die_3d_003=50%</Data></Cell>
    </Row>
@@ -832,7 +832,7 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:Index="18" ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/enemy_sighted_3d_001,voices/ar_bmp/enemy_sighted_3d_002,voices/ar_bmp/enemy_sighted_3d_003=2%</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_001,voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/shooting_3d_002,voices/ar_bmp/shooting_3d_003=1%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/under_attack_3d_001,voices/ar_bmp/under_attack_3d_002,voices/ar_bmp/under_attack_3d_003=50%</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">voices/ar_bmp/die_3d_001,voices/ar_bmp/die_3d_002,voices/ar_bmp/die_3d_003=50%</Data></Cell>
    </Row>
@@ -1127,9 +1127,9 @@
     <Cell><Data ss:Type="String">tech/car/car_5/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/hummer_truck/ack_salute_001,voices/hummer_truck/ack_salute_002,voices/hummer_truck/ack_salute_003,voices/hummer_truck/ack_salute_004</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/ack_move_001,voices/hummer_truck/ack_move_002,voices/hummer_truck/ack_move_003,voices/hummer_truck/ack_move_004,voices/hummer_truck/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/hummer_truck/ack_attack_001,voices/hummer_truck/ack_attack_002,voices/hummer_truck/ack_attack_003,voices/hummer_truck/ack_attack_004,voices/hummer_truck/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/hummer_truck/ack_underfire_001,voices/hummer_truck/ack_underfire_002,voices/hummer_truck/ack_underfire_003,voices/hummer_truck/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/hummer_truck/ack_smoke_001,voices/hummer_truck/ack_smoke_002,voices/hummer_truck/ack_smoke_003,voices/hummer_truck/ack_smoke_004,voices/hummer_truck/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1139,7 +1139,7 @@
     <Cell><Data ss:Type="String">voices/hummer_truck/ack_bailing_out_001,voices/hummer_truck/ack_bailing_out_002,voices/hummer_truck/ack_bailing_out_003,voices/hummer_truck/ack_bailing_out_004,voices/hummer_truck/ack_bailing_out_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/hummer_truck/ack_die_001,voices/hummer_truck/ack_die_002,voices/hummer_truck/ack_die_003,voices/hummer_truck/ack_die_004,voices/hummer_truck/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/enemy_sighted_3d_001,voices/hummer_truck/enemy_sighted_3d_002,voices/hummer_truck/enemy_sighted_3d_003,voices/hummer_truck/enemy_sighted_3d_004,voices/hummer_truck/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/hummer_truck/shooting_3d_001,voices/hummer_truck/shooting_3d_002,voices/hummer_truck/shooting_3d_003,voices/hummer_truck/shooting_3d_004,voices/hummer_truck/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/hummer_truck/under_attack_3d_001,voices/hummer_truck/under_attack_3d_002,voices/hummer_truck/under_attack_3d_003,voices/hummer_truck/under_attack_3d_004,voices/hummer_truck/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/die_3d_001,voices/hummer_truck/die_3d_002,voices/hummer_truck/die_3d_003,voices/hummer_truck/die_3d_004,voices/hummer_truck/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1164,7 +1164,7 @@
     <Cell><Data ss:Type="String">voices/uragan/ack_move_001,voices/uragan/ack_move_002,voices/uragan/ack_move_003,voices/uragan/ack_move_004,voices/uragan/ack_move_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/uragan/ack_attack_001,voices/uragan/ack_attack_002,voices/uragan/ack_attack_003,voices/uragan/ack_attack_004,voices/uragan/ack_attack_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/uragan/ack_underfire_001,voices/uragan/ack_underfire_002,voices/uragan/ack_underfire_003,voices/uragan/ack_underfire_004,voices/uragan/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/uragan/ack_smoke_001,voices/uragan/ack_smoke_002,voices/uragan/ack_smoke_003,voices/uragan/ack_smoke_004,voices/uragan/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1199,7 +1199,7 @@
     <Cell><Data ss:Type="String">voices/m817_passenger/ack_move_001,voices/m817_passenger/ack_move_002,voices/m817_passenger/ack_move_003,voices/m817_passenger/ack_move_004,voices/m817_passenger/ack_move_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_passenger/ack_attack_001,voices/m817_passenger/ack_attack_002,voices/m817_passenger/ack_attack_003,voices/m817_passenger/ack_attack_004,voices/m817_passenger/ack_attack_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/m817_passenger/ack_underfire_001,voices/m817_passenger/ack_underfire_002,voices/m817_passenger/ack_underfire_003,voices/m817_passenger/ack_underfire_004,voices/m817_passenger/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_passenger/ack_smoke_001,voices/m817_passenger/ack_smoke_003,voices/m817_passenger/ack_smoke_004,voices/m817_passenger/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1232,9 +1232,9 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/m817_recharger/ack_salute_001,voices/m817_recharger/ack_salute_002,voices/m817_recharger/ack_salute_003,voices/m817_recharger/ack_salute_004,voices/m817_recharger/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/ack_move_001,voices/m817_recharger/ack_move_002,voices/m817_recharger/ack_move_003,voices/m817_recharger/ack_move_004,voices/m817_recharger/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_recharger/ack_attack_001,voices/m817_recharger/ack_attack_002,voices/m817_recharger/ack_attack_003,voices/m817_recharger/ack_attack_004,voices/m817_recharger/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/m817_recharger/ack_underfire_001,voices/m817_recharger/ack_underfire_002,voices/m817_recharger/ack_underfire_003,voices/m817_recharger/ack_underfire_004,voices/m817_recharger/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_recharger/ack_smoke_001,voices/m817_recharger/ack_smoke_002,voices/m817_recharger/ack_smoke_003,voices/m817_recharger/ack_smoke_004,voices/m817_recharger/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1244,7 +1244,7 @@
     <Cell><Data ss:Type="String">voices/m817_recharger/ack_bailing_out_001,voices/m817_recharger/ack_bailing_out_002,voices/m817_recharger/ack_bailing_out_003,voices/m817_recharger/ack_bailing_out_004,voices/m817_recharger/ack_bailing_out_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/m817_recharger/ack_die_001,voices/m817_recharger/ack_die_002,voices/m817_recharger/ack_die_003,voices/m817_recharger/ack_die_004,voices/m817_recharger/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/enemy_sighted_3d_001,voices/m817_recharger/enemy_sighted_3d_002,voices/m817_recharger/enemy_sighted_3d_003,voices/m817_recharger/enemy_sighted_3d_004,voices/m817_recharger/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_recharger/shooting_3d_001,voices/m817_recharger/shooting_3d_002,voices/m817_recharger/shooting_3d_003,voices/m817_recharger/shooting_3d_004,voices/m817_recharger/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/m817_recharger/under_attack_3d_001,voices/m817_recharger/under_attack_3d_002,voices/m817_recharger/under_attack_3d_003,voices/m817_recharger/under_attack_3d_004,voices/m817_recharger/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/die_3d_001,voices/m817_recharger/die_3d_002,voices/m817_recharger/die_3d_003,voices/m817_recharger/die_3d_004,voices/m817_recharger/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1267,9 +1267,9 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/m817_refueller/ack_salute_001,voices/m817_refueller/ack_salute_002,voices/m817_refueller/ack_salute_003,voices/m817_refueller/ack_salute_004,voices/m817_refueller/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/ack_move_001,voices/m817_refueller/ack_move_002,voices/m817_refueller/ack_move_003,voices/m817_refueller/ack_move_004,voices/m817_refueller/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_refueller/ack_attack_001,voices/m817_refueller/ack_attack_002,voices/m817_refueller/ack_attack_003,voices/m817_refueller/ack_attack_004,voices/m817_refueller/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/m817_refueller/ack_underfire_001,voices/m817_refueller/ack_underfire_002,voices/m817_refueller/ack_underfire_003,voices/m817_refueller/ack_underfire_004,voices/m817_refueller/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_refueller/ack_smoke_001,voices/m817_refueller/ack_smoke_002,voices/m817_refueller/ack_smoke_003,voices/m817_refueller/ack_smoke_004,voices/m817_refueller/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1279,7 +1279,7 @@
     <Cell><Data ss:Type="String">voices/m817_refueller/ack_bailing_out_001,voices/m817_refueller/ack_bailing_out_002,voices/m817_refueller/ack_bailing_out_003,voices/m817_refueller/ack_bailing_out_004,voices/m817_refueller/ack_bailing_out_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/m817_refueller/ack_die_001,voices/m817_refueller/ack_die_002,voices/m817_refueller/ack_die_003,voices/m817_refueller/ack_die_004,voices/m817_refueller/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/enemy_sighted_3d_001,voices/m817_refueller/enemy_sighted_3d_002,voices/m817_refueller/enemy_sighted_3d_003,voices/m817_refueller/enemy_sighted_3d_004,voices/m817_refueller/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_refueller/shooting_3d_001,voices/m817_refueller/shooting_3d_002,voices/m817_refueller/shooting_3d_003,voices/m817_refueller/shooting_3d_004,voices/m817_refueller/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/m817_refueller/under_attack_3d_001,voices/m817_refueller/under_attack_3d_002,voices/m817_refueller/under_attack_3d_003,voices/m817_refueller/under_attack_3d_004,voices/m817_refueller/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/die_3d_001,voices/m817_refueller/die_3d_002,voices/m817_refueller/die_3d_003,voices/m817_refueller/die_3d_004,voices/m817_refueller/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1304,7 +1304,7 @@
     <Cell><Data ss:Type="String">voices/uragan/ack_move_001,voices/uragan/ack_move_002,voices/uragan/ack_move_003,voices/uragan/ack_move_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/uragan/ack_attack_001,voices/uragan/ack_attack_002,voices/uragan/ack_attack_003,voices/uragan/ack_attack_004,voices/uragan/ack_attack_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/uragan/ack_underfire_001,voices/uragan/ack_underfire_002,voices/uragan/ack_underfire_004,voices/uragan/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/uragan/ack_smoke_001,voices/uragan/ack_smoke_002,voices/uragan/ack_smoke_003,voices/uragan/ack_smoke_004,voices/uragan/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1372,9 +1372,9 @@
     <Cell><Data ss:Type="String">tech/car/car_2/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/hummer_truck/ack_salute_001,voices/hummer_truck/ack_salute_002,voices/hummer_truck/ack_salute_003,voices/hummer_truck/ack_salute_004,voices/hummer_truck/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/ack_move_001,voices/hummer_truck/ack_move_002,voices/hummer_truck/ack_move_003,voices/hummer_truck/ack_move_004,voices/hummer_truck/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/hummer_truck/ack_attack_001,voices/hummer_truck/ack_attack_002,voices/hummer_truck/ack_attack_003,voices/hummer_truck/ack_attack_004,voices/hummer_truck/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/hummer_truck/ack_underfire_001,voices/hummer_truck/ack_underfire_002,voices/hummer_truck/ack_underfire_003,voices/hummer_truck/ack_underfire_004,voices/hummer_truck/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/hummer_truck/ack_smoke_001,voices/hummer_truck/ack_smoke_002,voices/hummer_truck/ack_smoke_003,voices/hummer_truck/ack_smoke_004,voices/hummer_truck/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1384,7 +1384,7 @@
     <Cell><Data ss:Type="String">voices/hummer_truck/ack_bailing_out_001,voices/hummer_truck/ack_bailing_out_002,voices/hummer_truck/ack_bailing_out_003,voices/hummer_truck/ack_bailing_out_004,voices/hummer_truck/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/hummer_truck/ack_die_001,voices/hummer_truck/ack_die_002,voices/hummer_truck/ack_die_003,voices/hummer_truck/ack_die_004,voices/hummer_truck/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/enemy_sighted_3d_001,voices/hummer_truck/enemy_sighted_3d_002,voices/hummer_truck/enemy_sighted_3d_003,voices/hummer_truck/enemy_sighted_3d_004,voices/hummer_truck/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/hummer_truck/shooting_3d_001,voices/hummer_truck/shooting_3d_002,voices/hummer_truck/shooting_3d_003,voices/hummer_truck/shooting_3d_004,voices/hummer_truck/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/hummer_truck/under_attack_3d_001,voices/hummer_truck/under_attack_3d_002,voices/hummer_truck/under_attack_3d_003,voices/hummer_truck/under_attack_3d_004,voices/hummer_truck/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/die_3d_001,voices/hummer_truck/die_3d_002,voices/hummer_truck/die_3d_003,voices/hummer_truck/die_3d_004,voices/hummer_truck/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1512,9 +1512,9 @@
     <Cell><Data ss:Type="String">tech/car/car_2/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/hummer_truck/ack_salute_001,voices/hummer_truck/ack_salute_002,voices/hummer_truck/ack_salute_003,voices/hummer_truck/ack_salute_004,voices/hummer_truck/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/ack_move_001,voices/hummer_truck/ack_move_002,voices/hummer_truck/ack_move_003,voices/hummer_truck/ack_move_004,voices/hummer_truck/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/hummer_truck/ack_attack_001,voices/hummer_truck/ack_attack_002,voices/hummer_truck/ack_attack_003,voices/hummer_truck/ack_attack_004,voices/hummer_truck/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/hummer_truck/ack_underfire_001,voices/hummer_truck/ack_underfire_002,voices/hummer_truck/ack_underfire_003,voices/hummer_truck/ack_underfire_004,voices/hummer_truck/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/hummer_truck/ack_smoke_001,voices/hummer_truck/ack_smoke_002,voices/hummer_truck/ack_smoke_003,voices/hummer_truck/ack_smoke_004,voices/hummer_truck/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1524,7 +1524,7 @@
     <Cell><Data ss:Type="String">voices/hummer_truck/ack_bailing_out_001,voices/hummer_truck/ack_bailing_out_002,voices/hummer_truck/ack_bailing_out_003,voices/hummer_truck/ack_bailing_out_004,voices/hummer_truck/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/hummer_truck/ack_die_001,voices/hummer_truck/ack_die_002,voices/hummer_truck/ack_die_003,voices/hummer_truck/ack_die_004,voices/hummer_truck/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/enemy_sighted_3d_001,voices/hummer_truck/enemy_sighted_3d_002,voices/hummer_truck/enemy_sighted_3d_003,voices/hummer_truck/enemy_sighted_3d_004,voices/hummer_truck/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/hummer_truck/shooting_3d_001,voices/hummer_truck/shooting_3d_002,voices/hummer_truck/shooting_3d_003,voices/hummer_truck/shooting_3d_004,voices/hummer_truck/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/hummer_truck/under_attack_3d_001,voices/hummer_truck/under_attack_3d_002,voices/hummer_truck/under_attack_3d_003,voices/hummer_truck/under_attack_3d_004,voices/hummer_truck/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/hummer_truck/die_3d_001,voices/hummer_truck/die_3d_002,voices/hummer_truck/die_3d_003,voices/hummer_truck/die_3d_004,voices/hummer_truck/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1549,7 +1549,7 @@
     <Cell><Data ss:Type="String">voices/m817_passenger/ack_move_001,voices/m817_passenger/ack_move_002,voices/m817_passenger/ack_move_003,voices/m817_passenger/ack_move_004,voices/m817_passenger/ack_move_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_passenger/ack_attack_001,voices/m817_passenger/ack_attack_002,voices/m817_passenger/ack_attack_003,voices/m817_passenger/ack_attack_004,voices/m817_passenger/ack_attack_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/m817_passenger/ack_underfire_001,voices/m817_passenger/ack_underfire_002,voices/m817_passenger/ack_underfire_003,voices/m817_passenger/ack_underfire_004,voices/m817_passenger/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_passenger/ack_smoke_001,voices/m817_passenger/ack_smoke_003,voices/m817_passenger/ack_smoke_004,voices/m817_passenger/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1582,9 +1582,9 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/m817_recharger/ack_salute_001,voices/m817_recharger/ack_salute_002,voices/m817_recharger/ack_salute_003,voices/m817_recharger/ack_salute_004,voices/m817_recharger/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/ack_move_001,voices/m817_recharger/ack_move_002,voices/m817_recharger/ack_move_003,voices/m817_recharger/ack_move_004,voices/m817_recharger/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_recharger/ack_attack_001,voices/m817_recharger/ack_attack_002,voices/m817_recharger/ack_attack_003,voices/m817_recharger/ack_attack_004,voices/m817_recharger/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/m817_recharger/ack_underfire_001,voices/m817_recharger/ack_underfire_002,voices/m817_recharger/ack_underfire_003,voices/m817_recharger/ack_underfire_004,voices/m817_recharger/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_recharger/ack_smoke_001,voices/m817_recharger/ack_smoke_002,voices/m817_recharger/ack_smoke_003,voices/m817_recharger/ack_smoke_004,voices/m817_recharger/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1594,7 +1594,7 @@
     <Cell><Data ss:Type="String">voices/m817_recharger/ack_bailing_out_001,voices/m817_recharger/ack_bailing_out_002,voices/m817_recharger/ack_bailing_out_003,voices/m817_recharger/ack_bailing_out_004,voices/m817_recharger/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/m817_recharger/ack_die_001,voices/m817_recharger/ack_die_002,voices/m817_recharger/ack_die_003,voices/m817_recharger/ack_die_004,voices/m817_recharger/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/enemy_sighted_3d_001,voices/m817_recharger/enemy_sighted_3d_002,voices/m817_recharger/enemy_sighted_3d_003,voices/m817_recharger/enemy_sighted_3d_004,voices/m817_recharger/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_recharger/shooting_3d_001,voices/m817_recharger/shooting_3d_002,voices/m817_recharger/shooting_3d_003,voices/m817_recharger/shooting_3d_004,voices/m817_recharger/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/m817_recharger/under_attack_3d_001,voices/m817_recharger/under_attack_3d_002,voices/m817_recharger/under_attack_3d_003,voices/m817_recharger/under_attack_3d_004,voices/m817_recharger/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/die_3d_001,voices/m817_recharger/die_3d_002,voices/m817_recharger/die_3d_003,voices/m817_recharger/die_3d_004,voices/m817_recharger/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1617,9 +1617,9 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/m817_refueller/ack_salute_001,voices/m817_refueller/ack_salute_002,voices/m817_refueller/ack_salute_003,voices/m817_refueller/ack_salute_004,voices/m817_refueller/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/ack_move_001,voices/m817_refueller/ack_move_002,voices/m817_refueller/ack_move_003,voices/m817_refueller/ack_move_004,voices/m817_refueller/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_refueller/ack_attack_001,voices/m817_refueller/ack_attack_002,voices/m817_refueller/ack_attack_003,voices/m817_refueller/ack_attack_004,voices/m817_refueller/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/m817_refueller/ack_underfire_001,voices/m817_refueller/ack_underfire_002,voices/m817_refueller/ack_underfire_003,voices/m817_refueller/ack_underfire_004,voices/m817_refueller/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_refueller/ack_smoke_001,voices/m817_refueller/ack_smoke_002,voices/m817_refueller/ack_smoke_003,voices/m817_refueller/ack_smoke_004,voices/m817_refueller/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1629,7 +1629,7 @@
     <Cell><Data ss:Type="String">voices/m817_refueller/ack_bailing_out_001,voices/m817_refueller/ack_bailing_out_002,voices/m817_refueller/ack_bailing_out_003,voices/m817_refueller/ack_bailing_out_004,voices/m817_refueller/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/m817_refueller/ack_die_001,voices/m817_refueller/ack_die_002,voices/m817_refueller/ack_die_003,voices/m817_refueller/ack_die_004,voices/m817_refueller/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/enemy_sighted_3d_001,voices/m817_refueller/enemy_sighted_3d_002,voices/m817_refueller/enemy_sighted_3d_003,voices/m817_refueller/enemy_sighted_3d_004,voices/m817_refueller/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_refueller/shooting_3d_001,voices/m817_refueller/shooting_3d_002,voices/m817_refueller/shooting_3d_003,voices/m817_refueller/shooting_3d_004,voices/m817_refueller/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/m817_refueller/under_attack_3d_001,voices/m817_refueller/under_attack_3d_002,voices/m817_refueller/under_attack_3d_003,voices/m817_refueller/under_attack_3d_004,voices/m817_refueller/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/die_3d_001,voices/m817_refueller/die_3d_002,voices/m817_refueller/die_3d_003,voices/m817_refueller/die_3d_004,voices/m817_refueller/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1654,7 +1654,7 @@
     <Cell><Data ss:Type="String">voices/m817_passenger/ack_move_001,voices/m817_passenger/ack_move_002,voices/m817_passenger/ack_move_003,voices/m817_passenger/ack_move_004,voices/m817_passenger/ack_move_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_passenger/ack_attack_001,voices/m817_passenger/ack_attack_002,voices/m817_passenger/ack_attack_003,voices/m817_passenger/ack_attack_004,voices/m817_passenger/ack_attack_005</Data></Cell>
     <Cell><Data ss:Type="String">10:voices/m817_passenger/ack_underfire_001,voices/m817_passenger/ack_underfire_002,voices/m817_passenger/ack_underfire_003,voices/m817_passenger/ack_underfire_004,voices/m817_passenger/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_passenger/ack_smoke_001,voices/m817_passenger/ack_smoke_003,voices/m817_passenger/ack_smoke_004,voices/m817_passenger/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1687,9 +1687,9 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/m817_recharger/ack_salute_001,voices/m817_recharger/ack_salute_002,voices/m817_recharger/ack_salute_003,voices/m817_recharger/ack_salute_004,voices/m817_recharger/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/ack_move_001,voices/m817_recharger/ack_move_002,voices/m817_recharger/ack_move_003,voices/m817_recharger/ack_move_004,voices/m817_recharger/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_recharger/ack_attack_001,voices/m817_recharger/ack_attack_002,voices/m817_recharger/ack_attack_003,voices/m817_recharger/ack_attack_004,voices/m817_recharger/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/m817_recharger/ack_underfire_001,voices/m817_recharger/ack_underfire_002,voices/m817_recharger/ack_underfire_003,voices/m817_recharger/ack_underfire_004,voices/m817_recharger/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_recharger/ack_smoke_001,voices/m817_recharger/ack_smoke_002,voices/m817_recharger/ack_smoke_003,voices/m817_recharger/ack_smoke_004,voices/m817_recharger/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1699,7 +1699,7 @@
     <Cell><Data ss:Type="String">voices/m817_recharger/ack_bailing_out_001,voices/m817_recharger/ack_bailing_out_002,voices/m817_recharger/ack_bailing_out_003,voices/m817_recharger/ack_bailing_out_004,voices/m817_recharger/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/m817_recharger/ack_die_001,voices/m817_recharger/ack_die_002,voices/m817_recharger/ack_die_003,voices/m817_recharger/ack_die_004,voices/m817_recharger/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/enemy_sighted_3d_001,voices/m817_recharger/enemy_sighted_3d_002,voices/m817_recharger/enemy_sighted_3d_003,voices/m817_recharger/enemy_sighted_3d_004,voices/m817_recharger/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_recharger/shooting_3d_001,voices/m817_recharger/shooting_3d_002,voices/m817_recharger/shooting_3d_003,voices/m817_recharger/shooting_3d_004,voices/m817_recharger/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/m817_recharger/under_attack_3d_001,voices/m817_recharger/under_attack_3d_002,voices/m817_recharger/under_attack_3d_003,voices/m817_recharger/under_attack_3d_004,voices/m817_recharger/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_recharger/die_3d_001,voices/m817_recharger/die_3d_002,voices/m817_recharger/die_3d_003,voices/m817_recharger/die_3d_004,voices/m817_recharger/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1722,9 +1722,9 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/m817_refueller/ack_salute_001,voices/m817_refueller/ack_salute_002,voices/m817_refueller/ack_salute_003,voices/m817_refueller/ack_salute_004,voices/m817_refueller/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/ack_move_001,voices/m817_refueller/ack_move_002,voices/m817_refueller/ack_move_003,voices/m817_refueller/ack_move_004,voices/m817_refueller/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/m817_refueller/ack_attack_001,voices/m817_refueller/ack_attack_002,voices/m817_refueller/ack_attack_003,voices/m817_refueller/ack_attack_004,voices/m817_refueller/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/m817_refueller/ack_underfire_001,voices/m817_refueller/ack_underfire_002,voices/m817_refueller/ack_underfire_003,voices/m817_refueller/ack_underfire_004,voices/m817_refueller/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_refueller/ack_smoke_001,voices/m817_refueller/ack_smoke_002,voices/m817_refueller/ack_smoke_003,voices/m817_refueller/ack_smoke_004,voices/m817_refueller/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -1734,7 +1734,7 @@
     <Cell><Data ss:Type="String">voices/m817_refueller/ack_bailing_out_001,voices/m817_refueller/ack_bailing_out_002,voices/m817_refueller/ack_bailing_out_003,voices/m817_refueller/ack_bailing_out_004,voices/m817_refueller/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/m817_refueller/ack_die_001,voices/m817_refueller/ack_die_002,voices/m817_refueller/ack_die_003,voices/m817_refueller/ack_die_004,voices/m817_refueller/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/enemy_sighted_3d_001,voices/m817_refueller/enemy_sighted_3d_002,voices/m817_refueller/enemy_sighted_3d_003,voices/m817_refueller/enemy_sighted_3d_004,voices/m817_refueller/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/m817_refueller/shooting_3d_001,voices/m817_refueller/shooting_3d_002,voices/m817_refueller/shooting_3d_003,voices/m817_refueller/shooting_3d_004,voices/m817_refueller/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/m817_refueller/under_attack_3d_001,voices/m817_refueller/under_attack_3d_002,voices/m817_refueller/under_attack_3d_003,voices/m817_refueller/under_attack_3d_004,voices/m817_refueller/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/m817_refueller/die_3d_001,voices/m817_refueller/die_3d_002,voices/m817_refueller/die_3d_003,voices/m817_refueller/die_3d_004,voices/m817_refueller/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1757,19 +1757,19 @@
     <Cell><Data ss:Type="String">tech/car/car_5/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_repair_001,voices/car_civil/ack_repair_002,voices/car_civil/ack_repair_003,voices/car_civil/ack_repair_004,voices/car_civil/ack_repair_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_repair_complete_001,voices/car_civil/ack_repair_complete_002,voices/car_civil/ack_repair_complete_003,voices/car_civil/ack_repair_complete_004,voices/car_civil/ack_repair_complete_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1797,19 +1797,19 @@
     <Cell><Data ss:Type="String">tech/car/car_1/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1834,19 +1834,19 @@
     <Cell><Data ss:Type="String">tech/car/car_1/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1871,19 +1871,19 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1908,19 +1908,19 @@
     <Cell><Data ss:Type="String">tech/car/car_5/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1945,19 +1945,19 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -1982,19 +1982,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2019,19 +2019,19 @@
     <Cell><Data ss:Type="String">tech/car/car_5/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2056,19 +2056,19 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2093,19 +2093,19 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2130,19 +2130,19 @@
     <Cell><Data ss:Type="String">tech/car/car_3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2167,19 +2167,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2204,19 +2204,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2241,19 +2241,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2278,19 +2278,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2315,19 +2315,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2352,19 +2352,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2389,19 +2389,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2426,19 +2426,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2463,19 +2463,19 @@
     <Cell><Data ss:Type="String">tech/car/car_4/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2500,19 +2500,19 @@
     <Cell><Data ss:Type="String">tech/car/car_5/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/car_civil/ack_salute_001,voices/car_civil/ack_salute_002,voices/car_civil/ack_salute_003,voices/car_civil/ack_salute_004,voices/car_civil/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/ack_move_001,voices/car_civil/ack_move_002,voices/car_civil/ack_move_003,voices/car_civil/ack_move_004,voices/car_civil/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/car_civil/ack_attack_001,voices/car_civil/ack_attack_002,voices/car_civil/ack_attack_003,voices/car_civil/ack_attack_004,voices/car_civil/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/car_civil/ack_underfire_001,voices/car_civil/ack_underfire_002,voices/car_civil/ack_underfire_003,voices/car_civil/ack_underfire_004,voices/car_civil/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_smoke_001,voices/car_civil/ack_smoke_002,voices/car_civil/ack_smoke_003,voices/car_civil/ack_smoke_004,voices/car_civil/ack_smoke_005</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_001,voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/car_civil/ack_bailing_out_002,voices/car_civil/ack_bailing_out_003,voices/car_civil/ack_bailing_out_004,voices/car_civil/ack_bailing_out_005</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/car_civil/ack_die_001,voices/car_civil/ack_die_002,voices/car_civil/ack_die_003,voices/car_civil/ack_die_004,voices/car_civil/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/enemy_sighted_3d_001,voices/car_civil/enemy_sighted_3d_002,voices/car_civil/enemy_sighted_3d_003,voices/car_civil/enemy_sighted_3d_004,voices/car_civil/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/car_civil/shooting_3d_001,voices/car_civil/shooting_3d_002,voices/car_civil/shooting_3d_003,voices/car_civil/shooting_3d_004,voices/car_civil/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/car_civil/under_attack_3d_001,voices/car_civil/under_attack_3d_002,voices/car_civil/under_attack_3d_003,voices/car_civil/under_attack_3d_004,voices/car_civil/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/car_civil/die_3d_001,voices/car_civil/die_3d_002,voices/car_civil/die_3d_003,voices/car_civil/die_3d_004,voices/car_civil/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2675,7 +2675,7 @@
     <Cell><Data ss:Type="String">tech/helicopter/heli3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/chinook/ack_salute_001,voices/chinook/ack_salute_002,voices/chinook/ack_salute_003,voices/chinook/ack_salute_004,voices/chinook/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/chinook/ack_move_001,voices/chinook/ack_move_002,voices/chinook/ack_move_003,voices/chinook/ack_move_004,voices/chinook/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/chinook/ack_attack_001,voices/chinook/ack_attack_002,voices/chinook/ack_attack_003,voices/chinook/ack_attack_004,voices/chinook/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/chinook/ack_underfire_001,voices/chinook/ack_underfire_003,voices/chinook/ack_underfire_004,voices/chinook/ack_underfire_005</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -2687,7 +2687,7 @@
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/chinook/ack_die_001,voices/chinook/ack_die_002,voices/chinook/ack_die_003,voices/chinook/ack_die_004,voices/chinook/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/chinook/enemy_sighted_3d_001,voices/chinook/enemy_sighted_3d_002,voices/chinook/enemy_sighted_3d_003,voices/chinook/enemy_sighted_3d_004,voices/chinook/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/chinook/shooting_3d_001,voices/chinook/shooting_3d_002,voices/chinook/shooting_3d_003,voices/chinook/shooting_3d_004,voices/chinook/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/chinook/under_attack_3d_001,voices/chinook/under_attack_3d_002,voices/chinook/under_attack_3d_003,voices/chinook/under_attack_3d_004,voices/chinook/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/chinook/die_3d_001,voices/chinook/die_3d_002,voices/chinook/die_3d_003,voices/chinook/die_3d_004,voices/chinook/die_3d_005=50%</Data></Cell>
    </Row>
@@ -2870,7 +2870,7 @@
     <Cell><Data ss:Type="String">tech/helicopter/heli3/sound_engine</Data></Cell>
     <Cell ss:Index="5"><Data ss:Type="String">voices/mi26/ack_salute_001,voices/mi26/ack_salute_002,voices/mi26/ack_salute_003,voices/mi26/ack_salute_004,voices/mi26/ack_salute_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/mi26/ack_move_001,voices/mi26/ack_move_002,voices/mi26/ack_move_003,voices/mi26/ack_move_004,voices/mi26/ack_move_005</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/mi26/ack_attack_001,voices/mi26/ack_attack_002,voices/mi26/ack_attack_003,voices/mi26/ack_attack_004,voices/mi26/ack_attack_005</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/mi26/ack_underfire_001,voices/mi26/ack_underfire_002,voices/mi26/ack_underfire_003,voices/mi26/ack_underfire_004,voices/mi26/ack_underfire_005</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -2882,7 +2882,7 @@
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s73"><Data ss:Type="String">10:voices/mi26/ack_die_001,voices/mi26/ack_die_002,voices/mi26/ack_die_003,voices/mi26/ack_die_004,voices/mi26/ack_die_005</Data></Cell>
     <Cell><Data ss:Type="String">voices/mi26/enemy_sighted_3d_001,voices/mi26/enemy_sighted_3d_002,voices/mi26/enemy_sighted_3d_003,voices/mi26/enemy_sighted_3d_004,voices/mi26/enemy_sighted_3d_005=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/mi26/shooting_3d_001,voices/mi26/shooting_3d_002,voices/mi26/shooting_3d_003,voices/mi26/shooting_3d_004,voices/mi26/shooting_3d_005=1%</Data></Cell>
+    <Cell/>
     <Cell><Data ss:Type="String">voices/mi26/under_attack_3d_001,voices/mi26/under_attack_3d_002,voices/mi26/under_attack_3d_003,voices/mi26/under_attack_3d_004,voices/mi26/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/mi26/die_3d_001,voices/mi26/die_3d_002,voices/mi26/die_3d_003,voices/mi26/die_3d_004,voices/mi26/die_3d_005=50%</Data></Cell>
    </Row>
@@ -3091,7 +3091,7 @@
     <Cell ss:StyleID="s81"/>
     <Cell ss:StyleID="s81"/>
     <Cell><Data ss:Type="String">voices/us_heli_crew/ack_cover_001,voices/us_heli_crew/ack_cover_002,voices/us_heli_crew/ack_cover_003,voices/us_heli_crew/ack_cover_004,voices/us_heli_crew/ack_cover_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_heli_crew/ack_assault_001,voices/us_heli_crew/ack_assault_002,voices/us_heli_crew/ack_assault_003,voices/us_heli_crew/ack_assault_004,voices/us_heli_crew/ack_assault_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_heli_crew/ack_assault_002,voices/us_heli_crew/ack_assault_003,voices/us_heli_crew/ack_assault_004,voices/us_heli_crew/ack_assault_005</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -3099,7 +3099,7 @@
     <Cell><Data ss:Type="String">voices/us_heli_crew/enemy_sighted_3d_001,voices/us_heli_crew/enemy_sighted_3d_002,voices/us_heli_crew/enemy_sighted_3d_003,voices/us_heli_crew/enemy_sighted_3d_004,voices/us_heli_crew/enemy_sighted_3d_005=2%</Data></Cell>
     <Cell><Data ss:Type="String">voices/us_heli_crew/shooting_3d_001,voices/us_heli_crew/shooting_3d_002,voices/us_heli_crew/shooting_3d_003,voices/us_heli_crew/shooting_3d_004,voices/us_heli_crew/shooting_3d_005=1%</Data></Cell>
     <Cell><Data ss:Type="String">voices/us_heli_crew/under_attack_3d_001,voices/us_heli_crew/under_attack_3d_002,voices/us_heli_crew/under_attack_3d_003,voices/us_heli_crew/under_attack_3d_004,voices/us_heli_crew/under_attack_3d_005=50%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_heli_crew/die_3d_001,voices/us_heli_crew/die_3d_002,voices/us_heli_crew/die_3d_003,voices/us_heli_crew/die_3d_004,voices/us_heli_crew/die_3d_005,voices/us_heli_crew/die_3d_006,voices/us_heli_crew/die_3d_007,voices/us_heli_crew/die_3d_008,voices/us_heli_crew/die_3d_009,voices/us_heli_crew/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_heli_crew/die_3d_002,voices/us_heli_crew/die_3d_003,voices/us_heli_crew/die_3d_004,voices/us_heli_crew/die_3d_005,voices/us_heli_crew/die_3d_006,voices/us_heli_crew/die_3d_007,voices/us_heli_crew/die_3d_008,voices/us_heli_crew/die_3d_009,voices/us_heli_crew/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s72"><Data ss:Type="String">us_infantry_voices</Data></Cell>
@@ -3282,7 +3282,7 @@
     <Cell ss:StyleID="s63"/>
     <Cell><Data ss:Type="String">voices/us_vehicle_crew/enemy_sighted_3d_001,voices/us_vehicle_crew/enemy_sighted_3d_002,voices/us_vehicle_crew/enemy_sighted_3d_003,voices/us_vehicle_crew/enemy_sighted_3d_004,voices/us_vehicle_crew/enemy_sighted_3d_005=2%</Data></Cell>
     <Cell><Data ss:Type="String">voices/us_vehicle_crew/shooting_3d_001,voices/us_vehicle_crew/shooting_3d_002,voices/us_vehicle_crew/shooting_3d_003,voices/us_vehicle_crew/shooting_3d_004,voices/us_vehicle_crew/shooting_3d_005=1%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_vehicle_crew/under_attack_3d_001,voices/us_vehicle_crew/under_attack_3d_002,voices/us_vehicle_crew/under_attack_3d_003,voices/us_vehicle_crew/under_attack_3d_004,voices/us_vehicle_crew/under_attack_3d_005=50%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_vehicle_crew/under_attack_3d_001,voices/us_vehicle_crew/under_attack_3d_002,voices/us_vehicle_crew/under_attack_3d_003,voices/us_vehicle_crew/under_attack_3d_004=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/us_vehicle_crew/die_3d_001,voices/us_vehicle_crew/die_3d_002,voices/us_vehicle_crew/die_3d_003,voices/us_vehicle_crew/die_3d_004,voices/us_vehicle_crew/die_3d_005,voices/us_vehicle_crew/die_3d_006,voices/us_vehicle_crew/die_3d_007,voices/us_vehicle_crew/die_3d_008,voices/us_vehicle_crew/die_3d_009,voices/us_vehicle_crew/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
    </Row>
    <Row>
@@ -3338,13 +3338,13 @@
     <Cell ss:StyleID="s63"/>
     <Cell><Data ss:Type="String">voices/saudi_king/ack_salute_001,voices/saudi_king/ack_salute_002,voices/saudi_king/ack_salute_003</Data></Cell>
     <Cell><Data ss:Type="String">voices/saudi_king/ack_move_001,voices/saudi_king/ack_move_002,voices/saudi_king/ack_move_003</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/saudi_king/ack_attack_001,voices/saudi_king/ack_attack_002</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/saudi_king/ack_underfire_001,voices/saudi_king/ack_underfire_002,voices/saudi_king/ack_underfire_003,voices/saudi_king/ack_underfire_004</Data></Cell>
     <Cell ss:StyleID="s81"/>
     <Cell ss:StyleID="s81"/>
     <Cell ss:StyleID="s81"/>
     <Cell><Data ss:Type="String">voices/saudi_king/ack_cover_001,voices/saudi_king/ack_cover_002</Data></Cell>
-    <Cell><Data ss:Type="String">voices/saudi_king/ack_assault_001</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -3384,13 +3384,13 @@
     <Cell ss:StyleID="s63"/>
     <Cell><Data ss:Type="String">voices/saudi_sheih/ack_salute_001,voices/saudi_sheih/ack_salute_002</Data></Cell>
     <Cell ss:StyleID="s81"/>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/saudi_sheih/ack_attack_001,voices/saudi_sheih/ack_attack_002</Data></Cell>
+    <Cell ss:StyleID="s73"/>
     <Cell><Data ss:Type="String">10:voices/saudi_sheih/ack_underfire_001,voices/saudi_sheih/ack_underfire_002,voices/saudi_sheih/ack_underfire_003</Data></Cell>
     <Cell ss:StyleID="s81"/>
     <Cell ss:StyleID="s81"/>
     <Cell ss:StyleID="s81"/>
     <Cell><Data ss:Type="String">voices/saudi_sheih/ack_cover_001,voices/saudi_sheih/ack_cover_002,voices/saudi_sheih/ack_cover_003</Data></Cell>
-    <Cell><Data ss:Type="String">voices/saudi_sheih/ack_assault_001</Data></Cell>
+    <Cell/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
@@ -3418,7 +3418,7 @@
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/saudi_sniper/enemy_sighted_3d_001,voices/saudi_sniper/enemy_sighted_3d_002,voices/saudi_sniper/enemy_sighted_3d_003005=2%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/saudi_sniper/enemy_sighted_3d_001,voices/saudi_sniper/enemy_sighted_3d_002=2%</Data></Cell>
     <Cell><Data ss:Type="String">voices/saudi_sniper/shooting_3d_001,voices/saudi_sniper/shooting_3d_002,voices/saudi_sniper/shooting_3d_003,voices/saudi_sniper/shooting_3d_004,voices/saudi_sniper/shooting_3d_005=1%</Data></Cell>
     <Cell><Data ss:Type="String">voices/saudi_sniper/under_attack_3d_001,voices/saudi_sniper/under_attack_3d_002,voices/saudi_sniper/under_attack_3d_003,voices/saudi_sniper/under_attack_3d_004,voices/saudi_sniper/under_attack_3d_005=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/saudi_sniper/die_3d_001,voices/saudi_sniper/die_3d_002,voices/saudi_sniper/die_3d_003,voices/saudi_sniper/die_3d_004,voices/saudi_sniper/die_3d_005,voices/saudi_sniper/die_3d_006,voices/saudi_sniper/die_3d_007,voices/saudi_sniper/die_3d_008,voices/saudi_sniper/die_3d_009,voices/saudi_sniper/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
@@ -3595,45 +3595,45 @@
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/ack_salute_001,voices/us_pathfinders/ack_salute_002,voices/us_pathfinders/ack_salute_003,voices/us_pathfinders/ack_salute_004</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/ack_move_001,voices/us_pathfinders/ack_move_002,voices/us_pathfinders/ack_move_003,voices/us_pathfinders/ack_move_004,voices/us_pathfinders/ack_move_005,voices/us_pathfinders/ack_move_006,voices/us_pathfinders/ack_move_007,voices/us_pathfinders/ack_move_008</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/us_pathfinders/ack_attack_001,voices/us_pathfinders/ack_attack_002,voices/us_pathfinders/ack_attack_003,voices/us_pathfinders/ack_attack_004,voices/us_pathfinders/ack_attack_005,voices/us_pathfinders/ack_attack_006,voices/us_pathfinders/ack_attack_007</Data></Cell>
-    <Cell><Data ss:Type="String">10:voices/us_pathfinders/ack_underfire_001,voices/us_pathfinders/ack_underfire_002,voices/us_pathfinders/ack_underfire_003,voices/us_pathfinders/ack_underfire_004,voices/us_pathfinders/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/ack_smoke_001,voices/us_pathfinders/ack_smoke_002,voices/us_pathfinders/ack_smoke_003,voices/us_pathfinders/ack_smoke_004</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/ack_salute_001,voices/us_tank_crew/ack_salute_002,voices/us_tank_crew/ack_salute_003,voices/us_tank_crew/ack_salute_004,voices/us_tank_crew/ack_salute_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/ack_move_001,voices/us_tank_crew/ack_move_002,voices/us_tank_crew/ack_move_003,voices/us_tank_crew/ack_move_004,voices/us_tank_crew/ack_move_005</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/us_tank_crew/ack_attack_001,voices/us_tank_crew/ack_attack_002,voices/us_tank_crew/ack_attack_003,voices/us_tank_crew/ack_attack_004,voices/us_tank_crew/ack_attack_005</Data></Cell>
+    <Cell><Data ss:Type="String">10:voices/us_tank_crew/ack_underfire_001,voices/us_tank_crew/ack_underfire_002,voices/us_tank_crew/ack_underfire_003,voices/us_tank_crew/ack_underfire_004,voices/us_tank_crew/ack_underfire_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/ack_smoke_001,voices/us_tank_crew/ack_smoke_002,voices/us_tank_crew/ack_smoke_003,voices/us_tank_crew/ack_smoke_004,voices/us_tank_crew/ack_smoke_005</Data></Cell>
+    <Cell ss:StyleID="s81"/>
+    <Cell ss:StyleID="s81"/>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/ack_cover_001,voices/us_tank_crew/ack_cover_002,voices/us_tank_crew/ack_cover_003,voices/us_tank_crew/ack_cover_004,voices/us_tank_crew/ack_cover_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/ack_assault_001,voices/us_tank_crew/ack_assault_002,voices/us_tank_crew/ack_assault_003,voices/us_tank_crew/ack_assault_004,voices/us_tank_crew/ack_assault_005</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/ack_cover_001,voices/us_pathfinders/ack_cover_002,voices/us_pathfinders/ack_cover_003</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/ack_assault_001,voices/us_pathfinders/ack_assault_002,voices/us_pathfinders/ack_assault_003,voices/us_pathfinders/ack_assault_004</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell ss:StyleID="s63"/>
-    <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/enemy_sighted_3d_001,voices/us_pathfinders/enemy_sighted_3d_002,voices/us_pathfinders/enemy_sighted_3d_003,voices/us_pathfinders/enemy_sighted_3d_004,voices/us_pathfinders/enemy_sighted_3d_005,voices/us_pathfinders/enemy_sighted_3d_006,voices/us_pathfinders/enemy_sighted_3d_007,voices/us_pathfinders/enemy_sighted_3d_008=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/shooting_3d_001,voices/us_pathfinders/shooting_3d_002,voices/us_pathfinders/shooting_3d_003,voices/us_pathfinders/shooting_3d_004,voices/us_pathfinders/shooting_3d_005,voices/us_pathfinders/shooting_3d_006,voices/us_pathfinders/shooting_3d_007,voices/us_pathfinders/shooting_3d_008,voices/us_pathfinders/shooting_3d_009=1%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pathfinders/under_attack_3d_001,voices/us_pathfinders/under_attack_3d_002,voices/us_pathfinders/under_attack_3d_003,voices/us_pathfinders/under_attack_3d_004,voices/us_pathfinders/under_attack_3d_005,voices/us_pathfinders/under_attack_3d_006,voices/us_pathfinders/under_attack_3d_007,voices/us_pathfinders/under_attack_3d_008,voices/us_pathfinders/under_attack_3d_009,voices/us_pathfinders/under_attack_3d_010=50%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/enemy_sighted_3d_001,voices/us_tank_crew/enemy_sighted_3d_002,voices/us_tank_crew/enemy_sighted_3d_003,voices/us_tank_crew/enemy_sighted_3d_004,voices/us_tank_crew/enemy_sighted_3d_005=2%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/shooting_3d_001,voices/us_tank_crew/shooting_3d_002,voices/us_tank_crew/shooting_3d_003,voices/us_tank_crew/shooting_3d_004,voices/us_tank_crew/shooting_3d_005=1%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/under_attack_3d_001,voices/us_tank_crew/under_attack_3d_002,voices/us_tank_crew/under_attack_3d_003,voices/us_tank_crew/under_attack_3d_004,voices/us_tank_crew/under_attack_3d_005=50%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/us_tank_crew/die_3d_001,voices/us_tank_crew/die_3d_002,voices/us_tank_crew/die_3d_003,voices/us_tank_crew/die_3d_004,voices/us_tank_crew/die_3d_005,voices/us_tank_crew/die_3d_006,voices/us_tank_crew/die_3d_007,voices/us_tank_crew/die_3d_008,voices/us_tank_crew/die_3d_009,voices/us_tank_crew/die_3d_010,voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s72"><Data ss:Type="String">us_pmc</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/us_pmc/ack_salute_001,voices/us_pmc/ack_salute_002,voices/us_pmc/ack_salute_003,voices/us_pmc/ack_salute_004</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pmc/ack_move_001,voices/us_pmc/ack_move_002,voices/us_pmc/ack_move_003,voices/us_pmc/ack_move_004,voices/us_pmc/ack_move_005,voices/us_pmc/ack_move_006,voices/us_pmc/ack_move_007,voices/us_pmc/ack_move_008</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/us_pmc/ack_attack_001,voices/us_pmc/ack_attack_002,voices/us_pmc/ack_attack_003,voices/us_pmc/ack_attack_004,voices/us_pmc/ack_attack_005,voices/us_pmc/ack_attack_006,voices/us_pmc/ack_attack_007</Data></Cell>
-    <Cell><Data ss:Type="String">10:voices/us_pmc/ack_underfire_001,voices/us_pmc/ack_underfire_002,voices/us_pmc/ack_underfire_003,voices/us_pmc/ack_underfire_004,voices/us_pmc/ack_underfire_005</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pmc/ack_smoke_001,voices/us_pmc/ack_smoke_002,voices/us_pmc/ack_smoke_003,voices/us_pmc/ack_smoke_004</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/ack_salute_001,voices/ru_sso_01/ack_salute_002,voices/ru_sso_01/ack_salute_003,voices/ru_sso_01/ack_salute_004</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/ack_move_001,voices/ru_sso_01/ack_move_002,voices/ru_sso_01/ack_move_003,voices/ru_sso_01/ack_move_004,voices/ru_sso_01/ack_move_005,voices/ru_sso_01/ack_move_006,voices/ru_sso_01/ack_move_007,voices/ru_sso_01/ack_move_008</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">9:voices/ru_sso_01/ack_attack_001,voices/ru_sso_01/ack_attack_002,voices/ru_sso_01/ack_attack_003,voices/ru_sso_01/ack_attack_004,voices/ru_sso_01/ack_attack_005,voices/ru_sso_01/ack_attack_006,voices/ru_sso_01/ack_attack_007</Data></Cell>
+    <Cell><Data ss:Type="String">10:voices/ru_sso_01/ack_underfire_001,voices/ru_sso_01/ack_underfire_002,voices/ru_sso_01/ack_underfire_003,voices/ru_sso_01/ack_underfire_004,voices/ru_sso_01/ack_underfire_005</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/ack_smoke_001,voices/ru_sso_01/ack_smoke_002,voices/ru_sso_01/ack_smoke_003,voices/ru_sso_01/ack_smoke_004</Data></Cell>
+    <Cell ss:StyleID="s81"/>
+    <Cell ss:StyleID="s81"/>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/ack_cover_001,voices/ru_sso_01/ack_cover_002,voices/ru_sso_01/ack_cover_003</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/ack_assault_001,voices/ru_sso_01/ack_assault_002,voices/ru_sso_01/ack_assault_003,voices/ru_sso_01/ack_assault_004</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/us_pmc/ack_cover_001,voices/us_pmc/ack_cover_002,voices/us_pmc/ack_cover_003</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pmc/ack_assault_001,voices/us_pmc/ack_assault_002,voices/us_pmc/ack_assault_003,voices/us_pmc/ack_assault_004</Data></Cell>
     <Cell ss:StyleID="s63"/>
     <Cell ss:StyleID="s63"/>
-    <Cell ss:StyleID="s63"/>
-    <Cell ss:StyleID="s63"/>
-    <Cell><Data ss:Type="String">voices/us_pmc/enemy_sighted_3d_001,voices/us_pmc/enemy_sighted_3d_002,voices/us_pmc/enemy_sighted_3d_003,voices/us_pmc/enemy_sighted_3d_004,voices/us_pmc/enemy_sighted_3d_005,voices/us_pmc/enemy_sighted_3d_006,voices/us_pmc/enemy_sighted_3d_007,voices/us_pmc/enemy_sighted_3d_008=2%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pmc/shooting_3d_001,voices/us_pmc/shooting_3d_002,voices/us_pmc/shooting_3d_003,voices/us_pmc/shooting_3d_004,voices/us_pmc/shooting_3d_005,voices/us_pmc/shooting_3d_006,voices/us_pmc/shooting_3d_007,voices/us_pmc/shooting_3d_008,voices/us_pmc/shooting_3d_009=1%</Data></Cell>
-    <Cell><Data ss:Type="String">voices/us_pmc/under_attack_3d_001,voices/us_pmc/under_attack_3d_002,voices/us_pmc/under_attack_3d_003,voices/us_pmc/under_attack_3d_004,voices/us_pmc/under_attack_3d_005,voices/us_pmc/under_attack_3d_006,voices/us_pmc/under_attack_3d_007,voices/us_pmc/under_attack_3d_008,voices/us_pmc/under_attack_3d_009,voices/us_pmc/under_attack_3d_010=50%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/enemy_sighted_3d_001,voices/ru_sso_01/enemy_sighted_3d_002,voices/ru_sso_01/enemy_sighted_3d_003,voices/ru_sso_01/enemy_sighted_3d_004,voices/ru_sso_01/enemy_sighted_3d_005,voices/ru_sso_01/enemy_sighted_3d_006,voices/ru_sso_01/enemy_sighted_3d_007,voices/ru_sso_01/enemy_sighted_3d_008=2%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/shooting_3d_001,voices/ru_sso_01/shooting_3d_002,voices/ru_sso_01/shooting_3d_003,voices/ru_sso_01/shooting_3d_004,voices/ru_sso_01/shooting_3d_005,voices/ru_sso_01/shooting_3d_006,voices/ru_sso_01/shooting_3d_007,voices/ru_sso_01/shooting_3d_008,voices/ru_sso_01/shooting_3d_009=1%</Data></Cell>
+    <Cell><Data ss:Type="String">voices/ru_sso_01/under_attack_3d_001,voices/ru_sso_01/under_attack_3d_002,voices/ru_sso_01/under_attack_3d_003,voices/ru_sso_01/under_attack_3d_004,voices/ru_sso_01/under_attack_3d_005,voices/ru_sso_01/under_attack_3d_006,voices/ru_sso_01/under_attack_3d_007,voices/ru_sso_01/under_attack_3d_008,voices/ru_sso_01/under_attack_3d_009,voices/ru_sso_01/under_attack_3d_010=50%</Data></Cell>
     <Cell><Data ss:Type="String">voices/death/death_3d_01,voices/death/death_3d_02,voices/death/death_3d_03,voices/death/death_3d_04,voices/death/death_3d_05,voices/death/death_3d_06,voices/death/death_3d_07,voices/death/death_3d_08,voices/death/death_3d_09,voices/death/death_3d_10,voices/death/death_3d_11,voices/death/death_3d_12,voices/death/death_3d_13,voices/death/death_3d_14,voices/death/death_3d_15,voices/death/death_3d_16,voices/death/death_3d_17,voices/death/death_3d_18,voices/death/death_3d_19,voices/death/death_3d_20,voices/death/death_3d_21,voices/death/death_3d_22,voices/death/death_3d_23,voices/death/death_3d_24,voices/death/death_3d_25=100%</Data></Cell>
    </Row>
 </Table>

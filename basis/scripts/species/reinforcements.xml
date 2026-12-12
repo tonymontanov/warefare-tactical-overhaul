@@ -78,8 +78,8 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">xxx_reinf1</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:1,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">xxx_reinf2</Data></Cell>

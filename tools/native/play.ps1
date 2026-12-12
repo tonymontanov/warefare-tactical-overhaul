@@ -11,6 +11,7 @@
 param(
     [string]$GameDir = 'D:\Games\Warfare',
     [switch]$NoLaunch,
+    [switch]$Easy,
     [switch]$DryRun
 )
 
@@ -23,8 +24,18 @@ if (Get-Process -Name 'warfare' -ErrorAction SilentlyContinue) {
     throw 'The game is already running. Close it first: its files cannot be updated while it runs.'
 }
 
+# Fail before deploying game data if the native part cannot be installed.
+$WtoSrc = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll'
+if (-not (Test-Path -LiteralPath $WtoSrc -PathType Leaf)) {
+    throw "Missing wto.dll: $WtoSrc. Run tools\native\build.ps1 first."
+}
+if (-not $DryRun) {
+    Write-Host '--- native preflight'
+    & $Install -GameDir $GameDir -DryRun
+}
+
 Write-Host '--- mod files'
-if ($DryRun) { & $Deploy -GameDir $GameDir -WithExe -DryRun } else { & $Deploy -GameDir $GameDir -WithExe }
+& $Deploy -GameDir $GameDir -WithExe -DryRun:$DryRun -Easy:$Easy
 
 Write-Host '--- native part'
 if ($DryRun) { & $Install -GameDir $GameDir -DryRun } else { & $Install -GameDir $GameDir }
