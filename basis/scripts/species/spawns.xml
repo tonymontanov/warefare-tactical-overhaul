@@ -239,8 +239,8 @@
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">sword07</Data></Cell>
-    <Cell><Data ss:Type="String">pl_wto_a10_nurs:6</Data></Cell>
-    <Cell><Data ss:Type="String">pl_wto_f117_bmb:6</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_a10_nurs:4</Data></Cell>
+    <Cell><Data ss:Type="String">pl_wto_f117_bmb:4</Data></Cell>
     <Cell><Data ss:Type="String">pl_wto_f16_ptur:4</Data></Cell>
    </Row>
    <Row>

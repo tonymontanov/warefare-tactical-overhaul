@@ -37,7 +37,7 @@ AIR.GUN_RUNS = {
 	region1 = 3,           -- Pilgrim
 	mission_airport = 3,   -- Dead Man
 	missionN3 = 2,         -- Magic Lamp
-	mission_xxx = 3,       -- King's Revenge
+	mission_xxx = 4,       -- King's Revenge; W0: was 3 - four of each strike (decision of the user, 2026-12-06)
 }
 if (type(wto) == "table" and wto.airGunConfig ~= nil) then
 	for mission, runs in pairs(AIR.GUN_RUNS) do wto.airGunConfig(mission, runs) end

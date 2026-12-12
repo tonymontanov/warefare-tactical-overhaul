@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="91" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="93" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -1646,6 +1646,40 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">470</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_rangers_01__v95__c270__b2__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_01_m4__v95</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_rangers_rifle2__v95</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_rangers_rifle3__v95</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_01_m4__v95</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_rangers_mm1__v95</Data></Cell>
+    <Cell><Data ss:Type="String">wto_us_rangers_m240__v95</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
+    <Cell><Data ss:Type="String">none</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">us_commando</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">bomber</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\rangers</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">570</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_rangers_sniper_01__v95__c160__b2__m1__tus_rangers_sniper_m24__m2__tus_rangers_sniper_m24</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_m24__v95</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_m24__v95</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">bomber</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\rangers_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">460</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_cia_team_01__v90__c240__b1__ginf_c4__rinf_m16__twto_inf_m16_opt__m3__twto_cia_qmf</Data></Cell>
