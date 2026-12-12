@@ -27,12 +27,14 @@ foreach ($row in $humans.GetElementsByTagName('Row')) {
         if ($column -eq 13 -and $cell.InnerText -match '^wt_(delta|rangers)_') { $used[$cell.InnerText] = $true }
     }
 }
-# The MLD patch changes fixed-width IDs only. Original byte counts include both LODs.
+# Delta 05 and 06 share the materials of 04 and 01 at both distances.
 $skins = @{
     wt_delta_01   = 'wt_delta_01_high',   'wt_delta_01_barret', 73428,31705
     wt_delta_02   = 'wt_delta_02_high',   'wt_delta_01_m16',    70149,29382
     wt_delta_03   = 'wt_delta_02_high',   'wt_delta_01_minimi', 72136,30857
     wt_delta_04   = 'wt_delta_01_high',   'wt_delta_01_gl',     67856,28757
+    wt_delta_05   = 'wt_delta_01_high',   'wt_delta_01_gl',     88208,35989
+    wt_delta_06   = 'wt_delta_01_high',   'wt_delta_01_barret', 93780,38937
     wt_rangers_01 = 'wt_rangers_01_high', 'wt_rangers_01_gl',   80448,31041
     wt_rangers_02 = 'wt_rangers_01_high', 'wt_rangers_01_m4',   68592,27985
     wt_rangers_03 = 'wt_rangers_01_high', 'wt_rangers_01_m24',  85817,33986
@@ -125,4 +127,4 @@ foreach ($pattern in $parts) {
         }
     }
 }
-Write-Host 'Assets OK: 14 models, 14 materials, 14 lboxes, 3 DDS, 29 localized units, 74 TGA plus 48 T-55 textures'
+Write-Host 'Assets OK: 18 models, 14 materials, 14 lboxes, 3 DDS, 29 localized units, 74 TGA plus 48 T-55 textures'

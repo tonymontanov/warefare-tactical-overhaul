@@ -27,10 +27,10 @@ my $SQUADS = 'basis/scripts/species/squads.xml';
 #   fighter_models  the models the support fighters take in turn (default: all models of the family).
 my @FAMILIES = (
     [ us_infantry => 'us_infantry_01_m16', 'us_infantry_01', [qw(us_infantry_02 us_infantry_01)] ],
-    [ us_rangers  => 'us_rangers_01_m4',   'us_rangers_01',  [qw(us_rangers_02 us_rangers_01 us_rangers_03)] ],
+    [ us_rangers  => 'us_rangers_01_m4',   'us_rangers_01',  [qw(wt_rangers_02 wt_rangers_01 wt_rangers_03)] ],
     # Unique squads keep the composition of the game (decision of the user, 2026-11-11): the fifth element
     # is the full list of members; only the riflemen differ in models.
-    [ us_delta    => 'us_delta_01_m16',    'us_delta_01',    [qw(us_delta_03 us_delta_01 us_delta_02 us_delta_04)],
+    [ us_delta    => 'us_delta_01_m16',    'us_delta_01',    [qw(wt_delta_03 wt_delta_01 wt_delta_02 wt_delta_04)],
       [qw(us_delta_01_m16 wto_us_delta_rifle2 wto_us_delta_rifle3 us_delta_01_barret us_delta_01_minimi us_delta_01_gl)] ],
     # W0: "Pekhota soyuznikov" is five riflemen; a machine gunner and a grenadier come from the panel (decision of
     # the user, 2026-11-17; was three riflemen, the machine gunner eng_infantry_02 and the sniper eng_infantry_03)

@@ -2713,7 +2713,7 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="String">wt_delta_04</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">wt_delta_05</Data></Cell>
     <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
     <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
@@ -5033,7 +5033,7 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="String">wt_delta_04</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">wt_delta_05</Data></Cell>
     <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg inf_c4</Data></Cell>
     <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
@@ -5229,7 +5229,7 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="String">wt_delta_04</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">wt_delta_05</Data></Cell>
     <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
     <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
@@ -15072,7 +15072,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">wt_delta_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_delta_06</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>

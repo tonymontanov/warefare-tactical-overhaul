@@ -9,10 +9,14 @@ $ErrorActionPreference = 'Stop'
 $oldPath = $env:PATH
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    foreach ($test in 'validate','tests\assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times') {
+    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times') {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
+    if (Get-Command python.exe -ErrorAction SilentlyContinue) {
+        & python.exe tools/editor/delta_helmet.py
+        if ($LASTEXITCODE) { throw 'Delta helmet check failed' }
+    } else { Write-Warning 'Delta helmet rebuild check skipped: Python unavailable' }
     if (Test-Path -LiteralPath (Join-Path $GameDir 'basis\sounds') -PathType Container) {
         & (Join-Path $PSScriptRoot 'tests\voices.ps1') -GameDir $GameDir
     } else { Write-Warning 'Audio files skipped: the game sound directory is unavailable' }
