@@ -547,8 +547,10 @@ WTO.SQUADS =
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
 	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
-	-- W6 B-18: the engineer specialty alone does not give every Delta member the item.
+	-- B-18. У этих двух отрядов есть специальность сапёра без штатных зарядов.
+	-- У отдельного us_green_berets_group они есть по таблице.
 	us_delta_01_engineer = { caps = {}, fixed = true, special = "none" },
+	us_green_berets = { caps = {}, fixed = true, special = "none" },
 	-- W3: «Оперативники ЦРУ» - three riflemen (us_cia_op_01); a sniper, a machine gunner and a grenadier, up to one
 	-- of each, replace riflemen; only the army weapons of the USA, no `imports` (decisions of the user, 2026-11-25)
 	-- W0, 2026-12-05 (user, "Hot reception"): no grenadier - a sniper and a machine gunner, up to one of each, the third
@@ -1152,7 +1154,7 @@ function WTO.parseName(sysname)
 			skip = true
 		elseif (kind == "g" and rest == "inf_c4") then
 			-- W6 B-18: legacy mission11a squads have the item tag without b1.
-			if (base == "us_delta_01_engineer") then state.special = "c4" end
+			if (squad and squad.special == "none") then state.special = "c4" end
 		elseif (kind == "b" and value ~= nil) then
 			-- the first option with this specialty; the demining kit is told by its tag e
 			local found = false
@@ -1986,6 +1988,23 @@ local function prototypePrice(name, utype)
 	return info and info.cost
 end
 
+-- Как game.dll 100B6320: карточка включает экипаж и пассажиров первого уровня.
+-- Продажу выполняет сам магазин, панель меняет КО только на разницу комплекта.
+local function cardPrice(unit, cost)
+	if (cost == nil) then return nil end
+	if (unit.crew) then
+		local crew = prototypePrice(unit.crew.sysname, unit.crew.type)
+		if (crew == nil) then return nil end
+		cost = cost + crew
+	end
+	for _, passenger in ipairs(unit.passengers or {}) do
+		local value = prototypePrice(passenger.sysname, passenger.type)
+		if (value == nil) then return nil end
+		cost = cost + value
+	end
+	return cost
+end
+
 -- what choosing the row would add to (or take from) the price of the pending choice
 local function rowDelta(row)
 	local p = WTO.panel
@@ -2026,6 +2045,7 @@ function WTO.panelRender()
 	if (unit == nil or p.base == nil) then WTO.panelClose() return end
 
 	local points = wto.shopPoints()
+	if (points == nil) then WTO.panelClose() return end
 	local price = pendingPrice()
 	wto.uiText("wto_Title", appliedMarker(p) .. (p.vehicle and "Машина " or "Отряд ") .. unitTitle(unit) .. "    КО: " .. tostring(points))
 	wto.uiShow("wto_TotalR", price > 0)
@@ -2102,14 +2122,15 @@ function WTO.panelRender()
 	end
 
 	-- status line
-	if (price > points) then
+	if (price > 0 and price > points) then
 		wto.uiText("wto_Info", "Не хватает командных очков: нужно " .. price .. ", есть " .. points .. ".")
 	elseif (total == 0) then
 		wto.uiText("wto_Info", "Для этого отряда здесь нет улучшений.")
 	elseif (pendingChanged()) then
 		wto.uiText("wto_Info", "Есть неприменённые изменения. «Применить» — купить, «Закрыть» — отменить.")
 	else
-		wto.uiText("wto_Info", "Красным показана доплата, зелёным — возврат очков." .. ((total > WTO.ROWS) and " Строки прокручиваются колесом мыши." or ""))
+		local cost = p.cardPrice and ("Цена: " .. p.cardPrice .. " КО. ") or ""
+		wto.uiText("wto_Info", cost .. "Красным — доплата, зелёным — возврат." .. ((total > WTO.ROWS) and " Прокрутка колесом мыши." or ""))
 	end
 end
 
@@ -2143,7 +2164,9 @@ function WTO.panelOpen(listName, index)
 		p.other = other
 		p.state = modelCopy(state)
 		p.original = unit.sysname
+		p.callsign = unit.callsign
 		local current = prototypePrice(unit.sysname, unit.type)
+		p.cardPrice = cardPrice(unit, current)
 		local stock = 0
 		if (not p.vehicle) then stock = prototypePrice(base, unit.type) end
 		local catalog = modelPrice(state)
@@ -2168,12 +2191,15 @@ end
 function WTO.panelApply()
 	local p = WTO.panel
 	local unit = panelUnit()
-	if (unit == nil or p.base == nil or not(pendingChanged())) then return end
+	if (not p.open or unit == nil or p.base == nil or not(pendingChanged())) then return end
+	if (unit.sysname ~= p.original or unit.callsign ~= p.callsign) then WTO.panelClose() return end
 	local price = pendingPrice()
-	if (wto.shopPoints() < price) then return end
+	local points = wto.shopPoints()
+	if (points == nil) then WTO.panelClose() return end
+	if (price > 0 and points < price) then return end
 
 	local newName = modelName(p.state)
-	if (newName == unit.sysname or unit.sysname ~= p.original) then return end
+	if (newName == unit.sysname) then return end
 	if not(WTO.isPrototype(newName, unit.type)) then
 		WTO.log("upgrade cancelled: the engine does not accept '" .. newName .. "'")
 		return
@@ -2192,9 +2218,19 @@ function WTO.panelApply()
 		WTO.log("upgrade failed: " .. tostring(err))
 		return
 	end
-	if (price ~= 0) then wto.shopPoints(-price) end
+	if (price ~= 0 and wto.shopPoints(-price) == nil) then
+		local changed = panelUnit()
+		local restored = changed and changed.sysname == newName and changed.callsign == p.callsign
+			and wto.shopSetPrototype(p.list, p.index, p.original)
+		WTO.log("upgrade payment failed: restored=" .. tostring(restored))
+		if (restored) then wto.shopRefresh() end
+		WTO.panelClose()
+		return
+	end
+	p.cardPrice = cardPrice(unit, after)
 	wto.shopRefresh()
-	WTO.log("upgrade (" .. tostring(wto.shopKind and wto.shopKind()) .. " shop): " .. p.list .. "[" .. p.index .. "] '" .. tostring(unit.callsign) .. "' " .. unit.sysname .. " -> " .. newName .. ", price " .. price)
+	WTO.log("upgrade (" .. tostring(wto.shopKind and wto.shopKind()) .. " shop): " .. p.list .. "[" .. p.index .. "] '" .. tostring(unit.callsign) .. "' " .. p.original .. " -> " .. newName .. ", price " .. price)
+	WTO.log("shop card expected=" .. tostring(p.cardPrice) .. ", points=" .. tostring(wto.shopPoints()))
 
 	p.applied = modelCopy(p.state)
 	p.original = newName

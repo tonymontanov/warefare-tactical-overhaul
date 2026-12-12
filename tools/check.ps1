@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $oldPath = $env:PATH
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    foreach ($test in 'validate','tests\assets','tests\validation','tests\difficulty','tests\frame_times') {
+    foreach ($test in 'validate','tests\assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times') {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
@@ -25,7 +25,7 @@ try {
     } else { Write-Warning 'Native badge checks skipped: TinyCC or game textures unavailable' }
     $tcc = 'D:\Games\_wto_tools\tcc\tcc.exe'
     if (Test-Path -LiteralPath $tcc -PathType Leaf) {
-        foreach ($test in 'brem','brem_ui','crew') {
+        foreach ($test in 'brem','brem_ui','crew','difficulty','pickup') {
             & $tcc -m32 -Wall -I tools/native/src -run "tools/tests/$test.c"
             if ($LASTEXITCODE) { throw "Native test failed: $test" }
         }

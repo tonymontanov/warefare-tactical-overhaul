@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.43"
+#define WTO_VERSION "0.44"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -620,6 +620,8 @@ static int l_get_points(lua_State *L)
 #include "crew.inc"
 #include "brem_ui.inc"
 #include "repair.inc"
+#include "difficulty.inc"
+#include "pickup.inc"
 
 /* ---- Lua functions ------------------------------------------------------------------------ */
 
@@ -671,6 +673,8 @@ __declspec(dllexport) int wto_open(lua_State *L)
     install_crew_hooks();
     install_brem_hooks();  /* W6: BREM deploy button */
     install_brem_ui();
+    install_difficulty_hooks();
+    install_pickup();
     install_repair_hook();
     wto_logf("version %s loaded; engine access: %s (game.dll at %p, logic.dll at %p)",
              WTO_VERSION, g_reason, g_game_base, g_logic_base);

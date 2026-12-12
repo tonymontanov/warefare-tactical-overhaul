@@ -6,6 +6,13 @@ $temp = Join-Path ([IO.Path]::GetTempPath()) ('wto-test-' + [guid]::NewGuid().To
 $game = Join-Path $temp 'game'
 $paths = 'basis\scripts\difficulty_modes.xml','basis\locale\strres.xml'
 try {
+    $ui = Get-Content -Raw -LiteralPath (Join-Path $root 'basis\scripts\ui\DifficultySelect.txt')
+    foreach ($pair in @('WtoLight wto_difficulty_light','EasyButton wto_difficulty_standard','NormalButton options_difficulty_normal')) {
+        $button,$label = $pair.Split(' ')
+        if ($ui -notmatch "(?m)^$button\ttext_button[^\n]*(?:\r?\n\t[^\n]*)*\r?\n\t+text\t$label\r?$") {
+            throw "Incorrect menu entry $button"
+        }
+    }
     foreach ($rel in ($paths + 'tools\deploy.ps1')) {
         $dst = Join-Path $temp $rel
         New-Item -Path (Split-Path -Parent $dst) -ItemType Directory -Force | Out-Null
@@ -19,6 +26,15 @@ try {
             $dst = Join-Path $game $rel
             $doc = [xml]::new()
             $doc.Load($dst)
+            if ($rel -like '*difficulty_modes.xml') {
+                $rows = $doc.GetElementsByTagName('Row')
+                if ($rows.Count -ne 5 -or ($rows[3].Cell.Data.InnerText -join '/') -ne 'wto_light/1/1/0.25/0.25' -or
+                    ($rows[4].Cell.Data.InnerText -join '/') -ne 'wto_standard/1/1/0.5/0.5') { throw 'Incorrect menu factors' }
+            } else {
+                foreach ($id in 'wto_difficulty_light','wto_difficulty_standard') {
+                    if (!$doc.DocumentElement.InnerText.Contains($id)) { throw "Missing $id" }
+                }
+            }
             if (!$light) {
                 if ((Get-FileHash $dst).Hash -ne (Get-FileHash (Join-Path $root $rel)).Hash) { throw $rel }
             } elseif ($rel -like '*difficulty_modes.xml') {

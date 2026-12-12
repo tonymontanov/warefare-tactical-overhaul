@@ -1,0 +1,66 @@
+name	type	region	link	tip	property	value
+		 228, 189, 573, 339	hcenter|vcenter
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	difficultymenu\root.tga
+WtoLight	text_button	 312, 227, 491, 256
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_o.tga
+					image_selected	globalshop\filter_button_p.tga
+					image_pressed	globalshop\filter_button_n.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+					text	wto_difficulty_light
+					font	tahoma18b
+					color	0xffFFFFFF
+EasyButton	text_button	 312, 260, 491, 289
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_o.tga
+					image_selected	globalshop\filter_button_p.tga
+					image_pressed	globalshop\filter_button_n.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+					text	wto_difficulty_standard
+					font	tahoma18b
+					color	0xffFFFFFF
+Text	text	 258, 194, 543, 225
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					align	hcenter|vcenter
+					text	options_difficulty
+					font	tahoma20b
+					single_line	false
+					color	0xffE0EADF
+NormalButton	text_button	 312, 293, 491, 322
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	globalshop\filter_button_o.tga
+					image_selected	globalshop\filter_button_p.tga
+					image_pressed	globalshop\filter_button_n.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+					text	options_difficulty_normal
+					font	tahoma18b
+					color	0xffFFFFFF
+Cancel	text_button	 548, 194, 570, 216
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	statisticswindow\close_button_n.tga
+					image_selected	statisticswindow\close_button_s.tga
+					image_pressed	statisticswindow\close_button_p.tga
+					sound_selected	ui\over.wav
+					sound_pressed	ui\click.wav
+					mode	normal
+					font	calibri18
+					color	0xffFFFFFF

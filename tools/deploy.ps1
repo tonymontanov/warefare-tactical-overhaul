@@ -185,8 +185,9 @@ if ($Easy) {
     foreach ($key in 'basis\scripts\difficulty_modes.xml','basis\locale\strres.xml') {
         $original = $utf8.GetString([IO.File]::ReadAllBytes((Join-Path $ModDir $key)))
         if ($key -like '*difficulty_modes.xml') {
-            if ([regex]::Matches($original,'>0\.5<').Count -ne 2) { throw 'Unexpected difficulty table' }
-            $content = $original.Replace('>0.5<','>0.25<')
+            $row = [regex]::Match($original,'(?s)<Row>\s*<Cell><Data ss:Type="String">easy</Data>.*?</Row>')
+            if ([regex]::Matches($row.Value,'>0\.5<').Count -ne 2) { throw 'Unexpected difficulty table' }
+            $content = $original.Replace($row.Value,$row.Value.Replace('>0.5<','>0.25<'))
         } else {
             $label = -join [char[]](0x41b,0x451,0x433,0x43a,0x430,0x44f)
             $pattern = '(>options_difficulty_easy</Data></Cell>\s*<Cell[^>]*><Data[^>]*>)[^<]+'
