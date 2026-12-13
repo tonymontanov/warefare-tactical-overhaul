@@ -31,6 +31,16 @@ try {
     Assert-RejectedCsv @('Other','1','2') 'Expected a comma'
     Assert-RejectedCsv @('ProcessID,FrameTime','1,10','2,10') 'Multiple processes'
     Assert-RejectedCsv @('SwapChainAddress,FrameTime','A,10','B,10') 'Multiple processes'
+    Set-Content -LiteralPath $first -Encoding ASCII -Value @(
+        'Application,FrameTime','warfare.exe,10.0004','WARFARE.EXE,10.0004',',999'
+    )
+    Set-Content -LiteralPath $second -Encoding ASCII -Value @('FrameTime','10.0006','10.0006')
+    $res = @(& $scriptPath -Csv $first -After $second)
+    if ($res[0].Intervals -ne 2 -or $res[0].P99Ms -ne 10) { throw 'Counted an unnamed process' }
+    foreach ($key in 'P50Ms','P95Ms','P99Ms') {
+        if ($res[1].$key -ne 10.001 -or $res[2].$key -ne 0) { throw "Premature rounding of $key" }
+    }
+    Assert-RejectedCsv @('Application,FrameTime',',10',',20') 'Not enough'
     Write-Host 'Frame time CSV tests OK (synthetic only)'
 } finally {
     foreach ($path in $first,$second) {

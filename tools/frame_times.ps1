@@ -17,10 +17,11 @@ function Measure-Intervals([string]$Path) {
     Import-Csv -LiteralPath $Path | ForEach-Object {
         if (!$field) {
             $PSItemNames = $_.PSObject.Properties.Name
+            $hasApplication = 'Application' -in $PSItemNames
             $field = 'MsBetweenPresents','FrameTime' | Where-Object { $_ -in $PSItemNames } | Select-Object -First 1
             if (!$field) { throw 'Expected a comma-separated CSV with MsBetweenPresents or FrameTime (milliseconds).' }
         }
-        if (!$_.Application -or $_.Application -ieq 'warfare.exe') {
+        if (!$hasApplication -or $_.Application -ieq 'warfare.exe') {
             $raw = $_.$field
             if ($raw -and $raw -ne 'NA') {
                 $ms = [double]::Parse($raw,[Globalization.NumberStyles]::Float,[cultureinfo]::InvariantCulture)
@@ -38,9 +39,17 @@ function Measure-Intervals([string]$Path) {
     $values.Sort()
     $result = [ordered]@{ Sample=$Path; Intervals=$n }
     foreach ($p in 50,95,99) {
-        $result["P${p}Ms"] = [math]::Round($values[[int][math]::Ceiling($p*$n/100)-1],3)
+        $result["P${p}Ms"] = $values[[int][math]::Ceiling($p*$n/100)-1]
     }
     [pscustomobject]$result
+}
+
+function Write-IntervalSummary($Sample) {
+    # Keep full precision in the source object for the difference between samples.
+    [pscustomobject]@{ Sample=$Sample.Sample; Intervals=$Sample.Intervals
+        P50Ms=[math]::Round($Sample.P50Ms,3)
+        P95Ms=[math]::Round($Sample.P95Ms,3)
+        P99Ms=[math]::Round($Sample.P99Ms,3) }
 }
 
 function Save-Presents([string]$OutputPath) {
@@ -82,12 +91,12 @@ function Save-Presents([string]$OutputPath) {
 
 if ($Capture) { Save-Presents $Capture; $Csv=$Capture }
 $before = Measure-Intervals $Csv
-$before
+Write-IntervalSummary $before
 if ($After) {
     $new = Measure-Intervals $After
-    $new
-    [pscustomobject]@{ Sample='After - before'; Intervals=$null
-        P50Ms=[math]::Round($new.P50Ms-$before.P50Ms,3)
-        P95Ms=[math]::Round($new.P95Ms-$before.P95Ms,3)
-        P99Ms=[math]::Round($new.P99Ms-$before.P99Ms,3) }
+    Write-IntervalSummary $new
+    Write-IntervalSummary @{ Sample='After - before'; Intervals=$null
+        P50Ms=$new.P50Ms-$before.P50Ms
+        P95Ms=$new.P95Ms-$before.P95Ms
+        P99Ms=$new.P99Ms-$before.P99Ms }
 }
