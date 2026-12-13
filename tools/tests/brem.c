@@ -7,7 +7,8 @@
 #include <assert.h>
 
 #define DYN_NAME_MAX 128
-#define readable(p,n) ((p)!=0)
+static int probes;
+#define readable(p,n) (++probes, (p)!=0)
 #define wto_logf(...) ((void)0)
 #define game_addr(x) ((void *)0)
 #define read_string(a,b,c) 0
@@ -151,7 +152,9 @@ int main(void)
     repair_step = repair;
     brem_tick_hook(f, 0, &dt);
     assert(normal == 1);
-    check_repair(&u[2], 1);
+    probes = 0;
+    for (i = 0; i < 1000; i++) check_repair(&u[2], 1);
+    assert(!probes && !g_brem_end && brem_area(0) == g_brem_areas);
     u[1].pos[0] = 12;
     u[1].pos[1] = 16;
     u[1].pos[2] = 4;
@@ -159,7 +162,7 @@ int main(void)
     f[SPARES_OFF] = 1;
     brem_step_hook((char *)state, 0, &dt);
     brem_step_hook((char *)state, 0, &dt);
-    assert(g_brem_active == 1 && brem_stationary(u));
+    assert(g_brem_end == 1 && brem_stationary(u));
     assert(!brem_stationary(&u[1]) && !brem_stationary(&u[6]));
     /* Ground ticks alone: no spare component update, manual order or spatial query. */
     for (i = 0; i < 6; ++i) advance(&u[i], 100);
@@ -188,6 +191,7 @@ int main(void)
     check_repair(&u[2], 1);
     --u[0].id;
     brem_set_area(g, &u[6], 1);
+    assert(g_brem_end == 2 && brem_area(g) == &g_brem_areas[1]);
     u[6].stock = 100;
     advance(u, 100);
     advance(&u[2], 100);
@@ -197,19 +201,36 @@ int main(void)
     turn_off(f);
     assert(!brem_stationary(u));
     assert(brem_exit_hook((char *)state, 0, 1) == state);
+    assert(g_brem_end == 2 && brem_area(0) == g_brem_areas);
     check_repair(&u[2], 2);
     brem_tick_hook(f, 0, &dt);
     assert(normal == 2);
     brem_destroy_hook(g);
     check_repair(&u[2], 1);
-    assert(dead == 1 && g_brem_active == 0);
+    assert(dead == 1 && g_brem_end == 0);
     brem_step_hook((char *)state, 0, &dt);
     check_repair(&u[2], 2);
     brem_exit_hook((char *)state, 0, 1); /* cancellation without normal pack */
-    assert(f[SPARES_OFF] && !brem_stationary(u) && !g_brem_active);
+    assert(f[SPARES_OFF] && !brem_stationary(u) && !g_brem_end);
     advance(&u[2], 100);
     assert(u[2].stock == 36);
     check_repair(&u[2], 1);
+    /* Full table, holes, reactivation after a gap, and first free slot. */
+    {
+        char providers[BREM_MAX_ACTIVE];
+        for (i = 0; i < BREM_MAX_ACTIVE; i++) brem_set_area(providers+i, u, 1);
+        assert(!brem_area(0) && g_brem_end == BREM_MAX_ACTIVE);
+        for (i = 1; i < BREM_MAX_ACTIVE - 1; i++) brem_set_area(providers+i, u, 0);
+        brem_set_area(providers+BREM_MAX_ACTIVE-1, u, 1);
+        assert(g_brem_end == BREM_MAX_ACTIVE && brem_area(0) == &g_brem_areas[1]);
+        brem_set_area(providers+1, u, 1);
+        assert(brem_area(providers+1) == &g_brem_areas[1]);
+        brem_set_area(providers+BREM_MAX_ACTIVE-1, u, 0);
+        assert(g_brem_end == 2);
+        brem_set_area(providers, u, 0);
+        brem_set_area(providers+1, u, 0);
+        assert(!g_brem_end);
+    }
     puts("BREM and repair simulation OK");
     return 0;
 }

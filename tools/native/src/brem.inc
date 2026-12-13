@@ -88,13 +88,17 @@ typedef struct {
 static BremArea g_brem_areas[BREM_MAX_ACTIVE];
 static brem_tick_fn g_brem_tick, g_brem_vehicle;
 static brem_facet_fn g_brem_destroy;
-static int g_brem_transfers, g_brem_active;
+static int g_brem_transfers;
+/* One past the last occupied slot. Keep holes and iteration order intact:
+ * moving providers would change which one supplies a recipient first. */
+static int g_brem_end;
 
 static BremArea *brem_area(void *facet)
 {
     int i;
-    for (i = 0; i < BREM_MAX_ACTIVE; ++i)
+    for (i = 0; i < g_brem_end; ++i)
         if (g_brem_areas[i].facet == (unsigned)facet) return &g_brem_areas[i];
+    if (!facet && i < BREM_MAX_ACTIVE) return &g_brem_areas[i];
     return 0;
 }
 
@@ -126,7 +130,7 @@ static void brem_clear(BremArea *a)
 {
     if (a && a->facet) {
         memset(a, 0, sizeof *a);
-        --g_brem_active;
+        while (g_brem_end && !g_brem_areas[g_brem_end - 1].facet) --g_brem_end;
     }
 }
 
@@ -142,7 +146,7 @@ static void brem_set_area(char *f, void *entity, int on)
     a->source.key = (unsigned)entity;
     a->source.id = (unsigned)brem_get(entity, 0x40);
     a->facet = (unsigned)f;
-    ++g_brem_active;
+    if (a >= g_brem_areas + g_brem_end) g_brem_end = (int)(a - g_brem_areas) + 1;
 }
 
 static int brem_in_range(BremArea *a, void *target)
@@ -174,8 +178,7 @@ static int brem_in_range(BremArea *a, void *target)
 static int brem_supports(void *entity)
 {
     int i;
-    if (!g_brem_active) return 0;
-    for (i = 0; i < BREM_MAX_ACTIVE; ++i)
+    for (i = 0; i < g_brem_end; ++i)
         if (brem_in_range(&g_brem_areas[i], entity)) return 1;
     return 0;
 }
@@ -231,7 +234,7 @@ static void brem_supply(BremArea *a, void *target, int dt)
     cap = ((brem_int_fn)dst[0x5C/4])(to);
     if (cap <= 0) return;
     /* Two deployed providers must not drain each other every tick. */
-    for (i = 0; i < BREM_MAX_ACTIVE; ++i)
+    for (i = 0; i < g_brem_end; ++i)
         if (g_brem_areas[i].source.key == (unsigned)target) return;
     have = ((brem_int_fn)dst[0x58/4])(to);
     stock = ((brem_int_fn)src[0x58/4])(from);
@@ -255,11 +258,11 @@ static void brem_supply(BremArea *a, void *target, int dt)
 
 static void __attribute__((fastcall)) brem_vehicle_hook(char *vehicle, int unused, const int *dt)
 {
-    if (g_brem_active && dt && *dt > 0) {
+    if (g_brem_end && dt && *dt > 0) {
         void *target = brem_ref(vehicle, 8);
         int i;
         if (target) {
-            for (i = 0; i < BREM_MAX_ACTIVE; ++i) {
+            for (i = 0; i < g_brem_end; ++i) {
                 BremArea *a = &g_brem_areas[i];
                 if (!a->facet) continue;
                 if (a->source.key == (unsigned)target) {
@@ -311,8 +314,8 @@ static void brem_install_area(void)
 static int brem_stationary(void *entity)
 {
     int i;
-    if (!entity || !g_brem_active) return 0;
-    for (i = 0; i < BREM_MAX_ACTIVE; ++i) {
+    if (!entity || !g_brem_end) return 0;
+    for (i = 0; i < g_brem_end; ++i) {
         BremArea *a = &g_brem_areas[i];
         char *f = (char *)a->facet;
         if (a->source.key == (unsigned)entity && a->service &&
@@ -380,7 +383,7 @@ static void __attribute__((fastcall)) brem_step_hook(char *state, int unused, co
  * interrupted, also close the area and prevent an unattended native tick. */
 static void *__attribute__((fastcall)) brem_exit_hook(char *state, int unused, unsigned flags)
 {
-    if (g_brem_active) {
+    if (g_brem_end) {
         char *f = brem_ref(state, 0x10);
         BremArea *a = f ? brem_area(f) : 0;
         if (a && a->service == (unsigned)state) {

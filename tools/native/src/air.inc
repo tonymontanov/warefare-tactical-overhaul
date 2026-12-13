@@ -296,8 +296,8 @@ static void __attribute__((fastcall)) hook_air_update(void *self, int unused, in
     g_air_ticks++;
     if (ms > 0 && ms < 10000) g_air_clock += ms * (double)g_air_ms_factor;
     air_run_queue(f);
-    /* Lua is not called from here: update runs inside the loop of the logic over its objects, and game.spawn* or
-       game.disappear (it deletes the entity at once) must not run there. Lua reads the clock with wto.airClock(). */
+    /* No commands here: the engine is iterating its objects. Only the read-only
+       performance snapshot below may query the game, after the original update. */
     head = *(char **)(f + AIR_LIST);
     for (i = 0; i < AIR_GUN_NODES; i++) {
         if (!g_gun_nodes[i]) continue;
@@ -310,6 +310,7 @@ static void __attribute__((fastcall)) hook_air_update(void *self, int unused, in
     ((air_update_fn)g_air_orig_update)(self, 0, ms);
     if (named) air_assign(AIR_SLOT_NAME(f, 0), full);
     if (runs > 0) *(f + 0x64) = 1;
+    battle_perf_tick(g_air_map, ms, g_air_clock);
 }
 
 /* after the engine queued a strike of slot 0 that is a gun run: the count of slot 0 back, one gun run less */

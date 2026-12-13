@@ -11,7 +11,12 @@ static int repair_logs;
 
 static void __attribute__((fastcall)) repair_hook(char *state, int unused, unsigned bits)
 {
-    char *modules = brem_ref(state, 0x20);
+    char *modules;
+    if (!g_brem_end) {
+        repair_step(state, 0, bits);
+        return;
+    }
+    modules = brem_ref(state, 0x20);
     if (readable(modules, 12)) {
         void *target = brem_ref(modules, 8);
         if (target && brem_supports(target)) {

@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $oldPath = $env:PATH
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\dialogs','tests\parcel') {
+    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\dialogs','tests\parcel','tests\finale','tests\mission_loops') {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
@@ -29,6 +29,14 @@ try {
     } else { Write-Warning 'Native badge checks skipped: TinyCC or game textures unavailable' }
     $tcc = 'D:\Games\_wto_tools\tcc\tcc.exe'
     if (Test-Path -LiteralPath $tcc -PathType Leaf) {
+        $bin = Join-Path $GameDir 'bin\outrelease'
+        & $tcc -m32 -Wall -I tools/native/src -run tools/tests/path_blocker.c (Join-Path $bin 'logic.dll')
+        if ($LASTEXITCODE) { throw 'Native test failed: path_blocker' }
+        $rendererArgs = @()
+        if ((Test-Path -LiteralPath (Join-Path $bin 'world2.dll')) -and
+            (Test-Path -LiteralPath (Join-Path $bin 'render.dll'))) { $rendererArgs = @($bin) }
+        & $tcc -m32 -Wall -I tools/native/src -run tools/tests/battle_perf.c @rendererArgs
+        if ($LASTEXITCODE) { throw 'Native test failed: battle_perf' }
         foreach ($test in 'brem','brem_ui','crew','difficulty','pickup') {
             & $tcc -m32 -Wall -I tools/native/src -run "tools/tests/$test.c"
             if ($LASTEXITCODE) { throw "Native test failed: $test" }
@@ -37,6 +45,18 @@ try {
     if ($SkipLua) { Write-Warning 'Lua tests skipped'; return }
     if (!(Test-Path -LiteralPath $LuaHost -PathType Leaf)) { throw "Need a Lua 5.0 host: $LuaHost" }
     $env:PATH = (Join-Path $GameDir 'bin\outrelease') + ';' + $oldPath
+    if (Test-Path -LiteralPath $tcc -PathType Leaf) {
+        # Use the same Lua exports as the selected game, even before a native build.
+        $def = Join-Path ([IO.Path]::GetTempPath()) ('wto-lua-' + [guid]::NewGuid().ToString('N') + '.def')
+        try {
+            & $tcc -impdef (Join-Path $GameDir 'bin\outrelease\lua.dll') -o $def
+            if ($LASTEXITCODE) { throw 'Could not read game Lua exports' }
+            & $tcc -m32 -Wall -I tools/native/src $def -run tools/tests/active_units.c
+            if ($LASTEXITCODE) { throw 'Native test failed: active_units' }
+        } finally {
+            if (Test-Path -LiteralPath $def -PathType Leaf) { Remove-Item -LiteralPath $def -Force }
+        }
+    }
     foreach ($test in 'optics','panel','tradeoffs','shop_price','replay') {
         $result = & $LuaHost "tools/tests/$test.lua"
         $result

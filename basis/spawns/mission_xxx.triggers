@@ -4467,22 +4467,43 @@
             <Param>4327</Param>
         </Action>
     </Trigger>
-    <Trigger any="1" active="0" cutsceneActive="0" guid="4166">
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4166">
         <Name>ca2loop</Name>
-        <ExecNumber>0</ExecNumber>
+        <ExecNumber>1</ExecNumber>
         <Condition guid="1942">
             <Name>c_killedUnitGroup</Name>
             <Param>ca21</Param>
             <Param>normal</Param>
         </Condition>
-        <Condition guid="1943">
-            <Name>c_killedUnitGroup</Name>
-            <Param>ca21n</Param>
-            <Param>normal</Param>
-        </Condition>
         <Action guid="4162">
             <Name>a_waitTime</Name>
             <Param>19</Param>
+        </Action>
+        <Action guid="5620">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5600</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5600">
+        <Name>ca21nSpawn</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="5621">
+            <Name>c_teamInZone</Name>
+            <Param>sqtestusa</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="5622">
+            <Name>c_teamInZone</Name>
+            <Param>buisnesscenter</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="5623">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5600</Param>
         </Action>
         <Action guid="1936">
             <Name>a_spawnGroupToZone</Name>
@@ -4539,23 +4560,72 @@
             <Param>ca21n</Param>
             <Param>runzone2</Param>
         </Action>
+        <Action guid="5624">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5601</Param>
+        </Action>
     </Trigger>
-    <Trigger any="1" active="0" cutsceneActive="0" guid="4169">
-        <Name>ca2loop2</Name>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5601">
+        <Name>ca21nRepeat</Name>
         <ExecNumber>0</ExecNumber>
+        <Condition guid="1943">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca21n</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5625">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5601</Param>
+        </Action>
+        <Action guid="5626">
+            <Name>a_waitTime</Name>
+            <Param>19</Param>
+        </Action>
+        <Action guid="5627">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5600</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="4169">
+        <Name>ca2loop2</Name>
+        <ExecNumber>1</ExecNumber>
         <Condition guid="1945">
             <Name>c_killedUnitGroup</Name>
             <Param>ca23</Param>
             <Param>normal</Param>
         </Condition>
-        <Condition guid="1946">
-            <Name>c_killedUnitGroup</Name>
-            <Param>ca23n</Param>
-            <Param>normal</Param>
-        </Condition>
         <Action guid="3191">
             <Name>a_waitTime</Name>
             <Param>30</Param>
+        </Action>
+        <Action guid="5628">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5602</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5602">
+        <Name>ca23nSpawn</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="5629">
+            <Name>c_teamInZone</Name>
+            <Param>sqtestusa</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="5630">
+            <Name>c_teamInZone</Name>
+            <Param>buisnesscenter</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="5631">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5602</Param>
         </Action>
         <Action guid="1947">
             <Name>a_spawnGroupToZone</Name>
@@ -4611,6 +4681,34 @@
             <Name>a_moveGroupToZone</Name>
             <Param>ca23n</Param>
             <Param>runzone2</Param>
+        </Action>
+        <Action guid="5632">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5603</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5603">
+        <Name>ca23nRepeat</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="1946">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca23n</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Action guid="5633">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5603</Param>
+        </Action>
+        <Action guid="5634">
+            <Name>a_waitTime</Name>
+            <Param>30</Param>
+        </Action>
+        <Action guid="5635">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5602</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="4567">
@@ -9999,21 +10097,6 @@
             <Param>deactivate</Param>
             <Param>4546</Param>
         </Action>
-        <Action guid="4185">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>4166</Param>
-        </Action>
-        <Action guid="4184">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>4169</Param>
-        </Action>
-        <Action guid="4297">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>4327</Param>
-        </Action>
         <Action guid="4300">
             <Name>a_switchTriggerState</Name>
             <Param>deactivate</Param>
@@ -10054,21 +10137,6 @@
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
             <Param>4546</Param>
-        </Action>
-        <Action guid="4187">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>4166</Param>
-        </Action>
-        <Action guid="4188">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>4169</Param>
-        </Action>
-        <Action guid="4320">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>4327</Param>
         </Action>
         <Action guid="4302">
             <Name>a_switchTriggerState</Name>
@@ -10295,20 +10363,100 @@
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="4327">
         <Name>ca2nonstop</Name>
-        <ExecNumber>0</ExecNumber>
+        <ExecNumber>1</ExecNumber>
         <Condition guid="4326">
             <Name>c_triggerTimeOut</Name>
             <Param>90</Param>
         </Condition>
+        <Action guid="5636">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5604</Param>
+        </Action>
+        <Action guid="5637">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5605</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5604">
+        <Name>ca21nOrder</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="5638">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca21n</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="5639">
+            <Name>c_teamInZone</Name>
+            <Param>sqtestusa</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="5640">
+            <Name>c_teamInZone</Name>
+            <Param>buisnesscenter</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="5641">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5604</Param>
+        </Action>
         <Action guid="4292">
             <Name>a_moveGroupToZone</Name>
             <Param>ca21n</Param>
             <Param>runzone2</Param>
         </Action>
+        <Action guid="5642">
+            <Name>a_waitTime</Name>
+            <Param>90</Param>
+        </Action>
+        <Action guid="5643">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5604</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5605">
+        <Name>ca23nOrder</Name>
+        <ExecNumber>0</ExecNumber>
+        <Condition guid="5644">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca23n</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="5645">
+            <Name>c_teamInZone</Name>
+            <Param>sqtestusa</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Condition guid="5646">
+            <Name>c_teamInZone</Name>
+            <Param>buisnesscenter</Param>
+            <Param>usa</Param>
+            <Param>invert</Param>
+        </Condition>
+        <Action guid="5647">
+            <Name>a_switchTriggerState</Name>
+            <Param>deactivate</Param>
+            <Param>5605</Param>
+        </Action>
         <Action guid="4291">
             <Name>a_moveGroupToZone</Name>
             <Param>ca23n</Param>
             <Param>runzone2</Param>
+        </Action>
+        <Action guid="5648">
+            <Name>a_waitTime</Name>
+            <Param>90</Param>
+        </Action>
+        <Action guid="5649">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5605</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="4310">
@@ -10376,6 +10524,11 @@
             <Name>c_triggerTimeOut</Name>
             <Param>200</Param>
         </Condition>
+        <Condition guid="5650">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca31n</Param>
+            <Param>invert</Param>
+        </Condition>
         <Action guid="5504">
             <Name>a_switchTriggerState</Name>
             <Param>deactivate</Param>
@@ -10402,6 +10555,11 @@
         <Condition guid="4499">
             <Name>c_triggerTimeOut</Name>
             <Param>200</Param>
+        </Condition>
+        <Condition guid="5651">
+            <Name>c_killedUnitGroup</Name>
+            <Param>ca32n</Param>
+            <Param>invert</Param>
         </Condition>
         <Action guid="5507">
             <Name>a_switchTriggerState</Name>

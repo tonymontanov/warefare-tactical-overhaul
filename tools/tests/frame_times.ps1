@@ -26,6 +26,14 @@ try {
         $res[0].P99Ms -ne 99 -or $res[1].P99Ms -ne 20.5 -or $res[2].P99Ms -ne -78.5) {
         throw "Incorrect percentiles or comparison $($res | Out-String)"
     }
+    if ($res[0].MaxMs -ne 100 -or $res[0].PeakStartSec -ne 0 -or
+        $res[1].MaxMs -ne 20.5 -or $res[1].PeakStartSec -ne 0.020 -or
+        $res[2].MaxMs -ne -79.5 -or $null -ne $res[2].PeakStartSec) {
+        throw 'Incorrect peak, timestamp or difference'
+    }
+    Set-Content -LiteralPath $second -Encoding ASCII -Value @('FrameTime','15','100','100','1')
+    $peak = & $scriptPath -Csv $second
+    if ($peak.PeakStartSec -ne 0.015 -or $peak.MaxMs -ne 100) { throw 'Expected the first peak' }
     Assert-RejectedCsv @('FrameTime','-1','1','2') 'Invalid interval'
     Assert-RejectedCsv @('FrameTime','1') 'Not enough'
     Assert-RejectedCsv @('Other','1','2') 'Expected a comma'
