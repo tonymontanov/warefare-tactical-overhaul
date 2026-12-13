@@ -7,9 +7,9 @@ from struct import pack, pack_into, unpack_from
 
 SKINS = Path(__file__).resolve().parents[2] / "basis/animations/new/skin"
 SOURCES = {
-    ("04", "05", ""): "853ee8517d4f7339960d7f72f0301cb3e3f9907c2c3bed986e6582e556a02021",
+    ("04", "05", ""): "cffc2ad6067c301e5cec2b25d4b52b2273771b2e1c3be0e79e77eed984af9362",
     ("04", "05", "_lod1"): "115f3429fea8dd856b6aa018a4522ad8d3e7e13700b6a17577bda6a48ca0613c",
-    ("01", "06", ""): "f23f9c4816dd6c4adcc7f9a666acf0787ed1bcd2ac5c980164130b288f740175",
+    ("01", "06", ""): "5fab7ef42d824853a5fdbd2415a0f6242aa0de707603f0d1f30afa9cd5de8287",
     ("01", "06", "_lod1"): "ff576e345fe7dece1f9a09e55231646286207872736dad7df460bf083bf69d31",
 }
 

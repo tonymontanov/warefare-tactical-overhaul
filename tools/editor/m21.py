@@ -26,6 +26,11 @@ def atlas():
     glass = y >= 192
     sheen = 13*np.exp(-((x-251)**2+(y-205)**2)/24)
     pixels[glass] = colors[6]+(sheen[glass]+grain[glass]*.12).astype(int)[:,None]
+    return dds(pixels)
+
+
+def dds(pixels):
+    assert pixels.shape == (256,512,3)
     img = Image.fromarray(pixels.clip(0,255).astype("uint8"))
     data = bytearray()
     for level in range(10):
@@ -111,8 +116,10 @@ def geometry():
             np.asarray(uv,'<f'),np.asarray(normals,'<f'))
 
 
-def mlms():
-    v,t,uv,normals = geometry()
+def mlms(mesh=None, name=NAME, texture=TEXTURE, offset=OFFSET):
+    # Смещения в этом шаблоне рассчитаны на строки заданной длины.
+    assert len(name)==len(NAME) and len(texture)==len(TEXTURE)
+    v,t,uv,normals = geometry() if mesh is None else mesh
     ids = {}
     identity = [ids.setdefault(tuple(point),i) for i,point in enumerate(v)]
     arrays = [(b'POST',len(v),v.tobytes()),(b'INDX',t.size,t.tobytes()),
@@ -128,9 +135,9 @@ def mlms():
             out.extend(val if isinstance(val,bytes) else pack('<I',val))
     null = 0xffffffff
     emit(b'MLMS',2,20,b'STRT',68,b'RFAR',2,b'MSEX',40,56,b'MGEO',161,269,333,
-         b'ANIM',0,null,b'VLAR',85,b'Anim-1\0BaseTexture\0Default Name\0',NAME,b'\0',TEXTURE,b'\0')
+         b'ANIM',0,null,b'VLAR',85,b'Anim-1\0BaseTexture\0Default Name\0',name,b'\0',texture,b'\0')
     assert len(out)==161
-    emit(b'VLAR',1,b'FRAMSTRF',108,null,pack('<16f',1,0,0,0,0,1,0,0,0,0,1,0,*OFFSET,1),
+    emit(b'VLAR',1,b'FRAMSTRF',108,null,pack('<16f',1,0,0,0,0,1,0,0,0,0,1,0,*offset,1),
          317,b'OPTS',261,b'VLAR',0,b'VLAR',1,b'MSPCSTRF',108,b'TRLT',len(v),4,null,
          365,b'OPTS',null,b'RFAR',1,b'MSPC',277,b'VLAR',1,b'MSMTSTRF',95,445,
          b'OPTS',null,b'RFAR',8,b'MPEB',bytes(32),b'STROSTRF',130,b'VLAR',1,
@@ -143,7 +150,7 @@ def mlms():
     pack_into('<I',out,60,tail)
     duration = pack('<f',47.84)
     emit(b'VLAR',1,b'ANTRSTRF',76,duration,tail+132,b'VLAR',2,0,duration,
-         b'VLAR',2,pack('<3f',*OFFSET)*2,b'VLAR',2,0,duration,b'VLAR',2,
+         b'VLAR',2,pack('<3f',*offset)*2,b'VLAR',2,0,duration,b'VLAR',2,
          pack('<4f',0,0,0,1)*2,b'VLAR',1,b'FRATSTRF',108,tail+28,tail+44,tail+28,tail+92,null,null)
     assert len(out)==tail+176 and t.max()<len(v)
     print(len(v),"vertices,",len(t),"triangles")
