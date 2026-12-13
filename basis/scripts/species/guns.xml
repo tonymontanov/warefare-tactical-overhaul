@@ -3397,7 +3397,7 @@
     <Cell><Data ss:Type="String">1-6</Data></Cell>
     <Cell><Data ss:Type="String">0.1</Data></Cell>
     <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
-    <Cell ss:Index="10"><Data ss:Type="String">gun/av/m16_s</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/sv/svd_s</Data></Cell>
     <Cell><Data ss:Type="String">arifle</Data></Cell>
     <Cell><Data ss:Type="String">1-3</Data></Cell>
     <Cell><Data ss:Type="Number">16</Data></Cell>
@@ -3408,7 +3408,7 @@
     <Cell><Data ss:Type="String">wto_ammo_m21:240</Data></Cell>
     <Cell><Data ss:Type="String">move</Data></Cell>
     <Cell><Data ss:Type="String">0.3</Data></Cell>
-    <Cell ss:Index="22"><Data ss:Type="String">models/other/m16lcu.mld</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_m21.mld</Data></Cell>
     <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
     <Cell><Data ss:Type="String">sniper_rifle</Data></Cell>
    </Row>

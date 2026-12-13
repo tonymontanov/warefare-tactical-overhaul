@@ -39,4 +39,9 @@ for base, squad in pairs(WTO.SQUADS) do
 end
 check("us_pmc_fs_01", "sn", "m21", "M21", "wto_pmcfs_m21_m9", 20)
 check("us_pmc_fs_01", "mg", "m60", "M60", "wto_pmcfs_m60_m9", 0)
+-- Пара на картах mission11a и missionN2 без надбавки к базовой цене.
+local mixed = "us_delta_sniper_01__m2__tus_delta_sniper_m21"
+local base, state, rest = WTO.parseName(mixed)
+assert(state.snw[1] == "m16lcu" and state.snw[2] == "m21")
+assert(WTO.buildName(base, state, rest) == mixed)
 print("W1 mog93 panel OK")
