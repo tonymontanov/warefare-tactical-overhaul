@@ -1519,7 +1519,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="30.75">
     <Cell ss:StyleID="s121"><Data ss:Type="String">wto_n2_bmp_block$</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">&quot;Дельта&quot;, противник выставил БМП на двух перекрёстках восточной дороги – прямой путь к точке эвакуации перекрыт. Пробивайтесь или ищите объезд.</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">&quot;Дельта&quot;! На двух перекрёстках восточной дороги стоят БМП. Путь к эвакуации перекрыт. Пробивайтесь или ищите объезд!</Data></Cell>
     <Cell ss:StyleID="s122"><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_N2\wto_n2_bmp_block.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
@@ -1665,14 +1665,14 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="28.5">
     <Cell ss:StyleID="s123"><Data ss:Type="String">wto_airport_air1$</Data></Cell>
-    <Cell ss:StyleID="s124"><Data ss:Type="String">Внимание, воздух! Штурмовики противника заходят на деревню у оазиса. Всем, кто там остался, – немедленно уходить!</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">Внимание, воздух! Штурмовики заходят на деревню у оазиса. Всем немедленно уходить!</Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_airport\wto_airport_air1.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="28.5">
     <Cell ss:StyleID="s123"><Data ss:Type="String">wto_airport_air2$</Data></Cell>
-    <Cell ss:StyleID="s124"><Data ss:Type="String">Внимание, воздух! Штурмовики противника бомбят старую линию обороны. Не задерживайтесь на позициях – отходите к &quot;Пантере&quot;!</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">Внимание, воздух! Штурмовики бомбят старую линию обороны. Без задержки отходите к &quot;Пантере&quot;!</Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_airport\wto_airport_air2.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
