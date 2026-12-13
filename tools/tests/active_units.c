@@ -14,6 +14,12 @@ static void *app[2];
 static char instance[0x80];
 /* Lua mocks have a null C function pointer. Simulate a replaced method too. */
 static int replaced;
+static int camera_logs;
+static void wto_logf(const char *fmt, int map, double seconds, double x, double y)
+{
+    assert(strstr(fmt, "camera:") && map == 1 && seconds == 10 && x == -5.25 && y == 12);
+    ++camera_logs;
+}
 static void *game_addr(unsigned address) { return replaced ? app : 0; }
 static int readable(const void *p, unsigned n)
 {
@@ -67,9 +73,23 @@ int main(void)
     app[1] = instance;
     check_count(-1, -1);
     *(void **)(instance + 0x7C) = app;
+    profile_camera(1,10);
+    assert(!camera_logs && !lua_gettop(g_L));
+    script("function game.getCameraPos() return {x=-5.25,y=12} end");
     replaced = 1;
+    profile_camera(1,10);
+    assert(!camera_logs && !lua_gettop(g_L));
     check_count(-1, -1);
     replaced = 0;
+    profile_camera(1,10);
+    assert(camera_logs == 1 && !lua_gettop(g_L));
+    script("function game.getCameraPos() return {x=0,y=0} end");
+    profile_camera(1,10);
+    script("function game.getCameraPos() return {x=5} end");
+    profile_camera(1,10);
+    script("function game.getCameraPos() return missing() end");
+    profile_camera(1,10);
+    assert(camera_logs == 1 && !lua_gettop(g_L));
     check_count(1, 3);
     lua_pushnumber(g_L, 42);
     assert(active_unit_count() == -1 && lua_gettop(g_L) == 1 && lua_tonumber(g_L, 1) == 42);

@@ -15,6 +15,7 @@ static char last[1024], gap_line[512];
 static int baselines, resources, gap_reports, missing_ai;
 static LONGLONG resource_reset;
 static void profile_baseline(void) { ++baselines; }
+static void profile_camera(int map, double seconds) {}
 static void profile_resources(int map, double seconds, LONGLONG reset)
 {
     assert(map && seconds >= 0 && reports == resources + 1);
@@ -42,6 +43,14 @@ static void wto_logf(const char *fmt, ...)
     if (strstr(last, "thread differs")) ++warnings;
     if (strstr(last, "perf: map=")) ++reports;
 }
+/* The mock image stays non-executable even when simulating attachment. */
+static int deny_write;
+static int fake_protect(void *p, DWORD bytes, DWORD mode, DWORD *old)
+{
+    if (deny_write) return 0;
+    return VirtualProtect(p, bytes, mode == PAGE_EXECUTE_READWRITE ? PAGE_READWRITE : mode, old);
+}
+#define VirtualProtect fake_protect
 #include "battle_perf.inc"
 
 static int __attribute__((fastcall)) fake_present(void *p)
@@ -54,11 +63,18 @@ static int __attribute__((fastcall)) fake_present(void *p)
 
 static int *expected_dt;
 static int frame_arg;
+static void __attribute__((fastcall)) fake_main(void *p) { assert(p == gap_line); now += 3; }
+static void __attribute__((fastcall)) fake_layer(void *p) { assert(p == last); ++now; }
 static void __attribute__((fastcall)) fake_scene(void *world, int unused, int *frame)
 {
     assert(world == gap_line && !unused && frame == &frame_arg);
     if (!*frame) return;
-    now += 8;
+    ++now;
+    scene_main(world);
+    if (*frame != 2) scene_layers(last);
+    if (*frame == 3) scene_layers(last);
+    scene_finish(last);
+    now += 2;
     assert(perf_present(last) == -77);
 }
 
@@ -98,6 +114,8 @@ static void check_durations(void)
     perf_ai_original = fake_ai;
     perf_visibility_original = fake_visibility;
     perf_scene_original = fake_scene;
+    scene_original[0] = fake_main;
+    scene_original[1] = scene_original[2] = fake_layer;
     battle_perf_tick(3, 20, 0);
     perf_scene(gap_line, 0, &frame_arg);
     assert(!perf_scene_owner);
@@ -122,6 +140,7 @@ static void check_durations(void)
     assert(strstr(last, "ai_calls=40 ai_total_ms=80.000 active_calls=40 active_total_ms=120.000 visibility_calls=40 visibility_total_ms=160.000"));
     assert(strstr(gap_line, "to_present_n=20") && strstr(gap_line, "between_steps_n=20"));
     assert(strstr(gap_line, "scene_n=20 pre_scene_ms=100.000 scene_to_present_ms=160.000"));
+    assert(strstr(gap_line, "scene_parts_n=20 scene_start_ms=20.000 scene_main_ms=60.000 scene_layers_ms=40.000 scene_end_ms=40.000"));
     assert(resource_reset == perf_reset && reports == resources && resources == gap_reports);
     /* A heartbeat inside a step may rotate the window. Only its new buffer
        gets the completed step, unless the map changed during that step. */
@@ -149,6 +168,15 @@ static void check_durations(void)
     perf_step(last, 0, 20);
     assert(w->step.calls == 2 && !w->ai.calls && perf_phase_owner);
     perf_phase_owner = 0;
+    for (frame_arg = 2; frame_arg <= 3; ++frame_arg) {
+        perf_step(last, 0, 20);
+        perf_scene(gap_line, 0, &frame_arg);
+    }
+    assert(w->gaps.scene_n == 2 && !w->gaps.scene_parts_n);
+    frame_arg = 1;
+    perf_step(last, 0, 20);
+    perf_scene(gap_line, 0, &frame_arg);
+    assert(w->gaps.scene_n == 3 && w->gaps.scene_parts_n == 1);
     perf_step(last, 0, 20);
     battle_perf_tick(4, 0, 0);
     assert(!w->step.calls && !perf_map);
@@ -205,7 +233,46 @@ static void run_window(int map)
     }
 }
 
-/* Only the mock vtable is writable. Never call any copied game code. */
+static void check_scene_parts(FILE *f, char *mock)
+{
+    int i;
+    unsigned offset;
+    unsigned char before[0x587];
+    for (i = 0; i < 3; ++i) {
+        const ScenePoint *p = &scene_points[i];
+        assert(!fseek(f, p->target, SEEK_SET));
+        assert(fread(mock + p->target, 1, 8, f) == 8);
+        assert(!fseek(f, p->ret, SEEK_SET));
+        assert(fread(mock + p->ret, 1, 1, f) == 1);
+    }
+    assert(scene_points_match(mock));
+    memcpy(before, mock + PERF_SCENE_METHOD, sizeof before);
+    for (i = 0; i < 3; ++i) {
+        const ScenePoint *p = &scene_points[i];
+        mock[p->site+1] ^= 1;
+        assert(!scene_attach_parts(mock));
+        mock[p->site+1] ^= 1;
+        mock[p->ret] ^= 1;
+        assert(!scene_attach_parts(mock));
+        mock[p->ret] ^= 1;
+        assert(!memcmp(before, mock + PERF_SCENE_METHOD, sizeof before));
+        assert(!scene_original[0] && !scene_original[1] && !scene_original[2]);
+    }
+    deny_write = 1;
+    assert(!scene_attach_parts(mock) && scene_points_match(mock));
+    deny_write = 0;
+    assert(scene_attach_parts(mock) && !scene_attach_parts(mock));
+    for (i = 0; i < 3; ++i) {
+        const ScenePoint *p = &scene_points[i];
+        assert(scene_original[i] == (scene_part_fn)(mock + p->target));
+        memcpy(&offset, mock + p->site + 1, 4);
+        assert((unsigned)(mock + p->site + 5) + offset == (unsigned)p->hook);
+    }
+    memset(scene_original, 0, sizeof scene_original);
+    puts("World2 scene parts OK");
+}
+
+/* Never call any copied game code. */
 static void check_scene(FILE *f)
 {
     unsigned address;
@@ -231,6 +298,7 @@ static void check_scene(FILE *f)
     code[0x55C + 7] ^= 1;
     assert(perf_attach_scene(mock) && *slot == (void *)perf_scene);
     assert(!perf_attach_scene(mock) && perf_scene_original == (perf_phase_fn)code);
+    check_scene_parts(f, mock);
     assert(perf_original == fake_present);
     perf_scene_original = 0;
     assert(VirtualFree(mock, 0, MEM_RELEASE));

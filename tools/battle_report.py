@@ -35,6 +35,44 @@ def hardware(lines):
     return by_pid
 
 
+PARTS = ('scene_start_ms', 'scene_main_ms', 'scene_layers_ms', 'scene_end_ms')
+
+
+def complete_scene(row):
+    return (not row.get('skipped') and row.get('scene_parts_n', 0) > 0
+            and row['scene_parts_n'] == row.get('scene_n') == row.get('to_present_n')
+            and all(row.get(k, -1) >= 0 for k in PARTS))
+
+
+def camera_views(rows):
+    """Группы с одинаковыми координатами на концах соседних интервалов."""
+    previous = None
+    group = []
+    for row in rows:
+        key = (row.get('pid'), row['map'], row.get('camera_x'), row.get('camera_y'))
+        if (previous is not None and key == previous and None not in key and
+                0 < (row['time'] - last_time).total_seconds() <= 12 and
+                row['game_s'] > last_game and row.get('frames', 0) > 0 and
+                row.get('avg_ms', 0) > 0 and not row.get('truncated', 1) and complete_scene(row)):
+            group.append(row)
+        else:
+            if group:
+                yield group
+            group = []
+        previous, last_time, last_game = key, row['time'], row['game_s']
+    if group:
+        yield group
+
+
+def view_summary(group):
+    frames = sum(r['frames'] for r in group)
+    ms = sum(r['frames'] * r['avg_ms'] for r in group) / frames
+    first = group[0]
+    return [first['time'].strftime('%H:%M:%S'), int(first['map']), first['game_s'],
+            first['camera_x'], first['camera_y'], len(group), f'{1000 / ms:.2f}', f'{ms:.2f}',
+            *(f'{sum(r[k] for r in group) / frames:.2f}' for k in PARTS)]
+
+
 def report(rows, gpu):
     for row in rows:
         frames = row.get('frames', 0)
@@ -59,17 +97,26 @@ def report(rows, gpu):
                  row.get('scene_n') == row.get('to_present_n') else '-'
                  for k in ('pre_scene_ms', 'scene_to_present_ms')),
                show(row.get('simulation_thread_pct')), show(row.get('process_pct')),
-               show(mean(samples) if samples else None)]
+               show(mean(samples) if samples else None),
+               row.get('camera_x', '-'), row.get('camera_y', '-'),
+               *(show(row[k] / frames) if complete_scene(row) else '-' for k in PARTS)]
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('game', nargs='?', type=Path, default=Path(r'D:\Games\Warfare'))
-    root = parser.parse_args().game
+    parser.add_argument('--views', action='store_true', help='Сравнить участки с неизменными координатами камеры')
+    args = parser.parse_args()
+    root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
         rows = latest(log)
+    if args.views:
+        print('FirstEnd Map Game_s X Y Windows FPS Frame Start Main Layers End')
+        for group in camera_views(rows):
+            print(*view_summary(group))
+        raise SystemExit(0)
     counters = root / 'wto_hardware.log'
     gpu = hardware(counters.read_text(encoding='ascii', errors='ignore').splitlines()) if counters.exists() else {}
-    print('Time Map Game_s Units FPS Frame Sim AI Active Visibility Present ToPresent ToStep PreScene SceneToPresent Thread% Process% GPU3D%')
+    print('Time Map Game_s Units FPS Frame Sim AI Active Visibility Present ToPresent ToStep PreScene SceneToPresent Thread% Process% GPU3D% X Y Start Main Layers End')
     for values in report(rows, gpu):
         print(*values)

@@ -50,14 +50,19 @@ static perf_step_fn perf_step_original;
 #define PERF_SCENE_SLOT   0xCC298u
 static perf_phase_fn perf_scene_original;
 static volatile LONG perf_scene_owner;
-static LARGE_INTEGER perf_scene_start;
+static SceneTimeline perf_timeline;
+#include "scene_parts.inc"
 
 static void __attribute__((fastcall)) perf_scene(void *world, int unused, int *frame)
 {
     LONG tid = (LONG)GetCurrentThreadId();
     LONG owner = InterlockedCompareExchange(&perf_scene_owner, tid, 0);
-    if (!owner && !QueryPerformanceCounter(&perf_scene_start)) perf_scene_start.QuadPart = 0;
-    if (owner == tid) perf_scene_start.QuadPart = 0;
+    if (!owner) {
+        LARGE_INTEGER start;
+        perf_timeline.start = QueryPerformanceCounter(&start) ? start.QuadPart : 0;
+        perf_timeline.marks = 0;
+    }
+    if (owner == tid) perf_timeline.start = 0;
     perf_scene_original(world, 0, frame);
     if (!owner) InterlockedExchange(&perf_scene_owner, 0);
 }
@@ -113,8 +118,8 @@ static void perf_finish(LONGLONG begin, LONGLONG end, int step)
     if (end < begin || InterlockedCompareExchange(&perf_busy, 1, 0)) return;
     if (perf_map && begin >= perf_reset && end - perf_heartbeat <= 2 * perf_frequency) {
         PerfWindow *w = &perf_windows[perf_index];
-        LONGLONG scene = !step && perf_scene_owner == (LONG)GetCurrentThreadId()
-                         ? perf_scene_start.QuadPart : 0;
+        SceneTimeline *scene = !step && perf_scene_owner == (LONG)GetCurrentThreadId()
+                               ? &perf_timeline : 0;
         frame_gap_record(&w->gaps, begin, end, step, perf_frequency, scene);
         if (!step) perf_record(begin);
         perf_add_duration(step ? &w->step : &w->present, end - begin);
@@ -256,6 +261,7 @@ static void battle_perf_tick(int map, int ms, double seconds)
              w->ai.calls, w->ai.total, w->active.calls, w->active.total,
              w->visibility.calls, w->visibility.total);
     profile_resources(map, seconds, reset);
+    if (units >= 0) profile_camera(map, seconds);
     frame_gap_log(&w->gaps, map, seconds);
 }
 
@@ -363,8 +369,14 @@ static void install_battle_perf(void)
             wto_logf("perf: Present unavailable, units only (%s method unavailable)", backend->module);
         else {
             wto_logf("perf: Present installed, window %d s (%s)", PERF_SECONDS, backend->module);
-            if (backend == &perf_backends[0])
-                wto_logf("perf: World2 scene %s", perf_attach_scene(render) ? "installed" : "unavailable");
+            if (backend == &perf_backends[0]) {
+                if (!perf_attach_scene(render)) wto_logf("perf: World2 scene unavailable");
+                else {
+                    wto_logf("perf: World2 scene installed");
+                    wto_logf("perf: World2 scene parts %s",
+                             scene_attach_parts(render) ? "installed" : "unavailable");
+                }
+            }
         }
         return;
     }
