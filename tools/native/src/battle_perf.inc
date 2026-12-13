@@ -11,17 +11,56 @@ static const PerfBackend perf_backends[] = {
 };
 #define PERF_MAX_SAMPLES 8192
 #define PERF_SECONDS     10
+#define PERF_STEP_CALL 0x101A31CCu
+#define PERF_STEP_FN   0x1019FA40u
+#define PERF_AI_CALL   0x1019FB50u
+#define PERF_AI_FN     0x1017C660u
+#define PERF_VIS_CALL  0x1019FBA1u
+#define PERF_VIS_FN    0x100C8210u
+static int fix_call(unsigned site, unsigned target, void *hook);
 typedef int (__attribute__((fastcall)) *perf_present_fn)(void *);
+typedef void (__attribute__((fastcall)) *perf_step_fn)(void *, int, int);
+typedef struct { int calls; double total, peak; } PerfDuration;
+#include "frame_gaps.inc"
+typedef void (__attribute__((fastcall)) *perf_phase_fn)(void *, int, int *);
+static perf_phase_fn perf_ai_original, perf_visibility_original;
+static volatile LONG perf_phase_owner;
+static struct {
+    LARGE_INTEGER ai_begin, ai_end, vis_begin, vis_end;
+    int valid;
+} perf_phase;
 typedef struct {
     int count, overflow;
+    PerfDuration step, present, ai, active, visibility;
+    FrameGaps gaps;
     double ms[PERF_MAX_SAMPLES];
 } PerfWindow;
 static PerfWindow perf_windows[2];
 static int perf_index, perf_map;
-static LONGLONG perf_frequency, perf_start, perf_last, perf_heartbeat;
+static LONGLONG perf_frequency, perf_start, perf_last, perf_heartbeat, perf_reset;
 static volatile LONG perf_busy;
 static DWORD perf_lua_thread;
 static perf_present_fn perf_original;
+static perf_step_fn perf_step_original;
+
+/* game.dll 1004C937 calls the World2 scene method (+10) with a pointer
+ * to its frame argument. Mark only Present nested in that same call and
+ * thread. Early returns without a swap cannot leak a mark to another frame. */
+#define PERF_SCENE_METHOD 0x4CD10u
+#define PERF_SCENE_SLOT   0xCC298u
+static perf_phase_fn perf_scene_original;
+static volatile LONG perf_scene_owner;
+static LARGE_INTEGER perf_scene_start;
+
+static void __attribute__((fastcall)) perf_scene(void *world, int unused, int *frame)
+{
+    LONG tid = (LONG)GetCurrentThreadId();
+    LONG owner = InterlockedCompareExchange(&perf_scene_owner, tid, 0);
+    if (!owner && !QueryPerformanceCounter(&perf_scene_start)) perf_scene_start.QuadPart = 0;
+    if (owner == tid) perf_scene_start.QuadPart = 0;
+    perf_scene_original(world, 0, frame);
+    if (!owner) InterlockedExchange(&perf_scene_owner, 0);
+}
 
 /* Accessed under a nonblocking gate. After 2 s without simulation, stop
  * recording. A new map or a resumed simulation starts with a fresh baseline. */
@@ -37,14 +76,106 @@ static void perf_record(LONGLONG now)
     perf_last = now;
 }
 
+/* The world constructor binds AiAgentMgrFacet (+B8), ActiveMgrFacet (+6C)
+ * and VisibilityMgrFacet (+5C). Both direct calls pass &dt and return with
+ * ret 4. Time the intervening virtual update and 100D8330 together, without
+ * touching object vtables. No timing inside the per-object loops. */
+static void __attribute__((fastcall)) perf_ai(void *mgr, int unused, int *dt)
+{
+    int measure = perf_phase_owner == (LONG)GetCurrentThreadId() &&
+                  QueryPerformanceCounter(&perf_phase.ai_begin);
+    perf_ai_original(mgr, 0, dt);
+    if (measure && QueryPerformanceCounter(&perf_phase.ai_end))
+        perf_phase.valid = 1;
+}
+
+static void __attribute__((fastcall)) perf_visibility(void *mgr, int unused, int *dt)
+{
+    int measure = perf_phase_owner == (LONG)GetCurrentThreadId() && perf_phase.valid == 1 &&
+                  QueryPerformanceCounter(&perf_phase.vis_begin);
+    perf_visibility_original(mgr, 0, dt);
+    if (measure && QueryPerformanceCounter(&perf_phase.vis_end))
+        perf_phase.valid = 2;
+}
+
+static void perf_add_duration(PerfDuration *d, LONGLONG ticks)
+{
+    double ms = (double)ticks * 1000.0 / perf_frequency;
+    ++d->calls;
+    d->total += ms;
+    if (ms > d->peak) d->peak = ms;
+}
+
+/* Attribute a complete call to the window in which it finishes. Drop calls
+ * spanning a pause or map change. Do not hold the gate during game code. */
+static void perf_finish(LONGLONG begin, LONGLONG end, int step)
+{
+    if (end < begin || InterlockedCompareExchange(&perf_busy, 1, 0)) return;
+    if (perf_map && begin >= perf_reset && end - perf_heartbeat <= 2 * perf_frequency) {
+        PerfWindow *w = &perf_windows[perf_index];
+        LONGLONG scene = !step && perf_scene_owner == (LONG)GetCurrentThreadId()
+                         ? perf_scene_start.QuadPart : 0;
+        frame_gap_record(&w->gaps, begin, end, step, perf_frequency, scene);
+        if (!step) perf_record(begin);
+        perf_add_duration(step ? &w->step : &w->present, end - begin);
+        if (step && perf_phase_owner == (LONG)GetCurrentThreadId() && perf_phase.valid == 2) {
+            LONGLONG a = perf_phase.ai_begin.QuadPart, b = perf_phase.ai_end.QuadPart;
+            LONGLONG c = perf_phase.vis_begin.QuadPart, d = perf_phase.vis_end.QuadPart;
+            if (begin <= a && a <= b && b <= c && c <= d && d <= end) {
+                perf_add_duration(&w->ai, b - a);
+                perf_add_duration(&w->active, c - b);
+                perf_add_duration(&w->visibility, d - c);
+            }
+        }
+    }
+    InterlockedExchange(&perf_busy, 0);
+}
+
 static int __attribute__((fastcall)) perf_present(void *device)
 {
-    LARGE_INTEGER stamp;
-    if (!InterlockedCompareExchange(&perf_busy, 1, 0)) {
-        if (QueryPerformanceCounter(&stamp)) perf_record(stamp.QuadPart);
-        InterlockedExchange(&perf_busy, 0);
-    }
-    return perf_original(device);
+    LARGE_INTEGER begin, end;
+    int measure = QueryPerformanceCounter(&begin);
+    int result = perf_original(device);
+    if (measure && QueryPerformanceCounter(&end)) perf_finish(begin.QuadPart, end.QuadPart, 0);
+    return result;
+}
+
+/* The sole direct call in logic.dll 101A31A0. The game loop 1004C240
+ * can run several such steps before displaying a single frame. */
+static void __attribute__((fastcall)) perf_step(void *world, int unused, int dt)
+{
+    LARGE_INTEGER begin, end;
+    int measure = dt > 0 && QueryPerformanceCounter(&begin);
+    LONG tid = (LONG)GetCurrentThreadId();
+    LONG owner = measure ? InterlockedCompareExchange(&perf_phase_owner, tid, 0) : -1;
+    if (measure && (!owner || owner == tid)) perf_phase.valid = 0;
+    perf_step_original(world, 0, dt);
+    if (measure && owner != tid && QueryPerformanceCounter(&end))
+        perf_finish(begin.QuadPart, end.QuadPart, 1);
+    if (measure && owner == tid) perf_phase.valid = 0;
+    if (!owner) InterlockedExchange(&perf_phase_owner, 0);
+}
+
+static int perf_step_signature(unsigned char *target, unsigned char *site)
+{
+    static const unsigned char entry[] = {0x83,0x7C,0x24,0x04,0,0x56,0x8B,0xF1,0x75,0x32};
+    static const unsigned char call[] = {0x8B,0xCE,0xE8,0x6F,0xC8,0xFF,0xFF,0x5E,0xC2,4,0};
+    return readable(target, sizeof entry) && !memcmp(target, entry, sizeof entry) &&
+           readable(site - 2, sizeof call) && !memcmp(site - 2, call, sizeof call);
+}
+
+static int perf_phase_signature(unsigned char *ai, unsigned char *vis, unsigned char *site)
+{
+    /* Skip the relocated exception-handler addresses at entry +3. */
+    static const unsigned char ai_call[] = {0x8D,0x4C,0x24,8,0x51,0x8B,0xC8,0xE8,0x0B,0xCB,0xFD,0xFF,0x8B,0x46,0x6C};
+    static const unsigned char vis_call[] = {0x8D,0x54,0x24,8,0x52,0x8B,0xC8,0xE8,0x6A,0x86,0xF2,0xFF,0x8B,0x46,0x60};
+    static const unsigned char entry[] = {0x6A,0xFF,0x68}, ret[] = {0xC2,4,0};
+    return readable(ai, 0xFA) && readable(vis, 0x399) &&
+           !memcmp(ai, entry, sizeof entry) && !memcmp(vis, entry, sizeof entry) &&
+           !memcmp(ai + 0xF7, ret, sizeof ret) && !memcmp(vis + 0x396, ret, sizeof ret) &&
+           readable(site - 7, PERF_VIS_CALL - PERF_AI_CALL + sizeof vis_call) &&
+           !memcmp(site - 7, ai_call, sizeof ai_call) &&
+           !memcmp(site - 7 + (PERF_VIS_CALL - PERF_AI_CALL), vis_call, sizeof vis_call);
 }
 
 static int perf_compare(const void *a, const void *b)
@@ -60,7 +191,8 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
         now - perf_heartbeat > 2 * perf_frequency) {
         perf_map = ms > 0 ? map : 0;
         perf_last = 0;
-        perf_start = now;
+        perf_start = perf_reset = now;
+        frame_gap_reset();
     } else if (now - perf_start >= PERF_SECONDS * perf_frequency) {
         done = &perf_windows[perf_index];
         perf_index ^= 1;
@@ -71,6 +203,12 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
     }
     perf_heartbeat = now;
     perf_windows[perf_index].count = perf_windows[perf_index].overflow = 0;
+    memset(&perf_windows[perf_index].step, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].present, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].ai, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].active, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].visibility, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].gaps, 0, sizeof(FrameGaps));
     return done;
 }
 
@@ -81,12 +219,16 @@ static void battle_perf_tick(int map, int ms, double seconds)
     LARGE_INTEGER stamp;
     PerfWindow *w;
     static int warned;
-    int i, n, units = -1, squads = -1, vehicles = -1;
+    int i, n, units = -1, squads = -1, vehicles = -1, ok;
+    LONGLONG reset;
     double sum = 0;
     if (!g_engine_ok || !perf_frequency) return;
     if (InterlockedCompareExchange(&perf_busy, 1, 0)) return;
-    w = QueryPerformanceCounter(&stamp) ? perf_window(map, ms, stamp.QuadPart) : 0;
+    ok = QueryPerformanceCounter(&stamp);
+    w = ok ? perf_window(map, ms, stamp.QuadPart) : 0;
+    reset = perf_reset;
     InterlockedExchange(&perf_busy, 0);
+    if (!w && ok && ms > 0 && reset == stamp.QuadPart) profile_baseline();
     if (!w) return;
     if (GetCurrentThreadId() == perf_lua_thread) {
         units = active_unit_count();
@@ -101,9 +243,20 @@ static void battle_perf_tick(int map, int ms, double seconds)
         for (i = 0; i < n; ++i) sum += w->ms[i];
         qsort(w->ms, n, sizeof(double), perf_compare);
     }
-    wto_logf("perf: map=%d game_s=%.1f units=%d squads=%d vehicles=%d frames=%d avg_ms=%.3f p95_ms=%.3f max_ms=%.3f truncated=%d",
+    wto_logf("perf: map=%d game_s=%.1f units=%d squads=%d vehicles=%d frames=%d avg_ms=%.3f p95_ms=%.3f max_ms=%.3f truncated=%d"
+             " sim_ticks=%d sim_total_ms=%.3f sim_avg_ms=%.3f sim_max_ms=%.3f"
+             " present_calls=%d present_total_ms=%.3f present_avg_ms=%.3f present_max_ms=%.3f"
+             " ai_calls=%d ai_total_ms=%.3f active_calls=%d active_total_ms=%.3f visibility_calls=%d visibility_total_ms=%.3f",
              map, seconds, units, squads, vehicles, n, n ? sum/n : -1.0,
-             n ? w->ms[(95*n+99)/100-1] : -1.0, n ? w->ms[n-1] : -1.0, w->overflow);
+             n ? w->ms[(95*n+99)/100-1] : -1.0, n ? w->ms[n-1] : -1.0, w->overflow,
+             w->step.calls, w->step.total, w->step.calls ? w->step.total / w->step.calls : -1.0,
+             w->step.calls ? w->step.peak : -1.0, w->present.calls, w->present.total,
+             w->present.calls ? w->present.total / w->present.calls : -1.0,
+             w->present.calls ? w->present.peak : -1.0,
+             w->ai.calls, w->ai.total, w->active.calls, w->active.total,
+             w->visibility.calls, w->visibility.total);
+    profile_resources(map, seconds, reset);
+    frame_gap_log(&w->gaps, map, seconds);
 }
 
 static int perf_signature(char *target, const PerfBackend *backend)
@@ -140,6 +293,40 @@ static int perf_attach(char *render, const PerfBackend *backend)
     return previous == (LONG)target;
 }
 
+static int perf_scene_signature(const unsigned char *target)
+{
+    /* The SEH address at +3 is relocated. Check stack argument, BeginScene,
+     * EndScene, the window's +84 call and callee stack cleanup separately. */
+    static const unsigned char arg[] = {0x8B,0x44,0x24,0x24,0x8B,0x08,0x53,0x57};
+    static const unsigned char begin[] = {0x8B,0x91,0xA4,0,0,0,0x50,0xFF,0xD2};
+    static const unsigned char end[] = {0x8B,0x91,0xA8,0,0,0,0x50,0xFF,0xD2};
+    static const unsigned char swap[] = {0x8B,0x4E,0x10,0x8B,0x01,0x8B,0x90,0x84,0,0,0,0xFF,0xD2};
+    static const unsigned char ret[] = {0x83,0xC4,0x18,0xC2,4,0};
+    return readable((void *)target, 0x587) &&
+           target[0] == 0x6A && target[1] == 0xFF && target[2] == 0x68 &&
+           !memcmp(target + 0x51, arg, sizeof arg) &&
+           !memcmp(target + 0xE0, begin, sizeof begin) &&
+           !memcmp(target + 0x508, end, sizeof end) &&
+           !memcmp(target + 0x55C, swap, sizeof swap) &&
+           !memcmp(target + 0x581, ret, sizeof ret);
+}
+
+static int perf_attach_scene(char *render)
+{
+    void **slot = (void **)(render + PERF_SCENE_SLOT);
+    void *target = render + PERF_SCENE_METHOD;
+    DWORD old;
+    LONG previous;
+    if (perf_scene_original || !readable(slot, 4) || *slot != target ||
+        !perf_scene_signature(target)) return 0;
+    if (!VirtualProtect(slot, 4, PAGE_READWRITE, &old)) return 0;
+    perf_scene_original = (perf_phase_fn)target;
+    previous = InterlockedCompareExchange((LONG *)slot, (LONG)perf_scene, (LONG)target);
+    VirtualProtect(slot, 4, old, &old);
+    if (previous != (LONG)target) perf_scene_original = 0;
+    return previous == (LONG)target;
+}
+
 static void install_battle_perf(void)
 {
     const PerfBackend *backend;
@@ -153,6 +340,18 @@ static void install_battle_perf(void)
     if (perf_frequency) return;
     if (!QueryPerformanceFrequency(&frequency) || frequency.QuadPart <= 0) return;
     perf_frequency = frequency.QuadPart;
+    perf_step_original = (perf_step_fn)logic_addr(PERF_STEP_FN);
+    if (perf_step_signature(logic_addr(PERF_STEP_FN), logic_addr(PERF_STEP_CALL)) &&
+        fix_call(PERF_STEP_CALL, PERF_STEP_FN, (void *)perf_step)) {
+        wto_logf("perf: simulation step installed");
+        perf_ai_original = (perf_phase_fn)logic_addr(PERF_AI_FN);
+        perf_visibility_original = (perf_phase_fn)logic_addr(PERF_VIS_FN);
+        if (perf_phase_signature(logic_addr(PERF_AI_FN), logic_addr(PERF_VIS_FN), logic_addr(PERF_AI_CALL)) &&
+            fix_call(PERF_AI_CALL, PERF_AI_FN, (void *)perf_ai) &&
+            fix_call(PERF_VIS_CALL, PERF_VIS_FN, (void *)perf_visibility))
+            wto_logf("perf: simulation phases installed");
+        else wto_logf("perf: simulation phases unavailable");
+    } else wto_logf("perf: simulation step unavailable");
     for (i = 0; i < sizeof perf_backends / sizeof perf_backends[0]; ++i) {
         backend = &perf_backends[i];
         render = (char *)GetModuleHandleA(backend->module);
@@ -162,7 +361,11 @@ static void install_battle_perf(void)
             wto_logf("perf: Present unavailable, units only (%s file verification failed)", backend->module);
         else if (!perf_attach(render, backend))
             wto_logf("perf: Present unavailable, units only (%s method unavailable)", backend->module);
-        else wto_logf("perf: Present installed, window %d s (%s)", PERF_SECONDS, backend->module);
+        else {
+            wto_logf("perf: Present installed, window %d s (%s)", PERF_SECONDS, backend->module);
+            if (backend == &perf_backends[0])
+                wto_logf("perf: World2 scene %s", perf_attach_scene(render) ? "installed" : "unavailable");
+        }
         return;
     }
     wto_logf("perf: Present unavailable, units only (no known renderer loaded)");

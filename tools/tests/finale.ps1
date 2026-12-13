@@ -15,9 +15,10 @@ foreach ($trigger in $mission.Root.Trigger) {
     }
 }
 
-function Assert-FinaleTrigger([int]$Id, [int]$Count, [string[]]$From, [string[]]$Expected) {
+function Assert-FinaleTrigger([int]$Id, [int]$Count, [string[]]$From, [string[]]$Expected,
+                              [int]$Active = 0, [int]$Any = 0) {
     $t = $triggers[$Id]
-    if (!$t -or $t.active -ne '0' -or $t.any -ne '0' -or $t.ExecNumber -ne "$Count") {
+    if (!$t -or $t.active -ne "$Active" -or $t.any -ne "$Any" -or $t.ExecNumber -ne "$Count") {
         throw "Unexpected trigger mode $Id"
     }
     # В том числе исключаем досрочный запуск из 4321 и прерывание таймера из 4301.
@@ -31,6 +32,49 @@ function Assert-FinaleTrigger([int]$Id, [int]$Count, [string[]]$From, [string[]]
         throw "Wrong conditions or actions $Id ($($actual -join ' / '))"
     }
 }
+
+# Оба пути запрашивают одну и ту же пару, в том числе при досрочном выполнении цели.
+if ($mission.SelectNodes('/Root/Variable[@name="hammersready" and @type="int" and @default="0"]').Count -ne 1 -or
+    $mission.SelectNodes('//Action[Name="a_setVariable" and Param[1]="hammersready"]').Count -ne 2) {
+    throw 'Wrong initial reinforcement flag or writers'
+}
+Assert-FinaleTrigger 1716 1 'activate:4404' @(
+    'c_killedUnit arkiowa normal'
+    'c_triggerTimeOut 80'
+    'a_stopGroup art'
+    'a_waitTime 6'
+    'a_stopGroup art'
+    'a_setVariable hammersready set 1'
+) -Any 1
+Assert-FinaleTrigger 4383 1 @() @(
+    'c_variableOperations art equal 5'
+    'a_hideZoneIcon artpooint'
+    'a_setVariable hammersready set 1'
+    'a_waitTime 10'
+    'a_switchTriggerState activate 1590'
+    'a_switchTriggerState activate 1591'
+    'a_switchTriggerState activate 4253'
+    'a_waitTime 15'
+    'a_switchTriggerState activate 4217'
+    'a_switchTriggerState activate 1507'
+    'a_waitTime 100'
+    'a_switchTriggerState activate 4181'
+) -Active 1
+Assert-FinaleTrigger 1914 1 @() @(
+    'c_variableOperations hammersready equal 1'
+    'c_killedAllUnitsForTeam usa invert'
+    'a_showText reinforcement'
+    'a_switchZoneState activate spawnhammers'
+    'a_callReinforcement xxx_reinf4 spawnhammers'
+    'a_switchTriggerState activate 1565'
+    'a_switchTriggerState activate 4349'
+    'a_switchTriggerState activate 4367'
+    'a_waitTime 3'
+    'a_switchZoneState activate spawnhammers2'
+    'a_callReinforcement xxx_reinf5 spawnhammers2'
+    'a_waitTime 2'
+    'a_spawnUnitToZone supply101 car car_m978_truck spawnhammers usa reserve prm=?'
+) -Active 1
 
 $zones = 'c_teamInZone sqtestusa usa invert','c_teamInZone buisnesscenter usa invert'
 function Assert-FinaleWave($Group, $First, $Spawn, $Repeat, $Order, $Delay, $Zone, $Squads) {

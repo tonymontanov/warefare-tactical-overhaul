@@ -30,13 +30,46 @@ typedef char *(__attribute__((fastcall)) *entity_get_fn)(void *entity);
 static heal_fn g_heal = 0;
 static int g_heal_hooks = 0, g_heal_logged = 0, g_heal_mismatch = 0;
 
-/* Percent of the healing speed of the fighter behind `heal`: the tag x<N> of its prototype name, 100 without it. */
+/* Строка STLport, как в read_string. В обычном имени нет метки аптечки.
+ * Проверяем только байты до finish, даже если в конце нет нулевого байта.
+ * Имена не кешируем: при загрузке сохранения адреса могут использоваться заново. */
+static int heal_name_percent(const char *s)
+{
+    const char *start, *finish, *x;
+    unsigned len;
+    int pct;
+    char digits[DYN_NAME_MAX + 64];
+    if (!readable(s, 0x18)) return 100;
+    finish = *(const char **)(s + 0x10);
+    start = (*(const char **)(s + 0x14) == s + 16) ? s : *(const char **)s;
+    len = (unsigned)finish - (unsigned)start;
+    if (len < 4 || len >= sizeof digits || !readable(start, len)) return 100;
+    x = start + 2;
+    while (x < finish && (x = memchr(x, 'x', finish - x)) != NULL) {
+        if (x[-1] == '_' && x[-2] == '_') {
+            /* Как strstr и atoi: только первая метка до встроенного нуля. */
+            if (x + 1 == finish || x[1] < '0' || x[1] > '9' || memchr(start, 0, x-start))
+                return 100;
+            memcpy(digits, x + 1, finish - (x + 1));
+            digits[finish - (x + 1)] = 0;
+            pct = atoi(digits);
+            if (pct <= 0 || pct > 1000) return 100;
+            if (g_heal_logged < 5) {
+                ++g_heal_logged;
+                wto_logf("heal: %.*s heals at %d%%", (int)len, start, pct);
+            }
+            return pct;
+        }
+        ++x;
+    }
+    return 100;
+}
+
+/* Percent of the healing speed of the fighter behind heal. */
 static int heal_percent(char *heal)
 {
-    char *entity, *facets, *active, *part, name[DYN_NAME_MAX + 64];
+    char *entity, *facets, *active, *part;
     void **vt;
-    const char *t;
-    int pct;
     entity = readable(heal, 4) ? *(char **)heal : 0;
     vt = readable(entity, 4) ? *(void ***)entity : 0;
     if (!readable(vt, ENTITY_VT_FACETS + 4)) return 100;
@@ -48,13 +81,7 @@ static int heal_percent(char *heal)
         if (g_heal_mismatch++ < 3) wto_logf("heal: %p is not the heal object of its entity, left as it is", heal);
         return 100;
     }
-    if (!read_string(((entity_get_fn)vt[ENTITY_VT_PROTOTYPE / 4])(entity), name, sizeof name)) return 100;
-    t = strstr(name, "__x");
-    if (!t || t[3] < '0' || t[3] > '9') return 100;
-    pct = atoi(t + 3);
-    if (pct <= 0 || pct > 1000) return 100;
-    if (g_heal_logged < 5) { g_heal_logged++; wto_logf("heal: %s heals at %d%%", name, pct); }
-    return pct;
+    return heal_name_percent(((entity_get_fn)vt[ENTITY_VT_PROTOTYPE / 4])(entity));
 }
 
 static void __attribute__((fastcall)) heal_hook(char *heal, int unused, unsigned dt_bits)

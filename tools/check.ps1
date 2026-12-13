@@ -9,11 +9,13 @@ $ErrorActionPreference = 'Stop'
 $oldPath = $env:PATH
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\dialogs','tests\parcel','tests\finale','tests\mission_loops') {
+    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\graphics','tests\hardware','tests\dialogs','tests\parcel','tests\finale','tests\mission_loops') {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
     if (Get-Command python.exe -ErrorAction SilentlyContinue) {
+        & python.exe -B tools/tests/battle_report.py
+        if ($LASTEXITCODE) { throw 'Battle report failed' }
         & python.exe tools/editor/delta_helmet.py
         if ($LASTEXITCODE) { throw 'Delta helmet check failed' }
     } else { Write-Warning 'Delta helmet rebuild check skipped: Python unavailable' }
@@ -37,7 +39,9 @@ try {
             (Test-Path -LiteralPath (Join-Path $bin 'render.dll'))) { $rendererArgs = @($bin) }
         & $tcc -m32 -Wall -I tools/native/src -run tools/tests/battle_perf.c @rendererArgs
         if ($LASTEXITCODE) { throw 'Native test failed: battle_perf' }
-        foreach ($test in 'brem','brem_ui','crew','difficulty','pickup') {
+        & $tcc -m32 -Wall -I tools/native/src -run tools/tests/renderer_lifetime.c @rendererArgs
+        if ($LASTEXITCODE) { throw 'Native test failed: renderer_lifetime' }
+        foreach ($test in 'brem','brem_ui','crew','difficulty','pickup','release_trace','heal','resources','frame_gaps') {
             & $tcc -m32 -Wall -I tools/native/src -run "tools/tests/$test.c"
             if ($LASTEXITCODE) { throw "Native test failed: $test" }
         }

@@ -226,6 +226,7 @@ static void show_common(shop_kind *k, void *self)
         g_shop_kind = k;
         wto_logf("shop: %s menu %p", k->name, menu);
     }
+    if (k == &g_kinds[1]) wto_logf("shop: battle show %p", self);
     /* Lua subscribes its buttons on every show (WTO.onShopShown); a new menu or dialog may get the
        addresses of the old ones, so the table of buttons is always built anew */
     g_button_count = 0;
@@ -235,6 +236,7 @@ static void show_common(shop_kind *k, void *self)
 static void hide_common(shop_kind *k, void *self)
 {
     /* before the original: Lua puts back the widgets it hid while they can still be found on the screen */
+    if (g_engine_ok && k == &g_kinds[1]) wto_logf("shop: battle hide %p", self);
     if ((char *)self == g_menu && k == g_shop_kind) call_lua("onShopHidden", 0, 0, 0);
     ((show_fn)k->orig_hide)(self);
 }

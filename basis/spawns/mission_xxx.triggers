@@ -14,6 +14,7 @@
     <Variable name="dialog1" type="int" default="0" />
     <Variable name="enemyrein1" type="int" default="0" />
     <Variable name="enemyrein2" type="int" default="0" />
+    <Variable name="hammersready" type="int" default="0" />
     <Variable name="polhelidead" type="int" default="0" />
     <Variable name="policesq" type="int" default="0" />
     <Variable name="policesq2" type="int" default="0" />
@@ -699,9 +700,10 @@
             <Param>art</Param>
         </Action>
         <Action guid="117">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>1914</Param>
+            <Name>a_setVariable</Name>
+            <Param>hammersready</Param>
+            <Param>set</Param>
+            <Param>1</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="1727">
@@ -722,9 +724,15 @@
             <Param>art</Param>
         </Action>
     </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="1914">
+    <Trigger any="0" active="1" cutsceneActive="0" guid="1914">
         <Name>spawnhammers</Name>
         <ExecNumber>1</ExecNumber>
+        <Condition guid="5701">
+            <Name>c_variableOperations</Name>
+            <Param>hammersready</Param>
+            <Param>equal</Param>
+            <Param>1</Param>
+        </Condition>
         <Condition guid="89">
             <Name>c_killedAllUnitsForTeam</Name>
             <Param>usa</Param>
@@ -744,26 +752,6 @@
             <Param>xxx_reinf4</Param>
             <Param>spawnhammers</Param>
         </Action>
-        <Action guid="5511">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>supply101</Param>
-            <Param>car</Param>
-            <Param>car_m978_truck</Param>
-            <Param>spawnhammers</Param>
-            <Param>usa</Param>
-            <Param>reserve</Param>
-            <Param>prm=?</Param>
-        </Action>
-        <Action guid="1768">
-            <Name>a_switchZoneState</Name>
-            <Param>activate</Param>
-            <Param>spawnhammers2</Param>
-        </Action>
-        <Action guid="1770">
-            <Name>a_callReinforcement</Name>
-            <Param>xxx_reinf5</Param>
-            <Param>spawnhammers2</Param>
-        </Action>
         <Action guid="1568">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
@@ -778,6 +766,34 @@
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>
             <Param>4367</Param>
+        </Action>
+        <Action guid="5702">
+            <Name>a_waitTime</Name>
+            <Param>3</Param>
+        </Action>
+        <Action guid="1768">
+            <Name>a_switchZoneState</Name>
+            <Param>activate</Param>
+            <Param>spawnhammers2</Param>
+        </Action>
+        <Action guid="1770">
+            <Name>a_callReinforcement</Name>
+            <Param>xxx_reinf5</Param>
+            <Param>spawnhammers2</Param>
+        </Action>
+        <Action guid="5703">
+            <Name>a_waitTime</Name>
+            <Param>2</Param>
+        </Action>
+        <Action guid="5511">
+            <Name>a_spawnUnitToZone</Name>
+            <Param>supply101</Param>
+            <Param>car</Param>
+            <Param>car_m978_truck</Param>
+            <Param>spawnhammers</Param>
+            <Param>usa</Param>
+            <Param>reserve</Param>
+            <Param>prm=?</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="1" cutsceneActive="0" guid="4404">
@@ -911,6 +927,12 @@
         <Action guid="2664">
             <Name>a_hideZoneIcon</Name>
             <Param>artpooint</Param>
+        </Action>
+        <Action guid="5700">
+            <Name>a_setVariable</Name>
+            <Param>hammersready</Param>
+            <Param>set</Param>
+            <Param>1</Param>
         </Action>
         <Action guid="1494">
             <Name>a_waitTime</Name>
