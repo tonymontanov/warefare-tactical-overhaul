@@ -490,7 +490,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="618" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="621" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:Width="184.5"/>
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="820.5"/>
@@ -3398,6 +3398,18 @@
    <Row>
     <Cell><Data ss:Type="String">wto_difficulty_standard</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Нормальная</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_parcel</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Посылка для блокпоста</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_parcel_desc</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Приведите к отметке один из прибывших отрядов ЧВК за медикаментами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_parcel_add</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Дополнительное задание</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

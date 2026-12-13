@@ -2065,7 +2065,7 @@
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/vertolet_uh1v.mld</Data></Cell>
-    <Cell><Data ss:Type="String">uh1v_voices</Data></Cell>
+    <Cell><Data ss:Type="String">uh1h_voices</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>

@@ -1436,7 +1436,7 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">models/vehicles/tank_brem88.mld</Data></Cell>
-    <Cell ss:StyleID="s73"><Data ss:Type="String">brem88_voices</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">m113_voices</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>

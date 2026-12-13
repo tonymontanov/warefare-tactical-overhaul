@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $oldPath = $env:PATH
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times') {
+    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\dialogs','tests\parcel') {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }

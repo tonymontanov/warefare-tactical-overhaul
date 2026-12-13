@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="202" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="204" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -1330,6 +1330,16 @@
     <Cell ss:StyleID="s77"><Data ss:Type="String">intro_miss8$</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="String">Подсказка: Эффективная дальность стрельбы у противотанковых управляемых ракет больше, чем у снарядов. Таким образом, используя ПТУР, можно атаковать врага с безопасного расстояния. Управляемые ракеты, как наиболее подходящие для уничтожения танков, выберутся экипажем БМП-3 при следующей перезарядке. Чтобы принудительно перезарядить амуницию, временно отключите осколочно-фугасные снаряды (ОФС) на панели амуниции юнита.</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_parcel_offer$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">У блокпоста оставили медикаменты. За 90 секунд отправьте к отметке один из прибывших отрядов ЧВК. В награду получите санитарный „Хамви“.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_parcel_done$</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Посылку забрали. Санитарный „Хамви“ ждёт у блокпоста.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">7</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
