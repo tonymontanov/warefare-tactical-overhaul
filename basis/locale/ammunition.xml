@@ -251,7 +251,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="97" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="98" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="89.25"/>
    <Column ss:StyleID="s62" ss:Width="60.75"/>
@@ -985,6 +985,13 @@
     <Cell><Data ss:Type="String">Взрывчатка Си-4 с радиодетонатором</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Эффективна против пехоты, техники и зданий.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_ammo_m21</Data></Cell>
+    <Cell><Data ss:Type="String">M21</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны для M21</Data></Cell>
+    <Cell><Data ss:Type="String">Боекомплект снайперской винтовки M21.</Data></Cell>
+    <Cell><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

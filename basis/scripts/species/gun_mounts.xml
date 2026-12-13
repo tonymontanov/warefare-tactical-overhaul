@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="256" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="258" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -2015,6 +2015,18 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_c4</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">inf_c4</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m21</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m21</Data></Cell>
+    <Cell><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m60</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m60</Data></Cell>
+    <Cell><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">sight01</Data></Cell>
    </Row>
   </Table>

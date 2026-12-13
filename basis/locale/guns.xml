@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="79" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="85" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -483,6 +483,30 @@
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m16lcu_add</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m21</Data></Cell>
+    <Cell><Data ss:Type="String">Винтовка M21</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m21_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Игровые точность, дальность и темп стрельбы как у M16, урон как у M24.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m21_add</Data></Cell>
+    <Cell><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m60</Data></Cell>
+    <Cell><Data ss:Type="String">Пулемёт M60</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m60_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Дешевле M240, с большим разбросом и меньшим темпом стрельбы.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">inf_m60_add</Data></Cell>
+    <Cell><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

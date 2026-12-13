@@ -55,7 +55,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="items">
-  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="103" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="105" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="761.25"/>
    <Column ss:Width="34.5"/>
@@ -565,6 +565,16 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">AL JAHEYRA  «Страховка семьям погибших солдат не будет увеличена, поскольку официально Саудовская Аравия не находилась в состоянии войны с Америкой»</Data></Cell>
     <Cell><Data ss:Type="String">normal</Data></Cell>
     <Cell><Data ss:Type="String">mission3c2</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Могадишо, 4 октября. На рассвете последние группы американских военнослужащих вышли к стадиону. В эвакуации участвовали подразделения США, Малайзии и Пакистана.</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">mog93</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Резерв пополнен. При подготовке к следующей операции за командные очки можно выкупить отряд «Дельта» и снайперов «Дельты».</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">mog93</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

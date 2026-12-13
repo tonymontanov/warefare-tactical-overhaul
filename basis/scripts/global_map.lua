@@ -14,6 +14,27 @@ dofile(SCRIPTS_PATH.."tools.lua")
 --*****************************************************************************
 --* Global map: start event handler											  *
 --*****************************************************************************
+-- W5. —охран€ем уровень и старые сохранени€ на врем€ доработки.
+MOG93_ENABLED = false
+
+local function updateMog93Marker()
+	local marker = game.getObjectName(MOG93_MISSION)
+	game.hideObject(marker..OBJECT_DONE_SUFFIX)
+	if MOG93_ENABLED then
+		game.showObject(MOG93_MISSION, true)
+	else
+		game.hideObject(marker)
+	end
+end
+
+local function blockedMission(name)
+	if not MOG93_ENABLED and type(name) == "string" and string.lower(name) == MOG93_MISSION then
+		updateMog93Marker()
+		return true
+	end
+	return false
+end
+
 function mapOnStart()
 	dofile(SCRIPTS_PATH.."gm_effects.lua")
 	
@@ -31,6 +52,7 @@ function mapOnStart()
 		hide(missionName, not(ALL_MISSIONS_AVAILABLE))
 	end
 	
+	hide(MOG93_MISSION, true)
 	for index, hiddenMissionName in pairs(HiddenMissions) do
 		hide(hiddenMissionName, true)
 	end
@@ -39,6 +61,11 @@ end
 
 function showNextMissionObjects(lastMission)
 	
+	updateMog93Marker()
+	if lastMission == MOG93_MISSION then
+		return
+	end
+
 	local nextMission = nil
 	
 	if not(isValid(lastMission)) then
@@ -108,6 +135,7 @@ end
 --* Global map: mouse left click event handler								  *
 --*****************************************************************************
 function mapOnMouseLeftUp(missionName)
+	if blockedMission(missionName) then return end
 
 	if not(isValid(missionName)) then
 		console.log("ERROR::global_map.lua >> mapOnMouseLeftUp() >> Wrong argument: ", missionName, ".")
@@ -123,6 +151,7 @@ end
 --* addMissionReserve														  *
 --*****************************************************************************
 function addMissionReserve(missionName)
+	if blockedMission(missionName) then return end
 
 	if not(isValid(missionName)) then
 		console.log("ERROR::global_map.lua >> addMissionReserve >> Wrong argument: ", missionName, ".")
@@ -148,6 +177,7 @@ end
 --* Global map briefing window: "OK"-button click event handler				  *
 --*****************************************************************************
 function mapOnOkButton(missionName)
+	if blockedMission(missionName) then return end
 
 	if not(isValid(missionName)) then
 		console.log("ERROR::global_map.lua >> mapOnOkButton >> Wrong argument: ", missionName, ".")
@@ -178,11 +208,12 @@ function mapOnLeaveTacticalMap(victory, currentMission)
 	end
 	
 	-- ≈сли больше миссий нет
-	if (victory and getNextMission(currentMission) == nil) then
+	if (victory and currentMission ~= MOG93_MISSION and getNextMission(currentMission) == nil) then
 		game.enterEndVideo()
 	else
 		-- ¬ыходим на сохраненную ранее глобальную карту
 		game.returnToGlobalMap()
+		if not MOG93_ENABLED then updateMog93Marker() end
 
 		if (victory) then
 			-- ≈сли победили, то выполним действи€ дл€ продвижени€ по сюжету

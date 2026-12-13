@@ -490,7 +490,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="621" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="654" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:Width="184.5"/>
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="820.5"/>
@@ -3410,6 +3410,138 @@
    <Row>
     <Cell><Data ss:Type="String">wto_parcel_add</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Дополнительное задание</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_hotel</Data></Cell>
+    <Cell><Data ss:Type="String">Гостиница «Олимпик»</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_hotel_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Доставьте Блэкберна вместе с отрядом Эверсмана. Удерживайте здание до прибытия колонны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_hotel_add</Data></Cell>
+    <Cell><Data ss:Type="String">Место сбора</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_61</Data></Cell>
+    <Cell><Data ss:Type="String">«Супер 6-1»</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_61_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Доберитесь до обломков и удерживайте квартал до прибытия колонны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_61_add</Data></Cell>
+    <Cell><Data ss:Type="String">Первое место падения</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_64</Data></Cell>
+    <Cell><Data ss:Type="String">«Супер 6-4»</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_64_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Помогите Гордону и Шугарту у второго борта. Оба должны дождаться вашей группы.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_64_add</Data></Cell>
+    <Cell><Data ss:Type="String">Второе место падения</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_exit</Data></Cell>
+    <Cell><Data ss:Type="String">Пакистанский стадион</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_exit_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Выведите сюда спасательную группу (отряд «Морпехи»).</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_exit_add</Data></Cell>
+    <Cell><Data ss:Type="String">Эвакуация</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_rescue</Data></Cell>
+    <Cell><Data ss:Type="String">Спасательная группа</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_rescue_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Берегите этот отряд. После прибытия колонны доведите его до стадиона.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_rescue_add</Data></Cell>
+    <Cell><Data ss:Type="String">Морпехи</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_car</Data></Cell>
+    <Cell><Data ss:Type="String">«Хамви» для Блэкберна</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_car_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Посадите раненого именно в эту машину. Доставьте его в центр отмеченной зоны на базе.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_car_add</Data></Cell>
+    <Cell><Data ss:Type="String">Эвакуация</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_base</Data></Cell>
+    <Cell><Data ss:Type="String">Аэропорт Могадишо</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_base_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Привезите Блэкберна на аэродром в выделенной машине. Он выйдет автоматически.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_base_add</Data></Cell>
+    <Cell><Data ss:Type="String">База США</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_cross</Data></Cell>
+    <Cell><Data ss:Type="String">Перекрёсток</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_cross_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Освободите проезд для основной колонны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_cross_add</Data></Cell>
+    <Cell><Data ss:Type="String">Путь к первому борту</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_mg</Data></Cell>
+    <Cell><Data ss:Type="String">Забытые пулемётчики</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_mg_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Соединитесь с отставшими рейнджерами.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_mg_add</Data></Cell>
+    <Cell><Data ss:Type="String">Дополнительная задача</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_blackburn</Data></Cell>
+    <Cell><Data ss:Type="String">Рядовой Блэкберн</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_blackburn_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Доведите раненого до гостиницы. После прибытия колонны отправьте его в «Хамви» на базу.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_blackburn_add</Data></Cell>
+    <Cell><Data ss:Type="String">Раненый</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_eversmann</Data></Cell>
+    <Cell><Data ss:Type="String">Сержант Эверсман</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_eversmann_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Ведите этот отряд к гостинице, затем к первому месту падения.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_flag_eversmann_add</Data></Cell>
+    <Cell><Data ss:Type="String">Рейнджеры</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

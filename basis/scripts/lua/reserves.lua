@@ -5,6 +5,8 @@
 
 Reserves = 
 {
+	-- W4. Все силы операции уже на карте.
+	mog93 = function() end,
 	intro = function()
 		addCar("car_dpv", 1) -- W0: DPV and the ATGM team only (decisions of the user, 2026-11-15); W3: 150 + 270 = 420 command points; W0: base_points 600 in spawns.xml, a margin for the men lost before the reinforcement (-50 each; decision of the user, 2026-11-16)
 		addSquad("us_pmc_atgm_01", 1) -- W3: the PMC ATGM team instead of the army one (W0: instead of the marines; decision of the user, 2026-11-15)

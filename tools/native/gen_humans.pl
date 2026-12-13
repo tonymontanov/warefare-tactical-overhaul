@@ -56,7 +56,7 @@ my @FAMILIES = (
       undef, { fighter_models => [qw(us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01 us_pmc_01 us_pmc_01
                                                            us_pmc_04 us_pmc_04 us_pmc_05 us_pmc_05
                                                            us_pmc_04 us_pmc_05 us_pmc_05 us_pmc_01 us_pmc_01
-                                                           us_pmc_05)] } ],
+                                                           us_pmc_05 us_pmc_05 us_pmc_04)] } ],
     # W3: "Operativniki TsRU" (decision of the user, 2026-11-25): three riflemen of one model (the row us_cia_op_01 is
     # a copy of the Delta rifleman), a sniper, a machine gunner and a grenadier from the panel replace them
     [ cia         => 'us_cia_op_01',       'us_cia_team_01', [qw(us_cia_op_01)] ],
@@ -92,6 +92,9 @@ my @WEAPONS = (
     [ m72    => 'inf_m72',          'wto_m72_heat:5',               'us_infantry_01_bazooka', { rifle => 1 } ],
     # W3, 2026-11-25 (user): sniper rifle Q Mini Fix with a suppressor - a shot gives the man away by 40% of the M-16
     [ qmf    => 'inf_qmf',          'wto_ammo_556_qmf:120',         'us_rangers_sniper_m16lcu', { stealth => 0.4 } ],
+    # W1. Новые записи в конце списка сохраняют порядок моделей бойцов.
+    [ m21    => 'inf_m21',          'wto_ammo_m21:240',             'us_rangers_sniper_m16lcu' ],
+    [ m60    => 'inf_m60',          'ammo_762x51:500',              'us_infantry_01_minimi' ],
 );
 # The sniper rifles M24, M99, SVDM fire cartridges with a minimum distance of 40 m (decision of the user, 2026-11-14).
 
@@ -113,7 +116,7 @@ my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
 my @FS_GROUPS = (
     { prefix => 'wto_fs_',    template => 'us_infantry_01_m16',  rifle => 'inf_m16', weapons => \@FS_WEAPONS },   # $RIFLE_MOUNT
     { prefix => 'wto_pmcfs_', template => 'us_pmc_escort_ak101', rifle => 'inf_m16', model => [qw(us_pmc_01 us_pmc_04)],
-      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum qmf)] },   # W3: qmf
+      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum qmf m21 m60)] },   # W3: qmf
 );
 
 # what is replaced in the template row

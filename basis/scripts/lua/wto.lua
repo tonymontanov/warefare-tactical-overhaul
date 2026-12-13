@@ -475,6 +475,8 @@ WTO.ROLES =
 {
 	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 60, weapons = {
 		{ id = "m240", title = "M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм." },
+		-- W1 / Могдадишо 93
+		{ id = "m60", title = "M60", cost = -20, desc = "Пулемётчик стоит на 20 КО дешевле, чем с M240. Точность и темп стрельбы снижены." },
 		-- W3, 2026-11-26 (user): no longer "with optics"; its own model, a little weaker than M240, longer bursts, more ammunition
 		{ id = "m249", title = "M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше." },
 		{ id = "pkm",  title = "ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
@@ -494,6 +496,8 @@ WTO.ROLES =
 		-- W3, 2026-11-26 (user): SDM-R (the former "M16 with LCU", the id stays for the fighters and the saves) is the
 		-- default rifle of every sniper; M24 now costs 40 on top of it (was the default, 0)
 		{ id = "m16lcu", title = "SDM-R", cost = 0, desc = "Используется армией США как винтовка для стрелка-марксмана отделения. Основана на платформе M16A4, оснащена более точным стволом, свободно вывешенным цевьём и улучшенной оптикой. Точность чуть хуже M24, темп стрельбы чуть выше, убойность как у M16." },
+		-- W1 / Могдадишо 93
+		{ id = "m21", title = "M21", cost = 0, desc = "Стоимость как у SDM-R. Точность, темп стрельбы и дальность как у M16, урон как у M24." },
 		{ id = "m24", title = "M24", cost = 40, desc = "Снайперская винтовка под патрон 7,62 мм." },
 		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
 		{ id = "svdm", title = "СВДМ", cost = 60, import = true, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },

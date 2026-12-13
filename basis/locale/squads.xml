@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="64" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="70" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -535,6 +535,36 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы «Дельты»</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара отряда «Дельта». Отличается высокой маскировкой. Может управлять лёгкой техникой и запрашивать авиаподдержку. Снаряжение каждого бойца настраивается на панели улучшений.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Delta Force sniper pair with high concealment. Can drive light vehicles and request air support. Customize each member in the upgrades panel.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_delta</Data></Cell>
+    <Cell><Data ss:Type="String">Отряд «Дельта»</Data></Cell>
+    <Cell><Data ss:Type="String">Шесть бойцов с тяжёлыми разгрузками и M4 с оптическими прицелами. Удерживают гостиницу до прибытия колонны.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_rangers</Data></Cell>
+    <Cell><Data ss:Type="String">Рейнджеры</Data></Cell>
+    <Cell><Data ss:Type="String">Пять стрелков и пулемётчик. Обеспечивают подход к гостинице.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_blackburn</Data></Cell>
+    <Cell><Data ss:Type="String">Рядовой Блэкберн</Data></Cell>
+    <Cell><Data ss:Type="String">Ранен при высадке. Безоружен. Ему нужна эвакуация на базу.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_mg</Data></Cell>
+    <Cell><Data ss:Type="String">Пулемётчики рейнджеров</Data></Cell>
+    <Cell><Data ss:Type="String">Два пулемётчика с M240 и M60 остались в городе без транспорта.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_gordon</Data></Cell>
+    <Cell><Data ss:Type="String">Снайпер «Дельты» — Гордон</Data></Cell>
+    <Cell><Data ss:Type="String">Гэри Гордон. Вызвался прикрыть экипаж «Супер 6-4».</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_shughart</Data></Cell>
+    <Cell><Data ss:Type="String">Снайпер «Дельты» — Шугарт</Data></Cell>
+    <Cell><Data ss:Type="String">Рэндалл Шугарт. Вместе с Гордоном вызвался помочь экипажу второго вертолёта.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

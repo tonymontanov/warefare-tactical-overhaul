@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="204" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="222" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -1340,6 +1340,96 @@
     <Cell><Data ss:Type="String">wto_parcel_done$</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Посылку забрали. Санитарный „Хамви“ ждёт у блокпоста.</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_target$</Data></Cell>
+    <Cell><Data ss:Type="String">Приведите отряд Эверсмана и раненого Блэкберна к гостинице «Олимпик». Оба отмечены на карте.</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_reach$</Data></Cell>
+    <Cell><Data ss:Type="String">Направьте отряд Эверсмана к месту падения «Супер 6-1».</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_hold$</Data></Cell>
+    <Cell><Data ss:Type="String">Удерживайте место падения 90 секунд. Сохраните спасателей — отряд «Морпехи». К концу отсчёта у обломков должны оставаться ваши бойцы.</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_exit$</Data></Cell>
+    <Cell><Data ss:Type="String">Доведите спасателей (отряд «Морпехи») до отметки у Пакистанского стадиона.</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_lost$</Data></Cell>
+    <Cell><Data ss:Type="String">Спасательная группа погибла. Эвакуация сорвана.</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_column$</Data></Cell>
+    <Cell><Data ss:Type="String">Колонна помощи в пути. До конца обороны 34 секунды. Оставьте хотя бы один отряд у «Супер 6-1».</Data></Cell>
+    <Cell><Data ss:Type="Number">9</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_failed$</Data></Cell>
+    <Cell><Data ss:Type="String">Потерян ключевой отряд, задержанный или транспорт. Операция сорвана.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_snipers_lost$</Data></Cell>
+    <Cell><Data ss:Type="String">Спасти обоих снайперов не удалось. Продолжайте эвакуацию.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_snipers_done$</Data></Cell>
+    <Cell><Data ss:Type="String">Группа помощи добралась до Гордона и Шугарта.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_snipers$</Data></Cell>
+    <Cell><Data ss:Type="String">Дополнительная задача. Доберитесь до Гордона и Шугарта у «Супер 6-4», пока оба живы.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_mg_lost$</Data></Cell>
+    <Cell><Data ss:Type="String">Забытые пулемётчики погибли. Дополнительная задача провалена.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_mg_done$</Data></Cell>
+    <Cell><Data ss:Type="String">Пулемётчики снова с вами.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_mg$</Data></Cell>
+    <Cell><Data ss:Type="String">Дополнительная задача. На позиции остались два пулемётчика рейнджеров. Найдите их у отметки.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_cross_done$</Data></Cell>
+    <Cell><Data ss:Type="String">Перекрёсток свободен. Колонна Макнайта начинает движение.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_car_done$</Data></Cell>
+    <Cell><Data ss:Type="String">Блэкберн на аэродроме. Медики приняли раненого.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_cross$</Data></Cell>
+    <Cell><Data ss:Type="String">Очистите перекрёсток у «Супер 6-1», чтобы основная колонна смогла выехать от гостиницы.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_car$</Data></Cell>
+    <Cell><Data ss:Type="String">Посадите Блэкберна в отмеченный «Хамви» и довезите до центра зоны на аэродроме. На базе он выйдет сам.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_hotel_hold$</Data></Cell>
+    <Cell><Data ss:Type="String">Держите Эверсмана и Блэкберна у гостиницы. Защитите «Дельту», задержанных, их грузовик и «Хамви» до прибытия колонны.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

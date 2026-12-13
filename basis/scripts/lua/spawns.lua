@@ -14,11 +14,13 @@ Missions =
 	[12] = "mission_xxx",
 }
 
+-- W5. Самостоятельная операция занимает прибрежную метку sword16.
+MOG93_MISSION = "mog93"
+
 HiddenMissions = 
 {
 	[1] = "missionN",
 	[2] = "mission3b",
 	[3] = "mission_port",
-	[4] = "mission_urban_coast",
-	[5] = "mission_castle"
+	[4] = "mission_castle"
 }

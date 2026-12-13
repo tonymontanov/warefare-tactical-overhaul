@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="223" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="239" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -1986,6 +1986,118 @@
     <Cell ss:StyleID="s112"><Data ss:Type="String">70-2-30, пусть ваши люди продолжают атаку на другую точку, нельзя задерживаться. Обыски здания оставим на конец операции. Встречайте подкрепление и отбейте контратаки врага… Мы только что сбили последние Ми-24 на подступах к городу, все вертолёты врага могут быть только внутри. Вперед!</Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_xxx\m_xxx_Counterfight_d06_013.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_irene$</Data></Cell>
+    <Cell><Data ss:Type="String">Айрин.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_irene1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_landing$1</Data></Cell>
+    <Cell><Data ss:Type="String">База, Эверсман на связи. Блэкберн сорвался с каната. Он на перекрёстке, с ним наши ребята.</Data></Cell>
+    <Cell><Data ss:Type="String">Сержант Эверсман</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_landing1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_landing$2</Data></Cell>
+    <Cell><Data ss:Type="String">Заберите Блэкберна. У гостиницы «Олимпик» его примет колонна Макнайта.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_landing2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_raid$1</Data></Cell>
+    <Cell><Data ss:Type="String">«Дельта» в гостинице. Оба помощника Айдида задержаны. Удерживайте здание.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_raid1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_raid$2</Data></Cell>
+    <Cell><Data ss:Type="String">Это Макнайт. Выезжаем к вам. Удерживайте улицу у входа.</Data></Cell>
+    <Cell><Data ss:Type="String">Макнайт</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_raid2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_down$1</Data></Cell>
+    <Cell><Data ss:Type="String">Всем постам! Упал «Супер шесть один». Повторяю, у нас упал вертолёт!</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_down1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_down$2</Data></Cell>
+    <Cell><Data ss:Type="String">Мы у гостиницы. Один «Хамви» отдаю вам. Везите Блэкберна на аэродром, остальные машины займутся задержанными.</Data></Cell>
+    <Cell><Data ss:Type="String">Макнайт</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_down2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_down$3</Data></Cell>
+    <Cell><Data ss:Type="String">Эверсман, идите к первому борту. Освободите перекрёсток, иначе колонна не пройдёт.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_down3.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_second$1</Data></Cell>
+    <Cell><Data ss:Type="String">Потерян второй борт. «Супер шесть четыре». К экипажу Дюранта высадились Гордон и Шугарт.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_second1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_second$2</Data></Cell>
+    <Cell><Data ss:Type="String">А у нас тут раненые. Когда ждать машины?</Data></Cell>
+    <Cell><Data ss:Type="String">Сержант Эверсман</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_second2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_second$3</Data></Cell>
+    <Cell><Data ss:Type="String">Помощь уже в пути. Не оставляйте первый борт. Если можете, пошлите людей к снайперам.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_second3.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_rescue$1</Data></Cell>
+    <Cell><Data ss:Type="String">Вижу броню! Это наши. С ними малайзийцы и пакистанцы.</Data></Cell>
+    <Cell><Data ss:Type="String">Сержант Эверсман</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_rescue1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_rescue$2</Data></Cell>
+    <Cell><Data ss:Type="String">Машины забирают раненых. Выводите спасателей к стадиону.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_rescue2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_end$1</Data></Cell>
+    <Cell><Data ss:Type="String">База, мы у стадиона. Уже светает.</Data></Cell>
+    <Cell><Data ss:Type="String">Сержант Эверсман</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_end1.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_end$2</Data></Cell>
+    <Cell><Data ss:Type="String">Вас понял, Эверсман. Встречайте машины с ранеными.</Data></Cell>
+    <Cell><Data ss:Type="String">Штаб</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_end2.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mog93_end$3</Data></Cell>
+    <Cell><Data ss:Type="String">В реальном бою Гордон и Шугарт погибли, защищая экипаж. Майкл Дюрант провёл в плену одиннадцать дней.</Data></Cell>
+    <Cell><Data ss:Type="String">Могадишо, 1993 год</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_Mog93\mog93_end3.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0">
