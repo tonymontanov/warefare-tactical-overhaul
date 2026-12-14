@@ -41,6 +41,64 @@ def fields(line):
     return {k: float(v) for k, v in re.findall(r'\b(\w+)=(-?\d+(?:\.\d+)?)\b', line)}
 
 
+def active_samples(lines):
+    """Медианы этапов и пяти самых затратных групп каждого выбранного шага."""
+    views = []
+    current = None
+    done = False
+    for line in lines:
+        if '[wto.dll] version ' in line:
+            views, current, done = [], None, False
+        elif '[wto.dll] bench: view ' in line:
+            if f'view {len(views)+1} at ' not in line:
+                views = []
+                continue
+            views.append([])
+            current = None
+        elif '[wto.dll] bench: complete' in line:
+            done = True
+        elif views and not done and '[wto.dll] active_sample: ' in line:
+            row = fields(line)
+            current = None
+            if all(row.get(k, -1) >= 0 for k in ('calls','groups','timer_ms','loop_ms','flush_ms')):
+                current = {}
+                views[-1].append((row, current))
+        elif current is not None and not done and '[wto.dll] active_parts: ' in line:
+            row.update(fields(line))
+        elif current is not None and not done and '[wto.dll] active_group: ' in line:
+            match = re.search(r'vt=([0-9A-F]{8}) fn=([0-9A-F]{8}) calls=(\d+) ms=(\d+\.\d+)', line)
+            if match:
+                current[match[1], match[2]] = (int(match[3]), float(match[4]))
+    if not done or len(views) != 3:
+        return
+    for i, samples in enumerate(views, 1):
+        complete = [(r,g) for r,g in samples if len(g) == min(5,r['groups'])
+                    and sum(n for n,ms in g.values()) <= r['calls']
+                    and sum(ms for n,ms in g.values()) <= r['loop_ms'] + .00301]
+        if not complete:
+            continue
+        yield [i, 'ALL', '-', len(complete),
+               *(round(median(r[k] for r,g in complete),4)
+                 for k in ('calls','timer_ms','loop_ms','flush_ms'))]
+        groups = defaultdict(list)
+        for r,g in complete:
+            for key, times in g.items():
+                groups[key].append(times)
+        for key in sorted(groups, key=lambda k: -sum(t for n,t in groups[k])):
+            counts, times = zip(*groups[key])
+            yield [i,*key,len(times),median(counts),'-',round(median(times),4),'-']
+        for offset, name in [('18','Driver'),('1c','Chassis'),('20','Animation'),
+                             ('24','Transient'),('28','AI')]:
+            count, time = f'p{offset}_n', f'p{offset}_ms'
+            part = [r for r,g in complete if r.get(count,-1) >= 0 and 0 <= r.get(time,-1) <= r['loop_ms']]
+            if part:
+                yield [i,'Human',name,len(part),median(r[count] for r in part),'-',
+                       round(median(r[time] for r in part),4),'-']
+        checks = [r['heal_checks'] for r,g in complete if r.get('heal_checks',-1) >= 0]
+        if checks:
+            yield [i,'Human','Medkit',len(checks),median(checks),'-','-','-']
+
+
 def latest(lines):
     rows = []
     for line in lines:
@@ -227,9 +285,15 @@ if __name__ == '__main__':
     mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
     mode.add_argument('--shadow-samples', action='store_true', help='Медианы выборочных замеров +43D00 по ракурсам автотеста')
+    mode.add_argument('--active-samples', action='store_true', help='Обновление активных объектов по ракурсам и типам')
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.active_samples:
+            print('View VTable Method Samples Calls Timer_ms Loop_ms Flush_ms')
+            for values in active_samples(log):
+                print(*values)
+            raise SystemExit(0)
         if args.shadow_samples:
             print('View Samples', *SAMPLE_KEYS, *TAIL_KEYS)
             for values in shadow_samples(log):

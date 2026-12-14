@@ -56,6 +56,7 @@ static perf_phase_fn perf_scene_original;
 static volatile LONG perf_scene_owner;
 static SceneTimeline perf_timeline;
 #include "scene_parts.inc"
+#include "active_sample.inc"
 
 static void __attribute__((fastcall)) perf_scene(void *world, int unused, int *frame)
 {
@@ -88,7 +89,7 @@ static void perf_record(LONGLONG now)
 /* The world constructor binds AiAgentMgrFacet (+B8), ActiveMgrFacet (+6C)
  * and VisibilityMgrFacet (+5C). Both direct calls pass &dt and return with
  * ret 4. Split the intervening virtual update and 100D8330 without
- * touching object vtables. No timing inside the per-object loops. */
+ * touching object vtables. Detailed loop sampling is benchmark-only. */
 static void __attribute__((fastcall)) perf_ai(void *mgr, int unused, int *dt)
 {
     int measure = perf_phase_owner == (LONG)GetCurrentThreadId() &&
@@ -97,6 +98,7 @@ static void __attribute__((fastcall)) perf_ai(void *mgr, int unused, int *dt)
     if (measure && QueryPerformanceCounter(&perf_phase.ai_end)) {
         perf_phase.lists.QuadPart = -1;
         perf_phase.valid = 1;
+        if (active_timer) active_begin();
     }
 }
 
@@ -107,6 +109,10 @@ static void __attribute__((fastcall)) perf_lists(void *mgr, int unused, int dt)
     if (perf_phase_owner == (LONG)GetCurrentThreadId() && perf_phase.valid == 1) {
         if (perf_phase.lists.QuadPart != -1 || !QueryPerformanceCounter(&perf_phase.lists))
             perf_phase.lists.QuadPart = -2;
+        if (active_sampling) {
+            active_sampling = 0;
+            active_pending = 1;
+        }
     }
     perf_lists_original(mgr, 0, dt);
 }
@@ -179,7 +185,13 @@ static void __attribute__((fastcall)) perf_step(void *world, int unused, int dt)
     if (measure && owner != tid && QueryPerformanceCounter(&end))
         perf_finish(begin.QuadPart, end.QuadPart, 1);
     if (measure && owner == tid) perf_phase.valid = 0;
-    if (!owner) InterlockedExchange(&perf_phase_owner, 0);
+    if (!owner) {
+        /* Keep sample logging out of the measured list and step times. */
+        if (active_pending && perf_phase.valid == 2) active_end(perf_phase.lists.QuadPart);
+        active_pending = 0;
+        active_sampling = 0;
+        InterlockedExchange(&perf_phase_owner, 0);
+    }
 }
 
 static int perf_step_signature(unsigned char *target, unsigned char *site)
@@ -393,8 +405,15 @@ static void install_battle_perf(void)
             wto_logf("perf: simulation phases installed");
             perf_lists_original = (perf_step_fn)logic_addr(PERF_LIST_FN);
             if (perf_lists_signature(logic_addr(PERF_LIST_FN), logic_addr(PERF_LIST_CALL)) &&
-                fix_call(PERF_LIST_CALL, PERF_LIST_FN, (void *)perf_lists))
+                fix_call(PERF_LIST_CALL, PERF_LIST_FN, (void *)perf_lists)) {
                 wto_logf("perf: active parts installed");
+                if (shadow_benchmark(GetCommandLineA())) {
+                    int ok = active_attach(logic_addr(0x100D5F6E));
+                    wto_logf("perf: active sampling %s", ok ? "installed" : "unavailable");
+                    if (ok) wto_logf("perf: active components %s",
+                        active_parts_attach(logic_addr(0x10124200)) ? "installed" : "unavailable");
+                }
+            }
             else wto_logf("perf: active parts unavailable");
         }
         else wto_logf("perf: simulation phases unavailable");

@@ -290,6 +290,68 @@ static void check_durations(void)
     assert(!w->step.calls && !perf_map);
 }
 
+static int probe_dt, probe_mgr[20];
+static void __attribute__((fastcall)) probe_tick(void *obj,int unused,int *dt)
+{
+    assert(obj == probe_mgr && dt == &probe_dt);
+    now += 3;
+}
+static void __attribute__((fastcall)) probe_flush(void *mgr)
+{
+    assert(mgr == probe_mgr);
+    now += 2;
+}
+static void check_active_sample(FILE *f)
+{
+    unsigned char code[73];
+    unsigned char parts[0xC0];
+    unsigned offset;
+    void *table[10];
+    assert(!fseek(f,0x124200,SEEK_SET) && fread(parts,1,sizeof parts,f) == sizeof parts);
+    parts[0xB7] ^= 1;
+    assert(!active_parts_attach(parts));
+    parts[0xB7] ^= 1;
+    assert(active_parts_attach(parts) && !active_parts_attach(parts));
+    assert(parts[0xA0] == 0x57 && parts[0xA1] == 0xE8);
+    assert(!fseek(f,0xD5F6E,SEEK_SET) && fread(code,1,sizeof code,f) == sizeof code);
+    code[41] ^= 1;
+    assert(!active_attach(code));
+    code[41] ^= 1;
+    deny_write = 1;
+    assert(!active_attach(code));
+    deny_write = 0;
+    assert(active_attach(code) && !active_attach(code));
+    memcpy(&offset,code+41,4);
+    assert(code[39]==0x53 && code[40]==0xe8 && (unsigned)(code+45)+offset==(unsigned)active_dispatch);
+    table[9] = probe_tick;
+    active_timer = probe_tick;
+    active_flush = probe_flush;
+    perf_frequency = 1000;
+    perf_phase_owner = GetCurrentThreadId();
+    perf_phase.ai_end.QuadPart = now;
+    active_begin();
+    active_timers(probe_mgr,0,&probe_dt);
+    active_dispatch(probe_mgr,table,&probe_dt);
+    ++probe_mgr[15];
+    active_deferred(probe_mgr);
+    active_end(now);
+    assert(!active_sampling && !active_probe.invalid && active_probe.calls == 1);
+    assert(strstr(last,"calls=1 ms=3.000"));
+    active_begin();
+    assert(!active_sampling);
+    active_sequence = 0;
+    active_begin();
+    active_timers(probe_mgr,0,&probe_dt);
+    active_dispatch(probe_mgr,table,&probe_dt);
+    active_deferred(probe_mgr);
+    assert(active_probe.invalid);
+    active_end(now);
+    active_timer = 0;
+    active_flush = 0;
+    perf_phase_owner = 0;
+    perf_frequency = 0;
+}
+
 static void check_step_signature(const char *dir)
 {
     char path[512];
@@ -300,6 +362,8 @@ static void check_step_signature(const char *dir)
     assert(strlen(dir) + 12 < sizeof path);
     sprintf(path, "%s/logic.dll", dir);
     f = fopen(path, "rb");
+    assert(f);
+    check_active_sample(f);
     assert(f && !fseek(f, PERF_STEP_FN - 0x10000000u, SEEK_SET));
     assert(fread(target, 1, sizeof target, f) == sizeof target);
     assert(!fseek(f, PERF_STEP_CALL - 0x10000000u - 2, SEEK_SET));

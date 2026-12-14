@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.60"
+#define WTO_VERSION "0.61"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -621,7 +621,9 @@ static int l_get_points(lua_State *L)
 #include "path_blocker.inc"
 #include "release_trace.inc"
 #include "fixes.inc"   /* W0: fixes of engine crashes (mines without a visual facet, 2026-11-29) */
+#define WTO_HEAL_SAMPLE() do { if (active_sampling && active_sampling == (LONG)GetCurrentThreadId()) ++active_probe.heal_checks; } while (0)
 #include "heal.inc"    /* W6: medkit - faster healing of the fighters with the tag x<N> (2026-11-29) */
+#undef WTO_HEAL_SAMPLE
 #include "brem.inc"    /* W6: BREM - native supply order with spare parts */
 #include "crew.inc"
 #include "brem_ui.inc"
@@ -712,7 +714,11 @@ __declspec(dllexport) int wto_open(lua_State *L)
     install_path_blocker_fix();
     install_release_trace();
     install_fix_hooks();   /* W0: engine crash fixes */
-    install_heal_hooks();  /* W6: medkit */
+    {
+        char flag[2];
+        install_heal_hooks(shadow_benchmark(GetCommandLineA()) &&
+            GetEnvironmentVariableA("WTO_TEST_OLD_HEAL",flag,sizeof flag)==1 && flag[0]=='1');
+    }
     install_crew_hooks();
     install_brem_hooks();  /* W6: BREM deploy button */
     install_brem_ui();

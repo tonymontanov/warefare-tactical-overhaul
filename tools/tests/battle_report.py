@@ -4,9 +4,24 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from battle_report import hardware, latest, report, camera_views, view_summary, pass_summary, shadow_summary
 from datetime import timedelta
-from battle_report import shadow_samples
+from battle_report import shadow_samples, active_samples
 
 stamp = '2026-12-14 00:01:10 [wto.dll] '
+active = []
+for view in range(1,4):
+    active.extend([stamp + f'bench: view {view} at 1',
+                   stamp + 'active_sample: calls=10 groups=1 timer_ms=1 loop_ms=12 flush_ms=2',
+                   stamp + 'active_group: vt=003100AA fn=001000BB calls=10 ms=11.500',
+                   stamp + 'active_sample: calls=10 groups=1 timer_ms=1 loop_ms=99 flush_ms=2'])
+assert not list(active_samples(active))
+active.append(stamp + 'bench: complete')
+groups = list(active_samples(active))
+assert len(groups) == 6 and groups[0] == [1, 'ALL','-',1,10,1,12,2]
+assert groups[-1] == [3,'003100AA','001000BB',1,10,'-',11.5,'-']
+assert not list(active_samples(active + [stamp + 'version 0.61 loaded']))
+active.insert(2, stamp + 'active_parts: p18_n=10 p18_ms=4.123 p20_ms=10 heal_checks=2')
+assert list(active_samples(active))[2] == [1,'Human','Driver',1,10,'-',4.123,'-']
+assert list(active_samples(active))[3] == [1,'Human','Medkit',1,2,'-','-','-']
 detail = stamp + 'shadow_sample: total_ms=8 skin_n=2 skin_ms=3 material_n=4 material_ms=1 same=1 static_n=4 static_ms=2'
 route = []
 for view in range(1, 4):

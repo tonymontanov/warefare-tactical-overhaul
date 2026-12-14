@@ -84,23 +84,67 @@ static int heal_percent(char *heal)
     return heal_name_percent(((entity_get_fn)vt[ENTITY_VT_PROTOTYPE / 4])(entity));
 }
 
-static void __attribute__((fastcall)) heal_hook(char *heal, int unused, unsigned dt_bits)
+static float heal_elapsed(char *heal, float dt)
 {
     int pct = heal_percent(heal);
-    if (pct != 100) {
-        float dt;
-        memcpy(&dt, &dt_bits, 4);
-        dt = dt * (float)pct / 100.0f;
-        memcpy(&dt_bits, &dt, 4);
-    }
+#ifdef WTO_HEAL_SAMPLE
+    WTO_HEAL_SAMPLE();
+#endif
+    return pct == 100 ? dt : dt * (float)pct / 100.0f;
+}
+
+static void __attribute__((fastcall)) heal_hook(char *heal, int unused, unsigned dt_bits)
+{
+    float dt;
+    memcpy(&dt, &dt_bits, 4);
+    dt = heal_elapsed(heal,dt);
+    memcpy(&dt_bits, &dt, 4);
     g_heal(heal, 0, dt_bits);
 }
 
-static void install_heal_hooks(void)
+/* Full health returns before the first use of dt. For wounded humans
+ * adjust the same stack argument as before, then perform the original
+ * float addition. The rest of the engine sees the scaled value too. */
+static void __attribute__((fastcall)) heal_wounded(float *dt, int unused, char *heal)
+{
+    *dt = heal_elapsed(heal,*dt);
+    *(float *)(heal+0x0C) += *dt;
+}
+
+static int heal_attach_wounded(unsigned char *branch)
+{
+    static const unsigned char expected[] =
+        "\x3b\xc7\x0f\x94\xc0\x33\xdb\x3a\xc3\x88\x46\x15\x74\x1b"
+        "\x38\x5e\x14\x0f\x84\x51\x01\x00\x00\xd9\xee\x5f\xd9\x56\x0c"
+        "\x88\x5e\x14\xd9\x5e\x10\x5e\x5d\x5b\xc2\x04\x00"
+        "\xd9\x46\x0c\xd8\x44\x24\x14\xd9\x5e\x0c\xe8\xd0\x8c\x05\x00";
+    /* ESI = heal. After pushing ESI, dt moves from ESP+14h to ESP+18h.
+     * The fastcall callee pops ESI's copy. ECX, EDX and EAX are dead. */
+    unsigned char call[] = {0x56,0x8D,0x4C,0x24,0x18,0xE8,0,0,0,0};
+    unsigned char *site;
+    unsigned delta;
+    DWORD old;
+    if (!readable(branch,sizeof expected-1) || memcmp(branch,expected,sizeof expected-1)) return 0;
+    site = branch + 0x29;
+    delta = (unsigned)heal_wounded - (unsigned)(site+sizeof call);
+    memcpy(call+6,&delta,4);
+    if (!VirtualProtect(site,sizeof call,PAGE_EXECUTE_READWRITE,&old)) return 0;
+    memcpy(site,call,sizeof call);
+    VirtualProtect(site,sizeof call,old,&old);
+    FlushInstructionCache(GetCurrentProcess(),site,sizeof call);
+    return 1;
+}
+
+static void install_heal_hooks(int baseline)
 {
     if (g_heal_hooks || !g_engine_ok) return;
     g_heal_hooks = 1;
+    if (!baseline && heal_attach_wounded(logic_addr(0x101D9BE8))) {
+        wto_logf("heal: medkit hook installed (wounded only)");
+        return;
+    }
     g_heal = (heal_fn)logic_addr(LOGIC_FN_HEAL);
-    wto_logf("heal: medkit hook %s",
-             fix_call(LOGIC_CALL_HEAL, LOGIC_FN_HEAL, (void *)heal_hook) ? "installed" : "NOT installed (code does not match)");
+    wto_logf("heal: medkit hook %s (%s)",
+             fix_call(LOGIC_CALL_HEAL, LOGIC_FN_HEAL, (void *)heal_hook) ? "installed" : "NOT installed (code does not match)",
+             baseline ? "benchmark baseline" : "fallback");
 }
