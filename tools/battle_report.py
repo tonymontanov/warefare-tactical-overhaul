@@ -4,7 +4,37 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
 import re
-from statistics import mean
+from statistics import mean, median
+
+SAMPLE_KEYS = 'total_ms skin_n skin_ms material_n material_ms same static_n static_ms'.split()
+TAIL_KEYS = ['tail552e0_ms', 'tail538b0_ms']
+
+
+def shadow_samples(lines):
+    """Медианы по ракурсам последнего завершённого автотеста."""
+    groups = []
+    complete = False
+    for line in lines:
+        if '[wto.dll] version ' in line:
+            groups, complete = [], False
+        elif '[wto.dll] bench: view ' in line:
+            if f'bench: view {len(groups)+1} at ' not in line:
+                groups = []
+                continue
+            groups.append([])
+        elif '[wto.dll] bench: complete' in line:
+            complete = True
+        elif groups and not complete and '[wto.dll] shadow_sample: ' in line:
+            row = fields(line)
+            keys = SAMPLE_KEYS + TAIL_KEYS if any(k in row for k in TAIL_KEYS) else SAMPLE_KEYS
+            if (all(row.get(k, -1) >= 0 for k in keys)
+                    and row['same'] <= row['material_n'] == row['static_n']
+                    and sum(row[k] for k in keys[1:] if k.endswith('_ms')) <= row['total_ms'] + .00301):
+                groups[-1].append(row)
+    if complete and len(groups) == 3 and all(groups):
+        for i, group in enumerate(groups, 1):
+            yield [i, len(group), *(round(median(r[k] for r in group), 4)
+                                    if all(k in r for r in group) else '-' for k in SAMPLE_KEYS + TAIL_KEYS)]
 
 
 def fields(line):
@@ -36,6 +66,22 @@ def hardware(lines):
 
 
 PARTS = ('scene_start_ms', 'scene_main_ms', 'scene_layers_ms', 'scene_end_ms')
+MAIN = ('main_prepare_ms', 'main_before_draw_ms', 'main_draw_ms', 'main_after_draw_ms')
+ACTIVE = ('active_manager_ms', 'active_lists_ms')
+DETAIL_HEADER = 'Prepare BeforeDraw Draw AfterDraw Manager Lists'
+
+
+def details(group, frames):
+    """Не делить частичную сумму на все кадры группы."""
+    for keys, complete in (
+        (MAIN, all(complete_scene(r) and r.get('main_parts_n') == r['scene_parts_n'] for r in group)),
+        (ACTIVE, all(r.get('active_parts_n', 0) > 0 and
+                     r['active_parts_n'] == r.get('active_calls') == r.get('sim_ticks') for r in group)),
+    ):
+        if complete and all(r.get(k, -1) >= 0 for r in group for k in keys):
+            yield from (f'{sum(r[k] for r in group) / frames:.2f}' for k in keys)
+        else:
+            yield from ['-'] * len(keys)
 
 
 def complete_scene(row):
@@ -44,12 +90,16 @@ def complete_scene(row):
             and all(row.get(k, -1) >= 0 for k in PARTS))
 
 
+def affinity(row):
+    return int(row['affinity']) if row.get('affinity', 0) > 0 else '-'
+
+
 def camera_views(rows):
     """Группы с одинаковыми координатами на концах соседних интервалов."""
     previous = None
     group = []
     for row in rows:
-        key = (row.get('pid'), row['map'], row.get('camera_x'), row.get('camera_y'))
+        key = (row.get('pid'), row['map'], row.get('camera_x'), row.get('camera_y'), affinity(row))
         if (previous is not None and key == previous and None not in key and
                 0 < (row['time'] - last_time).total_seconds() <= 12 and
                 row['game_s'] > last_game and row.get('frames', 0) > 0 and
@@ -69,8 +119,8 @@ def view_summary(group):
     ms = sum(r['frames'] * r['avg_ms'] for r in group) / frames
     first = group[0]
     return [first['time'].strftime('%H:%M:%S'), int(first['map']), first['game_s'],
-            first['camera_x'], first['camera_y'], len(group), f'{1000 / ms:.2f}', f'{ms:.2f}',
-            *(f'{sum(r[k] for r in group) / frames:.2f}' for k in PARTS)]
+            first['camera_x'], first['camera_y'], len(group), affinity(first), f'{1000 / ms:.2f}', f'{ms:.2f}',
+            *(f'{sum(r[k] for r in group) / frames:.2f}' for k in PARTS), *details(group, frames)]
 
 
 def report(rows, gpu):
@@ -98,25 +148,114 @@ def report(rows, gpu):
                  for k in ('pre_scene_ms', 'scene_to_present_ms')),
                show(row.get('simulation_thread_pct')), show(row.get('process_pct')),
                show(mean(samples) if samples else None),
-               row.get('camera_x', '-'), row.get('camera_y', '-'),
-               *(show(row[k] / frames) if complete_scene(row) else '-' for k in PARTS)]
+               affinity(row), row.get('camera_x', '-'), row.get('camera_y', '-'),
+               *(show(row[k] / frames) if complete_scene(row) else '-' for k in PARTS),
+               *details([row], frames)]
+
+
+PASSES = ('pass43840', 'pass48400', 'pass44fc0')
+
+
+def complete_passes(group):
+    for r in group:
+        if (not complete_scene(r) or r.get('main_parts_n') != r['scene_parts_n'] or
+                r.get('before_parts_n') != r['main_parts_n'] or r.get('frames', 0) <= 0 or
+                r.get('truncated', 1) or r.get('avg_ms', 0) <= 0):
+            return False
+        for key in PASSES:
+            n, ms = r.get(key + '_n', -1), r.get(key + '_ms', -1)
+            if not 0 <= n <= r['before_parts_n'] or ms < 0 or (not n and ms):
+                return False
+        # Четыре числа округлены в журнале до тысячной миллисекунды.
+        if sum(r[k + '_ms'] for k in PASSES) > r.get('main_before_draw_ms', -1) + 0.00201:
+            return False
+    return bool(group)
+
+
+def pass_summary(group):
+    """Время на кадр и число вызовов каждого условного прохода за интервал."""
+    if not complete_passes(group):
+        return None
+    frames = sum(r['frames'] for r in group)
+    first = group[0]
+    before = sum(r['main_before_draw_ms'] for r in group)
+    durations = [sum(r[k + '_ms'] for r in group) for k in PASSES]
+    other = max(0, before - sum(durations))
+    fps = 1000 * frames / sum(r['frames'] * r['avg_ms'] for r in group)
+    return [first['time'].strftime('%H:%M:%S'), int(first['map']), first['game_s'],
+            first.get('camera_x', '-'), first.get('camera_y', '-'), affinity(first),
+            len(group), int(frames), f'{fps:.2f}',
+            *(f'{ms / frames:.2f}' for ms in (before, *durations, other)),
+            *(int(sum(r[k + '_n'] for r in group)) for k in PASSES)]
+
+
+SHADOW_PARTS = ('shadow_prepare_ms', 'shadow_draw_ms', 'shadow_finish_ms')
+
+
+def shadow_summary(group):
+    """Время на кадр и средняя длина двух списков за вызов прохода теней."""
+    if not complete_passes(group):
+        return None
+    for r in group:
+        if (r['pass48400_n'] == 0 or r.get('shadow_parts_n') != r['pass48400_n'] or
+                any(r.get(k, -1) < 0 for k in SHADOW_PARTS)):
+            return None
+        # Допуск учитывает округление четырёх времён в журнале.
+        if abs(sum(r[k] for k in SHADOW_PARTS) - r['pass48400_ms']) > 0.00201:
+            return None
+    frames = sum(r['frames'] for r in group)
+    calls = sum(r['shadow_parts_n'] for r in group)
+    fps = 1000 * frames / sum(r['frames'] * r['avg_ms'] for r in group)
+    lengths = ['-', '-']
+    if all(r.get('shadow_lists_n') == r['shadow_parts_n'] and
+           min(r.get('shadow_input', -1), r.get('shadow_output', -1)) >= 0 for r in group):
+        lengths = [f'{sum(r[key] for r in group) / calls:.1f}'
+                   for key in ('shadow_input', 'shadow_output')]
+    first = group[0]
+    return [first['time'].strftime('%H:%M:%S'), int(first['map']), first['game_s'],
+            first.get('camera_x', '-'), first.get('camera_y', '-'), affinity(first),
+            len(group), int(frames), int(calls), f'{fps:.2f}',
+            *(f'{sum(r[k] for r in group) / frames:.2f}' for k in ('pass48400_ms', *SHADOW_PARTS)),
+            *lengths]
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('game', nargs='?', type=Path, default=Path(r'D:\Games\Warfare'))
     parser.add_argument('--views', action='store_true', help='Сравнить участки с неизменными координатами камеры')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
+    mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
+    mode.add_argument('--shadow-samples', action='store_true', help='Медианы выборочных замеров +43D00 по ракурсам автотеста')
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.shadow_samples:
+            print('View Samples', *SAMPLE_KEYS, *TAIL_KEYS)
+            for values in shadow_samples(log):
+                print(*values)
+            raise SystemExit(0)
         rows = latest(log)
+    if args.passes or args.shadows:
+        if args.shadows:
+            print('FirstEnd Map Game_s X Y Affinity Windows Frames Calls FPS Shadow Prepare Draw Finish Input Output')
+            summarize = shadow_summary
+        else:
+            print('FirstEnd Map Game_s X Y Affinity Windows Frames FPS BeforeDraw P43840 P48400 P44FC0 Other N43840 N48400 N44FC0')
+            summarize = pass_summary
+        groups = camera_views(rows) if args.views else ([row] for row in rows)
+        for group in groups:
+            values = summarize(group)
+            if values:
+                print(*values)
+        raise SystemExit(0)
     if args.views:
-        print('FirstEnd Map Game_s X Y Windows FPS Frame Start Main Layers End')
+        print('FirstEnd Map Game_s X Y Windows Affinity FPS Frame Start Main Layers End', DETAIL_HEADER)
         for group in camera_views(rows):
             print(*view_summary(group))
         raise SystemExit(0)
     counters = root / 'wto_hardware.log'
     gpu = hardware(counters.read_text(encoding='ascii', errors='ignore').splitlines()) if counters.exists() else {}
-    print('Time Map Game_s Units FPS Frame Sim AI Active Visibility Present ToPresent ToStep PreScene SceneToPresent Thread% Process% GPU3D% X Y Start Main Layers End')
+    print('Time Map Game_s Units FPS Frame Sim AI Active Visibility Present ToPresent ToStep PreScene SceneToPresent Thread% Process% GPU3D% Affinity X Y Start Main Layers End', DETAIL_HEADER)
     for values in report(rows, gpu):
         print(*values)

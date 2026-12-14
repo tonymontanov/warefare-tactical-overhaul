@@ -46,10 +46,13 @@ static void profile_resources(int map, double game_s, LONGLONG reset)
 {
     ResourceSample prev = resource_previous;
     LARGE_INTEGER hz;
+    DWORD_PTR mask, system_mask;
+    unsigned affinity;
     double seconds = -1, process = -1, thread = -1;
     profile_baseline();
     if (QueryPerformanceFrequency(&hz))
         resource_delta(prev, resource_previous, reset, hz.QuadPart, &seconds, &process, &thread);
-    wto_logf("cpu: map=%d game_s=%.1f pid=%lu tid=%lu wall_s=%.3f process_pct=%.2f simulation_thread_pct=%.2f",
-             map, game_s, GetCurrentProcessId(), resource_previous.tid, seconds, process, thread);
+    affinity = GetProcessAffinityMask(GetCurrentProcess(), &mask, &system_mask) ? (unsigned)mask : 0;
+    wto_logf("cpu: map=%d game_s=%.1f pid=%lu tid=%lu wall_s=%.3f process_pct=%.2f simulation_thread_pct=%.2f affinity=%u",
+             map, game_s, GetCurrentProcessId(), resource_previous.tid, seconds, process, thread, affinity);
 }

@@ -6,7 +6,7 @@
 int main(void)
 {
     FrameGaps g = {0};
-    SceneTimeline s = {128,130,140,146,3};
+    SceneTimeline s = {128,130,140,146,3,3,131,133,137};
     frame_gap_reset();
     frame_gap_record(&g,100,110,1,1000,0);
     frame_gap_record(&g,112,120,1,1000,0);
@@ -15,6 +15,8 @@ int main(void)
     frame_gap_record(&g,171,172,0,1000,&s);
     assert(g.scene_parts_n == 1 && g.scene_start_ms == 2 && g.scene_main_ms == 10);
     assert(g.scene_layers_ms == 6 && g.scene_end_ms == 4);
+    assert(g.main_parts_n == 1 && g.main_prepare_ms == 1 && g.main_before_draw_ms == 2);
+    assert(g.main_draw_ms == 4 && g.main_after_draw_ms == 3);
     frame_gap_record(&g,180,185,1,1000,0);
     assert(g.scene_n == 1 && g.pre_scene_ms == 8 && g.scene_to_present_ms == 22);
     assert(g.before_step == 1 && g.to_step_ms == 8);
@@ -54,6 +56,44 @@ int main(void)
     s.marks = 2;
     frame_gap_record(&g,2980,2981,0,1000,&s);
     assert(g.scene_n == 3 && g.scene_parts_n == 1 && g.scene_main_ms == 10);
+    /* A bad inner sample must not discard the outer timings. */
+    s.marks = 3;
+    s.start = 2990;
+    s.main_pass = 2991;
+    s.prepared = 2992;
+    s.draw_begin = 2995;
+    s.draw_end = 2994;
+    s.layers = 2996;
+    s.finish = 2997;
+    frame_gap_record(&g,2985,2986,1,1000,0);
+    frame_gap_record(&g,2998,2999,0,1000,&s);
+    assert(g.scene_parts_n == 2 && g.main_parts_n == 1);
+    assert(g.main_prepare_ms + g.main_before_draw_ms + g.main_draw_ms + g.main_after_draw_ms == 10);
+    s.draw_end = 2995;
+    s.pass_mask = 5;
+    s.pass_start[0] = 2992;
+    s.pass_end[0] = 2994;
+    s.pass_start[2] = 2993;
+    s.pass_end[2] = 2995;
+    frame_main_record(&g,&s,1000);
+    assert(g.main_parts_n == 2 && g.before_parts_n == 1 && !g.pass_n[0]);
+    s.pass_start[2] = 2994;
+    frame_main_record(&g,&s,1000);
+    assert(g.before_parts_n == 2 && g.pass_ms[0] == 2 && !g.pass_n[1] && g.pass_ms[2] == 1);
+    s.pass_end[2] = 2996;
+    frame_main_record(&g,&s,1000);
+    assert(g.before_parts_n == 2 && g.pass_n[0] == 1);
+    s.pass_mask = 2;
+    s.pass_start[1] = 2992;
+    s.pass_end[1] = 2995;
+    s.shadow_valid = 1;
+    s.shadow_begin = 2991;
+    s.shadow_end = 2994;
+    frame_main_record(&g,&s,1000);
+    assert(g.pass_n[1] == 1 && !g.shadow_parts_n);
+    s.shadow_begin = 2993;
+    frame_main_record(&g,&s,1000);
+    assert(g.shadow_parts_n == 1 && g.shadow_draw_ms == 1 && g.shadow_lists_n == 1);
     frame_gap_log(&g,1,10);
     puts("Frame gaps OK");
     return 0;

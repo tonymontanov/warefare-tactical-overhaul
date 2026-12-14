@@ -1,8 +1,12 @@
 /* World2's regular scene path. The engine polls the previous event before
  * the main pass and again after EndScene. Leave these loops untouched.
- * Each original takes only this in ECX, returns with C3, result unused. */
+ * The three outer markers take only this in ECX, no stack arguments. */
 typedef void (__attribute__((fastcall)) *scene_part_fn)(void *);
 static scene_part_fn scene_original[3];
+typedef void (__attribute__((fastcall)) *scene_draw_fn)(void *, int, void *, void *);
+static scene_draw_fn scene_draw_original;
+static void *pass_original[3];
+#include "shadow_parts.inc"
 
 static void scene_mark(int index, LONGLONG *stamp)
 {
@@ -16,10 +20,87 @@ static void scene_mark(int index, LONGLONG *stamp)
     ++perf_timeline.marks;
 }
 
+/* Keep the optional Main breakdown independent of the outer markers. */
+static void main_mark(int index, LONGLONG *stamp)
+{
+    LARGE_INTEGER now;
+    if (perf_scene_owner != (LONG)GetCurrentThreadId() || !perf_timeline.start) return;
+    if (perf_timeline.marks != 1 || (index && perf_timeline.main_marks != index) ||
+        !QueryPerformanceCounter(&now)) {
+        perf_timeline.main_marks = -1;
+        return;
+    }
+    *stamp = now.QuadPart;
+    perf_timeline.main_marks = index + 1;
+    if (!index) perf_timeline.pass_mask = pass_original[0] ? 0 : -1;
+}
+
+/* Each optional branch has one call site and no loop. Only the owner
+ * writes the timeline. Duplicate or reversed calls invalidate this subset. */
+static void pass_mark(int index, int end)
+{
+    LARGE_INTEGER now;
+    int bit = 1 << index;
+    SceneTimeline *t = &perf_timeline;
+    if (perf_scene_owner != (LONG)GetCurrentThreadId() || !t->start || t->pass_mask < 0) return;
+    if (t->marks != 1 || t->main_marks != 1 || (!end && t->pass_mask >= bit) ||
+        !QueryPerformanceCounter(&now)) {
+        t->pass_mask = -1;
+        return;
+    }
+    if (end) t->pass_end[index] = now.QuadPart;
+    else {
+        t->pass_mask |= bit;
+        t->pass_start[index] = now.QuadPart;
+    }
+}
+
+/* ECX = self, ret 4 for 43840 and ret 8 for both other passes.
+ * The callers do not use return values at these three sites. */
+static void __attribute__((fastcall)) pass43840(void *self, int unused, int *list)
+{
+    pass_mark(0, 0);
+    ((perf_phase_fn)pass_original[0])(self, 0, list);
+    pass_mark(0, 1);
+}
+
+static void __attribute__((fastcall)) pass48400(void *self, int unused, void *first, void *list)
+{
+    SceneTimeline *t = &perf_timeline;
+    int measure;
+    pass_mark(1, 0);
+    measure = perf_scene_owner == (LONG)GetCurrentThreadId() && t->start && t->pass_mask >= 0;
+    if (measure) {
+        t->shadow_valid = 0;
+        t->shadow_owner = shadow_original ? self : 0;
+        if (shadow_original) t->shadow_input = shadow_count(self, list, 0x278);
+    }
+    ((scene_draw_fn)pass_original[1])(self, 0, first, list);
+    if (measure) t->shadow_owner = 0;
+    pass_mark(1, 1);
+}
+
+static void __attribute__((fastcall)) pass44fc0(void *self, int unused, void *first, void *list)
+{
+    pass_mark(2, 0);
+    ((scene_draw_fn)pass_original[2])(self, 0, first, list);
+    pass_mark(2, 1);
+}
+
 static void __attribute__((fastcall)) scene_main(void *self)
 {
     scene_mark(0, &perf_timeline.main_pass);
     scene_original[0](self);
+    main_mark(0, &perf_timeline.prepared);
+}
+
+/* 4AD30 consumes the lists prepared by 4B350. The first argument can be
+ * null; always forward both raw arguments, including on the early return. */
+static void __attribute__((fastcall)) scene_draw(void *self, int unused, void *first, void *second)
+{
+    main_mark(1, &perf_timeline.draw_begin);
+    scene_draw_original(self, 0, first, second);
+    main_mark(2, &perf_timeline.draw_end);
 }
 
 static void __attribute__((fastcall)) scene_layers(void *self)
@@ -66,8 +147,59 @@ static int scene_points_match(char *base)
     return 1;
 }
 
+/* The inner call uses ECX and two stack arguments (ret 8). Verify its
+ * caller, target and cleanup separately. Older markers still work alone. */
+#define SCENE_DRAW_SITE 0x4D0D2u
+#define SCENE_DRAW_TARGET 0x4AD30u
+static int scene_draw_matches(char *base)
+{
+    static const unsigned char call[] = {
+        0x8B,0x4C,0x24,0x2C,0x8B,0x54,0x24,0x10,0x51,0x52,0x8B,0xCE,
+        0xE8,0x59,0xDC,0xFF,0xFF,0x83,0xBE,0xE0,2,0,0,0
+    };
+    static const unsigned char entry[] = {0x81,0xEC,0x84,0,0,0,0x56,0x57,0x8B,0xBC,0x24,0x90};
+    static const unsigned char ret[] = {0x5F,0x5E,0x81,0xC4,0x84,0,0,0,0xC2,8,0};
+    return !scene_draw_original && readable(base + SCENE_DRAW_SITE - 12, sizeof call) &&
+           !memcmp(base + SCENE_DRAW_SITE - 12, call, sizeof call) &&
+           readable(base + SCENE_DRAW_TARGET, sizeof entry) &&
+           !memcmp(base + SCENE_DRAW_TARGET, entry, sizeof entry) &&
+           readable(base + 0x4AF57, sizeof ret) && !memcmp(base + 0x4AF57, ret, sizeof ret);
+}
+
+typedef struct {
+    unsigned site, target, tail;
+    void *hook;
+    unsigned char call[22], entry[10], ret[9];
+} PassPoint;
+static const PassPoint pass_points[] = {
+    {0x4CEEA,0x43840,0x43A30,(void *)pass43840,
+     {0xD2,0x8D,0x86,0x78,2,0,0,0x50,0x8B,0xCE,0xE8,0x51,0x69,0xFF,0xFF,0x8B,0xCE,0xE8,0x2A,0x55,0xFF,0xFF},
+     {0x83,0xEC,0x54,0x55,0x56,0x57,0x8B,0xF9,0x8B,0x87}, {0x5F,0x5E,0x5D,0x83,0xC4,0x54,0xC2,4,0}},
+    {0x4CF78,0x48400,0x48816,(void *)pass48400,
+     {0x8D,0x96,0x78,2,0,0,0x52,0x57,0x8B,0xCE,0xE8,0x83,0xB4,0xFF,0xFF,0x83,0xBE,0xDC,2,0,0,0},
+     {0x83,0xEC,0x30,0x53,0x55,0x8B,0xE9,0x8B,0x85,0xD8}, {0x5E,0x5D,0x5B,0x83,0xC4,0x30,0xC2,8,0}},
+    {0x4D039,0x44FC0,0x4537B,(void *)pass44fc0,
+     {0x8D,0x86,0xC0,2,0,0,0x50,0x57,0x8B,0xCE,0xE8,0x82,0x7F,0xFF,0xFF,0x8B,0xCE,0xE8,0xDB,0x53,0xFF,0xFF},
+     {0x81,0xEC,8,1,0,0,0x53,0x8B,0x9C,0x24}, {0x81,0xC4,8,1,0,0,0xC2,8,0}}
+};
+
+static int pass_points_match(char *base)
+{
+    int i;
+    for (i = 0; i < 3; ++i) {
+        const PassPoint *p = &pass_points[i];
+        if (pass_original[i] || !readable(base + p->site - 10, sizeof p->call) ||
+            memcmp(base + p->site - 10, p->call, sizeof p->call) ||
+            !readable(base + p->target, sizeof p->entry) ||
+            memcmp(base + p->target, p->entry, sizeof p->entry) ||
+            !readable(base + p->tail, sizeof p->ret) ||
+            memcmp(base + p->tail, p->ret, sizeof p->ret)) return 0;
+    }
+    return 1;
+}
+
 /* Install during module setup, after verifying the file and scene slot.
- * One contiguous protection change covers all three displacements. Verify
+ * One contiguous protection change covers the outer calls. Verify
  * everything before the first write and publish all original calls first. */
 static int scene_attach_parts(char *base)
 {
@@ -75,7 +207,8 @@ static int scene_attach_parts(char *base)
     unsigned size = scene_points[2].site + 5 - scene_points[0].site;
     MEMORY_BASIC_INFORMATION region;
     DWORD old;
-    int i;
+    int i, draw = scene_draw_matches(base);
+    int passes = draw && pass_points_match(base);
     if (perf_scene_original != (perf_phase_fn)(base + PERF_SCENE_METHOD) ||
         !scene_points_match(base) ||
         !VirtualQuery(start, &region, sizeof region) ||
@@ -83,6 +216,20 @@ static int scene_attach_parts(char *base)
         !VirtualProtect(start, size, PAGE_EXECUTE_READWRITE, &old)) return 0;
     for (i = 0; i < 3; ++i)
         scene_original[i] = (scene_part_fn)(base + scene_points[i].target);
+    if (passes) {
+        for (i = 0; i < 3; ++i) pass_original[i] = base + pass_points[i].target;
+        for (i = 0; i < 3; ++i) {
+            char *site = base + pass_points[i].site;
+            unsigned offset = (unsigned)pass_points[i].hook - (unsigned)(site + 5);
+            memcpy(site + 1, &offset, 4);
+        }
+    }
+    if (draw) {
+        char *site = base + SCENE_DRAW_SITE;
+        unsigned offset = (unsigned)scene_draw - (unsigned)(site + 5);
+        scene_draw_original = (scene_draw_fn)(base + SCENE_DRAW_TARGET);
+        memcpy(site + 1, &offset, 4);
+    }
     for (i = 0; i < 3; ++i) {
         char *site = base + scene_points[i].site;
         unsigned offset = (unsigned)scene_points[i].hook - (unsigned)(site + 5);
@@ -90,5 +237,8 @@ static int scene_attach_parts(char *base)
     }
     VirtualProtect(start, size, old, &old);
     FlushInstructionCache(GetCurrentProcess(), start, size);
+    wto_logf("perf: World2 Main %s", draw ? "installed" : "unavailable");
+    wto_logf("perf: World2 BeforeDraw %s", passes ? "installed" : "unavailable");
+    wto_logf("perf: World2 shadow parts %s", passes && shadow_attach(base) ? "installed" : "unavailable");
     return 1;
 }

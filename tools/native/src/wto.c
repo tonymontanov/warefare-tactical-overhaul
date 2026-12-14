@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.55"
+#define WTO_VERSION "0.60"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -639,6 +639,41 @@ static int l_log(lua_State *L)
     return 0;
 }
 
+/* game.dll checks the post-load prompt here, then clears its own +AB.
+ * Preserve the original poll (ECX, ret 12) and acknowledge one load. */
+typedef int (__attribute__((fastcall)) *BenchmarkPoll)(void *,int,int,void *,int);
+static BenchmarkPoll benchmark_poll;
+static LONG benchmark_pending;
+static int __attribute__((fastcall)) benchmark_confirm(void *self,int unused,int a,void *b,int c)
+{
+    int result = benchmark_poll(self,0,a,b,c);
+    if (!InterlockedExchange(&benchmark_pending,0)) return result;
+    wto_logf("benchmark prompt: original=%d confirmed", result & 255);
+    return 1;
+}
+
+static int l_benchmark_load(lua_State *L)
+{
+    static const unsigned char code[] = {
+        0xE8,0x79,0x56,0xFB,0xFF,0x84,0xC0,0x74,7,0xC6,0x86,0xAB,0,0,0,0
+    };
+    char *site;
+    DWORD old;
+    unsigned delta;
+    if (!g_engine_ok || benchmark_poll || !shadow_benchmark(GetCommandLineA())) return 0;
+    site = g_game_base + 0x4C5F2;
+    if (!readable(site,sizeof code) || memcmp(site,code,sizeof code) ||
+        !VirtualProtect(site,5,PAGE_EXECUTE_READWRITE,&old)) return 0;
+    benchmark_poll = (BenchmarkPoll)(g_game_base + 0x1C70);
+    delta = (unsigned)benchmark_confirm - (unsigned)(site+5);
+    memcpy(site+1,&delta,4);
+    VirtualProtect(site,5,old,&old);
+    FlushInstructionCache(GetCurrentProcess(),site,5);
+    InterlockedExchange(&benchmark_pending,1);
+    lua_pushboolean(L,1);
+    return 1;
+}
+
 /* wto.status() -> ok(boolean), reason(string), version(string) */
 static int l_status(lua_State *L)
 {
@@ -693,6 +728,7 @@ __declspec(dllexport) int wto_open(lua_State *L)
     lua_newtable(L);
     reg(L, "log", l_log);
     reg(L, "status", l_status);
+    if (shadow_benchmark(GetCommandLineA())) reg(L, "benchmarkLoad", l_benchmark_load);
     reg(L, "getPool", l_get_pool);
     reg(L, "getCommandPoints", l_get_points);
     reg(L, "debugRepo", l_debug_repo);

@@ -15,13 +15,14 @@ param(
     [ValidateSet('Default','Battle','Shadows','Models')]
     [string]$Graphics = 'Default',
     [switch]$ProfileBattle,
+    [switch]$Benchmark,
     [switch]$ExpandAffinity,
     [switch]$KeepAffinity,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
-if ($ExpandAffinity) { $ProfileBattle = $true }
+if ($ExpandAffinity -or $Benchmark) { $ProfileBattle = $true }
 $Deploy  = Join-Path $PSScriptRoot '..\deploy.ps1'
 $Install = Join-Path $PSScriptRoot 'install.ps1'
 $Exe     = Join-Path $GameDir 'bin\outrelease\warfare.exe'
@@ -53,7 +54,15 @@ Write-Host '--- starting the game'
 $profiles = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Warfare\profiles'
 . (Join-Path $PSScriptRoot 'hardware.ps1')
 function Start-WtoSession {
-    $gameProcess = Start-Process -FilePath $Exe -WorkingDirectory $GameDir -PassThru
+    if ($Benchmark) {
+        . (Join-Path $PSScriptRoot 'benchmark.ps1')
+        Invoke-WtoBenchmark $GameDir $profiles { Start-WtoProcess }
+    } else { Start-WtoProcess }
+}
+function Start-WtoProcess {
+    $options = @{}
+    if ($Benchmark) { $options.ArgumentList = '--wtobench' }
+    $gameProcess = Start-Process -FilePath $Exe -WorkingDirectory $GameDir -PassThru -WindowStyle Normal @options
     try {
         if (!$KeepAffinity) {
             try { Initialize-WtoAffinity $gameProcess ([Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity.ToInt64()) }
@@ -65,6 +74,9 @@ function Start-WtoSession {
     } catch { Write-Warning $_ }
     finally {
         if ($ProfileBattle -or $Graphics -ne 'Default') { $gameProcess.WaitForExit() }
+        if ($Benchmark -and $gameProcess.ExitCode -ne 0) {
+            Write-Warning "Warfare PID $($gameProcess.Id) exit code $($gameProcess.ExitCode). Check Windows application events."
+        }
         $gameProcess.Dispose()
     }
 }

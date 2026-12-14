@@ -2,10 +2,21 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from battle_report import hardware, latest, report, camera_views, view_summary
+from battle_report import hardware, latest, report, camera_views, view_summary, pass_summary, shadow_summary
 from datetime import timedelta
+from battle_report import shadow_samples
 
 stamp = '2026-12-14 00:01:10 [wto.dll] '
+detail = stamp + 'shadow_sample: total_ms=8 skin_n=2 skin_ms=3 material_n=4 material_ms=1 same=1 static_n=4 static_ms=2'
+route = []
+for view in range(1, 4):
+    route.extend([stamp + f'bench: view {view} at 1', detail, detail.replace('same=1','same=5')])
+assert not list(shadow_samples(route))
+route.append(stamp + 'bench: complete')
+assert list(shadow_samples(route)) == [[v, 1, 8, 2, 3, 4, 1, 1, 4, 2, '-', '-'] for v in range(1, 4)]
+with_tail = [line + ' tail552e0_ms=0.1 tail538b0_ms=0.5' if line == detail else line for line in route]
+assert list(shadow_samples(with_tail))[0][-2:] == [0.1, 0.5]
+assert not list(shadow_samples(route + [stamp + 'version 0.60 loaded']))
 sample = stamp + 'perf: map=2 game_s=30.1 units=350 frames=200 avg_ms=50 truncated=0 sim_ticks=200 sim_total_ms=4000'
 cpu = stamp + 'cpu: map=2 game_s=30.1 pid=7 simulation_thread_pct=95 process_pct=135'
 gap = stamp + 'gaps: map=2 game_s=30.1 to_present_n=200 to_present_ms=5000 skipped=0'
@@ -16,7 +27,7 @@ gpu = hardware(['2026-12-14 00:01:00 pid=7 gpu3d_peak_pct=100',
                 '2026-12-14 00:01:08 pid=7 gpu3d_peak_pct=35',
                 '2026-12-14 00:01:10 pid=7 gpu3d_peak_pct=45'])
 assert list(report(rows, gpu)) == [['00:01:10',2,30.1,350,'20.00','50.00','20.00','-','-','-','-',
-                                   '25.00','-','-','-','95.00','135.00','40.00'] + ['-'] * 6]
+                                   '25.00','-','-','-','95.00','135.00','40.00'] + ['-'] * 13]
 rows[0].update(scene_n=200, pre_scene_ms=1000, scene_to_present_ms=4000)
 assert next(report(rows, gpu))[13:15] == ['5.00','20.00']
 rows[0].update(scene_n=199)
@@ -24,12 +35,47 @@ assert next(report(rows, gpu))[13:15] == ['-','-']
 camera = stamp + 'camera: map=2 game_s=30.1 camera_x=-32.25 camera_y=80.00'
 parts = gap + ' scene_n=200 scene_parts_n=200 pre_scene_ms=1000 scene_to_present_ms=4000 scene_start_ms=200 scene_main_ms=3000 scene_layers_ms=600 scene_end_ms=200'
 r = latest([sample,cpu,camera,parts])[0]
-assert next(report([r],gpu))[-6:] == [-32.25,80,'1.00','15.00','3.00','1.00']
+assert next(report([r],gpu))[-12:-6] == [-32.25,80,'1.00','15.00','3.00','1.00']
 def at(n, **kwargs):
     return dict(r, time=r['time']+timedelta(seconds=n), game_s=30.1+n, **kwargs)
 groups = list(camera_views([r,at(10),at(20,frames=100,avg_ms=100),at(30,camera_x=0),
                             at(40),at(50,scene_parts_n=199),at(75),at(85),at(95,map=3)]))
 assert [len(g) for g in groups] == [2,1]
-assert view_summary(groups[0])[6:] == ['15.00','66.67','1.33','20.00','4.00','1.33']
-assert next(report([at(10,skipped=1)],gpu))[-4:] == ['-'] * 4
+assert view_summary(groups[0])[6:] == ['-','15.00','66.67','1.33','20.00','4.00','1.33'] + ['-'] * 6
+changed = [at(n, affinity=1 if n < 20 else 15) for n in range(0, 40, 10)]
+assert [view_summary(g)[6] for g in camera_views(changed)] == [1, 15]
+assert next(report([at(10, affinity=0)], gpu))[18] == '-'
+assert next(report(changed, gpu))[18] == 1
+assert next(report([at(10,skipped=1)],gpu))[-10:] == ['-'] * 10
+full = at(10, main_parts_n=200, main_prepare_ms=600, main_before_draw_ms=200,
+          main_draw_ms=1800, main_after_draw_ms=400, active_calls=200,
+          active_parts_n=200, active_manager_ms=2200, active_lists_ms=300)
+expected = ['3.00','1.00','9.00','2.00','11.00','1.50']
+assert next(report([full],gpu))[-6:] == expected
+assert view_summary([full, dict(full,frames=100)])[-2:] == ['14.67','2.00']
+assert view_summary([full, dict(full,main_parts_n=199)])[-6:] == ['-'] * 4 + expected[-2:]
+assert view_summary([full, dict(full,sim_ticks=201)])[-6:] == expected[:4] + ['-'] * 2
+passes = dict(full, before_parts_n=200, pass43840_n=0, pass43840_ms=0,
+              pass48400_n=200, pass48400_ms=150, pass44fc0_n=50, pass44fc0_ms=30)
+assert pass_summary([passes])[-8:] == ['1.00','0.00','0.75','0.15','0.10',0,200,50]
+assert pass_summary([passes,dict(passes,frames=100)])[-8:] == ['1.33','0.00','1.00','0.20','0.13',0,400,100]
+assert pass_summary([full]) is None
+for bad in (dict(before_parts_n=199), dict(pass43840_ms=1), dict(pass44fc0_n=201),
+            dict(pass48400_ms=171), dict(skipped=1), dict(truncated=1)):
+    assert pass_summary([passes,dict(passes,**bad)]) is None
+assert pass_summary([dict(passes,pass48400_ms=170.001)])[-4] == '0.00'
+shadow = dict(passes, shadow_parts_n=200, shadow_prepare_ms=30, shadow_draw_ms=118,
+              shadow_finish_ms=2, shadow_lists_n=200, shadow_input=1000, shadow_output=1300)
+assert shadow_summary([shadow])[-6:] == ['0.75','0.15','0.59','0.01','5.0','6.5']
+half = dict(shadow, shadow_parts_n=100, pass48400_n=100, shadow_lists_n=100, frames=100)
+assert shadow_summary([shadow,half])[-6:] == ['1.00','0.20','0.79','0.01','6.7','8.7']
+assert shadow_summary([dict(shadow, shadow_lists_n=199)])[-3:] == ['0.01','-','-']
+assert shadow_summary([passes]) is None
+for bad in (dict(shadow_parts_n=199), dict(pass48400_n=0), dict(shadow_draw_ms=117),
+            dict(shadow_finish_ms=-1), dict(skipped=1), dict(truncated=1)):
+    assert shadow_summary([shadow,dict(shadow,**bad)]) is None
+assert shadow_summary([dict(shadow,shadow_draw_ms=118.002)]) is not None
+assert shadow_summary([dict(shadow, main_before_draw_ms=120)]) is None
+logged = parts + ' ' + ' '.join(f'{k}={v}' for k,v in shadow.items() if k not in r)
+assert shadow_summary(latest([sample,cpu,camera,logged]))[-6:] == shadow_summary([shadow])[-6:]
 print('Battle report OK')

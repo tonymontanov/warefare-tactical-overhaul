@@ -15,6 +15,8 @@ static const PerfBackend perf_backends[] = {
 #define PERF_STEP_FN   0x1019FA40u
 #define PERF_AI_CALL   0x1019FB50u
 #define PERF_AI_FN     0x1017C660u
+#define PERF_LIST_CALL 0x1019FB81u
+#define PERF_LIST_FN   0x100D8330u
 #define PERF_VIS_CALL  0x1019FBA1u
 #define PERF_VIS_FN    0x100C8210u
 static int fix_call(unsigned site, unsigned target, void *hook);
@@ -24,14 +26,16 @@ typedef struct { int calls; double total, peak; } PerfDuration;
 #include "frame_gaps.inc"
 typedef void (__attribute__((fastcall)) *perf_phase_fn)(void *, int, int *);
 static perf_phase_fn perf_ai_original, perf_visibility_original;
+static perf_step_fn perf_lists_original;
 static volatile LONG perf_phase_owner;
 static struct {
     LARGE_INTEGER ai_begin, ai_end, vis_begin, vis_end;
+    LARGE_INTEGER lists;
     int valid;
 } perf_phase;
 typedef struct {
     int count, overflow;
-    PerfDuration step, present, ai, active, visibility;
+    PerfDuration step, present, ai, active, visibility, manager, lists;
     FrameGaps gaps;
     double ms[PERF_MAX_SAMPLES];
 } PerfWindow;
@@ -83,15 +87,28 @@ static void perf_record(LONGLONG now)
 
 /* The world constructor binds AiAgentMgrFacet (+B8), ActiveMgrFacet (+6C)
  * and VisibilityMgrFacet (+5C). Both direct calls pass &dt and return with
- * ret 4. Time the intervening virtual update and 100D8330 together, without
+ * ret 4. Split the intervening virtual update and 100D8330 without
  * touching object vtables. No timing inside the per-object loops. */
 static void __attribute__((fastcall)) perf_ai(void *mgr, int unused, int *dt)
 {
     int measure = perf_phase_owner == (LONG)GetCurrentThreadId() &&
                   QueryPerformanceCounter(&perf_phase.ai_begin);
     perf_ai_original(mgr, 0, dt);
-    if (measure && QueryPerformanceCounter(&perf_phase.ai_end))
+    if (measure && QueryPerformanceCounter(&perf_phase.ai_end)) {
+        perf_phase.lists.QuadPart = -1;
         perf_phase.valid = 1;
+    }
+}
+
+/* 100D8330 receives dt by value and passes its address to both lists.
+ * A single timestamp per step suffices. Reject duplicate boundaries. */
+static void __attribute__((fastcall)) perf_lists(void *mgr, int unused, int dt)
+{
+    if (perf_phase_owner == (LONG)GetCurrentThreadId() && perf_phase.valid == 1) {
+        if (perf_phase.lists.QuadPart != -1 || !QueryPerformanceCounter(&perf_phase.lists))
+            perf_phase.lists.QuadPart = -2;
+    }
+    perf_lists_original(mgr, 0, dt);
 }
 
 static void __attribute__((fastcall)) perf_visibility(void *mgr, int unused, int *dt)
@@ -130,6 +147,10 @@ static void perf_finish(LONGLONG begin, LONGLONG end, int step)
                 perf_add_duration(&w->ai, b - a);
                 perf_add_duration(&w->active, c - b);
                 perf_add_duration(&w->visibility, d - c);
+                if (b <= perf_phase.lists.QuadPart && perf_phase.lists.QuadPart <= c) {
+                    perf_add_duration(&w->manager, perf_phase.lists.QuadPart - b);
+                    perf_add_duration(&w->lists, c - perf_phase.lists.QuadPart);
+                }
             }
         }
     }
@@ -183,6 +204,17 @@ static int perf_phase_signature(unsigned char *ai, unsigned char *vis, unsigned 
            !memcmp(site - 7 + (PERF_VIS_CALL - PERF_AI_CALL), vis_call, sizeof vis_call);
 }
 
+static int perf_lists_signature(unsigned char *target, unsigned char *site)
+{
+    static const unsigned char entry[] = {0x56,0x57,0x8B,0xF9,0x8B,0x37,0x3B,0x77,4};
+    static const unsigned char tail[] = {0x5F,0x5E,0xC2,4,0};
+    static const unsigned char call[] = {0xFF,0xD2,0x51,0x8B,0x4C,0x24,0x0C,0x8B,0xC4,0x89,8,
+                                         0x8B,0x4E,0x30,0xE8,0xAA,0x87,0xF3,0xFF,0x8B,0x46,0x5C};
+    return readable(target, 0x4B) && !memcmp(target, entry, sizeof entry) &&
+           !memcmp(target + 0x46, tail, sizeof tail) &&
+           readable(site - 14, sizeof call) && !memcmp(site - 14, call, sizeof call);
+}
+
 static int perf_compare(const void *a, const void *b)
 {
     double d = *(const double *)a - *(const double *)b;
@@ -212,6 +244,8 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
     memset(&perf_windows[perf_index].present, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].ai, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].active, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].manager, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].lists, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].visibility, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].gaps, 0, sizeof(FrameGaps));
     return done;
@@ -251,7 +285,8 @@ static void battle_perf_tick(int map, int ms, double seconds)
     wto_logf("perf: map=%d game_s=%.1f units=%d squads=%d vehicles=%d frames=%d avg_ms=%.3f p95_ms=%.3f max_ms=%.3f truncated=%d"
              " sim_ticks=%d sim_total_ms=%.3f sim_avg_ms=%.3f sim_max_ms=%.3f"
              " present_calls=%d present_total_ms=%.3f present_avg_ms=%.3f present_max_ms=%.3f"
-             " ai_calls=%d ai_total_ms=%.3f active_calls=%d active_total_ms=%.3f visibility_calls=%d visibility_total_ms=%.3f",
+             " ai_calls=%d ai_total_ms=%.3f active_calls=%d active_total_ms=%.3f visibility_calls=%d visibility_total_ms=%.3f"
+             " active_parts_n=%d active_manager_ms=%.3f active_lists_ms=%.3f",
              map, seconds, units, squads, vehicles, n, n ? sum/n : -1.0,
              n ? w->ms[(95*n+99)/100-1] : -1.0, n ? w->ms[n-1] : -1.0, w->overflow,
              w->step.calls, w->step.total, w->step.calls ? w->step.total / w->step.calls : -1.0,
@@ -259,7 +294,7 @@ static void battle_perf_tick(int map, int ms, double seconds)
              w->present.calls ? w->present.total / w->present.calls : -1.0,
              w->present.calls ? w->present.peak : -1.0,
              w->ai.calls, w->ai.total, w->active.calls, w->active.total,
-             w->visibility.calls, w->visibility.total);
+             w->visibility.calls, w->visibility.total, w->manager.calls, w->manager.total, w->lists.total);
     profile_resources(map, seconds, reset);
     if (units >= 0) profile_camera(map, seconds);
     frame_gap_log(&w->gaps, map, seconds);
@@ -354,8 +389,14 @@ static void install_battle_perf(void)
         perf_visibility_original = (perf_phase_fn)logic_addr(PERF_VIS_FN);
         if (perf_phase_signature(logic_addr(PERF_AI_FN), logic_addr(PERF_VIS_FN), logic_addr(PERF_AI_CALL)) &&
             fix_call(PERF_AI_CALL, PERF_AI_FN, (void *)perf_ai) &&
-            fix_call(PERF_VIS_CALL, PERF_VIS_FN, (void *)perf_visibility))
+            fix_call(PERF_VIS_CALL, PERF_VIS_FN, (void *)perf_visibility)) {
             wto_logf("perf: simulation phases installed");
+            perf_lists_original = (perf_step_fn)logic_addr(PERF_LIST_FN);
+            if (perf_lists_signature(logic_addr(PERF_LIST_FN), logic_addr(PERF_LIST_CALL)) &&
+                fix_call(PERF_LIST_CALL, PERF_LIST_FN, (void *)perf_lists))
+                wto_logf("perf: active parts installed");
+            else wto_logf("perf: active parts unavailable");
+        }
         else wto_logf("perf: simulation phases unavailable");
     } else wto_logf("perf: simulation step unavailable");
     for (i = 0; i < sizeof perf_backends / sizeof perf_backends[0]; ++i) {

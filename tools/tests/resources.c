@@ -1,7 +1,19 @@
 #include <windows.h>
 #include <stdio.h>
 #include <assert.h>
-#define wto_logf(...) ((void)0)
+#include <string.h>
+static int calls, success = 1;
+static char line[512];
+static BOOL WINAPI fake_affinity(HANDLE process, PDWORD_PTR mask, PDWORD_PTR system_mask)
+{
+    assert(process == GetCurrentProcess());
+    ++calls;
+    *mask = 0x80000001u;
+    *system_mask = 0xffffffffu;
+    return success;
+}
+#define GetProcessAffinityMask fake_affinity
+#define wto_logf(...) sprintf(line, __VA_ARGS__)
 #include "resources.inc"
 int main(void)
 {
@@ -18,8 +30,14 @@ int main(void)
     b.tid = 1;
     b.thread = 0;
     assert(!resource_delta(a,b,0,1000,&s,&p,&h));
+    profile_baseline();
+    assert(!calls);
     profile_resources(1,10,0);
+    assert(calls == 1 && strstr(line, " affinity=2147483649"));
     assert(resource_previous.tid == GetCurrentThreadId());
+    success = 0;
+    profile_resources(1,20,0);
+    assert(calls == 2 && strstr(line, " affinity=0"));
     puts("CPU counters OK");
     return 0;
 }

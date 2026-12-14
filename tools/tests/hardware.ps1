@@ -19,7 +19,8 @@ $gpu | Add-Member ScriptMethod ReadCategory {
 }
 $snapshot = Get-WtoCounterSnapshot 12 $null $gpu
 if ($snapshot.Count -ne 1 -or !$snapshot.ContainsKey('pid_12_engtype_3D')) { throw 'PID or engine mismatch' }
-foreach ($case in @(@(1,15,15),@(1,1,1),@(3,15,3),@(1,12,1),@(-1,15,-1),@(15,15,15))) {
+foreach ($case in @(@(1,15,15),@(1,255,255),@(1,65535,65535),@(1,85,85),
+                    @(1,1,1),@(3,15,3),@(1,12,1),@(-1,15,-1),@(15,15,15))) {
     if ((Get-WtoAffinityTarget $case[0] $case[1]) -ne $case[2]) { throw 'Unexpected affinity change' }
 }
 $game = [pscustomobject]@{Id=0;MainWindowHandle=[IntPtr]::Zero;ProcessorAffinity=[IntPtr]15;Polls=0;Exited=$false}

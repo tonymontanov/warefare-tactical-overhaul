@@ -11,7 +11,7 @@ static int steps, present_delay, step_delay, step_map;
 static void *logic_addr(unsigned addr) { return 0; }
 static int fix_call(unsigned site, unsigned target, void *hook) { return 0; }
 static LONGLONG now;
-static char last[1024], gap_line[512];
+static char last[1024], gap_line[2048];
 static int baselines, resources, gap_reports, missing_ai;
 static LONGLONG resource_reset;
 static void profile_baseline(void) { ++baselines; }
@@ -63,14 +63,51 @@ static int __attribute__((fastcall)) fake_present(void *p)
 
 static int *expected_dt;
 static int frame_arg;
-static void __attribute__((fastcall)) fake_main(void *p) { assert(p == gap_line); now += 3; }
+static void __attribute__((fastcall)) fake_main(void *p) { assert(p == gap_line); ++now; }
+static void __attribute__((fastcall)) fake_draw(void *p, int unused, void *first, void *second)
+{
+    assert(p == gap_line && !unused && first == (frame_arg == 6 ? NULL : last));
+    assert(second == &frame_arg);
+    ++now;
+}
 static void __attribute__((fastcall)) fake_layer(void *p) { assert(p == last); ++now; }
+static void __attribute__((fastcall)) fake_pass(void *world, int unused, int *list)
+{
+    assert(world == gap_line && !unused && list == &frame_arg);
+    now += 2;
+}
+static int fake_world[0x300 / 4];
+#define INPUT_LIST (fake_world + 0x278 / 4)
+#define OUTPUT_LIST (fake_world + 0x2B4 / 4)
+static void __attribute__((fastcall)) fake_shadow_draw(void *self, int unused, int *list)
+{
+    assert(self == fake_world && !unused && list == OUTPUT_LIST);
+    now += 3;
+}
+static void __attribute__((fastcall)) fake_shadow(void *self, int unused, void *first, void *list)
+{
+    assert(self == fake_world && !unused && first == last && list == INPUT_LIST);
+    now += 2;
+    if (frame_arg != 11) shadow_draw(self, 0, OUTPUT_LIST);
+    if (frame_arg == 12) shadow_draw(self, 0, OUTPUT_LIST);
+    ++now;
+}
 static void __attribute__((fastcall)) fake_scene(void *world, int unused, int *frame)
 {
     assert(world == gap_line && !unused && frame == &frame_arg);
     if (!*frame) return;
     ++now;
     scene_main(world);
+    if (*frame >= 7) {
+        pass43840(world, 0, frame);
+        if (*frame == 8) pass43840(world, 0, frame);
+        if (*frame >= 10) pass48400(fake_world, 0, last, INPUT_LIST);
+        else pass48400(world, 0, last, frame);
+        if (*frame != 9) pass44fc0(world, 0, last, frame);
+    }
+    if (*frame != 4) scene_draw(world, 0, *frame == 6 ? NULL : last, frame);
+    if (*frame == 5) scene_draw(world, 0, last, frame);
+    ++now;
     if (*frame != 2) scene_layers(last);
     if (*frame == 3) scene_layers(last);
     scene_finish(last);
@@ -90,6 +127,13 @@ static void __attribute__((fastcall)) fake_visibility(void *p, int unused, int *
     now += 4;
 }
 
+static int list_calls = 1;
+static void __attribute__((fastcall)) fake_lists(void *p, int unused, int dt)
+{
+    assert(p == last && !unused && dt == 20);
+    ++now;
+}
+
 static void __attribute__((fastcall)) fake_step(void *p, int unused, int dt)
 {
     assert(p == last && !unused && (dt == 20 || dt == 0));
@@ -97,7 +141,9 @@ static void __attribute__((fastcall)) fake_step(void *p, int unused, int dt)
     if (dt) {
         expected_dt = &dt;
         if (!missing_ai) perf_ai(p, 0, &dt);
-        now += 3;
+        now += 3 - list_calls;
+        if (list_calls) perf_lists(p, 0, dt);
+        if (list_calls == 2) perf_lists(p, 0, dt);
         perf_visibility(gap_line, 0, &dt);
         now += step_delay - (missing_ai ? 7 : 9);
     }
@@ -112,9 +158,11 @@ static void check_durations(void)
     perf_lua_thread = GetCurrentThreadId();
     perf_step_original = fake_step;
     perf_ai_original = fake_ai;
+    perf_lists_original = fake_lists;
     perf_visibility_original = fake_visibility;
     perf_scene_original = fake_scene;
     scene_original[0] = fake_main;
+    scene_draw_original = fake_draw;
     scene_original[1] = scene_original[2] = fake_layer;
     battle_perf_tick(3, 20, 0);
     perf_scene(gap_line, 0, &frame_arg);
@@ -138,9 +186,11 @@ static void check_durations(void)
     assert(strstr(last, "sim_ticks=40 sim_total_ms=480.000 sim_avg_ms=12.000 sim_max_ms=13.000"));
     assert(strstr(last, "present_calls=20 present_total_ms=140.000 present_avg_ms=7.000 present_max_ms=7.000"));
     assert(strstr(last, "ai_calls=40 ai_total_ms=80.000 active_calls=40 active_total_ms=120.000 visibility_calls=40 visibility_total_ms=160.000"));
+    assert(strstr(last, "active_parts_n=40 active_manager_ms=80.000 active_lists_ms=40.000"));
     assert(strstr(gap_line, "to_present_n=20") && strstr(gap_line, "between_steps_n=20"));
     assert(strstr(gap_line, "scene_n=20 pre_scene_ms=100.000 scene_to_present_ms=160.000"));
     assert(strstr(gap_line, "scene_parts_n=20 scene_start_ms=20.000 scene_main_ms=60.000 scene_layers_ms=40.000 scene_end_ms=40.000"));
+    assert(strstr(gap_line, "main_parts_n=20 main_prepare_ms=20.000 main_before_draw_ms=0.000 main_draw_ms=20.000 main_after_draw_ms=20.000"));
     assert(resource_reset == perf_reset && reports == resources && resources == gap_reports);
     /* A heartbeat inside a step may rotate the window. Only its new buffer
        gets the completed step, unless the map changed during that step. */
@@ -155,10 +205,17 @@ static void check_durations(void)
     w = &perf_windows[perf_index];
     assert(w->step.calls == 1 && w->step.total == 13 && !w->present.calls);
     assert(w->ai.total == 2 && w->active.total == 3 && w->visibility.total == 4);
+    assert(w->manager.total == 2 && w->lists.total == 1);
+    step_map = 0;
+    for (list_calls = 0; list_calls <= 2; list_calls += 2)
+        perf_step(last, 0, 20);
+    assert(w->active.calls == 3 && w->manager.calls == 1 && w->lists.calls == 1);
+    list_calls = 1;
     step_map = 4;
     perf_step(last, 0, 20);
     assert(!w->step.calls && !w->present.calls && !w->count);
     assert(!w->ai.calls && !w->active.calls && !w->visibility.calls);
+    assert(!w->manager.calls && !w->lists.calls);
     step_map = 0;
     missing_ai = 1;
     perf_step(last, 0, 20);
@@ -177,6 +234,57 @@ static void check_durations(void)
     perf_step(last, 0, 20);
     perf_scene(gap_line, 0, &frame_arg);
     assert(w->gaps.scene_n == 3 && w->gaps.scene_parts_n == 1);
+    assert(w->gaps.main_parts_n == 1);
+    for (frame_arg = 4; frame_arg <= 6; ++frame_arg) {
+        perf_step(last, 0, 20);
+        perf_scene(gap_line, 0, &frame_arg);
+    }
+    assert(w->gaps.scene_parts_n == 4 && w->gaps.main_parts_n == 2);
+    assert(!w->gaps.before_parts_n);
+    pass_original[0] = (void *)fake_pass;
+    pass_original[1] = pass_original[2] = (void *)fake_draw;
+    for (frame_arg = 6; frame_arg <= 9; ++frame_arg) {
+        perf_step(last, 0, 20);
+        perf_scene(gap_line, 0, &frame_arg);
+    }
+    assert(w->gaps.main_parts_n == 6 && w->gaps.before_parts_n == 3);
+    assert(w->gaps.pass_n[0] == 2 && w->gaps.pass_n[1] == 2 && w->gaps.pass_n[2] == 1);
+    for (i = 0; i < 10; ++i) {
+        now += 1000;
+        battle_perf_tick(4, 20, 10);
+    }
+    w = &perf_windows[perf_index];
+    assert(!w->gaps.before_parts_n && !w->gaps.pass_n[0]);
+    assert(strstr(gap_line, "before_parts_n=3 pass43840_n=2 pass43840_ms=4.000 pass48400_n=2 pass48400_ms=2.000 pass44fc0_n=1 pass44fc0_ms=1.000"));
+    assert(strstr(gap_line, "shadow_parts_n=0"));
+    pass_original[1] = (void *)fake_shadow;
+    shadow_original = fake_shadow_draw;
+    assert(shadow_count(fake_world, INPUT_LIST, 0x278) == 0);
+    assert(shadow_count(fake_world, INPUT_LIST, 0x2B4) == -1);
+    INPUT_LIST[2] = 128;
+    assert(shadow_count(fake_world, INPUT_LIST, 0x278) == -1);
+    INPUT_LIST[0] = 100;
+    INPUT_LIST[1] = 109;
+    assert(shadow_count(fake_world, INPUT_LIST, 0x278) == -1);
+    INPUT_LIST[1] = 108;
+    OUTPUT_LIST[0] = 200;
+    OUTPUT_LIST[1] = OUTPUT_LIST[2] = 216;
+    for (frame_arg = 10; frame_arg <= 13; ++frame_arg) {
+        if (frame_arg == 13) OUTPUT_LIST[2] = 212;
+        perf_step(last, 0, 20);
+        perf_scene(gap_line, 0, &frame_arg);
+    }
+    assert(w->gaps.pass_n[1] == 4 && w->gaps.shadow_parts_n == 2 && w->gaps.shadow_lists_n == 1);
+    for (i = 0; i < 10; ++i) {
+        now += 1000;
+        battle_perf_tick(4, 20, 20);
+    }
+    assert(strstr(gap_line, "shadow_parts_n=2 shadow_prepare_ms=4.000 shadow_draw_ms=6.000 shadow_finish_ms=2.000"));
+    assert(strstr(gap_line, "shadow_lists_n=1 shadow_input=2 shadow_output=4"));
+    w = &perf_windows[perf_index];
+    assert(!w->gaps.shadow_parts_n && !w->gaps.shadow_lists_n);
+    shadow_original = 0;
+    memset(pass_original, 0, sizeof pass_original);
     perf_step(last, 0, 20);
     battle_perf_tick(4, 0, 0);
     assert(!w->step.calls && !perf_map);
@@ -187,6 +295,7 @@ static void check_step_signature(const char *dir)
     char path[512];
     unsigned char target[16], call[16];
     unsigned char ai[0xFA], vis[0x399], sites[0x60];
+    unsigned char lists[0x4B], *boundary = sites + 7 + PERF_LIST_CALL - PERF_AI_CALL;
     FILE *f;
     assert(strlen(dir) + 12 < sizeof path);
     sprintf(path, "%s/logic.dll", dir);
@@ -201,7 +310,15 @@ static void check_step_signature(const char *dir)
     assert(fread(vis, 1, sizeof vis, f) == sizeof vis);
     assert(!fseek(f, PERF_AI_CALL - 0x10000000u - 7, SEEK_SET));
     assert(fread(sites, 1, sizeof sites, f) == sizeof sites);
+    assert(!fseek(f, PERF_LIST_FN - 0x10000000u, SEEK_SET));
+    assert(fread(lists, 1, sizeof lists, f) == sizeof lists);
     fclose(f);
+    assert(perf_lists_signature(lists, boundary));
+    boundary[1] ^= 1;
+    assert(!perf_lists_signature(lists, boundary));
+    boundary[1] ^= 1;
+    lists[0x49] ^= 1;
+    assert(!perf_lists_signature(lists, boundary));
     assert(perf_phase_signature(ai, vis, sites+7));
     ai[3] ^= 1;
     vis[5] ^= 1;
@@ -238,6 +355,59 @@ static void check_scene_parts(FILE *f, char *mock)
     int i;
     unsigned offset;
     unsigned char before[0x587];
+    assert(!fseek(f, SHADOW_SITE - 11, SEEK_SET));
+    assert(fread(mock + SHADOW_SITE - 11, 1, 27, f) == 27);
+    assert(!fseek(f, SHADOW_TARGET, SEEK_SET));
+    assert(fread(mock + SHADOW_TARGET, 1, 0x2D3, f) == 0x2D3);
+    assert(shadow_matches(mock));
+    assert(!fseek(f, SHADOW_COPY, SEEK_SET));
+    assert(fread(mock + SHADOW_COPY, 1, 140, f) == 140);
+    mock[SHADOW_COPY+139] ^= 1;
+    assert(!shadow_matrix_attach(mock));
+    mock[SHADOW_COPY+139] ^= 1;
+    deny_write = 1;
+    assert(!shadow_matrix_attach(mock));
+    deny_write = 0;
+    if (IsProcessorFeaturePresent(PF_XMMI_INSTRUCTIONS_AVAILABLE))
+        assert(shadow_matrix_attach(mock) && !shadow_matrix_attach(mock));
+    assert(!fseek(f, INDEX_SITE, SEEK_SET));
+    assert(fread(mock + INDEX_SITE, 1, 48, f) == 48);
+    mock[INDEX_SITE+47] ^= 1;
+    assert(!scene_indices_attach(mock));
+    mock[INDEX_SITE+47] ^= 1;
+    deny_write = 1;
+    assert(!scene_indices_attach(mock));
+    deny_write = 0;
+    if (IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE))
+        assert(scene_indices_attach(mock) && !scene_indices_attach(mock));
+    assert(shadow_benchmark("Warfare.exe --wtobench"));
+    assert(shadow_benchmark("\"D:\\Games Folder\\Warfare.exe\" --wtobench"));
+    assert(!shadow_benchmark("\"D:\\Games --wtobench Folder\\Warfare.exe\""));
+    assert(shadow_benchmark("Warfare.exe --wtobench extra"));
+    assert(shadow_benchmark("Warfare.exe --wtobench "));
+    assert(!shadow_benchmark("Warfare.exe --wtobenchmark"));
+    assert(!shadow_benchmark("Warfare.exe"));
+    mock[0x43EDD] ^= 1;
+    assert(!shadow_sample_attach(mock) && !shadow_calls[0]);
+    mock[0x43EDD] ^= 1;
+    deny_write = 1;
+    assert(!shadow_sample_attach(mock) && !shadow_calls[0]);
+    deny_write = 0;
+    assert(shadow_sample_attach(mock) && !shadow_sample_attach(mock));
+    assert(shadow_calls[0] == mock + 0x3AE30 && shadow_calls[1] == mock + 0x42190 &&
+           shadow_calls[2] == mock + 0x3AA90);
+    memset(shadow_calls, 0, sizeof shadow_calls);
+    assert(!fseek(f, SHADOW_TARGET, SEEK_SET));
+    assert(fread(mock + SHADOW_TARGET, 1, 0x2D3, f) == 0x2D3);
+    mock[SHADOW_SITE+1] ^= 1;
+    assert(!shadow_attach(mock));
+    mock[SHADOW_SITE+1] ^= 1;
+    mock[SHADOW_TARGET] ^= 1;
+    assert(!shadow_attach(mock));
+    mock[SHADOW_TARGET] ^= 1;
+    mock[0x43FD1] ^= 1;
+    assert(!shadow_attach(mock));
+    mock[0x43FD1] ^= 1;
     for (i = 0; i < 3; ++i) {
         const ScenePoint *p = &scene_points[i];
         assert(!fseek(f, p->target, SEEK_SET));
@@ -246,7 +416,36 @@ static void check_scene_parts(FILE *f, char *mock)
         assert(fread(mock + p->ret, 1, 1, f) == 1);
     }
     assert(scene_points_match(mock));
+    assert(!fseek(f, SCENE_DRAW_TARGET, SEEK_SET));
+    assert(fread(mock + SCENE_DRAW_TARGET, 1, 0x232, f) == 0x232);
+    assert(scene_draw_matches(mock));
+    mock[SCENE_DRAW_SITE - 4] ^= 1;
+    assert(!scene_draw_matches(mock) && scene_points_match(mock));
+    mock[SCENE_DRAW_SITE - 4] ^= 1;
+    mock[0x4AF60] ^= 1;
+    assert(!scene_draw_matches(mock));
+    mock[0x4AF60] ^= 1;
     memcpy(before, mock + PERF_SCENE_METHOD, sizeof before);
+    for (i = 0; i < 3; ++i) {
+        const PassPoint *p = &pass_points[i];
+        assert(!fseek(f, p->target, SEEK_SET));
+        assert(fread(mock + p->target, 1, sizeof p->entry, f) == sizeof p->entry);
+        assert(!fseek(f, p->tail, SEEK_SET));
+        assert(fread(mock + p->tail, 1, sizeof p->ret, f) == sizeof p->ret);
+    }
+    assert(pass_points_match(mock));
+    for (i = 0; i < 3; ++i) {
+        const PassPoint *p = &pass_points[i];
+        mock[p->site+1] ^= 1;
+        assert(!pass_points_match(mock));
+        mock[p->site+1] ^= 1;
+        mock[p->target] ^= 1;
+        assert(!pass_points_match(mock));
+        mock[p->target] ^= 1;
+        mock[p->tail+7] ^= 1;
+        assert(!pass_points_match(mock));
+        mock[p->tail+7] ^= 1;
+    }
     for (i = 0; i < 3; ++i) {
         const ScenePoint *p = &scene_points[i];
         mock[p->site+1] ^= 1;
@@ -259,15 +458,49 @@ static void check_scene_parts(FILE *f, char *mock)
         assert(!scene_original[0] && !scene_original[1] && !scene_original[2]);
     }
     deny_write = 1;
+    assert(!shadow_attach(mock) && shadow_matches(mock));
     assert(!scene_attach_parts(mock) && scene_points_match(mock));
+    assert(scene_draw_matches(mock) && !scene_draw_original);
+    assert(pass_points_match(mock));
     deny_write = 0;
     assert(scene_attach_parts(mock) && !scene_attach_parts(mock));
+    assert(shadow_original == (perf_phase_fn)(mock + SHADOW_TARGET) && !shadow_attach(mock));
+    memcpy(&offset, mock + SHADOW_SITE + 1, 4);
+    assert((unsigned)(mock + SHADOW_SITE + 5) + offset == (unsigned)shadow_draw);
+    shadow_original = 0;
+    assert(!fseek(f, SHADOW_SITE, SEEK_SET));
+    assert(fread(mock + SHADOW_SITE, 1, 5, f) == 5);
+    assert(scene_draw_original == (scene_draw_fn)(mock + SCENE_DRAW_TARGET));
+    memcpy(&offset, mock + SCENE_DRAW_SITE + 1, 4);
+    assert((unsigned)(mock + SCENE_DRAW_SITE + 5) + offset == (unsigned)scene_draw);
+    for (i = 0; i < 3; ++i) {
+        const PassPoint *p = &pass_points[i];
+        assert(pass_original[i] == mock + p->target);
+        memcpy(&offset, mock + p->site + 1, 4);
+        assert((unsigned)(mock + p->site + 5) + offset == (unsigned)p->hook);
+    }
     for (i = 0; i < 3; ++i) {
         const ScenePoint *p = &scene_points[i];
         assert(scene_original[i] == (scene_part_fn)(mock + p->target));
         memcpy(&offset, mock + p->site + 1, 4);
         assert((unsigned)(mock + p->site + 5) + offset == (unsigned)p->hook);
     }
+    memset(scene_original, 0, sizeof scene_original);
+    scene_draw_original = 0;
+    memset(pass_original, 0, sizeof pass_original);
+    memcpy(mock + PERF_SCENE_METHOD, before, sizeof before);
+    mock[pass_points[2].tail+7] ^= 1;
+    assert(scene_attach_parts(mock) && scene_draw_original);
+    assert(shadow_matches(mock));
+    mock[pass_points[2].tail+7] ^= 1;
+    assert(pass_points_match(mock));
+    memset(scene_original, 0, sizeof scene_original);
+    scene_draw_original = 0;
+    memcpy(mock + PERF_SCENE_METHOD, before, sizeof before);
+    mock[SCENE_DRAW_SITE+1] ^= 1;
+    assert(scene_attach_parts(mock) && !scene_draw_original);
+    assert(pass_points_match(mock));
+    assert((unsigned char)mock[SCENE_DRAW_SITE+1] == (0x59 ^ 1));
     memset(scene_original, 0, sizeof scene_original);
     puts("World2 scene parts OK");
 }
@@ -335,6 +568,17 @@ static void check_renderer(const char *dir, const PerfBackend *backend)
 int main(int argc, char **argv)
 {
     int i;
+    unsigned src[132], out[70], *end, j, add;
+    for (j=0; j<132; ++j) src[j] = j < 65 ? j * 13u : j * 178431u;
+    for (i=0; i<=64 && IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE); ++i) {
+        end = out+1;
+        add = (i&1) ? 250 : 0xffff1234u;
+        memset(out,0xcc,sizeof out);
+        assert(pack_indices(src+1,&end,i,add) == src+1+2*i);
+        assert(end == out+1+i && *end == 0xcccccccc && out[0] == 0xcccccccc);
+        for (j=0; j<i; ++j)
+            assert(out[j+1] == ((src[1+2*j]+add) | ((src[2+2*j]+add)<<16)));
+    }
     assert(sizeof(void *) == 4);
     assert(!strcmp(perf_backends[0].module, "world2.dll"));
     if (argc > 1) {

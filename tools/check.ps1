@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $oldPath = $env:PATH
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\graphics','tests\hardware','tests\dialogs','tests\parcel','tests\finale','tests\mission_loops') {
+    foreach ($test in 'validate','tests\assets','tests\appearance','tests\vehicle_assets','tests\validation','tests\difficulty','tests\balance','tests\frame_times','tests\graphics','tests\hardware','tests\benchmark','tests\dialogs','tests\parcel','tests\finale','tests\mission_loops') {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
@@ -61,7 +61,7 @@ try {
             if (Test-Path -LiteralPath $def -PathType Leaf) { Remove-Item -LiteralPath $def -Force }
         }
     }
-    foreach ($test in 'optics','panel','tradeoffs','shop_price','replay') {
+    foreach ($test in 'optics','panel','tradeoffs','shop_price','replay','benchmark') {
         $result = & $LuaHost "tools/tests/$test.lua"
         $result
         if ($LASTEXITCODE -or !($result -match "\b$test OK$")) { throw "Lua test failed: $test" }
