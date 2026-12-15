@@ -5,16 +5,27 @@ static perf_phase_fn active_timer;
 static ActiveFlush active_flush;
 static unsigned active_sequence;
 static volatile LONG active_sampling;
+#include "world_bounds.inc"
 static int active_pending;
 typedef struct {
     unsigned method, table, count;
     LONGLONG ticks;
 } ActiveGroup;
+typedef struct {
+    unsigned key[10], used, result;
+} AiSegment;
+typedef struct {
+    unsigned calls, repeats, changed, overflow, rejected;
+    LONGLONG ticks;
+} AiSegmentStats;
 static struct {
     ActiveGroup groups[64];
     ActiveGroup parts[5];
     ActiveGroup states[64];
     ActiveGroup nested[8];
+    unsigned scope;
+    AiSegment seen[512];
+    AiSegmentStats segments[2][3];
     unsigned state_count;
     int used, invalid;
     unsigned calls, initial, heal_checks;
@@ -27,6 +38,7 @@ static void active_begin(void)
     active_sampling = 0;
     if (active_sequence++ % 13) return;
     memset(&active_probe,0,sizeof active_probe);
+    bounds_calls=bounds_out=bounds_disagree=bounds_count=0;
     active_sampling = perf_phase_owner;
 }
 
@@ -204,15 +216,71 @@ typedef unsigned (__attribute__((fastcall)) *AiWordFn)(void *,int,unsigned);
 typedef unsigned (__attribute__((fastcall)) *AiPlainFn)(void *);
 static void *ai_original[8];
 
+/* +207A90 uses three different spans. Compare coordinates by value,
+ * never dereference the four remaining words or reuse an answer. */
+typedef unsigned (*SegmentFn)(const void *,const void *,unsigned,unsigned,unsigned,unsigned);
+static SegmentFn segment_original;
+static int segment_ready;
+static unsigned measure_segment(unsigned site,const void *a,const void *b,unsigned c,unsigned d,unsigned e,unsigned f)
+{
+    unsigned key[10], hash=0, i, result;
+    LARGE_INTEGER start,end;
+    AiSegmentStats *stats;
+    if (!active_sampling || active_sampling!=(LONG)GetCurrentThreadId() || !active_probe.scope)
+        return segment_original(a,b,c,d,e,f);
+    stats=&active_probe.segments[active_probe.scope-1][site];
+    memcpy(key,a,12);
+    memcpy(key+3,b,12);
+    key[6]=c; key[7]=d; key[8]=e; key[9]=f;
+    for (i=0;i<10;++i) hash=(hash^key[i])*16777619u;
+    hash ^= hash>>16;
+    if (!QueryPerformanceCounter(&start)) active_probe.invalid=1;
+    result=segment_original(a,b,c,d,e,f);
+    if (!QueryPerformanceCounter(&end) || active_probe.invalid || end.QuadPart<start.QuadPart) {
+        active_probe.invalid=1;
+        return result;
+    }
+    stats->ticks+=end.QuadPart-start.QuadPart;
+    ++stats->calls;
+    if (!(result&255)) ++stats->rejected;
+    for (i=0;i<512;++i) {
+        AiSegment *entry=&active_probe.seen[(hash+i)&511];
+        if (!entry->used) {
+            entry->used=1;
+            memcpy(entry->key,key,sizeof key);
+            entry->result=result&255;
+            break;
+        }
+        if (!memcmp(entry->key,key,sizeof key)) {
+            ++stats->repeats;
+            if (entry->result!=(result&255)) ++stats->changed;
+            break;
+        }
+    }
+    if (i==512) ++stats->overflow;
+    return result;
+}
+#define AI_SEGMENT(N) static unsigned segment##N(const void *a,const void *b,unsigned c,unsigned d,unsigned e,unsigned f) \
+    { return measure_segment(N,a,b,c,d,e,f); }
+AI_SEGMENT(0)
+AI_SEGMENT(1)
+AI_SEGMENT(2)
+#undef AI_SEGMENT
+
 static unsigned ai_nested(unsigned index,void *obj,unsigned word,unsigned second)
 {
     LARGE_INTEGER start,end;
     int measure = active_sampling && active_sampling==(LONG)GetCurrentThreadId() &&
                   QueryPerformanceCounter(&start);
-    unsigned result;
+    unsigned result, previous=0;
+    if (measure) {
+        previous=active_probe.scope;
+        if (index==4 || index==6) active_probe.scope=index==4 ? 1 : 2;
+    }
     if (index==2 || index==3) result=((AiPlainFn)ai_original[index])(obj);
     else if (index==4 || index==6) result=((AiPairFn)ai_original[index])(obj,0,word,second);
     else result=((AiWordFn)ai_original[index])(obj,0,word);
+    if (measure) active_probe.scope=previous;
     if (measure && QueryPerformanceCounter(&end) && end.QuadPart>=start.QuadPart) {
         ++active_probe.nested[index].count;
         active_probe.nested[index].ticks += end.QuadPart-start.QuadPart;
@@ -245,6 +313,13 @@ static void ai_nested_attach(void)
                                      0x21491C,0x214928,0x214B3D,0x214B49};
     static void *hooks[]={ai_item,ai_list,ai_mode0,ai_mode4,ai_first0,ai_second0,ai_first4,ai_second4};
     unsigned i;
+    if (!segment_original) {
+        segment_original=(SegmentFn)logic_addr(0x1024DF90);
+        segment_ready=fix_call(0x10207C4A,0x1024DF90,segment0) &&
+                      fix_call(0x10207CA6,0x1024DF90,segment1) &&
+                      fix_call(0x10207CFE,0x1024DF90,segment2);
+        wto_logf("perf: segment sampling %s",segment_ready ? "installed" : "unavailable");
+    }
     for (i=0;i<sizeof sites/sizeof sites[0];++i) {
         if (ai_original[i]) continue;
         ai_original[i]=logic_addr(0x10000000+ai_targets[i]);
@@ -298,11 +373,17 @@ static void active_end(LONGLONG finish)
     if (!log) return;
     wto_log_line(log,"active_sample: calls=%u groups=%d timer_ms=%.3f loop_ms=%.3f flush_ms=%.3f",
              active_probe.calls,active_probe.used,(a-start)*ms,(b-a)*ms,(finish-b)*ms);
+    if (bounds_original) bounds_report(log,ms);
     if (active_components[0]) {
         ActiveGroup *p = active_probe.parts;
         wto_log_line(log,"active_parts: p18_n=%u p18_ms=%.3f p1c_n=%u p1c_ms=%.3f p20_n=%u p20_ms=%.3f p24_n=%u p24_ms=%.3f p28_n=%u p28_ms=%.3f heal_checks=%u",
                  p[0].count,p[0].ticks*ms,p[1].count,p[1].ticks*ms,p[2].count,p[2].ticks*ms,
                  p[3].count,p[3].ticks*ms,p[4].count,p[4].ticks*ms,active_probe.heal_checks);
+    }
+    if (segment_ready) for (i=0;i<2;++i) for (j=0;j<3;++j) {
+        AiSegmentStats *s=&active_probe.segments[i][j];
+        wto_log_line(log,"active_segment: mode=%d site=%d calls=%u ms=%.3f repeats=%u changed=%u overflow=%u rejected=%u",
+                     i*4,j,s->calls,s->ticks*ms,s->repeats,s->changed,s->overflow,s->rejected);
     }
     for (i=0; i<8; ++i) {
         ActiveGroup *g = &active_probe.nested[i];

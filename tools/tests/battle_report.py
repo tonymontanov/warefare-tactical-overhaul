@@ -34,6 +34,16 @@ split.insert(5, stamp + 'active_nested: fn=00214AB0 calls=3 ms=0.600')
 assert [1,'AI/00215210','00214AB0',1,3,'-',0.6,'-'] in list(active_samples(split))
 split.insert(5, stamp + 'active_nested: parent=00214AB0 fn=00213E10 calls=8 ms=0.520')
 assert [1,'AI/00214AB0','00213E10',1,8,'-',0.52,'-'] in list(active_samples(split))
+segments = [stamp + f'active_segment: mode={m} site={i} calls={4-i} ms=0.1 repeats=1 changed=0 overflow=0 rejected=1'
+            for m in (0, 4) for i in range(3)]
+test_route = split[:5] + segments + split[5:]
+bound = stamp + 'active_bounds: calls=10 out=5 in=2 disagree=1 replay=5 original_us=0.1 fast_us=0.14'
+assert list(active_samples(split[:5]+[bound]+split[5:], bounds=True)) == [[1,1,0,10,5,2,1,5,20,28]]
+assert not list(active_samples(split[:5]+[bound]+split[5:-1], bounds=True))
+assert list(active_samples(test_route, segments=True))[0] == [1,4,0,1,0.1,4,1,1,0,0]
+assert not list(active_samples(split[:5]+segments[:-1]+split[5:], segments=True))
+test_route[10] = test_route[10].replace('calls=2', 'calls=3')
+assert not list(active_samples(test_route, segments=True))
 split.insert(5, stamp + 'active_nested: parent=00214AB0 fn=00213A50 calls=4 ms=0.320')
 assert not any(row[1]=='AI/00214AB0' for row in active_samples(split))
 split.insert(5, stamp + 'active_nested: fn=002147D0 calls=1 ms=0.800')

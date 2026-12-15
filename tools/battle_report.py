@@ -41,7 +41,46 @@ def fields(line):
     return {k: float(v) for k, v in re.findall(r'\b(\w+)=(-?\d+(?:\.\d+)?)\b', line)}
 
 
-def active_samples(lines):
+def segment_totals(view, complete):
+    """Суммы за полные пробы. Для времени также даём среднее на шаг."""
+    groups = defaultdict(list)
+    for row, _ in complete:
+        segments = row.get('segments', {})
+        if len(segments) != 6:
+            continue
+        for mode, parent in [(0, '002147D0'), (4, '00214AB0')]:
+            limit = row.get('nested', {}).get(parent, {}).get('00213E10')
+            parts = [segments.get((mode, i)) for i in range(3)]
+            if not limit or not all(parts) or sum(p['ms'] for p in parts) > limit[1] + .00201:
+                continue
+            if any(p['changed'] > p['repeats'] or p['repeats'] + p['overflow'] > p['calls']
+                   or p['rejected'] > p['calls'] for p in parts):
+                continue
+            if any(a['calls'] - a['rejected'] != b['calls'] for a, b in zip(parts, parts[1:])):
+                continue
+            for site, part in enumerate(parts):
+                groups[mode, site].append(part)
+    for (mode, site), rows in sorted(groups.items()):
+        yield [view, mode, site, len(rows), round(mean(p['ms'] for p in rows), 4),
+               *(int(sum(p[k] for p in rows)) for k in ('calls','rejected','repeats','changed','overflow'))]
+
+
+def bounds_totals(view, samples):
+    probes = [r['bounds'] for r, _ in samples if 'bounds' in r]
+    if not probes:
+        return
+    valid = [p for p in probes if all(p.get(k, -1) >= 0 for k in ('calls','out','in','disagree'))
+             and p['out'] + p['in'] <= p['calls']]
+    timed = [p for p in valid if 0 < p.get('replay', 0) <= p['calls']
+             and min(p.get('original_us', 0), p.get('fast_us', 0)) > 0]
+    yield [view, len(valid), len(probes)-len(valid),
+           *(int(sum(p[k] for p in valid)) for k in ('calls','out','in','disagree')),
+           int(sum(p['replay'] for p in timed)),
+           *(round(median(p[k]*1000/p['replay'] for p in timed), 2) if timed else '-'
+             for k in ('original_us','fast_us'))]
+
+
+def active_samples(lines, segments=False, bounds=False):
     """Медианы этапов и пяти самых затратных групп каждого выбранного шага."""
     views = []
     current = None
@@ -65,6 +104,12 @@ def active_samples(lines):
                 views[-1].append((row, current))
         elif current is not None and not done and '[wto.dll] active_parts: ' in line:
             row.update(fields(line))
+        elif bounds and current is not None and not done and '[wto.dll] active_bounds: ' in line:
+            row['bounds'] = fields(line)
+        elif segments and current is not None and not done and '[wto.dll] active_segment: ' in line:
+            p = fields(line)
+            if all(p.get(k, -1) >= 0 for k in ('mode','site','calls','ms','repeats','changed','overflow','rejected')):
+                row.setdefault('segments', {})[p['mode'], p['site']] = p
         elif current is not None and not done and '[wto.dll] active_nested: ' in line:
             match = re.search(r'active_nested: (?:parent=([0-9A-F]{8}) )?fn=([0-9A-F]{8}) calls=(\d+) ms=(\d+\.\d+)', line)
             if match:
@@ -81,10 +126,16 @@ def active_samples(lines):
     if not done or len(views) != 3:
         return
     for i, samples in enumerate(views, 1):
+        if bounds:
+            yield from bounds_totals(i, samples)
+            continue
         complete = [(r,g) for r,g in samples if len(g) == min(5,r['groups'])
                     and sum(n for n,ms in g.values()) <= r['calls']
                     and sum(ms for n,ms in g.values()) <= r['loop_ms'] + .00301]
         if not complete:
+            continue
+        if segments:
+            yield from segment_totals(i, complete)
             continue
         yield [i, 'ALL', '-', len(complete),
                *(round(median(r[k] for r,g in complete),4)
@@ -331,9 +382,21 @@ if __name__ == '__main__':
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
     mode.add_argument('--shadow-samples', action='store_true', help='Медианы выборочных замеров +43D00 по ракурсам автотеста')
     mode.add_argument('--active-samples', action='store_true', help='Обновление активных объектов по ракурсам и типам')
+    mode.add_argument('--segments', action='store_true', help='Повторы проверок участков пути внутри ИИ')
+    mode.add_argument('--bounds', action='store_true', help='Сверка границ World2 и время на копиях данных')
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.bounds:
+            print('View Samples Invalid Calls Outside Inside Disagree Replayed Original_ns Candidate_ns')
+            for values in active_samples(log, bounds=True):
+                print(*values)
+            raise SystemExit(0)
+        if args.segments:
+            print('View Mode Site Samples Mean_ms Calls Rejected Repeats Changed Overflow')
+            for values in active_samples(log, segments=True):
+                print(*values)
+            raise SystemExit(0)
         if args.active_samples:
             print('View VTable Method Samples Calls Timer_ms Loop_ms Flush_ms')
             for values in active_samples(log):

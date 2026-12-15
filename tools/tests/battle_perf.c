@@ -309,6 +309,13 @@ static unsigned __attribute__((fastcall)) probe_word(void *obj,int unused,unsign
     now+=2;
     return 17;
 }
+static int segment_calls;
+static unsigned probe_segment(const void *a,const void *b,unsigned c,unsigned d,unsigned e,unsigned f)
+{
+    assert(a && b && c==1 && d==2 && e==3 && f==4);
+    now+=2;
+    return ++segment_calls;
+}
 static unsigned __attribute__((fastcall)) probe_pair(void *obj,int unused,unsigned i,unsigned arg)
 {
     assert(obj==probe_mgr && i==19 && arg==0xDEADBEEF);
@@ -396,6 +403,15 @@ static void check_active_sample(FILE *f)
     assert(ai_first0(probe_mgr,0,19,0xDEADBEEF)==32 && ai_first4(probe_mgr,0,19,0xDEADBEEF)==32);
     assert(ai_second0(probe_mgr,0,0x3DCCCCCD)==17 && ai_second4(probe_mgr,0,0x3DCCCCCD)==17);
     assert(active_probe.nested[4].ticks==4 && active_probe.nested[7].ticks==2);
+    segment_original=probe_segment;
+    assert(!active_probe.scope && segment0(machine,node,1,2,3,4)==1);
+    active_probe.scope=2;
+    assert(segment0(machine,node,1,2,3,4)==2 && segment1(machine,node,1,2,3,4)==3);
+    assert(active_probe.segments[1][0].calls==1 && active_probe.segments[1][0].ticks==2);
+    assert(active_probe.segments[1][1].repeats==1 && active_probe.segments[1][1].changed==1);
+    machine[0]=1;
+    assert(segment2(machine,node,1,2,3,4)==4 && !active_probe.segments[1][2].repeats);
+    active_probe.scope=0;
     assert(active_probe.nested[1].ticks==2 && active_probe.nested[3].ticks==1);
     active_dispatch(probe_mgr,table,&probe_dt);
     ++probe_mgr[15];
@@ -697,10 +713,81 @@ static void check_renderer(const char *dir, const PerfBackend *backend)
     printf("%s Present signature OK\n", backend->module);
 }
 
+static int __attribute__((fastcall)) force_descend(float *query,int unused,unsigned *node)
+{
+    return 2;
+}
+static void check_bounds(void)
+{
+    static char image[0x25920];
+    char *site=image+0x25906;
+    unsigned delta;
+    float tree[11]={-10,10}, rec[18]={2,12,2,12,5}, query[27]={0};
+    unsigned node[4]={(unsigned)tree,0,0,0};
+    int i, quadrant;
+    *(float **)(tree+10)=rec;
+    assert(bounds_candidate(query,node)==-1);
+    node[3]=3;
+    assert(bounds_candidate(query,node)==0);
+    query[15]=-1;
+    assert(bounds_candidate(query,node)==0);
+    bounds_capture(query,node,0);
+    query[15]=query[16]=1;
+    assert(bounds_candidate(query,node)==-1);
+    query[12]=query[13]=7;
+    assert(bounds_candidate(query,node)==-1);
+    query[12]=query[13]=12;
+    assert(bounds_candidate(query,node)==-1);
+    query[14]=10;
+    assert(bounds_candidate(query,node)==-1);
+    rec[1]=100;
+    assert(bounds_fast(bounds_samples[0].query,0,bounds_samples[0].node)==0);
+    bounds_count=0;
+    for (quadrant=0;quadrant<4;++quadrant) {
+        node[3]=quadrant;
+        for (i=0;i<8192;++i) {
+            int outside;
+            float dx,dy;
+            query[12]=(i%256-64)*0.25f;
+            query[13]=((i*37)%256-64)*0.25f;
+            query[15]=(i&1024) ? 0 : (i&256) ? 1 : -1;
+            query[16]=(i&2048) ? -0.0f : (i&512) ? 1 : -1;
+            dx=query[12]-rec[quadrant&1];
+            dy=query[13]-rec[2+(quadrant>>1)];
+            outside=(dx>5.125f && query[15]>=0) || (dx< -5.125f && query[15]<=0) ||
+                    (dy>5.125f && query[16]>=0) || (dy< -5.125f && query[16]<=0);
+            assert(bounds_candidate(query,node)==(outside ? 0 : -1));
+        }
+    }
+    query[12]=500;
+    query[15]=1;
+    assert(bounds_candidate(query,node)==0);
+    query[17]=70000;
+    assert(bounds_candidate(query,node)==-1);
+    assert(!bounds_attach(image,0));
+    memcpy(site,"\xe8\xa5\xfa\xff\xff",5);
+    deny_write=1;
+    assert(!bounds_attach(image,0));
+    deny_write=0;
+    assert(bounds_attach(image,0) && !bounds_attach(image,1));
+    memcpy(&delta,site+1,4);
+    assert((unsigned)(site+5)+delta==(unsigned)bounds_fast);
+    bounds_original=force_descend;
+    assert(bounds_fast(query,0,node)==2);
+    query[17]=0;
+    assert(bounds_compare(query,0,node)==0);
+    active_sampling=GetCurrentThreadId();
+    assert(bounds_compare(query,0,node)==2 && bounds_failed && bounds_disagree==1);
+    active_sampling=0;
+    assert(bounds_compare(query,0,node)==2);
+    bounds_failed=bounds_disagree=bounds_calls=bounds_count=bounds_out=0;
+    bounds_original=NULL;
+}
 int main(int argc, char **argv)
 {
     int i;
     unsigned src[132], out[70], *end, j, add;
+    if (IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)) check_bounds();
     for (j=0; j<132; ++j) src[j] = j < 65 ? j * 13u : j * 178431u;
     for (i=0; i<=64 && IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE); ++i) {
         end = out+1;
