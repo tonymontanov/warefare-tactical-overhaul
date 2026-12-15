@@ -65,6 +65,11 @@ def active_samples(lines):
                 views[-1].append((row, current))
         elif current is not None and not done and '[wto.dll] active_parts: ' in line:
             row.update(fields(line))
+        elif current is not None and not done and '[wto.dll] active_nested: ' in line:
+            match = re.search(r'active_nested: (?:parent=([0-9A-F]{8}) )?fn=([0-9A-F]{8}) calls=(\d+) ms=(\d+\.\d+)', line)
+            if match:
+                parent = match[1] or '00215210'
+                row.setdefault('nested', {}).setdefault(parent, {})[match[2]] = (int(match[3]), float(match[4]))
         elif current is not None and not done and '[wto.dll] active_state: ' in line:
             match = re.search(r'machine=([0-9A-F]{8}) state=([0-9A-F]{8}) calls=(\d+) ms=(\d+\.\d+)', line)
             if match:
@@ -104,16 +109,36 @@ def active_samples(lines):
         states = defaultdict(list)
         for r, _ in complete:
             entries = r.get('states', {})
-            # Each update can visit both +B705A (tag 2) and +B712A once.
+            # Each update can visit both +B705A and +B712A once.
             counts = defaultdict(int)
-            for (_, state), (calls, _) in entries.items():
-                counts[state == '00000002'] += calls
+            aux_calls, aux_ms = 0, 0
+            for (machine, state), (calls, elapsed) in entries.items():
+                detail = machine == '00327900' and re.fullmatch('80000[0-7]0[0-5]', state) is not None
+                counts[state == '00000002' or detail] += calls
+                if detail:
+                    aux_calls += calls
+                    aux_ms += elapsed
             if max(counts.values(), default=0) > r.get('p28_n', 0):
                 continue
             if sum(ms for n, ms in entries.values()) > r.get('p28_ms', 0) + .00051*(1+len(entries)):
                 continue
             for key, times in entries.items():
                 states[key].append(times)
+            if aux_calls:
+                states['00327900', '00000002'].append((aux_calls, aux_ms))
+                nested = r.get('nested', {})
+                # Check each level separately, allowing for rounding to 1 us.
+                parents = {'00215210': (aux_ms, len(entries))}
+                for parent in ('00215210', '002147D0', '00214AB0'):
+                    if parent not in parents:
+                        continue
+                    elapsed, terms = parents[parent]
+                    children = nested.get(parent, {})
+                    if sum(t for n, t in children.values()) > elapsed + .00051 * (terms + len(children)):
+                        continue
+                    for method, times in children.items():
+                        states[parent, method].append(times)
+                        parents[method] = (times[1], 1)
         for machine, state in sorted(states, key=lambda k: -sum(t for n,t in states[k])):
             counts, times = zip(*states[machine, state])
             yield [i,'AI/'+machine,state,len(times),median(counts),'-',round(median(times),4),'-']

@@ -27,6 +27,8 @@ static int file_md5(const char *p, char *out) { return 0; }
 static int active_unit_count(void) { ++samples; return 20; }
 static int fake_clock(LARGE_INTEGER *t) { t->QuadPart = now; return 1; }
 #define QueryPerformanceCounter fake_clock
+#define LOG_FILE "NUL"
+#define wto_log_line(stream,...) wto_logf(__VA_ARGS__)
 static void wto_logf(const char *fmt, ...)
 {
     va_list ap;
@@ -301,11 +303,30 @@ static void __attribute__((fastcall)) probe_flush(void *mgr)
     assert(mgr == probe_mgr);
     now += 2;
 }
+static unsigned __attribute__((fastcall)) probe_word(void *obj,int unused,unsigned word)
+{
+    assert(obj==probe_mgr && word==0x3DCCCCCD);
+    now+=2;
+    return 17;
+}
+static unsigned __attribute__((fastcall)) probe_pair(void *obj,int unused,unsigned i,unsigned arg)
+{
+    assert(obj==probe_mgr && i==19 && arg==0xDEADBEEF);
+    now+=4;
+    return 32;
+}
+static unsigned __attribute__((fastcall)) probe_plain(void *obj)
+{
+    assert(obj==probe_mgr);
+    ++now;
+    return 23;
+}
 static void check_active_sample(FILE *f)
 {
     unsigned char code[73];
     unsigned char parts[0xC0];
     unsigned char site[14];
+    unsigned char aux[0x5A]={0};
     unsigned machine[9]={0}, node[3]={0}, state=0x1234, top=(unsigned)node;
     unsigned offset;
     void *table[10];
@@ -327,6 +348,16 @@ static void check_active_sample(FILE *f)
     assert(entry_state(machine,0x324D08)==state);
     machine[4]=1;
     assert(entry_state(machine,0x324D08)==1);
+    assert(aux_state(NULL,0x324D08)==2);
+    assert(aux_state(aux,0x327900)==0x80000000u);
+    aux[12]=4;
+    aux[0x58]=9;
+    assert(aux_state(aux,0x327900)==0x80000104u);
+    aux[0x59]=1;
+    aux[13]=1;
+    assert(aux_state(aux,0x327900)==0x80000305u);
+    aux[0x2F]=1;
+    assert(aux_state(aux,0x327900)==0x80000705u);
     assert(!fseek(f,0x124200,SEEK_SET) && fread(parts,1,sizeof parts,f) == sizeof parts);
     parts[0xB7] ^= 1;
     assert(!active_parts_attach(parts));
@@ -356,11 +387,23 @@ static void check_active_sample(FILE *f)
     table[5] = probe_tick;
     active_aux(probe_mgr,table,&probe_dt);
     assert(active_probe.state_count==2 && active_probe.states[1].method==2 && active_probe.states[1].ticks==3);
+    ai_original[0]=ai_original[1]=probe_word;
+    ai_original[2]=ai_original[3]=probe_plain;
+    assert(ai_item(probe_mgr,0,0x3DCCCCCD)==17 && ai_list(probe_mgr,0,0x3DCCCCCD)==17);
+    assert(ai_mode0(probe_mgr)==23 && ai_mode4(probe_mgr)==23);
+    ai_original[4]=ai_original[6]=probe_pair;
+    ai_original[5]=ai_original[7]=probe_word;
+    assert(ai_first0(probe_mgr,0,19,0xDEADBEEF)==32 && ai_first4(probe_mgr,0,19,0xDEADBEEF)==32);
+    assert(ai_second0(probe_mgr,0,0x3DCCCCCD)==17 && ai_second4(probe_mgr,0,0x3DCCCCCD)==17);
+    assert(active_probe.nested[4].ticks==4 && active_probe.nested[7].ticks==2);
+    assert(active_probe.nested[1].ticks==2 && active_probe.nested[3].ticks==1);
     active_dispatch(probe_mgr,table,&probe_dt);
     ++probe_mgr[15];
     active_deferred(probe_mgr);
     active_end(now);
     assert(!active_sampling && !active_probe.invalid && active_probe.calls == 1);
+    assert(ai_mode4(probe_mgr)==23 && active_probe.nested[3].count==1);
+    memset(ai_original,0,sizeof ai_original);
     assert(strstr(last,"calls=1 ms=3.000"));
     active_begin();
     assert(!active_sampling);

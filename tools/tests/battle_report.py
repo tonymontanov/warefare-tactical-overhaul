@@ -27,6 +27,17 @@ active.insert(4, stamp + 'active_state: machine=00324D08 state=003100AA calls=9 
 assert [1,'AI/00324D08','003100AA',1,9,'-',5.25,'-'] in list(active_samples(active))
 active.insert(5, stamp + 'active_state: machine=003100BB state=00000002 calls=10 ms=0.750')
 assert [1,'AI/003100BB','00000002',1,10,'-',0.75,'-'] in list(active_samples(active))
+split = active[:5] + [stamp + 'active_state: machine=00327900 state=80000104 calls=6 ms=0.500',
+                      stamp + 'active_state: machine=00327900 state=80000000 calls=4 ms=0.250'] + active[6:]
+assert [1,'AI/00327900','00000002',1,10,'-',0.75,'-'] in list(active_samples(split))
+split.insert(5, stamp + 'active_nested: fn=00214AB0 calls=3 ms=0.600')
+assert [1,'AI/00215210','00214AB0',1,3,'-',0.6,'-'] in list(active_samples(split))
+split.insert(5, stamp + 'active_nested: parent=00214AB0 fn=00213E10 calls=8 ms=0.520')
+assert [1,'AI/00214AB0','00213E10',1,8,'-',0.52,'-'] in list(active_samples(split))
+split.insert(5, stamp + 'active_nested: parent=00214AB0 fn=00213A50 calls=4 ms=0.320')
+assert not any(row[1]=='AI/00214AB0' for row in active_samples(split))
+split.insert(5, stamp + 'active_nested: fn=002147D0 calls=1 ms=0.800')
+assert not any(row[1]=='AI/00215210' for row in active_samples(split))
 active.insert(5, stamp + 'active_state: machine=00324D08 state=00000001 calls=2 ms=1.000')
 assert not any(row[1].startswith('AI/') for row in active_samples(active))
 detail = stamp + 'shadow_sample: total_ms=8 skin_n=2 skin_ms=3 material_n=4 material_ms=1 same=1 static_n=4 static_ms=2'

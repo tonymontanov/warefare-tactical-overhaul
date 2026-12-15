@@ -13,7 +13,8 @@ typedef struct {
 static struct {
     ActiveGroup groups[64];
     ActiveGroup parts[5];
-    ActiveGroup states[32];
+    ActiveGroup states[64];
+    ActiveGroup nested[8];
     unsigned state_count;
     int used, invalid;
     unsigned calls, initial, heal_checks;
@@ -126,6 +127,18 @@ static unsigned entry_state(unsigned *machine,unsigned table)
     return *state - (unsigned)logic_addr(0x10000000);
 }
 
+/* Entry values, before +215210 updates its flags or changes mode.
+ * The jump table covers modes 0..4, use 5 for its default branch. */
+static unsigned aux_state(const unsigned char *obj,unsigned table)
+{
+    unsigned mode, ref;
+    if (table!=0x327900) return 2;
+    memcpy(&mode,obj+0x0C,sizeof mode);
+    memcpy(&ref,obj+0x2C,sizeof ref);
+    return 0x80000000u | (mode<=4 ? mode : 5) |
+           (obj[0x58] ? 0x100 : 0) | (obj[0x59] ? 0x200 : 0) | (ref ? 0x400 : 0);
+}
+
 static void measure_ai(void *obj,void **table,int *dt,int slot)
 {
     perf_phase_fn fn = (perf_phase_fn)table[slot];
@@ -133,12 +146,15 @@ static void measure_ai(void *obj,void **table,int *dt,int slot)
     ActiveGroup *g = NULL;
     if (active_sampling && active_sampling == (LONG)GetCurrentThreadId()) {
         unsigned vt = (unsigned)table - (unsigned)logic_addr(0x10000000);
-        unsigned state = slot==9 ? entry_state(obj,vt) : 2, i;
+        unsigned state = slot==9 ? entry_state(obj,vt) : aux_state(obj,vt), i;
         for (i=0;i<active_probe.state_count;++i) {
             g = &active_probe.states[i];
             if (g->table==vt && g->method==state) break;
         }
-        if (i==32) g = NULL;
+        if (i==sizeof active_probe.states/sizeof active_probe.states[0]) {
+            active_probe.invalid = 1;
+            g = NULL;
+        }
         else if (i==active_probe.state_count) {
             g = &active_probe.states[active_probe.state_count++];
             g->table = vt;
@@ -181,6 +197,64 @@ static int machine_attach(unsigned char *site,int aux)
     return 1;
 }
 
+/* Four direct calls inside +215210 and two children in each mode.
+ * The caller tests AL. Forward float arguments as unmodified words. */
+typedef unsigned (__attribute__((fastcall)) *AiPairFn)(void *,int,unsigned,unsigned);
+typedef unsigned (__attribute__((fastcall)) *AiWordFn)(void *,int,unsigned);
+typedef unsigned (__attribute__((fastcall)) *AiPlainFn)(void *);
+static void *ai_original[8];
+
+static unsigned ai_nested(unsigned index,void *obj,unsigned word,unsigned second)
+{
+    LARGE_INTEGER start,end;
+    int measure = active_sampling && active_sampling==(LONG)GetCurrentThreadId() &&
+                  QueryPerformanceCounter(&start);
+    unsigned result;
+    if (index==2 || index==3) result=((AiPlainFn)ai_original[index])(obj);
+    else if (index==4 || index==6) result=((AiPairFn)ai_original[index])(obj,0,word,second);
+    else result=((AiWordFn)ai_original[index])(obj,0,word);
+    if (measure && QueryPerformanceCounter(&end) && end.QuadPart>=start.QuadPart) {
+        ++active_probe.nested[index].count;
+        active_probe.nested[index].ticks += end.QuadPart-start.QuadPart;
+    }
+    return result;
+}
+
+static unsigned __attribute__((fastcall)) ai_item(void *obj,int unused,unsigned dt)
+{ return ai_nested(0,obj,dt,0); }
+static unsigned __attribute__((fastcall)) ai_list(void *obj,int unused,unsigned dt)
+{ return ai_nested(1,obj,dt,0); }
+static unsigned __attribute__((fastcall)) ai_mode0(void *obj)
+{ return ai_nested(2,obj,0,0); }
+static unsigned __attribute__((fastcall)) ai_mode4(void *obj)
+{ return ai_nested(3,obj,0,0); }
+static unsigned __attribute__((fastcall)) ai_first0(void *obj,int unused,unsigned i,unsigned arg)
+{ return ai_nested(4,obj,i,arg); }
+static unsigned __attribute__((fastcall)) ai_second0(void *obj,int unused,unsigned i)
+{ return ai_nested(5,obj,i,0); }
+static unsigned __attribute__((fastcall)) ai_first4(void *obj,int unused,unsigned i,unsigned arg)
+{ return ai_nested(6,obj,i,arg); }
+static unsigned __attribute__((fastcall)) ai_second4(void *obj,int unused,unsigned i)
+{ return ai_nested(7,obj,i,0); }
+
+static const unsigned ai_targets[] = {0x20AAE0,0x212AB0,0x2147D0,0x214AB0,
+                                      0x213E10,0x213A50,0x213E10,0x213A50};
+static void ai_nested_attach(void)
+{
+    static const unsigned sites[] = {0x215248,0x21526D,0x215329,0x215399,
+                                     0x21491C,0x214928,0x214B3D,0x214B49};
+    static void *hooks[]={ai_item,ai_list,ai_mode0,ai_mode4,ai_first0,ai_second0,ai_first4,ai_second4};
+    unsigned i;
+    for (i=0;i<sizeof sites/sizeof sites[0];++i) {
+        if (ai_original[i]) continue;
+        ai_original[i]=logic_addr(0x10000000+ai_targets[i]);
+        if (!fix_call(0x10000000+sites[i],0x10000000+ai_targets[i],hooks[i])) {
+            ai_original[i]=NULL;
+            wto_logf("perf: AI nested %08X unavailable",ai_targets[i]);
+        }
+    }
+}
+
 static int active_parts_attach(unsigned char *base)
 {
     static const unsigned offsets[] = {0x35,0x4A,0x5F,0xA0,0xB6};
@@ -215,20 +289,30 @@ static void active_end(LONGLONG finish)
     LONGLONG start = perf_phase.ai_end.QuadPart;
     LONGLONG a = active_probe.after_timer.QuadPart, b = active_probe.before_flush.QuadPart;
     double ms = 1000.0 / perf_frequency;
+    FILE *log;
     int i, j;
     active_sampling = 0;
     if (active_probe.invalid || active_probe.mgr || a < start || b < a || finish < b) return;
-    wto_logf("active_sample: calls=%u groups=%d timer_ms=%.3f loop_ms=%.3f flush_ms=%.3f",
+    /* One file open per sample, independent of the number of AI groups. */
+    log = fopen(LOG_FILE,"a");
+    if (!log) return;
+    wto_log_line(log,"active_sample: calls=%u groups=%d timer_ms=%.3f loop_ms=%.3f flush_ms=%.3f",
              active_probe.calls,active_probe.used,(a-start)*ms,(b-a)*ms,(finish-b)*ms);
     if (active_components[0]) {
         ActiveGroup *p = active_probe.parts;
-        wto_logf("active_parts: p18_n=%u p18_ms=%.3f p1c_n=%u p1c_ms=%.3f p20_n=%u p20_ms=%.3f p24_n=%u p24_ms=%.3f p28_n=%u p28_ms=%.3f heal_checks=%u",
+        wto_log_line(log,"active_parts: p18_n=%u p18_ms=%.3f p1c_n=%u p1c_ms=%.3f p20_n=%u p20_ms=%.3f p24_n=%u p24_ms=%.3f p28_n=%u p28_ms=%.3f heal_checks=%u",
                  p[0].count,p[0].ticks*ms,p[1].count,p[1].ticks*ms,p[2].count,p[2].ticks*ms,
                  p[3].count,p[3].ticks*ms,p[4].count,p[4].ticks*ms,active_probe.heal_checks);
     }
+    for (i=0; i<8; ++i) {
+        ActiveGroup *g = &active_probe.nested[i];
+        unsigned parent = i<4 ? 0x215210 : ai_targets[i<6 ? 2 : 3];
+        if (ai_original[i]) wto_log_line(log,"active_nested: parent=%08X fn=%08X calls=%u ms=%.3f",
+                                         parent,ai_targets[i],g->count,g->ticks*ms);
+    }
     for (i=0; i<active_probe.state_count; ++i) {
         ActiveGroup *g = &active_probe.states[i];
-        wto_logf("active_state: machine=%08X state=%08X calls=%u ms=%.3f",
+        wto_log_line(log,"active_state: machine=%08X state=%08X calls=%u ms=%.3f",
                  g->table,g->method,g->count,g->ticks*ms);
     }
     for (i=0; i<active_probe.used && i<5; ++i) {
@@ -241,9 +325,10 @@ static void active_end(LONGLONG finish)
                 *other = tmp;
             }
         }
-        wto_logf("active_group: vt=%08X fn=%08X calls=%u ms=%.3f",
+        wto_log_line(log,"active_group: vt=%08X fn=%08X calls=%u ms=%.3f",
                  g->table,g->method,g->count,g->ticks*ms);
     }
+    fclose(log);
 }
 
 /* All three sites are on one page, with no relocated operands. */

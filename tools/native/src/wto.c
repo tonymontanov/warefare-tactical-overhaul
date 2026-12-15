@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.62"
+#define WTO_VERSION "0.63"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -36,20 +36,33 @@ static char *g_logic_base = 0;
 
 /* ---- logging ------------------------------------------------------------------------------ */
 
+static void wto_write_line(FILE *f,const char *fmt,va_list ap)
+{
+    time_t t = time(0);
+    struct tm *tm = localtime(&t);
+    char stamp[32];
+    strftime(stamp, sizeof stamp, "%Y-%m-%d %H:%M:%S", tm);
+    fprintf(f, "%s [wto.dll] ", stamp);
+    vfprintf(f, fmt, ap);
+    fputc('\n', f);
+}
+
+static void wto_log_line(FILE *f,const char *fmt,...)
+{
+    va_list ap;
+    va_start(ap,fmt);
+    wto_write_line(f,fmt,ap);
+    va_end(ap);
+}
+
 static void wto_logf(const char *fmt, ...)
 {
     FILE *f = fopen(LOG_FILE, "a");
     va_list ap;
-    time_t t = time(0);
-    struct tm *tm = localtime(&t);
-    char stamp[32];
     if (!f) return;
-    strftime(stamp, sizeof stamp, "%Y-%m-%d %H:%M:%S", tm);
-    fprintf(f, "%s [wto.dll] ", stamp);
-    va_start(ap, fmt);
-    vfprintf(f, fmt, ap);
+    va_start(ap,fmt);
+    wto_write_line(f,fmt,ap);
     va_end(ap);
-    fputc('\n', f);
     fclose(f);
 }
 

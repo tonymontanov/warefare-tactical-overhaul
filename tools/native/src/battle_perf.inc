@@ -416,6 +416,7 @@ static void install_battle_perf(void)
                         machine_attach(logic_addr(0x100B7120),0) ? "installed" : "unavailable");
                     if (ok) wto_logf("perf: AI auxiliary %s",
                         machine_attach(logic_addr(0x100B704E),1) ? "installed" : "unavailable");
+                    if (ok) ai_nested_attach();
                 }
             }
             else wto_logf("perf: active parts unavailable");
