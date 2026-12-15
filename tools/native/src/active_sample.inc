@@ -13,6 +13,8 @@ typedef struct {
 static struct {
     ActiveGroup groups[64];
     ActiveGroup parts[5];
+    ActiveGroup states[32];
+    unsigned state_count;
     int used, invalid;
     unsigned calls, initial, heal_checks;
     void *mgr;
@@ -111,6 +113,74 @@ static void __attribute__((fastcall)) active_part3(void *p,void **table,int dt)
     active_part(3,(perf_step_fn)table[9],p,dt);
 }
 
+/* Only inspect the stock machine and only before dispatch. A pending
+ * transition can replace the state, so record it in a separate bucket. */
+static unsigned entry_state(unsigned *machine,unsigned table)
+{
+    unsigned *node, *state;
+    if (table != 0x324D08) return 0;
+    if (machine[4]!=machine[5] || machine[2]) return 1;
+    if (machine[7]==machine[8]) return 0;
+    node = (unsigned *)((unsigned *)machine[8])[-1];
+    if (!node || !(state = (unsigned *)node[2])) return 0;
+    return *state - (unsigned)logic_addr(0x10000000);
+}
+
+static void measure_ai(void *obj,void **table,int *dt,int slot)
+{
+    perf_phase_fn fn = (perf_phase_fn)table[slot];
+    LARGE_INTEGER start, end;
+    ActiveGroup *g = NULL;
+    if (active_sampling && active_sampling == (LONG)GetCurrentThreadId()) {
+        unsigned vt = (unsigned)table - (unsigned)logic_addr(0x10000000);
+        unsigned state = slot==9 ? entry_state(obj,vt) : 2, i;
+        for (i=0;i<active_probe.state_count;++i) {
+            g = &active_probe.states[i];
+            if (g->table==vt && g->method==state) break;
+        }
+        if (i==32) g = NULL;
+        else if (i==active_probe.state_count) {
+            g = &active_probe.states[active_probe.state_count++];
+            g->table = vt;
+            g->method = state;
+        }
+        if (g && !QueryPerformanceCounter(&start)) g = NULL;
+    }
+    fn(obj,0,dt);
+    if (g && QueryPerformanceCounter(&end) && end.QuadPart>=start.QuadPart) {
+        ++g->count;
+        g->ticks += end.QuadPart-start.QuadPart;
+    }
+}
+
+static void __attribute__((fastcall)) active_machine(void *obj,void **table,int *dt)
+{
+    measure_ai(obj,table,dt,9);
+}
+
+static void __attribute__((fastcall)) active_aux(void *obj,void **table,int *dt)
+{
+    measure_ai(obj,table,dt,5);
+}
+
+static int machine_attach(unsigned char *site,int aux)
+{
+    static const char primary[] = "\x8b\x11\x8b\x52\x24\x8d\x44\x24\x1c\x50\xff\xd2";
+    static const char secondary[] = "\x8b\x10\x8b\x52\x14\x8d\x4c\x24\x1c\x51\x8b\xc8\xff\xd2";
+    DWORD old;
+    unsigned size = aux ? sizeof secondary-1 : sizeof primary-1;
+    unsigned delta = (unsigned)(aux ? active_aux : active_machine) - (unsigned)(site+size);
+    if (!readable(site,size) || memcmp(site,aux ? secondary : primary,size) ||
+        !VirtualProtect(site,size,PAGE_EXECUTE_READWRITE,&old)) return 0;
+    /* Drop only the slot load. ECX = object, EDX = vtable, stack = &dt. */
+    memmove(site+2,site+5,size-7);
+    site[size-5] = 0xe8;
+    memcpy(site+size-4,&delta,4);
+    VirtualProtect(site,size,old,&old);
+    FlushInstructionCache(GetCurrentProcess(),site,size);
+    return 1;
+}
+
 static int active_parts_attach(unsigned char *base)
 {
     static const unsigned offsets[] = {0x35,0x4A,0x5F,0xA0,0xB6};
@@ -155,6 +225,11 @@ static void active_end(LONGLONG finish)
         wto_logf("active_parts: p18_n=%u p18_ms=%.3f p1c_n=%u p1c_ms=%.3f p20_n=%u p20_ms=%.3f p24_n=%u p24_ms=%.3f p28_n=%u p28_ms=%.3f heal_checks=%u",
                  p[0].count,p[0].ticks*ms,p[1].count,p[1].ticks*ms,p[2].count,p[2].ticks*ms,
                  p[3].count,p[3].ticks*ms,p[4].count,p[4].ticks*ms,active_probe.heal_checks);
+    }
+    for (i=0; i<active_probe.state_count; ++i) {
+        ActiveGroup *g = &active_probe.states[i];
+        wto_logf("active_state: machine=%08X state=%08X calls=%u ms=%.3f",
+                 g->table,g->method,g->count,g->ticks*ms);
     }
     for (i=0; i<active_probe.used && i<5; ++i) {
         ActiveGroup *g = &active_probe.groups[i];

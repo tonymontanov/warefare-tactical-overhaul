@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.61"
+#define WTO_VERSION "0.62"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -695,6 +695,7 @@ static void reg(lua_State *L, const char *name, lua_CFunction f)
 __declspec(dllexport) int wto_open(lua_State *L)
 {
     verify_engine();
+    if (g_engine_ok) restore_affinity();
     /* Scripts of the game run as coroutines, so L may be a short-lived thread. Callbacks from the
        interface use a thread of our own, anchored in the registry so that it is never collected. */
     lua_pushstring(L, "wto.thread");
@@ -727,6 +728,14 @@ __declspec(dllexport) int wto_open(lua_State *L)
     install_repair_hook();
     install_battle_perf();
     retain_battle_renderer();
+    /* Galileo unloads game.dll before process shutdown, triggering
+       a failing OLE cleanup on Windows 10. Keep the verified image. */
+    if (g_engine_ok) {
+        static HMODULE game;
+        if (!game && GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+                                       (LPCSTR)g_game_base,&game))
+            wto_logf("release: retained game.dll");
+    }
     wto_logf("version %s loaded; engine access: %s (game.dll at %p, logic.dll at %p)",
              WTO_VERSION, g_reason, g_game_base, g_logic_base);
 

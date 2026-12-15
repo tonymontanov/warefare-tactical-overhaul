@@ -62,9 +62,16 @@ function Start-WtoSession {
 function Start-WtoProcess {
     $options = @{}
     if ($Benchmark) { $options.ArgumentList = '--wtobench' }
-    $gameProcess = Start-Process -FilePath $Exe -WorkingDirectory $GameDir -PassThru -WindowStyle Normal @options
+    $previousKeep = $env:WTO_KEEP_AFFINITY
+    $keepMask = $KeepAffinity -or $previousKeep -eq '1'
     try {
-        if (!$KeepAffinity) {
+        if ($keepMask) { $env:WTO_KEEP_AFFINITY = '1' }
+        $gameProcess = Start-Process -FilePath $Exe -WorkingDirectory $GameDir -PassThru -WindowStyle Normal @options
+    } finally {
+        if ($keepMask) { $env:WTO_KEEP_AFFINITY = $previousKeep }
+    }
+    try {
+        if (!$keepMask) {
             try { Initialize-WtoAffinity $gameProcess ([Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity.ToInt64()) }
             catch { Write-Warning $_ }
         }

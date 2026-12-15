@@ -65,6 +65,10 @@ def active_samples(lines):
                 views[-1].append((row, current))
         elif current is not None and not done and '[wto.dll] active_parts: ' in line:
             row.update(fields(line))
+        elif current is not None and not done and '[wto.dll] active_state: ' in line:
+            match = re.search(r'machine=([0-9A-F]{8}) state=([0-9A-F]{8}) calls=(\d+) ms=(\d+\.\d+)', line)
+            if match:
+                row.setdefault('states', {})[match[1], match[2]] = (int(match[3]), float(match[4]))
         elif current is not None and not done and '[wto.dll] active_group: ' in line:
             match = re.search(r'vt=([0-9A-F]{8}) fn=([0-9A-F]{8}) calls=(\d+) ms=(\d+\.\d+)', line)
             if match:
@@ -97,6 +101,22 @@ def active_samples(lines):
         checks = [r['heal_checks'] for r,g in complete if r.get('heal_checks',-1) >= 0]
         if checks:
             yield [i,'Human','Medkit',len(checks),median(checks),'-','-','-']
+        states = defaultdict(list)
+        for r, _ in complete:
+            entries = r.get('states', {})
+            # Each update can visit both +B705A (tag 2) and +B712A once.
+            counts = defaultdict(int)
+            for (_, state), (calls, _) in entries.items():
+                counts[state == '00000002'] += calls
+            if max(counts.values(), default=0) > r.get('p28_n', 0):
+                continue
+            if sum(ms for n, ms in entries.values()) > r.get('p28_ms', 0) + .00051*(1+len(entries)):
+                continue
+            for key, times in entries.items():
+                states[key].append(times)
+        for machine, state in sorted(states, key=lambda k: -sum(t for n,t in states[k])):
+            counts, times = zip(*states[machine, state])
+            yield [i,'AI/'+machine,state,len(times),median(counts),'-',round(median(times),4),'-']
 
 
 def latest(lines):

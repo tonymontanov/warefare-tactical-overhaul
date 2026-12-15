@@ -20,6 +20,14 @@ int main(void)
     ResourceSample a = {1,100,100,100}, b = {1,10100,150000100,90000100};
     FILETIME t = {7,1};
     double s,p,h;
+    assert(affinity_target(1,15,15,0)==15);
+    assert(affinity_target(1,15,5,0)==5);
+    assert(affinity_target(1,15,15,1)==1);
+    assert(affinity_target(1,15,0,0)==1);
+    assert(affinity_target(1,15,1,0)==1);
+    assert(affinity_target(1,15,12,0)==1);
+    assert(affinity_target(3,15,15,0)==3);
+    assert(affinity_target(1,15,255,0)==15);
     assert(resource_time(t) == 4294967303LL);
     assert(resource_delta(a,b,100,1000,&s,&p,&h) && s == 10 && p == 150 && h == 90);
     assert(!resource_delta(a,b,101,1000,&s,&p,&h));

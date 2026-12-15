@@ -412,6 +412,10 @@ static void install_battle_perf(void)
                     wto_logf("perf: active sampling %s", ok ? "installed" : "unavailable");
                     if (ok) wto_logf("perf: active components %s",
                         active_parts_attach(logic_addr(0x10124200)) ? "installed" : "unavailable");
+                    if (ok) wto_logf("perf: AI machines %s",
+                        machine_attach(logic_addr(0x100B7120),0) ? "installed" : "unavailable");
+                    if (ok) wto_logf("perf: AI auxiliary %s",
+                        machine_attach(logic_addr(0x100B704E),1) ? "installed" : "unavailable");
                 }
             }
             else wto_logf("perf: active parts unavailable");

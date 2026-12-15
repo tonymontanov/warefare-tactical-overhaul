@@ -22,6 +22,13 @@ assert not list(active_samples(active + [stamp + 'version 0.61 loaded']))
 active.insert(2, stamp + 'active_parts: p18_n=10 p18_ms=4.123 p20_ms=10 heal_checks=2')
 assert list(active_samples(active))[2] == [1,'Human','Driver',1,10,'-',4.123,'-']
 assert list(active_samples(active))[3] == [1,'Human','Medkit',1,2,'-','-','-']
+active.insert(3, stamp + 'active_parts: p28_n=10 p28_ms=6.000')
+active.insert(4, stamp + 'active_state: machine=00324D08 state=003100AA calls=9 ms=5.250')
+assert [1,'AI/00324D08','003100AA',1,9,'-',5.25,'-'] in list(active_samples(active))
+active.insert(5, stamp + 'active_state: machine=003100BB state=00000002 calls=10 ms=0.750')
+assert [1,'AI/003100BB','00000002',1,10,'-',0.75,'-'] in list(active_samples(active))
+active.insert(5, stamp + 'active_state: machine=00324D08 state=00000001 calls=2 ms=1.000')
+assert not any(row[1].startswith('AI/') for row in active_samples(active))
 detail = stamp + 'shadow_sample: total_ms=8 skin_n=2 skin_ms=3 material_n=4 material_ms=1 same=1 static_n=4 static_ms=2'
 route = []
 for view in range(1, 4):

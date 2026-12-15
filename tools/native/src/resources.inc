@@ -1,3 +1,4 @@
+#include "affinity.inc"
 /* CPU times are cumulative 100 ns units. 100% = one logical processor.
  * Sample only on the simulation thread at window boundaries. */
 typedef struct {
@@ -53,6 +54,6 @@ static void profile_resources(int map, double game_s, LONGLONG reset)
     if (QueryPerformanceFrequency(&hz))
         resource_delta(prev, resource_previous, reset, hz.QuadPart, &seconds, &process, &thread);
     affinity = GetProcessAffinityMask(GetCurrentProcess(), &mask, &system_mask) ? (unsigned)mask : 0;
-    wto_logf("cpu: map=%d game_s=%.1f pid=%lu tid=%lu wall_s=%.3f process_pct=%.2f simulation_thread_pct=%.2f affinity=%u",
-             map, game_s, GetCurrentProcessId(), resource_previous.tid, seconds, process, thread, affinity);
+    wto_logf("cpu: map=%d game_s=%.1f pid=%lu tid=%lu wall_s=%.3f process_pct=%.2f simulation_thread_pct=%.2f affinity=%u thread_mask=%u",
+             map, game_s, GetCurrentProcessId(), resource_previous.tid, seconds, process, thread, affinity,simulation_mask());
 }

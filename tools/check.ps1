@@ -43,7 +43,7 @@ try {
         if ($LASTEXITCODE) { throw 'Native test failed: renderer_lifetime' }
         & $tcc -m32 -Wall -I tools/native/src -run tools/tests/heal.c (Join-Path $bin 'logic.dll')
         if ($LASTEXITCODE) { throw 'Native test failed: heal' }
-        foreach ($test in 'brem','brem_ui','crew','difficulty','pickup','release_trace','resources','frame_gaps') {
+        foreach ($test in 'brem','brem_ui','crew','difficulty','pickup','release_trace','resources','affinity','frame_gaps') {
             & $tcc -m32 -Wall -I tools/native/src -run "tools/tests/$test.c"
             if ($LASTEXITCODE) { throw "Native test failed: $test" }
         }
