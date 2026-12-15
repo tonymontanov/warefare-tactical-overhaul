@@ -37,6 +37,13 @@ assert [1,'AI/00214AB0','00213E10',1,8,'-',0.52,'-'] in list(active_samples(spli
 segments = [stamp + f'active_segment: mode={m} site={i} calls={4-i} ms=0.1 repeats=1 changed=0 overflow=0 rejected=1'
             for m in (0, 4) for i in range(3)]
 test_route = split[:5] + segments + split[5:]
+walk = stamp + 'active_walk: scope=2 walks=2 lists=90 spheres=35 hits=10 details=7 missing=1 total_ms=5 objects_ms=4 exact_ms=3'
+assert list(active_samples(split[:5]+[walk]+split[5:], walk=True)) == [[1,'Mode4',1,0,2,90,35,10,7,1,1,1,3]]
+assert not list(active_samples(split[:5]+[walk.replace('hits=10','hits=3')]+split[5:], walk=True))
+shape = stamp + 'walk_group: scope=2 filter=0031D9E4 getter=00015320 shape=0001D620 calls=6 matched=4 positive=2 unstable=0 ms=0.5 matched_ms=0.3'
+assert list(active_samples(split[:5]+[shape]+split[5:], by_shape=True)) == [
+    [1,'2','0031D9E4','00015320','0001D620',2,6,4,2,0,0.25,0.15]]
+assert not list(active_samples(split[:5]+[shape.replace('positive=2','positive=5')]+split[5:], by_shape=True))
 bound = stamp + 'active_bounds: calls=10 out=5 in=2 disagree=1 replay=5 original_us=0.1 fast_us=0.14'
 assert list(active_samples(split[:5]+[bound]+split[5:], bounds=True)) == [[1,1,0,10,5,2,1,5,20,28]]
 assert not list(active_samples(split[:5]+[bound]+split[5:-1], bounds=True))

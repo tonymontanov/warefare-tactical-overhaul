@@ -437,6 +437,9 @@ static void install_battle_perf(void)
             if (backend == &perf_backends[0]) {
                 char flag[2];
                 int benchmark=shadow_benchmark(GetCommandLineA());
+                int early=!(GetEnvironmentVariableA("WTO_KEEP_DETAIL",flag,sizeof flag)==1 && flag[0]=='1');
+                if (benchmark || early) wto_logf("perf: World2 detail %s %s",early ? "filtered" : "original",
+                    walk_attach(render,benchmark,early) ? "installed" : "unavailable");
                 if (GetEnvironmentVariableA("WTO_KEEP_BOUNDS",flag,sizeof flag)==1 && flag[0]=='1')
                     wto_logf("perf: original World2 bounds requested");
                 else wto_logf("perf: World2 bounds %s %s",benchmark ? "checked" : "fast",

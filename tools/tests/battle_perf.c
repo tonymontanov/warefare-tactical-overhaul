@@ -8,7 +8,8 @@
 static int g_engine_ok, g_perf_squads = 12, g_perf_vehicles = 8;
 static int samples, forwards, warnings, reports;
 static int steps, present_delay, step_delay, step_map;
-static void *logic_addr(unsigned addr) { return 0; }
+static unsigned mock_logic;
+static void *logic_addr(unsigned addr) { return (void *)mock_logic; }
 static int fix_call(unsigned site, unsigned target, void *hook) { return 0; }
 static LONGLONG now;
 static char last[1024], gap_line[2048];
@@ -689,6 +690,108 @@ static void check_scene(FILE *f)
 /* Optional argv[1] points to the game directory bin/outrelease. These two
  * builds have file offsets equal to RVAs in .text and .rdata. Read the
  * bytes as data, never load the renderer or call its methods. */
+static unsigned walk_item[10];
+static unsigned walk_table[38];
+static unsigned fake_sphere(void *p,void *d,void *box,void *out)
+{
+    assert(p==walk_item && d==last && box==gap_line && out==probe_mgr);
+    now+=2;
+    return 0x101;
+}
+static unsigned __attribute__((fastcall)) fake_detail(void *o,int unused,void *ray,void *hit,unsigned flag)
+{
+    assert(o==walk_item && ray==last && hit==probe_mgr && flag==13);
+    now+=4;
+    return 3;
+}
+static void __attribute__((fastcall)) fake_list(void *q,int unused,void *node,unsigned flag)
+{
+    assert(q==last && node==gap_line && flag==7);
+    assert(sphere_probe(walk_item,q,node,probe_mgr)==0x101);
+    assert(detail_probe(walk_item,0,q,probe_mgr,13)==3);
+}
+static unsigned __attribute__((fastcall)) fake_walk(void *tree,int unused,void *q,unsigned i,unsigned level,unsigned flag)
+{
+    assert(tree==probe_mgr && i==19 && level==3);
+    now+=1;
+    list_probe(q,0,gap_line,flag);
+    return 12;
+}
+static void check_walk(FILE *f)
+{
+    static char image[0x26200];
+    WalkStats *s=&walk_stats[2];
+    unsigned obj[103]={0}, fields[6]={0,1,2,3,4,5};
+    assert(!walk_match(0x31D9E4,0x15320,fields,obj));
+    obj[102]=5;
+    assert(walk_match(0x31D9E4,0x15320,fields,obj));
+    assert(!walk_match(0x31D9D8,0x15320,fields,obj));
+    obj[102]=2;
+    assert(walk_match(0x31D9D8,0x15320,fields,obj));
+    assert(!walk_match(0,0x15320,fields,obj) && !walk_match(0x31D9D8,0,fields,obj));
+    obj[90]=32;
+    assert(!walk_match(0x31D9D8,0x15320,fields,obj));
+    assert(!fseek(f,0,SEEK_SET) && fread(image,1,sizeof image,f)==sizeof image);
+    image[0x2555D]^=1;
+    assert(!walk_attach(image,1,1));
+    image[0x2555D]^=1;
+    deny_write=1;
+    assert(!walk_attach(image,1,1));
+    deny_write=0;
+    assert(walk_attach(image,1,1) && !walk_attach(image,1,1));
+    {
+        unsigned vt[42]={0}, part[4]={0}, *ray[7]={0}, callback=0xE1A60;
+        static unsigned tables[(0xCAAB8-0xC9760)/4+9];
+        mock_logic=(unsigned)&callback-0x31D9D8;
+        callback+=mock_logic;
+        walk_world=(unsigned)tables-0xC9760;
+        tables[37]=walk_world+0x15320;
+        tables[41]=walk_world+0x17130;
+        tables[(0xCAAB8-0xC9760)/4+8]=walk_world+0x1D620;
+        obj[0]=(unsigned)tables;
+        obj[9]=(unsigned)part;
+        part[0]=walk_world+0xCAAB8;
+        fields[0]=(unsigned)&callback;
+        ray[6]=fields;
+        assert(!walk_excluded(obj,ray));
+        obj[90]=0;
+        assert(walk_excluded(obj,ray) && !detail_fast(obj,0,ray,NULL,0));
+        part[3]=1;
+        assert(!walk_excluded(obj,ray));
+        part[3]=0;
+        ++callback;
+        assert(!walk_excluded(obj,ray));
+        --callback;
+        obj[0]=(unsigned)vt;
+        assert(!walk_excluded(obj,ray));
+        mock_logic=0;
+        walk_world=(unsigned)image;
+    }
+    walk_fn=fake_walk; list_fn=fake_list; detail_fn=fake_detail; sphere_fn=fake_sphere;
+    walk_item[0]=(unsigned)walk_table;
+    memset(last,0,32);
+    active_probe.invalid=0;
+    active_sampling=GetCurrentThreadId();
+    active_probe.scope=2;
+    assert(walk_probe(probe_mgr,0,last,19,3,7)==12 && !walk_current);
+    assert(s->walks==1 && s->lists==1 && s->spheres==1 && s->hits==1);
+    assert(s->details==1 && s->missing==1 && s->total==7 && s->objects==6 && s->exact==4);
+    active_sampling=active_probe.scope=0;
+    assert(walk_probe(probe_mgr,0,last,19,3,7)==12 && s->walks==1);
+    walk_fn=NULL;
+    assert(!fseek(f,0,SEEK_SET) && fread(image,1,sizeof image,f)==sizeof image);
+    assert(walk_attach(image,0,1));
+    {
+        unsigned delta;
+        memcpy(&delta,image+0x254E3,4);
+        assert(delta+0x254E7==0x245A0);
+        memcpy(&delta,image+0x2555D,4);
+        assert(delta+(unsigned)(image+0x25561)==(unsigned)detail_fast);
+    }
+    walk_ready=0;
+    walk_fn=NULL; list_fn=NULL; detail_fn=NULL; sphere_fn=NULL;
+}
+
 static void check_renderer(const char *dir, const PerfBackend *backend)
 {
     FILE *f;
@@ -701,7 +804,7 @@ static void check_renderer(const char *dir, const PerfBackend *backend)
     assert(fread(&slot, sizeof slot, 1, f) == 1 && slot == 0x10000000u + backend->method);
     assert(!fseek(f, backend->method, SEEK_SET));
     assert(fread(code, 1, sizeof code, f) == sizeof code);
-    if (backend == &perf_backends[0]) check_scene(f);
+    if (backend == &perf_backends[0]) { check_scene(f); check_walk(f); }
     fclose(f);
     assert(perf_signature(code, backend));
     if (backend == &perf_backends[0]) {

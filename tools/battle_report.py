@@ -80,7 +80,35 @@ def bounds_totals(view, samples):
              for k in ('original_us','fast_us'))]
 
 
-def active_samples(lines, segments=False, bounds=False):
+def walk_totals(view, samples):
+    """Среднее на шаг для каждого источника запросов World2."""
+    for scope, name in enumerate(('Other', 'Mode0', 'Mode4')):
+        rows = [r['walk'][scope] for r, _ in samples if scope in r.get('walk', {})]
+        valid = [p for p in rows if p['missing'] <= p['details'] <= p['hits'] <= p['spheres']
+                 and p['exact_ms'] <= p['objects_ms'] <= p['total_ms']]
+        if not valid:
+            continue
+        yield [view, name, len(valid), len(rows)-len(valid),
+               *(round(mean(p[k] for p in valid), 1)
+                 for k in ('walks','lists','spheres','hits','details','missing')),
+               round(mean(p['total_ms']-p['objects_ms'] for p in valid), 4),
+               round(mean(p['objects_ms']-p['exact_ms'] for p in valid), 4),
+               round(mean(p['exact_ms'] for p in valid), 4)]
+
+
+def walk_groups(view, samples):
+    """Суммы за ракурс по фильтру, методу чтения ID и первой форме."""
+    groups = defaultdict(list)
+    for row, _ in samples:
+        for key, p in row.get('walk_groups', {}).items():
+            groups[key].append(p)
+    for key, rows in sorted(groups.items(), key=lambda item: -sum(p['ms'] for p in item[1])):
+        yield [view, *key, len(samples),
+               *(int(sum(p[k] for p in rows)) for k in ('calls','matched','positive','unstable')),
+               *(round(sum(p[k] for p in rows)/len(samples), 4) for k in ('ms','matched_ms'))]
+
+
+def active_samples(lines, segments=False, bounds=False, walk=False, by_shape=False):
     """Медианы этапов и пяти самых затратных групп каждого выбранного шага."""
     views = []
     current = None
@@ -104,6 +132,18 @@ def active_samples(lines, segments=False, bounds=False):
                 views[-1].append((row, current))
         elif current is not None and not done and '[wto.dll] active_parts: ' in line:
             row.update(fields(line))
+        elif by_shape and current is not None and not done and '[wto.dll] walk_group: ' in line:
+            m = re.search(r'walk_group: scope=([012]) filter=([0-9A-F]{8}) getter=([0-9A-F]{8}) shape=([0-9A-F]{8}) ', line)
+            p = fields(line)
+            if (m and all(p.get(k, -1) >= 0 for k in ('calls','matched','positive','unstable','ms','matched_ms'))
+                    and max(p['positive'], p['unstable']) <= p['matched'] <= p['calls']
+                    and p['matched_ms'] <= p['ms']):
+                row.setdefault('walk_groups', {})[m.groups()] = p
+        elif walk and current is not None and not done and '[wto.dll] active_walk: ' in line:
+            p = fields(line)
+            if all(p.get(k, -1) >= 0 for k in ('scope','walks','lists','spheres','hits','details','missing',
+                                               'total_ms','objects_ms','exact_ms')):
+                row.setdefault('walk', {})[p['scope']] = p
         elif bounds and current is not None and not done and '[wto.dll] active_bounds: ' in line:
             row['bounds'] = fields(line)
         elif segments and current is not None and not done and '[wto.dll] active_segment: ' in line:
@@ -126,6 +166,12 @@ def active_samples(lines, segments=False, bounds=False):
     if not done or len(views) != 3:
         return
     for i, samples in enumerate(views, 1):
+        if by_shape:
+            yield from walk_groups(i, samples)
+            continue
+        if walk:
+            yield from walk_totals(i, samples)
+            continue
         if bounds:
             yield from bounds_totals(i, samples)
             continue
@@ -384,9 +430,21 @@ if __name__ == '__main__':
     mode.add_argument('--active-samples', action='store_true', help='Обновление активных объектов по ракурсам и типам')
     mode.add_argument('--segments', action='store_true', help='Повторы проверок участков пути внутри ИИ')
     mode.add_argument('--bounds', action='store_true', help='Сверка границ World2 и время на копиях данных')
+    mode.add_argument('--walk', action='store_true', help='Обход дерева и проверки объектов World2')
+    mode.add_argument('--walk-groups', action='store_true', help='Стоимость точных проверок по группам World2')
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.walk_groups:
+            print('View Scope Filter Getter Shape Samples Calls Matched Positive Unstable Mean_ms Matched_ms')
+            for values in active_samples(log, by_shape=True):
+                print(*values)
+            raise SystemExit(0)
+        if args.walk:
+            print('View Scope Samples Invalid Walks Lists Spheres Hits Details Missing Tree_ms Lists_ms Detail_ms')
+            for values in active_samples(log, walk=True):
+                print(*values)
+            raise SystemExit(0)
         if args.bounds:
             print('View Samples Invalid Calls Outside Inside Disagree Replayed Original_ns Candidate_ns')
             for values in active_samples(log, bounds=True):
