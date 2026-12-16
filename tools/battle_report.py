@@ -14,7 +14,11 @@ STREAM_KEYS = ('batches meshes bytes vertices triangles total_ms setup_ms fill_m
                'pack_ms submit_ms draw_ms').split()
 
 
-def shadow_samples(lines, stream=False):
+PREP_KEYS = ('total_ms boxes large box_ms state_ms collect_ms four four_ms one one_ms '
+             'keys lookup_ms adds append_ms').split()
+
+
+def shadow_samples(lines, stream=False, prepare=False):
     """Медианы по ракурсам последнего завершённого автотеста."""
     groups = []
     complete = False
@@ -28,6 +32,16 @@ def shadow_samples(lines, stream=False):
             groups.append([])
         elif '[wto.dll] bench: complete' in line:
             complete = True
+        elif groups and not complete and prepare and '[wto.dll] shadow_prep: ' in line:
+            row = fields(line)
+            if (all(row.get(k, -1) >= 0 for k in PREP_KEYS) and row['large'] <= row['boxes']
+                    and row['keys'] == row['adds']
+                    and row['lookup_ms'] + row['append_ms'] <= row['one_ms'] + .00016
+                    and sum(row[k] for k in ('box_ms','state_ms','collect_ms','four_ms','one_ms'))
+                    <= row['total_ms'] + .00031):
+                groups[-1].append(row)
+            else:
+                groups[-1].append(None)
         elif groups and not complete and stream and '[wto.dll] shadow_stream: ' in line:
             row = fields(line)
             if (not row.get('invalid') and all(row.get(k, -1) >= 0 for k in STREAM_KEYS)
@@ -39,7 +53,7 @@ def shadow_samples(lines, stream=False):
                 groups[-1].append(row)
             else:
                 groups[-1].append(None)
-        elif groups and not complete and not stream and '[wto.dll] shadow_sample: ' in line:
+        elif groups and not complete and not stream and not prepare and '[wto.dll] shadow_sample: ' in line:
             row = fields(line)
             keys = SAMPLE_KEYS + TAIL_KEYS if any(k in row for k in TAIL_KEYS) else SAMPLE_KEYS
             if (all(row.get(k, -1) >= 0 for k in keys)
@@ -48,9 +62,16 @@ def shadow_samples(lines, stream=False):
                 groups[-1].append(row)
     if complete and len(groups) == 3 and all(groups):
         for i, group in enumerate(groups, 1):
-            if stream:
+            if stream or prepare:
                 valid = [r for r in group if r is not None]
-                if valid:
+                if valid and prepare:
+                    yield [i, len(valid), len(group)-len(valid),
+                           *(round(median(r[k] for r in valid), 4) for k in PREP_KEYS),
+                           *(int(sum(r[k] for r in valid)) if all(k in r for r in valid) else '-'
+                             for k in ('corners','repeats')),
+                           int(max(r['failed'] for r in group if r and 'failed' in r))
+                           if all(r and 'failed' in r for r in group) else '-']
+                elif valid:
                     yield [i, len(valid), len(group)-len(valid),
                            *(round(median(r[k] for r in valid), 4) for k in STREAM_KEYS + ['other_ms']),
                            int(sum(r['checked'] for r in valid)) if all('checked' in r for r in valid) else '-']
@@ -464,6 +485,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
+    mode.add_argument('--shadow-prep', action='store_true', help='Подготовка теней World2 +48400')
     mode.add_argument('--shadow-stream', action='store_true', help='Буферы теней World2 +552E0')
     mode.add_argument('--shadow-samples', action='store_true', help='Медианы выборочных замеров +43D00 по ракурсам автотеста')
     mode.add_argument('--active-samples', action='store_true', help='Обновление активных объектов по ракурсам и типам')
@@ -503,6 +525,11 @@ if __name__ == '__main__':
         if args.active_samples:
             print('View VTable Method Samples Calls Timer_ms Loop_ms Flush_ms')
             for values in active_samples(log):
+                print(*values)
+            raise SystemExit(0)
+        if args.shadow_prep:
+            print('View Samples Invalid', *PREP_KEYS, 'CheckedCorners RepeatedPoints Failed')
+            for values in shadow_samples(log, prepare=True):
                 print(*values)
             raise SystemExit(0)
         if args.shadow_stream:

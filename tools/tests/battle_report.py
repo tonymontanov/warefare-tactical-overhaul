@@ -68,6 +68,14 @@ for view in range(1, 4):
 assert not list(shadow_samples(route))
 batch = stamp + ('shadow_stream: batches=2 meshes=30 bytes=2048 vertices=42 triangles=14 '
                  'total_ms=4 setup_ms=0.1 fill_ms=2 copy_ms=1 pack_ms=0.5 submit_ms=0.3 draw_ms=0.6 checked=12')
+prep = stamp + ('shadow_prep: total_ms=5 boxes=100 large=5 box_ms=1 state_ms=0.1 collect_ms=1 '
+                'four=15 four_ms=0.3 one=23 one_ms=2 keys=50 lookup_ms=1 adds=50 append_ms=0.2 corners=24 repeats=2 failed=0')
+preps = [prep if line == detail else line for line in route]
+assert not list(shadow_samples(preps, prepare=True))
+preps.append(stamp + 'bench: complete')
+assert list(shadow_samples(preps, prepare=True)) == [
+    [v,1,0,5,100,5,1,0.1,1,15,0.3,23,2,50,1,50,0.2,24,2,0] for v in range(1,4)]
+assert not list(shadow_samples([x.replace('adds=50','adds=51') for x in preps], prepare=True))
 streams = [batch if line == detail else line for line in route]
 assert not list(shadow_samples(streams, stream=True))
 streams.append(stamp + 'bench: complete')

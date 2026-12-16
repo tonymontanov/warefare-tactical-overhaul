@@ -557,6 +557,32 @@ static void check_scene_parts(FILE *f, char *mock)
     assert(stream_attach(mock) && !stream_attach(mock));
     assert((unsigned char)mock[0x55697]==0x90 && (unsigned char)mock[0x55690]==0xE8);
     stream_copy_fn=NULL; stream_matrix_fn=NULL; stream_setup_fn=NULL;
+    assert(!fseek(f,0x484DC,SEEK_SET) && fread(mock+0x484DC,1,0x16B,f)==0x16B);
+    assert(!fseek(f,0x56123,SEEK_SET) && fread(mock+0x56123,1,0x21,f)==0x21);
+    mock[0x56140]^=1;
+    assert(!prep_attach(mock) && !prep_fn[0]);
+    mock[0x56140]^=1;
+    deny_write=1;
+    assert(!prep_attach(mock));
+    deny_write=0;
+    assert(prep_attach(mock) && !prep_attach(mock));
+    memset(prep_fn,0,sizeof prep_fn);
+    assert(!fseek(f,0x3DBE2,SEEK_SET) && fread(mock+0x3DBE2,1,0x3E3,f)==0x3E3);
+    mock[0x3DFB0]^=1;
+    assert(!shadow_box_attach(mock,1));
+    mock[0x3DFB0]^=1;
+    deny_write=1;
+    assert(!shadow_box_attach(mock,1));
+    deny_write=0;
+    assert(shadow_box_attach(mock,0) && !shadow_box_attach(mock,0));
+    assert((unsigned char)mock[0x3DBEA]==0x90 && (unsigned char)mock[0x3DBF1]==0x90);
+    assert(*(unsigned *)(mock+0x3DE2D+15)+19==408);
+    shadow_corner=NULL; shadow_expand=NULL;
+    assert(!fseek(f,0x3DBE2,SEEK_SET) && fread(mock+0x3DBE2,1,0x3E3,f)==0x3E3);
+    assert(shadow_box_attach(mock,1));
+    assert(*(unsigned *)(mock+0x3DBEE)+(unsigned)(mock+0x3DBF2)==(unsigned)check_expand);
+    assert(*(unsigned *)(mock+0x3DE37)+(unsigned)(mock+0x3DE3B)==(unsigned)shadow_edges);
+    shadow_corner=NULL; shadow_expand=NULL;
     assert(!fseek(f, SHADOW_TARGET, SEEK_SET));
     assert(fread(mock + SHADOW_TARGET, 1, 0x2D3, f) == 0x2D3);
     mock[SHADOW_SITE+1] ^= 1;
@@ -687,6 +713,49 @@ static unsigned __attribute__((fastcall)) test_setup(void *self,int unused,unsig
     now+=2;
     return a+b+c+d+e+f+g;
 }
+static unsigned corners;
+static unsigned __attribute__((fastcall)) fake_corner(void *self,int unused,unsigned *out,unsigned k)
+{
+    ++corners;
+    out[0]=k; out[1]=0x80000000u+k; out[2]=~k;
+    return (unsigned)out;
+}
+
+static unsigned __attribute__((fastcall)) fake_expand(void *self,int unused,void *point)
+{
+    ((unsigned *)self)[6]=*(unsigned *)point;
+    return (unsigned)self;
+}
+
+static void check_edges(void)
+{
+    unsigned v[74]={0}, i, point=0;
+    static const unsigned char expected[24]={0,1,0,2,0,4,3,1,3,2,3,7,5,1,5,4,5,7,6,2,6,4,6,7};
+    assert(!memcmp(expected,edge_order,sizeof expected));
+    shadow_corner=fake_corner;
+    shadow_expand=fake_expand;
+    box_check=0;
+    shadow_edges(v,v+1);
+    assert(corners==8 && !v[0] && !v[73]);
+    for (i=0;i<24;++i) {
+        unsigned k=edge_order[i];
+        assert(v[1+i*3]==k && v[2+i*3]==0x80000000u+k && v[3+i*3]==~k);
+    }
+    prep_owner=GetCurrentThreadId();
+    box_check=1;
+    shadow_edges(v,v+1);
+    assert(corners==40 && prep.checked==24 && !box_failed);
+    point=v[6];
+    assert(check_expand(v,0,&point)==(unsigned)v && prep.repeated==1 && !box_failed);
+    ++point;
+    prep.points=0;
+    check_expand(v,0,&point);
+    assert(box_failed && v[6]==point);
+    box_failed=box_check=prep_owner=0;
+    memset(&prep,0,sizeof prep);
+    shadow_corner=NULL; shadow_expand=NULL;
+}
+
 static void check_stream(void)
 {
     void *table[83]={0}, **vt=table, *data=NULL;
@@ -1035,6 +1104,7 @@ int main(int argc, char **argv)
     if (argc > 1) {
         check_step_signature(argv[1]);
         check_stream();
+        check_edges();
         check_renderer(argv[1], &perf_backends[0]);
         check_renderer(argv[1], &perf_backends[1]);
     }
