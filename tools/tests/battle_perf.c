@@ -522,13 +522,13 @@ static void check_scene_parts(FILE *f, char *mock)
     assert(!fseek(f, INDEX_SITE, SEEK_SET));
     assert(fread(mock + INDEX_SITE, 1, 48, f) == 48);
     mock[INDEX_SITE+47] ^= 1;
-    assert(!scene_indices_attach(mock));
+    assert(!scene_indices_attach(mock,0));
     mock[INDEX_SITE+47] ^= 1;
     deny_write = 1;
-    assert(!scene_indices_attach(mock));
+    assert(!scene_indices_attach(mock,0));
     deny_write = 0;
     if (IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE))
-        assert(scene_indices_attach(mock) && !scene_indices_attach(mock));
+        assert(scene_indices_attach(mock,0) && !scene_indices_attach(mock,0));
     assert(shadow_benchmark("Warfare.exe --wtobench"));
     assert(shadow_benchmark("\"D:\\Games Folder\\Warfare.exe\" --wtobench"));
     assert(!shadow_benchmark("\"D:\\Games --wtobench Folder\\Warfare.exe\""));
@@ -546,6 +546,17 @@ static void check_scene_parts(FILE *f, char *mock)
     assert(shadow_calls[0] == mock + 0x3AE30 && shadow_calls[1] == mock + 0x42190 &&
            shadow_calls[2] == mock + 0x3AA90);
     memset(shadow_calls, 0, sizeof shadow_calls);
+    assert(!fseek(f,0x552E0,SEEK_SET));
+    assert(fread(mock+0x552E0,1,0x770,f)==0x770);
+    mock[0x55918]^=1;
+    assert(!stream_attach(mock) && (unsigned char)mock[0x555FF]==0x8B);
+    mock[0x55918]^=1;
+    deny_write=1;
+    assert(!stream_attach(mock));
+    deny_write=0;
+    assert(stream_attach(mock) && !stream_attach(mock));
+    assert((unsigned char)mock[0x55697]==0x90 && (unsigned char)mock[0x55690]==0xE8);
+    stream_copy_fn=NULL; stream_matrix_fn=NULL; stream_setup_fn=NULL;
     assert(!fseek(f, SHADOW_TARGET, SEEK_SET));
     assert(fread(mock + SHADOW_TARGET, 1, 0x2D3, f) == 0x2D3);
     mock[SHADOW_SITE+1] ^= 1;
@@ -652,6 +663,56 @@ static void check_scene_parts(FILE *f, char *mock)
     assert((unsigned char)mock[SCENE_DRAW_SITE+1] == (0x59 ^ 1));
     memset(scene_original, 0, sizeof scene_original);
     puts("World2 scene parts OK");
+}
+
+static HRESULT WINAPI test_lock(void *buf,unsigned off,unsigned size,void **out,unsigned flags)
+{
+    assert(off==1 && size==17 && flags==2);
+    *out=buf;
+    return 0;
+}
+static HRESULT WINAPI test_unlock(void *buf) { now+=5; return 0; }
+static HRESULT WINAPI test_draw(void *dev,unsigned mode,int base,unsigned first,unsigned count,
+                                unsigned index,unsigned primitives)
+{
+    assert(mode==4 && base==-1 && first==1 && count==20 && index==4 && primitives==6);
+    now+=7;
+    return 12;
+}
+static void *test_copy(void *dst,const void *src,unsigned n) { now+=3; return memcpy(dst,src,n); }
+static void *__attribute__((fastcall)) test_matrix(void *obj,int unused) { now+=1; return obj; }
+static unsigned __attribute__((fastcall)) test_setup(void *self,int unused,unsigned a,unsigned b,
+    unsigned c,unsigned d,unsigned e,unsigned f,unsigned g)
+{
+    now+=2;
+    return a+b+c+d+e+f+g;
+}
+static void check_stream(void)
+{
+    void *table[83]={0}, **vt=table, *data=NULL;
+    unsigned src=13,dst=0;
+    LONGLONG save=now;
+    table[11]=test_lock; table[12]=test_unlock; table[82]=test_draw;
+    stream_copy_fn=test_copy; stream_matrix_fn=test_matrix; stream_setup_fn=test_setup;
+    assert(stream_copy(&dst,&src,4)==&dst && dst==13 && !stream.meshes);
+    stream_owner=GetCurrentThreadId();
+    assert(stream_setup(&vt,0,1,2,3,4,5,6,7)==28);
+    assert(!stream_lock(&vt,1,17,&data,2) && data==&vt);
+    stream_copy(&dst,&src,4);
+    now+=4;
+    assert(stream_matrix(&vt,0)==&vt);
+    assert(!stream_unlock(&vt));
+    assert(stream_draw(&vt,4,-1,1,20,4,6)==12);
+    assert(!stream.invalid && !stream.phase && stream.meshes==1 && stream.batches==1);
+    assert(stream.bytes==4 && stream.vertices==20 && stream.triangles==6);
+    assert(stream.setup==2 && stream.fill==8 && stream.copy==3 && stream.pack==4);
+    assert(stream.submit==5 && stream.draw==7);
+    stream_unlock(&vt);
+    assert(stream.invalid);
+    stream_owner=0;
+    stream_copy_fn=NULL; stream_matrix_fn=NULL; stream_setup_fn=NULL;
+    memset(&stream,0,sizeof stream);
+    now=save;
 }
 
 /* Never call any copied game code. */
@@ -954,6 +1015,18 @@ int main(int argc, char **argv)
         memset(out,0xcc,sizeof out);
         assert(pack_indices(src+1,&end,i,add) == src+1+2*i);
         assert(end == out+1+i && *end == 0xcccccccc && out[0] == 0xcccccccc);
+        stream_owner=GetCurrentThreadId();
+        stream.meshes=1;
+        stream.checked=0;
+        end=out+1;
+        assert(checked_indices(src+1,&end,i,add)==src+1+2*i);
+        assert(!index_failed && stream.checked==i && end==out+1+i);
+        index_failed=1;
+        end=out+1;
+        assert(checked_indices(src+1,&end,i,add)==src+1+2*i && end==out+1+i);
+        index_failed=0;
+        stream_owner=0;
+        memset(&stream,0,sizeof stream);
         for (j=0; j<i; ++j)
             assert(out[j+1] == ((src[1+2*j]+add) | ((src[2+2*j]+add)<<16)));
     }
@@ -961,6 +1034,7 @@ int main(int argc, char **argv)
     assert(!strcmp(perf_backends[0].module, "world2.dll"));
     if (argc > 1) {
         check_step_signature(argv[1]);
+        check_stream();
         check_renderer(argv[1], &perf_backends[0]);
         check_renderer(argv[1], &perf_backends[1]);
     }

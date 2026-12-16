@@ -67,13 +67,16 @@ static void shadow_static(void *a,void *b,void *c,void *d,void *e,int f)
     if (sample) shadow_stop(2, &start);
 }
 
+#include "shadow_stream.inc"
 typedef void (__attribute__((fastcall)) *ShadowTail4)(void *,int,int,int,int,int);
 typedef void (__attribute__((fastcall)) *ShadowTail3)(void *,int,int,int,int);
 static void __attribute__((fastcall)) shadow_tail4(void *self,int unused,int a,int b,int c,int d)
 {
     LARGE_INTEGER start;
     int sample = shadow_start(&start);
+    if (sample) stream_owner=shadow_sampling;
     ((ShadowTail4)shadow_calls[3])(self,0,a,b,c,d);
+    if (sample) stream_owner=0;
     if (sample) shadow_stop(3, &start);
 }
 
@@ -89,6 +92,7 @@ static void shadow_report(LONGLONG elapsed)
 {
     double ms = 1000.0 / perf_frequency;
     if (shadow_sample.invalid) return;
+    stream_report(ms,shadow_sample.ticks[3]);
     wto_logf("shadow_sample: total_ms=%.3f skin_n=%d skin_ms=%.3f material_n=%d material_ms=%.3f same=%d static_n=%d static_ms=%.3f tail552e0_ms=%.3f tail538b0_ms=%.3f",
              elapsed * ms, shadow_sample.calls[0], shadow_sample.ticks[0] * ms,
              shadow_sample.calls[1], shadow_sample.ticks[1] * ms, shadow_sample.same,

@@ -31,7 +31,35 @@ static const unsigned *pack_indices(const unsigned *src, unsigned **output,
     return src;
 }
 
-static int scene_indices_attach(char *base)
+/* Never read back a locked GPU buffer. During benchmark sampling,
+ * verify every 64th mesh in scratch space before copying its words. */
+static volatile LONG index_failed;
+static const unsigned *checked_indices(const unsigned *src,unsigned **out,unsigned pairs,unsigned base)
+{
+    unsigned i;
+    if (!index_failed && stream_active() && (stream.meshes&63)==1 && pairs<=2048) {
+        static unsigned tmp[2048];
+        unsigned *end=tmp;
+        const unsigned *next=pack_indices(src,&end,pairs,base);
+        for (i=0;i<pairs;++i)
+            if (tmp[i]!=((src[i*2]+base)|((src[i*2+1]+base)<<16))) break;
+        stream.checked+=i;
+        if (i==pairs && next==src+2*pairs && end==tmp+pairs) {
+            memcpy(*out,tmp,4*pairs);
+            *out+=pairs;
+            return next;
+        }
+        InterlockedExchange(&index_failed,1);
+        wto_logf("perf: index mismatch, using scalar loop");
+    }
+    if (!index_failed) return pack_indices(src,out,pairs,base);
+    for (i=0;i<pairs;++i)
+        (*out)[i]=(src[2*i]+base)|((src[2*i+1]+base)<<16);
+    *out+=pairs;
+    return src+2*pairs;
+}
+
+static int scene_indices_attach(char *base,int benchmark)
 {
     static const unsigned char expected[] =
         "\x8b\x11\x8b\x71\x04\x03\x74\x24\x14\x83\xc1\x04\xc1\xe6\x10\x03"
@@ -44,7 +72,7 @@ static int scene_indices_attach(char *base)
     };
     char *site = base + INDEX_SITE;
     DWORD old;
-    unsigned offset = (unsigned)pack_indices - (unsigned)(site + 13);
+    unsigned offset = (unsigned)(benchmark ? checked_indices : pack_indices) - (unsigned)(site + 13);
     if (!IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE) ||
         !readable(site,sizeof expected-1) || memcmp(site,expected,sizeof expected-1) ||
         !VirtualProtect(site,sizeof call,PAGE_EXECUTE_READWRITE,&old)) return 0;

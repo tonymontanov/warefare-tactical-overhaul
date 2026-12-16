@@ -10,7 +10,11 @@ SAMPLE_KEYS = 'total_ms skin_n skin_ms material_n material_ms same static_n stat
 TAIL_KEYS = ['tail552e0_ms', 'tail538b0_ms']
 
 
-def shadow_samples(lines):
+STREAM_KEYS = ('batches meshes bytes vertices triangles total_ms setup_ms fill_ms copy_ms '
+               'pack_ms submit_ms draw_ms').split()
+
+
+def shadow_samples(lines, stream=False):
     """Медианы по ракурсам последнего завершённого автотеста."""
     groups = []
     complete = False
@@ -24,7 +28,18 @@ def shadow_samples(lines):
             groups.append([])
         elif '[wto.dll] bench: complete' in line:
             complete = True
-        elif groups and not complete and '[wto.dll] shadow_sample: ' in line:
+        elif groups and not complete and stream and '[wto.dll] shadow_stream: ' in line:
+            row = fields(line)
+            if (not row.get('invalid') and all(row.get(k, -1) >= 0 for k in STREAM_KEYS)
+                    and row['copy_ms'] + row['pack_ms'] <= row['fill_ms'] + .00016
+                    and sum(row[k] for k in ('setup_ms','fill_ms','submit_ms','draw_ms'))
+                    <= row['total_ms'] + .00026):
+                row['other_ms'] = max(0, row['total_ms'] - sum(row[k] for k in
+                                      ('setup_ms','fill_ms','submit_ms','draw_ms')))
+                groups[-1].append(row)
+            else:
+                groups[-1].append(None)
+        elif groups and not complete and not stream and '[wto.dll] shadow_sample: ' in line:
             row = fields(line)
             keys = SAMPLE_KEYS + TAIL_KEYS if any(k in row for k in TAIL_KEYS) else SAMPLE_KEYS
             if (all(row.get(k, -1) >= 0 for k in keys)
@@ -33,6 +48,13 @@ def shadow_samples(lines):
                 groups[-1].append(row)
     if complete and len(groups) == 3 and all(groups):
         for i, group in enumerate(groups, 1):
+            if stream:
+                valid = [r for r in group if r is not None]
+                if valid:
+                    yield [i, len(valid), len(group)-len(valid),
+                           *(round(median(r[k] for r in valid), 4) for k in STREAM_KEYS + ['other_ms']),
+                           int(sum(r['checked'] for r in valid)) if all('checked' in r for r in valid) else '-']
+                continue
             yield [i, len(group), *(round(median(r[k] for r in group), 4)
                                     if all(k in r for r in group) else '-' for k in SAMPLE_KEYS + TAIL_KEYS)]
 
@@ -442,6 +464,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
+    mode.add_argument('--shadow-stream', action='store_true', help='Буферы теней World2 +552E0')
     mode.add_argument('--shadow-samples', action='store_true', help='Медианы выборочных замеров +43D00 по ракурсам автотеста')
     mode.add_argument('--active-samples', action='store_true', help='Обновление активных объектов по ракурсам и типам')
     mode.add_argument('--segments', action='store_true', help='Повторы проверок участков пути внутри ИИ')
@@ -480,6 +503,11 @@ if __name__ == '__main__':
         if args.active_samples:
             print('View VTable Method Samples Calls Timer_ms Loop_ms Flush_ms')
             for values in active_samples(log):
+                print(*values)
+            raise SystemExit(0)
+        if args.shadow_stream:
+            print('View Samples Invalid', *STREAM_KEYS, 'other_ms', 'CheckedPairs')
+            for values in shadow_samples(log, stream=True):
                 print(*values)
             raise SystemExit(0)
         if args.shadow_samples:

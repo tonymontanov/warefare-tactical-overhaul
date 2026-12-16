@@ -66,6 +66,14 @@ route = []
 for view in range(1, 4):
     route.extend([stamp + f'bench: view {view} at 1', detail, detail.replace('same=1','same=5')])
 assert not list(shadow_samples(route))
+batch = stamp + ('shadow_stream: batches=2 meshes=30 bytes=2048 vertices=42 triangles=14 '
+                 'total_ms=4 setup_ms=0.1 fill_ms=2 copy_ms=1 pack_ms=0.5 submit_ms=0.3 draw_ms=0.6 checked=12')
+streams = [batch if line == detail else line for line in route]
+assert not list(shadow_samples(streams, stream=True))
+streams.append(stamp + 'bench: complete')
+assert list(shadow_samples(streams, stream=True)) == [
+    [v,1,0,2,30,2048,42,14,4,0.1,2,1,0.5,0.3,0.6,1,12] for v in range(1,4)]
+assert not list(shadow_samples([x.replace('copy_ms=1','copy_ms=3') for x in streams], stream=True))
 route.append(stamp + 'bench: complete')
 assert list(shadow_samples(route)) == [[v, 1, 8, 2, 3, 4, 1, 1, 4, 2, '-', '-'] for v in range(1, 4)]
 with_tail = [line + ' tail552e0_ms=0.1 tail538b0_ms=0.5' if line == detail else line for line in route]

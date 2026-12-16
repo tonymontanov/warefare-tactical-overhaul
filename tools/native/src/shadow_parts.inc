@@ -34,6 +34,7 @@ static void __attribute__((fastcall)) shadow_draw(void *self, int unused, int *l
     }
     if (measure && shadow_calls[0] && !(shadow_sequence++ % 17)) {
         memset(&shadow_sample, 0, sizeof shadow_sample);
+        memset(&stream,0,sizeof stream);
         shadow_sampling = perf_scene_owner;
     }
     shadow_original(self, 0, list);
@@ -73,13 +74,17 @@ static int shadow_attach(char *base)
     memcpy(site + 1, &offset, 4);
     VirtualProtect(site, 5, old, &old);
     FlushInstructionCache(GetCurrentProcess(), site, 5);
-    if (shadow_benchmark(GetCommandLineA())) {
+    {
         char flag[2];
+        int benchmark=shadow_benchmark(GetCommandLineA());
+        if (GetEnvironmentVariableA("WTO_KEEP_INDICES",flag,sizeof flag)==1 && flag[0]=='1')
+            wto_logf("perf: original World2 indices requested");
+        else wto_logf("perf: packed indices %s",scene_indices_attach(base,benchmark) ? "installed" : "unavailable");
+        if (!benchmark) return 1;
         wto_logf("perf: shadow sampling %s", shadow_sample_attach(base) ? "installed" : "unavailable");
+        if (shadow_calls[0]) wto_logf("perf: shadow stream %s", stream_attach(base) ? "installed" : "unavailable");
         if (GetEnvironmentVariableA("WTO_TEST_MATRIX",flag,sizeof flag) == 1 && flag[0] == '1')
             wto_logf("perf: direct matrix copy %s", shadow_matrix_attach(base) ? "installed" : "unavailable");
-        if (GetEnvironmentVariableA("WTO_TEST_INDICES",flag,sizeof flag) == 1 && flag[0] == '1')
-            wto_logf("perf: packed indices %s", scene_indices_attach(base) ? "installed" : "unavailable");
     }
     return 1;
 }
