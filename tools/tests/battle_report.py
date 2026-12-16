@@ -74,8 +74,11 @@ preps = [prep if line == detail else line for line in route]
 assert not list(shadow_samples(preps, prepare=True))
 preps.append(stamp + 'bench: complete')
 assert list(shadow_samples(preps, prepare=True)) == [
-    [v,1,0,5,100,5,1,0.1,1,15,0.3,23,2,50,1,50,0.2,24,2,0] for v in range(1,4)]
+    [v,1,0,5,100,5,1,0.1,1,15,0.3,23,2,50,1,50,0.2,24,2,0]+['-']*6 for v in range(1,4)]
 assert not list(shadow_samples([x.replace('adds=50','adds=51') for x in preps], prepare=True))
+clips = [x + ' matched=4 emitted=19 overflow=1 clip_failed=0' if x == prep else x for x in preps]
+assert list(shadow_samples(clips, prepare=True))[0][-6:] == [5,4,80,19,1,0]
+assert list(shadow_samples([x.replace('matched=4','matched=6') for x in clips], prepare=True))[0][-6:] == ['-']*6
 streams = [batch if line == detail else line for line in route]
 assert not list(shadow_samples(streams, stream=True))
 streams.append(stamp + 'bench: complete')

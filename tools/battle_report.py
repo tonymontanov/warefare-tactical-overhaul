@@ -18,6 +18,17 @@ PREP_KEYS = ('total_ms boxes large box_ms state_ms collect_ms four four_ms one o
              'keys lookup_ms adds append_ms').split()
 
 
+def clip_totals(rows):
+    if not all(all(r.get(k, -1) >= 0 for k in ('matched','emitted','overflow','clip_failed'))
+               and r['matched'] + r['overflow'] <= r['large'] and r['clip_failed'] <= 1
+               for r in rows):
+        return ['-'] * 6
+    large, matched, emitted, overflow = (int(sum(r[k] for r in rows))
+                                         for k in ('large','matched','emitted','overflow'))
+    return [large, matched, round(100*matched/large, 2) if large else 0,
+            emitted, overflow, int(max(r['clip_failed'] for r in rows))]
+
+
 def shadow_samples(lines, stream=False, prepare=False):
     """Медианы по ракурсам последнего завершённого автотеста."""
     groups = []
@@ -70,7 +81,7 @@ def shadow_samples(lines, stream=False, prepare=False):
                            *(int(sum(r[k] for r in valid)) if all(k in r for r in valid) else '-'
                              for k in ('corners','repeats')),
                            int(max(r['failed'] for r in group if r and 'failed' in r))
-                           if all(r and 'failed' in r for r in group) else '-']
+                           if all(r and 'failed' in r for r in group) else '-', *clip_totals(valid)]
                 elif valid:
                     yield [i, len(valid), len(group)-len(valid),
                            *(round(median(r[k] for r in valid), 4) for k in STREAM_KEYS + ['other_ms']),
@@ -528,7 +539,8 @@ if __name__ == '__main__':
                 print(*values)
             raise SystemExit(0)
         if args.shadow_prep:
-            print('View Samples Invalid', *PREP_KEYS, 'CheckedCorners RepeatedPoints Failed')
+            print('View Samples Invalid', *PREP_KEYS, 'CheckedCorners RepeatedPoints Failed',
+                  'ClipBoxes Matched Hit_pct Points Overflow ClipFailed')
             for values in shadow_samples(log, prepare=True):
                 print(*values)
             raise SystemExit(0)

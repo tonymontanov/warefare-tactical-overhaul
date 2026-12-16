@@ -74,7 +74,7 @@ static void __attribute__((fastcall)) pass48400(void *self, int unused, void *fi
         t->shadow_valid = 0;
         t->shadow_owner = shadow_original ? self : 0;
         if (shadow_original) t->shadow_input = shadow_count(self, list, 0x278);
-        if (prep_fn[0] && !(shadow_sequence%17)) {
+        if (prep_fn[1] && !(shadow_sequence%17)) {
             memset(&prep,0,sizeof prep);
             prep.start=prep_clock();
             prep_owner=perf_scene_owner;

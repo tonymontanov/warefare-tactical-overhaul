@@ -93,10 +93,16 @@ static int shadow_attach(char *base)
             wto_logf("perf: original shadow boxes requested");
         else wto_logf("perf: shadow boxes %s %s",verify ? "checked" : "fast",
                       shadow_box_attach(base,verify) ? "installed" : "unavailable");
+        if (benchmark && shadow_sample_attach(base)) {
+            wto_logf("perf: shadow sampling installed");
+            wto_logf("perf: shadow stream %s",stream_attach(base) ? "installed" : "unavailable");
+            wto_logf("perf: shadow preparation %s",prep_attach(base) ? "installed" : "unavailable");
+        } else if (benchmark) wto_logf("perf: shadow sampling unavailable");
+        if (GetEnvironmentVariableA("WTO_KEEP_CLIP",flag,sizeof flag)==1 && flag[0]=='1')
+            wto_logf("perf: original shadow clipping requested");
+        else if (!benchmark || prep_fn[1])
+            wto_logf("perf: shadow clipping cache %s",clip_attach(base) ? "installed" : "unavailable");
         if (!benchmark) return 1;
-        wto_logf("perf: shadow sampling %s", shadow_sample_attach(base) ? "installed" : "unavailable");
-        if (shadow_calls[0]) wto_logf("perf: shadow stream %s", stream_attach(base) ? "installed" : "unavailable");
-        if (shadow_calls[0]) wto_logf("perf: shadow preparation %s",prep_attach(base) ? "installed" : "unavailable");
         if (GetEnvironmentVariableA("WTO_TEST_MATRIX",flag,sizeof flag) == 1 && flag[0] == '1')
             wto_logf("perf: direct matrix copy %s", shadow_matrix_attach(base) ? "installed" : "unavailable");
     }

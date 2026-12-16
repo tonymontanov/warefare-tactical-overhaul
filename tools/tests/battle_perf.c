@@ -566,6 +566,22 @@ static void check_scene_parts(FILE *f, char *mock)
     assert(!prep_attach(mock));
     deny_write=0;
     assert(prep_attach(mock) && !prep_attach(mock));
+    assert(!fseek(f,0x3E025,SEEK_SET) && fread(mock+0x3E025,1,0x616,f)==0x616);
+    mock[0x3E637]^=1;
+    assert(!clip_attach(mock) && !clip_emit);
+    mock[0x3E637]^=1;
+    deny_write=1;
+    assert(!clip_attach(mock));
+    deny_write=0;
+    assert(clip_attach(mock) && !clip_attach(mock));
+    clip_emit=NULL;
+    memset(prep_fn,0,sizeof prep_fn);
+    assert(!fseek(f,0x3E025,SEEK_SET) && fread(mock+0x3E025,1,0x616,f)==0x616);
+    assert(!fseek(f,0x484DC,SEEK_SET) && fread(mock+0x484DC,1,0x16B,f)==0x16B);
+    assert(clip_attach(mock) && prep_fn[0]==mock+0x3DC60 && !prep_fn[1]);
+    assert(*(unsigned *)(mock+0x484DD)+(unsigned)(mock+0x484E1)==(unsigned)prep_box);
+    assert(*(unsigned *)(mock+0x3E026)+(unsigned)(mock+0x3E02A)==(unsigned)clip_point);
+    clip_emit=NULL;
     memset(prep_fn,0,sizeof prep_fn);
     assert(!fseek(f,0x3DBE2,SEEK_SET) && fread(mock+0x3DBE2,1,0x3E3,f)==0x3E3);
     mock[0x3DFB0]^=1;
@@ -754,6 +770,97 @@ static void check_edges(void)
     box_failed=box_check=prep_owner=0;
     memset(&prep,0,sizeof prep);
     shadow_corner=NULL; shadow_expand=NULL;
+}
+
+static unsigned clip_calls, clip_seen, clip_limit, clip_diff;
+static unsigned __attribute__((fastcall)) fake_emit(void *self,int unused,void *point)
+{
+    unsigned *v=point;
+    assert(v[0]==clip_seen++ && v[1]==v[0]+1 && v[2]==clip_diff);
+    return 0;
+}
+static unsigned __attribute__((fastcall)) fake_clip(void *self,int unused,void *box,unsigned flag)
+{
+    unsigned i;
+    ++clip_calls;
+    for (i=0;i<clip_limit;++i) {
+        unsigned point[3]={i,i+1,clip_diff};
+        clip_point(self,0,point);
+    }
+    return 0;
+}
+static void check_clip(void)
+{
+    unsigned view[0x360/4]={0}, box[16]={0};
+    clip_owner=GetCurrentThreadId();
+    clip_emit=fake_emit;
+    prep_fn[0]=fake_clip;
+    box[10]=0x41000000;
+    clip_limit=3;
+    prep_box(view,0,box,0);
+    assert(clip_seen==3 && clip_calls==1);
+    clip_seen=0;
+    prep_box(view,0,box,0);
+    assert(clip_seen==3 && clip_calls==1);
+    clip_seen=0;
+    view[0x288/4]++;
+    prep_box(view,0,box,0);
+    assert(clip_calls==2);
+    clip_seen=0;
+    view[0x35C/4]++;
+    prep_box(view,0,box,0);
+    assert(clip_calls==3);
+    box[1]++;
+    clip_limit=0;
+    prep_box(view,0,box,0);
+    prep_box(view,0,box,0);
+    assert(clip_calls==4);
+    clip_limit=CLIP_LIMIT+1;
+    box[2]++;
+    clip_seen=0;
+    prep_box(view,0,box,0);
+    clip_seen=0;
+    prep_box(view,0,box,0);
+    assert(clip_seen==CLIP_LIMIT+1 && clip_calls==6);
+    clip_seen=0;
+    clip_limit=1;
+    prep_box(view,0,box,0);
+    clip_seen=0;
+    clip_box(view,box,0,1);
+    assert(!clip_failed && prep.matches==1 && prep.emitted==1);
+    clip_seen=0;
+    clip_diff=1;
+    clip_box(view,box,0,1);
+    assert(clip_failed && !clip_context && !clip_record);
+    clip_seen=0;
+    prep_box(view,0,box,0);
+    assert(clip_seen==1 && clip_calls==10);
+    clip_failed=0;
+    clip_limit=CLIP_LIMIT;
+    {
+        unsigned i;
+        /* Change every word of the shape, then both frustum arrays.
+         * Most of these mutations deliberately collide in the same set. */
+        for (i=0;i<64;++i) {
+            unsigned before=clip_calls;
+            if (i<16) box[i]^=1;
+            else if (i<40) view[0x288/4+i-16]^=1;
+            else view[0x300/4+i-40]^=1;
+            clip_diff=100+i;
+            clip_seen=0;
+            prep_box(view,0,box,0);
+            assert(clip_seen==CLIP_LIMIT && clip_calls==before+1);
+            clip_seen=0;
+            prep_box(view,0,box,0);
+            assert(clip_seen==CLIP_LIMIT && clip_calls==before+1);
+        }
+    }
+    puts("World2 shadow clipping OK");
+    clip_emit=NULL;
+    clip_failed=0;
+    prep_fn[0]=NULL;
+    memset(clip_table,0,sizeof clip_table);
+    memset(&prep,0,sizeof prep);
 }
 
 static void check_stream(void)
@@ -1105,6 +1212,7 @@ int main(int argc, char **argv)
         check_step_signature(argv[1]);
         check_stream();
         check_edges();
+        check_clip();
         check_renderer(argv[1], &perf_backends[0]);
         check_renderer(argv[1], &perf_backends[1]);
     }
