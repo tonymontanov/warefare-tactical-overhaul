@@ -37,6 +37,10 @@ assert [1,'AI/00214AB0','00213E10',1,8,'-',0.52,'-'] in list(active_samples(spli
 segments = [stamp + f'active_segment: mode={m} site={i} calls={4-i} ms=0.1 repeats=1 changed=0 overflow=0 rejected=1'
             for m in (0, 4) for i in range(3)]
 test_route = split[:5] + segments + split[5:]
+inv = stamp + 'inverse: calls=10 hits=4 mismatch=1 disabled=1 replay=5 original_us=1.25 cache_us=0.5'
+assert list(active_samples(split[:5]+[inv]+split[5:], inverse=True)) == [[1,1,1,10,4,40,1,1,5,250,100]]
+assert not list(active_samples(split[:5]+[inv.replace('hits=4','hits=11')]+split[5:], inverse=True))
+assert not list(active_samples(split[:5]+[inv]+split[5:-1], inverse=True))
 walk = stamp + 'active_walk: scope=2 walks=2 lists=90 spheres=35 hits=10 details=7 missing=1 total_ms=5 objects_ms=4 exact_ms=3'
 assert list(active_samples(split[:5]+[walk]+split[5:], walk=True)) == [[1,'Mode4',1,0,2,90,35,10,7,1,1,1,3]]
 assert not list(active_samples(split[:5]+[walk.replace('hits=10','hits=3')]+split[5:], walk=True))

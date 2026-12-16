@@ -717,6 +717,62 @@ static unsigned __attribute__((fastcall)) fake_walk(void *tree,int unused,void *
     list_probe(q,0,gap_line,flag);
     return 12;
 }
+static unsigned inverse_calls;
+static void __attribute__((fastcall)) fake_inverse(unsigned *p)
+{
+    ++inverse_calls;
+    p[15]^=1;
+    now+=3;
+}
+
+static void check_inverse(FILE *f)
+{
+    static char image[0x1D700];
+    unsigned a[16]={0}, b[16]={0};
+    InverseEntry *e=&inverse_table[inverse_slot(a)];
+    assert(!fseek(f,0,SEEK_SET) && fread(image,1,sizeof image,f)==sizeof image);
+    image[0x1D6EF]^=1;
+    assert(!inverse_attach(image,1));
+    image[0x1D6EF]^=1;
+    deny_write=1;
+    assert(!inverse_attach(image,1));
+    deny_write=0;
+    assert(inverse_attach(image,1) && !inverse_attach(image,1));
+    inverse_original=fake_inverse;
+    inverse_cached(a);
+    inverse_cached(b);
+    assert(inverse_calls==1 && a[15]==1 && !memcmp(a,b,64));
+    b[15]=0;
+    b[7]=0x80000000u;
+    assert(inverse_slot(a)==inverse_slot(b));
+    inverse_cached(b);
+    assert(inverse_calls==2 && b[15]==1);
+    e->control^=0x400;
+    b[15]=0;
+    inverse_cached(b);
+    assert(inverse_calls==3);
+    b[15]=0;
+    active_sampling=inverse_owner;
+    inverse_cached(b);
+    assert(inverse_calls==4 && inverse_stats.hits==1 && !inverse_failed);
+    active_sampling=0;
+    inverse_report(stdout,1.0);
+    assert(!inverse_failed && inverse_table==inverse_live && inverse_stats.count==1);
+    active_sampling=inverse_owner;
+    b[15]=0;
+    e->output[2]=1;
+    inverse_cached(b);
+    assert(inverse_failed && inverse_stats.mismatch==1 && !b[2]);
+    active_sampling=0;
+    inverse_failed=0;
+    b[2]=0x7f800000;
+    inverse_cached(b);
+    assert(!e->control);
+    inverse_original=NULL;
+    memset(&inverse_stats,0,sizeof inverse_stats);
+    puts("World2 inverse OK");
+}
+
 static void check_walk(FILE *f)
 {
     static char image[0x26200];
@@ -804,7 +860,7 @@ static void check_renderer(const char *dir, const PerfBackend *backend)
     assert(fread(&slot, sizeof slot, 1, f) == 1 && slot == 0x10000000u + backend->method);
     assert(!fseek(f, backend->method, SEEK_SET));
     assert(fread(code, 1, sizeof code, f) == sizeof code);
-    if (backend == &perf_backends[0]) { check_scene(f); check_walk(f); }
+    if (backend == &perf_backends[0]) { check_scene(f); check_walk(f); check_inverse(f); }
     fclose(f);
     assert(perf_signature(code, backend));
     if (backend == &perf_backends[0]) {

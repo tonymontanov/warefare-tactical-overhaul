@@ -108,7 +108,7 @@ def walk_groups(view, samples):
                *(round(sum(p[k] for p in rows)/len(samples), 4) for k in ('ms','matched_ms'))]
 
 
-def active_samples(lines, segments=False, bounds=False, walk=False, by_shape=False):
+def active_samples(lines, segments=False, bounds=False, walk=False, by_shape=False, inverse=False):
     """Медианы этапов и пяти самых затратных групп каждого выбранного шага."""
     views = []
     current = None
@@ -132,6 +132,8 @@ def active_samples(lines, segments=False, bounds=False, walk=False, by_shape=Fal
                 views[-1].append((row, current))
         elif current is not None and not done and '[wto.dll] active_parts: ' in line:
             row.update(fields(line))
+        elif inverse and current is not None and not done and '[wto.dll] inverse: ' in line:
+            row['inverse'] = fields(line)
         elif by_shape and current is not None and not done and '[wto.dll] walk_group: ' in line:
             m = re.search(r'walk_group: scope=([012]) filter=([0-9A-F]{8}) getter=([0-9A-F]{8}) shape=([0-9A-F]{8}) ', line)
             p = fields(line)
@@ -166,6 +168,20 @@ def active_samples(lines, segments=False, bounds=False, walk=False, by_shape=Fal
     if not done or len(views) != 3:
         return
     for i, samples in enumerate(views, 1):
+        if inverse:
+            rows = [r['inverse'] for r, _ in samples if 'inverse' in r]
+            valid = [p for p in rows if all(p.get(k, -1) >= 0 for k in
+                     ('calls','hits','mismatch','disabled','replay','original_us','cache_us'))
+                     and p['hits'] <= p['calls'] and p['replay'] <= p['calls'] and p['disabled'] <= 1]
+            if valid:
+                calls, hits, mismatch = (int(sum(p[k] for p in valid)) for k in ('calls','hits','mismatch'))
+                replay = int(sum(p['replay'] for p in valid))
+                yield [i, len(valid), len(samples)-len(valid), calls, hits,
+                       round(100*hits/calls, 2) if calls else 0, mismatch,
+                       int(max(p['disabled'] for p in valid)), replay,
+                       *(round(1000*sum(p[k] for p in valid if p['replay'])/replay, 2) if replay else '-'
+                         for k in ('original_us','cache_us'))]
+            continue
         if by_shape:
             yield from walk_groups(i, samples)
             continue
@@ -431,10 +447,16 @@ if __name__ == '__main__':
     mode.add_argument('--segments', action='store_true', help='Повторы проверок участков пути внутри ИИ')
     mode.add_argument('--bounds', action='store_true', help='Сверка границ World2 и время на копиях данных')
     mode.add_argument('--walk', action='store_true', help='Обход дерева и проверки объектов World2')
+    mode.add_argument('--inverse', action='store_true', help='Повторные инверсии матриц World2')
     mode.add_argument('--walk-groups', action='store_true', help='Стоимость точных проверок по группам World2')
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.inverse:
+            print('View Samples Invalid Calls Hits Hit_pct Mismatch Disabled Replayed Original_ns Cache_ns')
+            for values in active_samples(log, inverse=True):
+                print(*values)
+            raise SystemExit(0)
         if args.walk_groups:
             print('View Scope Filter Getter Shape Samples Calls Matched Positive Unstable Mean_ms Matched_ms')
             for values in active_samples(log, by_shape=True):

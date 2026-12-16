@@ -33,6 +33,7 @@ static struct {
     LARGE_INTEGER after_timer, before_flush;
 } active_probe;
 #include "world_walk.inc"
+#include "world_inverse.inc"
 
 static void active_begin(void)
 {
@@ -40,6 +41,7 @@ static void active_begin(void)
     if (active_sequence++ % 13) return;
     memset(&active_probe,0,sizeof active_probe);
     memset(walk_stats,0,sizeof walk_stats);
+    memset(&inverse_stats,0,sizeof inverse_stats);
     bounds_calls=bounds_out=bounds_disagree=bounds_count=0;
     active_sampling = perf_phase_owner;
 }
@@ -377,6 +379,7 @@ static void active_end(LONGLONG finish)
              active_probe.calls,active_probe.used,(a-start)*ms,(b-a)*ms,(finish-b)*ms);
     if (bounds_original) bounds_report(log,ms);
     if (walk_ready) walk_report(log,ms);
+    if (inverse_original && inverse_benchmark) inverse_report(log,ms);
     if (active_components[0]) {
         ActiveGroup *p = active_probe.parts;
         wto_log_line(log,"active_parts: p18_n=%u p18_ms=%.3f p1c_n=%u p1c_ms=%.3f p20_n=%u p20_ms=%.3f p24_n=%u p24_ms=%.3f p28_n=%u p28_ms=%.3f heal_checks=%u",
