@@ -1,4 +1,4 @@
-/* World2 +552E0 has five callers. Only record inside the sampled +43FB7.
+/* World2 +552E0 has five callers. Sample +43FB7 or the four calls in MainDraw.
  * Mark the final Lock, first Unlock and DrawIndexedPrimitive boundaries.
  * No global D3D vtable changes. */
 typedef HRESULT (WINAPI *StreamLock)(void *,unsigned,unsigned,void **,unsigned);
@@ -112,16 +112,16 @@ static HRESULT WINAPI stream_draw(void *dev,unsigned mode,int base,unsigned firs
     return hr;
 }
 
-static void stream_report(double ms,LONGLONG total)
+static void stream_report(const char *scope,double ms,LONGLONG total)
 {
     if (!stream_copy_fn || !total) return;
     if (stream.invalid || stream.phase || stream.meshes!=stream.matrices ||
         stream.fill<stream.copy+stream.pack || total<stream.setup+stream.fill+stream.submit+stream.draw) {
-        wto_logf("shadow_stream: invalid=1");
+        wto_logf("%s_stream: invalid=1",scope);
         return;
     }
-    wto_logf("shadow_stream: batches=%u meshes=%u bytes=%u vertices=%u triangles=%u total_ms=%.4f setup_ms=%.4f fill_ms=%.4f copy_ms=%.4f pack_ms=%.4f submit_ms=%.4f draw_ms=%.4f checked=%u",
-        stream.batches,stream.meshes,stream.bytes,stream.vertices,stream.triangles,total*ms,
+    wto_logf("%s_stream: batches=%u meshes=%u bytes=%u vertices=%u triangles=%u total_ms=%.4f setup_ms=%.4f fill_ms=%.4f copy_ms=%.4f pack_ms=%.4f submit_ms=%.4f draw_ms=%.4f checked=%u",
+        scope,stream.batches,stream.meshes,stream.bytes,stream.vertices,stream.triangles,total*ms,
         stream.setup*ms,stream.fill*ms,stream.copy*ms,stream.pack*ms,stream.submit*ms,stream.draw*ms,stream.checked);
 }
 

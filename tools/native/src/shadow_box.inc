@@ -12,14 +12,28 @@ static int box_check;
 
 static void __attribute__((fastcall)) shadow_edges(void *box,unsigned *out)
 {
-    static const unsigned char first[8]={0,1,3,6,5,12,18,11};
     unsigned i;
     if (!box_failed) {
-        for (i=0;i<24;++i) {
-            unsigned k=edge_order[i], *dst=out+3*i, *src=out+3*first[k];
-            if (first[k]==i) shadow_corner(box,0,dst,k);
-            else { dst[0]=src[0]; dst[1]=src[1]; dst[2]=src[2]; }
-        }
+        /* TinyCC leaves the 24-way lookup loop intact. Each line below
+         * produces one edge, preserving first use order and x87 writes. */
+#define SHADOW_VERTEX(i,k) shadow_corner(box,0,out+3*(i),k)
+#define SHADOW_COPY(i,j) do { \
+    out[3*(i)]=out[3*(j)]; out[3*(i)+1]=out[3*(j)+1]; out[3*(i)+2]=out[3*(j)+2]; \
+} while (0)
+        SHADOW_VERTEX(0,0);   SHADOW_VERTEX(1,1);
+        SHADOW_COPY(2,0);     SHADOW_VERTEX(3,2);
+        SHADOW_COPY(4,0);     SHADOW_VERTEX(5,4);
+        SHADOW_VERTEX(6,3);   SHADOW_COPY(7,1);
+        SHADOW_COPY(8,6);     SHADOW_COPY(9,3);
+        SHADOW_COPY(10,6);    SHADOW_VERTEX(11,7);
+        SHADOW_VERTEX(12,5);  SHADOW_COPY(13,1);
+        SHADOW_COPY(14,12);   SHADOW_COPY(15,5);
+        SHADOW_COPY(16,12);   SHADOW_COPY(17,11);
+        SHADOW_VERTEX(18,6);  SHADOW_COPY(19,3);
+        SHADOW_COPY(20,18);   SHADOW_COPY(21,5);
+        SHADOW_COPY(22,18);   SHADOW_COPY(23,11);
+#undef SHADOW_COPY
+#undef SHADOW_VERTEX
         if (!box_check || !prep_owner || prep_owner!=(LONG)GetCurrentThreadId() ||
             (++prep.edges&31)!=1) return;
     }

@@ -87,13 +87,17 @@ static volatile LONG walk_fast;
 typedef unsigned (__attribute__((fastcall)) *WalkFilter)(void *,int,void *);
 static int walk_excluded(unsigned *obj,void *ray)
 {
-    unsigned *fields=((unsigned **)ray)[6], *vt, *part;
-    unsigned filter,logic=(unsigned)logic_addr(0x10000000),type;
-    if (!fields) return 0;
-    filter=*fields-logic;
-    if (filter!=0x31D9D8 && filter!=0x31D9E4) return 0;
+    unsigned *fields, *vt, *part;
+    unsigned filter,logic,type;
+    /* Reject unrelated meshes before following the ray's filter pointer.
+     * Only the two verified classes have the identity fields below. */
     type=*obj-walk_world;
     if (type!=0xC9760 && type!=0xC9CC0) return 0;
+    fields=((unsigned **)ray)[6];
+    if (!fields) return 0;
+    logic=(unsigned)logic_addr(0x10000000);
+    filter=*fields-logic;
+    if (filter!=0x31D9D8 && filter!=0x31D9E4) return 0;
     vt=(unsigned *)*obj;
     if (vt[0xA4/4]!=walk_world+0x17130 ||
         !walk_match(filter,vt[0x94/4]-walk_world,fields,obj)) return 0;

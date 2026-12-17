@@ -104,9 +104,25 @@ static void __attribute__((fastcall)) scene_main(void *self)
  * null; always forward both raw arguments, including on the early return. */
 static void __attribute__((fastcall)) scene_draw(void *self, int unused, void *first, void *second)
 {
-    main_mark(1, &perf_timeline.draw_begin);
+    static unsigned sequence;
+    SceneTimeline *t=&perf_timeline;
+    int sample=0;
+    main_mark(1, &t->draw_begin);
+    /* Only the detailed benchmark installs the +552E0 stream probes.
+     * MainDraw calls it at +4ADF0, +4AE31, +4AE9A and +4AEAC. */
+    if (stream_copy_fn && perf_scene_owner==(LONG)GetCurrentThreadId()) {
+        if (stream_active()) stream.invalid=1;
+        else if (!shadow_sampling && t->start && t->main_marks==2 && !(sequence++ % 17)) {
+            memset(&stream,0,sizeof stream);
+            stream_owner=perf_scene_owner;
+            sample=1;
+        }
+    }
     scene_draw_original(self, 0, first, second);
-    main_mark(2, &perf_timeline.draw_end);
+    if (sample) stream_owner=0;
+    main_mark(2, &t->draw_end);
+    if (sample && perf_frequency && t->main_marks==3 && t->draw_end>t->draw_begin)
+        stream_report("main",1000.0/perf_frequency,t->draw_end-t->draw_begin);
 }
 
 static void __attribute__((fastcall)) scene_layers(void *self)

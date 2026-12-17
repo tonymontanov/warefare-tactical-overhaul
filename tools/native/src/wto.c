@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.73"
+#define WTO_VERSION "0.78"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -717,6 +717,11 @@ __declspec(dllexport) int wto_open(lua_State *L)
 {
     verify_engine();
     if (g_engine_ok) restore_affinity();
+#ifdef WTO_CPP
+    wto_logf("geometry: C++17");
+#else
+    wto_logf("geometry: C");
+#endif
     /* Scripts of the game run as coroutines, so L may be a short-lived thread. Callbacks from the
        interface use a thread of our own, anchored in the registry so that it is never collected. */
     lua_pushstring(L, "wto.thread");

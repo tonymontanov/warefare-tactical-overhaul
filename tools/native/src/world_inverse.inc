@@ -2,13 +2,14 @@
  * Cache values only, never pointers into the scene. */
 typedef void (__attribute__((fastcall)) *InverseFn)(unsigned *);
 static InverseFn inverse_original;
-typedef struct {
-    unsigned input[16], output[16], control;
-} InverseEntry;
-static InverseEntry inverse_live[2048], *inverse_table=inverse_live;
+#include "geometry.h"
+static InverseEntry inverse_live[INVERSE_SLOTS], *inverse_table=inverse_live;
 static unsigned inverse_inputs[4096][16];
 static DWORD inverse_owner;
 static int inverse_benchmark, inverse_failed;
+#ifdef WTO_CPP
+static int inverse_sse2;
+#endif
 static struct {
     unsigned calls, hits, mismatch;
     unsigned count, control;
@@ -21,6 +22,7 @@ static unsigned inverse_control(void)
     return cw;
 }
 
+#ifndef WTO_CPP
 static int inverse_finite(const unsigned *p)
 {
     unsigned i;
@@ -29,14 +31,27 @@ static int inverse_finite(const unsigned *p)
     return 1;
 }
 
-static unsigned inverse_slot(const unsigned *p)
+#endif
+
+static InverseEntry *inverse_scalar(InverseEntry *table,unsigned *p,unsigned cw,int sample)
 {
-    unsigned h=p[0]^p[5]^p[10];
-    h=(h*16777619u)^p[12];
-    h=(h*16777619u)^p[13];
-    h=(h*16777619u)^p[14];
-    return (h*2654435761u)>>21;
+    InverseEntry *entry=table+inverse_slot(p);
+    if (entry->control==cw && !memcmp(entry->input,p,64)) {
+        if (!sample) memcpy(p,entry->output,64);
+        return NULL;
+    }
+    entry->control=0;
+    memcpy(entry->input,p,64);
+    return entry;
 }
+
+#ifndef WTO_CPP
+static void inverse_store(InverseEntry *entry,const unsigned *p,unsigned cw)
+{
+    memcpy(entry->output,p,64);
+    if (inverse_finite(entry->input) && inverse_finite(p)) entry->control=cw;
+}
+#endif
 
 static void __attribute__((fastcall)) inverse_cached(unsigned *p)
 {
@@ -58,9 +73,14 @@ static void __attribute__((fastcall)) inverse_cached(unsigned *p)
         if (inverse_stats.count<4096 && cw==inverse_stats.control)
             memcpy(inverse_inputs[inverse_stats.count++],p,64);
     }
-    entry=&inverse_table[inverse_slot(p)];
-    if (entry->control==cw && !memcmp(entry->input,p,64)) {
+#ifdef WTO_CPP
+    if (inverse_sse2) entry=inverse_probe(inverse_table,p,cw,sample);
+    else
+#endif
+        entry=inverse_scalar(inverse_table,p,cw,sample);
+    if (!entry) {
         if (sample) {
+            entry=inverse_table+inverse_slot(p);
             inverse_original(p);
             ++inverse_stats.hits;
             if (memcmp(entry->output,p,64)) {
@@ -68,14 +88,11 @@ static void __attribute__((fastcall)) inverse_cached(unsigned *p)
                 inverse_failed=1;
                 wto_logf("perf: inverse mismatch, cache disabled");
             }
-        } else memcpy(p,entry->output,64);
+        }
         return;
     }
-    entry->control=0;
-    memcpy(entry->input,p,64);
     inverse_original(p);
-    memcpy(entry->output,p,64);
-    if (inverse_finite(entry->input) && inverse_finite(p)) entry->control=cw;
+    inverse_store(entry,p,cw);
 }
 
 /* Replay the same prefix twice, alternating order. A cold table avoids
@@ -93,7 +110,7 @@ static LONGLONG inverse_run(InverseFn fn,unsigned dst[][16],unsigned count)
 static void inverse_report(FILE *log,double ms)
 {
     static unsigned plain[4096][16], cached[4096][16], order;
-    static InverseEntry scratch[2048];
+    static InverseEntry scratch[INVERSE_SLOTS];
     LONGLONG a=0,b=0;
     unsigned n=inverse_stats.count;
     if (inverse_failed || inverse_owner!=GetCurrentThreadId() ||
@@ -130,6 +147,9 @@ static int inverse_attach(char *base,int benchmark)
     unsigned delta=(unsigned)inverse_cached-(unsigned)(site+9);
     if (inverse_original || !readable(site,sizeof code) || memcmp(site,code,sizeof code)) return 0;
     if (!VirtualProtect(site+5,4,PAGE_EXECUTE_READWRITE,&old)) return 0;
+#ifdef WTO_CPP
+    inverse_sse2=IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE);
+#endif
     inverse_owner=GetCurrentThreadId();
     inverse_benchmark=benchmark;
     inverse_original=(InverseFn)(base+0x16430);

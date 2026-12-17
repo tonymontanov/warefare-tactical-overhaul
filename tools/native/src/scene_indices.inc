@@ -2,6 +2,8 @@
  * writes two indices per iteration. Keep the original odd tail at +558F0.
  * The low dword is not masked before OR; preserve that even on overflow. */
 #define INDEX_SITE 0x558C0
+#include "geometry.h"
+#ifndef WTO_CPP
 static const unsigned *pack_indices(const unsigned *src, unsigned **output,
                                     unsigned pairs, unsigned base)
 {
@@ -30,6 +32,8 @@ static const unsigned *pack_indices(const unsigned *src, unsigned **output,
     *output = dst;
     return src;
 }
+
+#endif
 
 /* Never read back a locked GPU buffer. During benchmark sampling,
  * verify every 64th mesh in scratch space before copying its words. */

@@ -1,6 +1,13 @@
 /* World2 +3DC60. Only cache the ordered stream of points passed to
  * +3DBD0, never the projected coordinates or the accumulated bounds.
  * +3DBD0 still runs on the current state, including on every cache hit. */
+#include "geometry.h"
+#ifndef WTO_CPP
+static int same_frustum(const unsigned *planes,const unsigned *corners,const char *view)
+{
+    return !memcmp(planes,view,96) && !memcmp(corners,view+0x78,96);
+}
+#endif
 #define CLIP_LIMIT 24
 typedef struct {
     unsigned count, xyz[CLIP_LIMIT][3];
@@ -14,6 +21,16 @@ static ClipSet clip_table[2048];
 static Prep1 clip_emit;
 static DWORD clip_owner;
 static int clip_failed;
+#ifdef WTO_CPP
+static int clip_sse2;
+#endif
+static int clip_view_equal(const unsigned *planes,const unsigned *corners,const char *view)
+{
+#ifdef WTO_CPP
+    if (clip_sse2) return same_frustum_sse2(planes,corners,view);
+#endif
+    return same_frustum(planes,corners,view);
+}
 /* Compare the first large box's frustum once per shadow pass. A changing
  * frustum bypasses storage for this pass only. Every actual hit still
  * requires clip_same, even if the frustum changes within a pass. */
@@ -36,7 +53,7 @@ static unsigned __attribute__((fastcall)) clip_point(void *self,int unused,void 
 static int clip_same(const ClipEntry *entry,unsigned control,const unsigned *box,const char *view)
 {
     return entry->control==control && !memcmp(entry->box,box,64) &&
-           !memcmp(entry->planes,view,96) && !memcmp(entry->corners,view+0x78,96);
+           clip_view_equal(entry->planes,entry->corners,view);
 }
 
 static unsigned clip_box(void *self,unsigned *box,unsigned flag,int sample)
@@ -51,7 +68,7 @@ static unsigned clip_box(void *self,unsigned *box,unsigned flag,int sample)
         return original(self,0,box,flag);
     if (clip_first) {
         clip_first=0;
-        clip_moving=memcmp(clip_planes,view,96) || memcmp(clip_corners,view+0x78,96);
+        clip_moving=!clip_view_equal(clip_planes,clip_corners,view);
         if (clip_moving) {
             memcpy(clip_planes,view,96);
             memcpy(clip_corners,view+0x78,96);
@@ -125,6 +142,9 @@ static int clip_attach(char *base)
         VirtualProtect(start,0x616,a,&a);
         return 0;
     }
+#ifdef WTO_CPP
+    clip_sse2=IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE);
+#endif
     clip_owner=GetCurrentThreadId();
     clip_emit=(Prep1)(base+0x3DBD0);
     for (i=0;i<4;++i) {

@@ -26,6 +26,11 @@ static void __attribute__((fastcall)) shadow_draw(void *self, int unused, int *l
     SceneTimeline *t = &perf_timeline;
     LARGE_INTEGER begin, end;
     int measure = 0;
+    if (stream_active()) {
+        stream.invalid=1;
+        shadow_original(self,0,list);
+        return;
+    }
     if (perf_scene_owner == (LONG)GetCurrentThreadId() && t->shadow_owner) {
         if (!t->shadow_valid && self == t->shadow_owner) {
             t->shadow_output = shadow_count(self, list, 0x2B4);

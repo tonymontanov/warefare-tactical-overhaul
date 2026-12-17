@@ -99,7 +99,7 @@ static void shadow_report(LONGLONG elapsed)
 {
     double ms = 1000.0 / perf_frequency;
     if (shadow_sample.invalid) return;
-    stream_report(ms,shadow_sample.ticks[3]);
+    stream_report("shadow",ms,shadow_sample.ticks[3]);
     wto_logf("shadow_sample: total_ms=%.3f skin_n=%d skin_ms=%.3f material_n=%d material_ms=%.3f same=%d static_n=%d static_ms=%.3f tail552e0_ms=%.3f tail538b0_ms=%.3f",
              elapsed * ms, shadow_sample.calls[0], shadow_sample.ticks[0] * ms,
              shadow_sample.calls[1], shadow_sample.ticks[1] * ms, shadow_sample.same,

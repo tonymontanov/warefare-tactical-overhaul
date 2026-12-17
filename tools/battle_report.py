@@ -97,8 +97,9 @@ def clip_totals(rows):
             emitted, overflow, int(max(r['clip_failed'] for r in rows))]
 
 
-def shadow_samples(lines, stream=False, prepare=False):
+def shadow_samples(lines, stream=False, prepare=False, main=False):
     """Медианы по ракурсам последнего завершённого автотеста."""
+    stream_label = '[wto.dll] main_stream: ' if main else '[wto.dll] shadow_stream: '
     groups = []
     complete = False
     for line in lines:
@@ -121,7 +122,7 @@ def shadow_samples(lines, stream=False, prepare=False):
                 groups[-1].append(row)
             else:
                 groups[-1].append(None)
-        elif groups and not complete and stream and '[wto.dll] shadow_stream: ' in line:
+        elif groups and not complete and stream and stream_label in line:
             row = fields(line)
             if (not row.get('invalid') and all(row.get(k, -1) >= 0 for k in STREAM_KEYS)
                     and row['copy_ms'] + row['pack_ms'] <= row['fill_ms'] + .00016
@@ -568,6 +569,7 @@ if __name__ == '__main__':
     mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
     mode.add_argument('--shadow-prep', action='store_true', help='Подготовка теней World2 +48400')
+    mode.add_argument('--main-stream', action='store_true', help='Буферы основной отрисовки World2')
     mode.add_argument('--shadow-stream', action='store_true', help='Буферы теней World2 +552E0')
     mode.add_argument('--shadow-samples', action='store_true', help='Медианы выборочных замеров +43D00 по ракурсам автотеста')
     mode.add_argument('--active-samples', action='store_true', help='Обновление активных объектов по ракурсам и типам')
@@ -623,9 +625,9 @@ if __name__ == '__main__':
             for values in shadow_samples(log, prepare=True):
                 print(*values)
             raise SystemExit(0)
-        if args.shadow_stream:
+        if args.shadow_stream or args.main_stream:
             print('View Samples Invalid', *STREAM_KEYS, 'other_ms', 'CheckedPairs')
-            for values in shadow_samples(log, stream=True):
+            for values in shadow_samples(log, stream=True, main=args.main_stream):
                 print(*values)
             raise SystemExit(0)
         if args.shadow_samples:

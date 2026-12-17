@@ -103,6 +103,10 @@ assert list(shadow_samples([x.replace('matched=4','matched=6') for x in clips], 
 streams = [batch if line == detail else line for line in route]
 assert not list(shadow_samples(streams, stream=True))
 streams.append(stamp + 'bench: complete')
+main_batches = [line.replace('shadow_stream:', 'main_stream:') for line in streams]
+assert not list(shadow_samples(streams, stream=True, main=True))
+assert not list(shadow_samples(main_batches, stream=True))
+assert list(shadow_samples(main_batches, stream=True, main=True)) == list(shadow_samples(streams, stream=True))
 assert list(shadow_samples(streams, stream=True)) == [
     [v,1,0,2,30,2048,42,14,4,0.1,2,1,0.5,0.3,0.6,1,12] for v in range(1,4)]
 assert not list(shadow_samples([x.replace('copy_ms=1','copy_ms=3') for x in streams], stream=True))

@@ -21,7 +21,14 @@ static unsigned simulation_mask(void)
     return query && query(GetCurrentThread(),&g) ? (unsigned)g.mask : 0;
 }
 
-static DWORD_PTR launcher_mask(void)
+static DWORD_PTR missing_launcher_mask(DWORD error,DWORD_PTR system)
+{
+    /* A short-lived launcher can exit before Lua starts. Never broaden
+     * an unreadable live launcher's mask on access denied. */
+    return error==ERROR_INVALID_PARAMETER ? system : 0;
+}
+
+static DWORD_PTR launcher_mask(DWORD_PTR fallback)
 {
     WtoProcessEntry entry;
     DWORD id = GetCurrentProcessId(), parent = 0;
@@ -38,12 +45,20 @@ static DWORD_PTR launcher_mask(void)
     CloseHandle(snapshot);
     if (!parent || parent == id) return 0;
     process = OpenProcess(PROCESS_QUERY_INFORMATION,FALSE,parent);
-    if (!process) return 0;
+    if (!process && GetLastError()==ERROR_ACCESS_DENIED)
+        process = OpenProcess(0x1000,FALSE,parent); /* PROCESS_QUERY_LIMITED_INFORMATION */
+    if (!process) {
+        DWORD error=GetLastError();
+        mask=missing_launcher_mask(error,fallback);
+        wto_logf("affinity: launcher=%lu open_error=%lu fallback=%u",parent,error,(unsigned)mask);
+        return mask;
+    }
     /* Reject a reused parent PID. Do not guess when access is restricted. */
     if (!GetProcessTimes(process,&born,&exited,&kernel,&user) ||
         !GetProcessTimes(GetCurrentProcess(),&launched,&exited,&kernel,&user) ||
         CompareFileTime(&born,&launched)>0 ||
         !GetProcessAffinityMask(process,&mask,&system)) mask = 0;
+    if (!mask) wto_logf("affinity: launcher=%lu times or mask unavailable",parent);
     CloseHandle(process);
     return mask;
 }
@@ -65,7 +80,7 @@ static void restore_affinity(void)
     checked = 1;
     keep = GetEnvironmentVariableA("WTO_KEEP_AFFINITY",flag,sizeof flag)==1 && flag[0]=='1';
     if (!GetProcessAffinityMask(process,&before,&system)) return;
-    if (!keep && before == 1) allowed = launcher_mask();
+    if (!keep && before == 1) allowed = launcher_mask(system);
     target = affinity_target(before,system,allowed,keep);
     if (target != before && GetProcessAffinityMask(process,&after,&system) && after == before &&
         !SetProcessAffinityMask(process,target))

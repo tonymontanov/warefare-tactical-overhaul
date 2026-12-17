@@ -8,9 +8,12 @@ int main(void)
 {
     DWORD_PTR original, system, current;
     HANDLE self = GetCurrentProcess();
+    assert(missing_launcher_mask(ERROR_INVALID_PARAMETER,15)==15);
+    assert(!missing_launcher_mask(ERROR_ACCESS_DENIED,15));
+    assert(!missing_launcher_mask(ERROR_INVALID_HANDLE,15));
     assert(sizeof(WtoProcessEntry) == 296);
     assert(GetProcessAffinityMask(self,&original,&system));
-    if (!(original & 1) || original == 1 || launcher_mask() != original) {
+    if (!(original & 1) || original == 1 || launcher_mask(0) != original) {
         puts("Affinity integration skipped: restricted parent or CPU set");
         return 0;
     }

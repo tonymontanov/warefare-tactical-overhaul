@@ -1198,10 +1198,61 @@ static void check_bounds(void)
     bounds_failed=bounds_disagree=bounds_calls=bounds_count=bounds_out=0;
     bounds_original=NULL;
 }
+/* Compare the optimized and scalar paths on unaligned addresses. */
+static void check_geometry(void)
+{
+#ifdef WTO_CPP
+    static InverseEntry reference[INVERSE_SLOTS], candidate[INVERSE_SLOTS];
+    unsigned a[18], b[18], view[56]={0}, planes[26]={0}, corners[26]={0};
+    unsigned i, j;
+    if (!IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)) return;
+    for (i=0;i<48*32;i++) {
+        unsigned n=1+i/32+(i>=24*32 ? 6 : 0);
+        view[n]=1u<<(i%32);
+        assert(!same_frustum_sse2(planes+1,corners+1,(char *)(view+1)));
+        view[n]=0;
+    }
+    assert(same_frustum_sse2(planes+1,corners+1,(char *)(view+1)));
+    for (i=0;i<512;i++) {
+        unsigned slot;
+        InverseEntry *r,*c;
+        memset(a,0,sizeof a);
+        a[0]=a[17]=0x12345678;
+        a[1+i/32]=1u<<(i%32);
+        slot=inverse_slot(a+1);
+        assert(slot<INVERSE_SLOTS);
+        memset(reference+slot,0,sizeof *reference);
+        reference[slot].control=63;
+        candidate[slot]=reference[slot];
+        for (j=0;j<3;j++) {
+            memcpy(b,a,sizeof a);
+            r=inverse_scalar(reference,a+1,63,j==1);
+            c=inverse_probe(candidate,b+1,63,j==1);
+            assert(!memcmp(a,b,sizeof a) && !memcmp(reference+slot,candidate+slot,sizeof *c));
+            if (!j) {
+                assert(r==reference+slot && c==candidate+slot);
+                r->control=c->control=63;
+                r->output[15]=c->output[15]=42;
+            } else {
+                assert(!r && !c);
+                if (j==2) assert(a[16]==42);
+            }
+        }
+    }
+    puts("Geometry SSE2 exact keys OK");
+#endif
+}
+
+#include "active_perf.inc"
+#include "draw_perf.inc"
+
 int main(int argc, char **argv)
 {
     int i;
     unsigned src[132], out[70], *end, j, add;
+    check_geometry();
+    test_active_perf();
+    test_draw_perf();
     if (IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)) check_bounds();
     for (j=0; j<132; ++j) src[j] = j < 65 ? j * 13u : j * 178431u;
     for (i=0; i<=64 && IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE); ++i) {
