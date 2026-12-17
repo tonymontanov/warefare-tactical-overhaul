@@ -18,6 +18,13 @@ static int shadow_benchmark(const char *cmd)
     }
     return 0;
 }
+/* Time the release path without replaying sampled work. */
+static int benchmark_details(void)
+{
+    char flag[2];
+    return shadow_benchmark(GetCommandLineA()) &&
+           !(GetEnvironmentVariableA("WTO_BENCH_LIGHT",flag,sizeof flag)==1 && flag[0]=='1');
+}
 static struct {
     int calls[5], same, invalid;
     LONGLONG ticks[5];

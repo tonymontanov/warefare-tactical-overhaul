@@ -18,9 +18,77 @@ PREP_KEYS = ('total_ms boxes large box_ms state_ms collect_ms four four_ms one o
              'keys lookup_ms adds append_ms').split()
 
 
+def pacing_summary(samples):
+    """1% и 0,1% low по средней длительности самых медленных кадров."""
+    times = sorted(samples, reverse=True)
+
+    def fps(values):
+        return round(1_000_000 / mean(values), 2)
+
+    return [len(times), fps(times), fps(times[:(len(times)+99)//100]),
+            fps(times[:(len(times)+999)//1000]), sum(t > 100000 for t in times),
+            sum(t > 200000 for t in times), times[0] / 1000]
+
+
+def slow_summary(rows):
+    if any(row is None for row in rows):
+        return ['-'] * 4
+    n = int(sum(row['matched'] for row in rows))
+    return [n, *(round(sum(row[k] for row in rows)/n, 2) if n else '-'
+                 for k in ('total_ms', 'sim_ms', 'scene_ms'))]
+
+
+def pacing(lines):
+    """Исключаем первое окно после смены вида, которое может захватить переход."""
+    groups = []
+    slow = expected = None
+    done = invalid = False
+    for line in lines:
+        if '[wto.dll] version ' in line:
+            groups = []
+            slow = expected = None
+            done = invalid = False
+        elif '[wto.dll] bench: load ' in line:
+            expected = 3 if 'load 12_01' in line else 1
+        elif groups and not done and '[wto.dll] slow: ' in line:
+            slow = fields(line)
+            if not all(slow.get(k, -1) >= 0 for k in ('matched','total_ms','sim_ms','scene_ms')):
+                invalid = True
+        elif '[wto.dll] bench: view ' in line:
+            if done or f'view {len(groups)+1} at ' not in line:
+                invalid = True
+            groups.append([])
+        elif '[wto.dll] bench: complete' in line:
+            done = True
+        elif groups and not done and '[wto.dll] pacing: ' in line:
+            match = re.fullmatch(r'pacing: n=(\d+) truncated=0 us((?: \d+)+)',
+                                 line.split('[wto.dll] ')[-1].strip())
+            if not match:
+                invalid = True
+                continue
+            times = list(map(int, match[2].split()))
+            if len(times) != int(match[1]) or min(times) <= 0:
+                invalid = True
+            groups[-1].append((times, slow))
+            slow = None
+    if invalid or not done or not groups or any(len(g) < 2 for g in groups):
+        return
+    if expected and len(groups) != expected:
+        return
+    total, details = [], []
+    for view, windows in enumerate(groups, 1):
+        times = [t for window, _ in windows[1:] for t in window]
+        rows = [row for _, row in windows[1:]]
+        total.extend(times)
+        details.extend(rows)
+        yield [view, *pacing_summary(times), *slow_summary(rows)]
+    yield ['All', *pacing_summary(total), *slow_summary(details)]
+
+
 def clip_totals(rows):
     if not all(all(r.get(k, -1) >= 0 for k in ('matched','emitted','overflow','clip_failed'))
-               and r['matched'] + r['overflow'] <= r['large'] and r['clip_failed'] <= 1
+               and 0 <= r.get('bypassed', 0) <= r['large'] - r['matched'] - r['overflow']
+               and r['clip_failed'] <= 1
                for r in rows):
         return ['-'] * 6
     large, matched, emitted, overflow = (int(sum(r[k] for r in rows))
@@ -81,7 +149,9 @@ def shadow_samples(lines, stream=False, prepare=False):
                            *(int(sum(r[k] for r in valid)) if all(k in r for r in valid) else '-'
                              for k in ('corners','repeats')),
                            int(max(r['failed'] for r in group if r and 'failed' in r))
-                           if all(r and 'failed' in r for r in group) else '-', *clip_totals(valid)]
+                           if all(r and 'failed' in r for r in group) else '-',
+                           int(sum(r['bypassed'] for r in valid)) if all('bypassed' in r for r in valid) else '-',
+                           *clip_totals(valid)]
                 elif valid:
                     yield [i, len(valid), len(group)-len(valid),
                            *(round(median(r[k] for r in valid), 4) for k in STREAM_KEYS + ['other_ms']),
@@ -494,6 +564,7 @@ if __name__ == '__main__':
     parser.add_argument('game', nargs='?', type=Path, default=Path(r'D:\Games\Warfare'))
     parser.add_argument('--views', action='store_true', help='Сравнить участки с неизменными координатами камеры')
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--pacing', action='store_true', help='Плавность последнего автотеста по полным окнам')
     mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
     mode.add_argument('--shadow-prep', action='store_true', help='Подготовка теней World2 +48400')
@@ -508,6 +579,14 @@ if __name__ == '__main__':
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.pacing:
+            results = list(pacing(log))
+            if not results:
+                raise SystemExit('Нет полных данных по кадрам последнего автотеста')
+            print('View Frames FPS Low1% Low0.1% >100ms >200ms Max_ms Matched SlowAvg_ms SlowSim_ms SlowScene_ms')
+            for values in results:
+                print(*values)
+            raise SystemExit(0)
         if args.inverse:
             print('View Samples Invalid Calls Hits Hit_pct Mismatch Disabled Replayed Original_ns Cache_ns')
             for values in active_samples(log, inverse=True):
@@ -540,7 +619,7 @@ if __name__ == '__main__':
             raise SystemExit(0)
         if args.shadow_prep:
             print('View Samples Invalid', *PREP_KEYS, 'CheckedCorners RepeatedPoints Failed',
-                  'ClipBoxes Matched Hit_pct Points Overflow ClipFailed')
+                  'Bypassed ClipBoxes Matched Hit_pct Points Overflow ClipFailed')
             for values in shadow_samples(log, prepare=True):
                 print(*values)
             raise SystemExit(0)

@@ -6,7 +6,7 @@ typedef unsigned (__attribute__((fastcall)) *Prep3)(void *,int,void *,unsigned,u
 static void *prep_fn[7];
 static volatile LONG prep_owner;
 static struct {
-    unsigned n[7], large, edges, points, checked, repeated, matches, emitted, overflow;
+    unsigned n[7], large, edges, points, checked, repeated, matches, emitted, overflow, bypassed;
     int bad;
     LONGLONG start, total, ticks[7];
 } prep;
@@ -112,8 +112,8 @@ static int prep_attach(char *base)
 static void prep_report(double ms)
 {
     if (!prep_fn[0] || prep.bad || prep.total<=0) return;
-    wto_logf("shadow_prep: total_ms=%.4f boxes=%u large=%u box_ms=%.4f state_ms=%.4f collect_ms=%.4f four=%u four_ms=%.4f one=%u one_ms=%.4f keys=%u lookup_ms=%.4f adds=%u append_ms=%.4f corners=%u repeats=%u failed=%d matched=%u emitted=%u overflow=%u clip_failed=%d",
+    wto_logf("shadow_prep: total_ms=%.4f boxes=%u large=%u box_ms=%.4f state_ms=%.4f collect_ms=%.4f four=%u four_ms=%.4f one=%u one_ms=%.4f keys=%u lookup_ms=%.4f adds=%u append_ms=%.4f corners=%u repeats=%u failed=%d matched=%u emitted=%u overflow=%u clip_failed=%d bypassed=%u",
         prep.total*ms,prep.n[0],prep.large,prep.ticks[0]*ms,prep.ticks[1]*ms,prep.ticks[2]*ms,
         prep.n[3],prep.ticks[3]*ms,prep.n[4],prep.ticks[4]*ms,prep.n[5],prep.ticks[5]*ms,prep.n[6],prep.ticks[6]*ms,
-        prep.checked,prep.repeated,box_failed,prep.matches,prep.emitted,prep.overflow,clip_failed);
+        prep.checked,prep.repeated,box_failed,prep.matches,prep.emitted,prep.overflow,clip_failed,prep.bypassed);
 }

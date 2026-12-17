@@ -37,6 +37,7 @@ typedef struct {
     int count, overflow;
     PerfDuration step, present, ai, active, visibility, manager, lists;
     FrameGaps gaps;
+    PerfDuration slow, slow_sim, slow_scene;
     double ms[PERF_MAX_SAMPLES];
 } PerfWindow;
 static PerfWindow perf_windows[2];
@@ -134,6 +135,35 @@ static void perf_add_duration(PerfDuration *d, LONGLONG ticks)
     if (ms > d->peak) d->peak = ms;
 }
 
+/* For slow frames, pair complete simulation calls with the current
+ * World2 scene. Reject cross-thread calls, resets and overlapping spans. */
+static struct {
+    DWORD tid;
+    LONGLONG start, end, sim;
+} pacing_frame;
+static int pacing_enabled;
+
+static void pacing_mark(PerfWindow *w, DWORD tid, LONGLONG begin, LONGLONG end,
+                        int step, LONGLONG scene)
+{
+    if (pacing_frame.tid != tid || pacing_frame.start != perf_last ||
+        begin < pacing_frame.end || end < begin) pacing_frame.tid = 0;
+    if (step) {
+        pacing_frame.sim += end - begin;
+    } else {
+        if (pacing_frame.tid && perf_last && begin - perf_last > perf_frequency / 10 &&
+            pacing_frame.end <= scene && scene <= begin) {
+            perf_add_duration(&w->slow, begin - perf_last);
+            perf_add_duration(&w->slow_sim, pacing_frame.sim);
+            perf_add_duration(&w->slow_scene, begin - scene);
+        }
+        pacing_frame.tid = tid;
+        pacing_frame.start = begin;
+        pacing_frame.sim = 0;
+    }
+    pacing_frame.end = end;
+}
+
 /* Attribute a complete call to the window in which it finishes. Drop calls
  * spanning a pause or map change. Do not hold the gate during game code. */
 static void perf_finish(LONGLONG begin, LONGLONG end, int step)
@@ -144,6 +174,8 @@ static void perf_finish(LONGLONG begin, LONGLONG end, int step)
         SceneTimeline *scene = !step && perf_scene_owner == (LONG)GetCurrentThreadId()
                                ? &perf_timeline : 0;
         frame_gap_record(&w->gaps, begin, end, step, perf_frequency, scene);
+        if (pacing_enabled)
+            pacing_mark(w, GetCurrentThreadId(), begin, end, step, scene ? scene->start : 0);
         if (!step) perf_record(begin);
         perf_add_duration(step ? &w->step : &w->present, end - begin);
         if (step && perf_phase_owner == (LONG)GetCurrentThreadId() && perf_phase.valid == 2) {
@@ -242,6 +274,7 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
         perf_last = 0;
         perf_start = perf_reset = now;
         frame_gap_reset();
+        pacing_frame.tid = 0;
     } else if (now - perf_start >= PERF_SECONDS * perf_frequency) {
         done = &perf_windows[perf_index];
         perf_index ^= 1;
@@ -252,6 +285,9 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
     }
     perf_heartbeat = now;
     perf_windows[perf_index].count = perf_windows[perf_index].overflow = 0;
+    memset(&perf_windows[perf_index].slow, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].slow_sim, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].slow_scene, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].step, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].present, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].ai, 0, sizeof(PerfDuration));
@@ -307,6 +343,18 @@ static void battle_perf_tick(int map, int ms, double seconds)
              w->present.calls ? w->present.peak : -1.0,
              w->ai.calls, w->ai.total, w->active.calls, w->active.total,
              w->visibility.calls, w->visibility.total, w->manager.calls, w->manager.total, w->lists.total);
+    /* Keep all intervals for pooled lows. One write per completed window,
+     * outside the Present hook. Each interval fits in 10 decimal digits. */
+    if (pacing_enabled) {
+        static char samples[PERF_MAX_SAMPLES * 11 + 1];
+        char *out = samples;
+        for (i = 0; i < n; ++i)
+            out += sprintf(out, " %u", (unsigned)(w->ms[i] * 1000.0 + 0.5));
+        *out = 0;
+        wto_logf("slow: matched=%d total_ms=%.3f sim_ms=%.3f scene_ms=%.3f",
+                 w->slow.calls, w->slow.total, w->slow_sim.total, w->slow_scene.total);
+        wto_logf("pacing: n=%d truncated=%d us%s", n, w->overflow, samples);
+    }
     profile_resources(map, seconds, reset);
     if (units >= 0) profile_camera(map, seconds);
     frame_gap_log(&w->gaps, map, seconds);
@@ -394,6 +442,8 @@ static void install_battle_perf(void)
     if (!QueryPerformanceFrequency(&frequency) || frequency.QuadPart <= 0) return;
     perf_frequency = frequency.QuadPart;
     perf_step_original = (perf_step_fn)logic_addr(PERF_STEP_FN);
+    pacing_enabled = shadow_benchmark(GetCommandLineA());
+    if (pacing_enabled) wto_logf("pacing: benchmark %s", benchmark_details() ? "detailed" : "light");
     if (perf_step_signature(logic_addr(PERF_STEP_FN), logic_addr(PERF_STEP_CALL)) &&
         fix_call(PERF_STEP_CALL, PERF_STEP_FN, (void *)perf_step)) {
         wto_logf("perf: simulation step installed");
@@ -407,7 +457,7 @@ static void install_battle_perf(void)
             if (perf_lists_signature(logic_addr(PERF_LIST_FN), logic_addr(PERF_LIST_CALL)) &&
                 fix_call(PERF_LIST_CALL, PERF_LIST_FN, (void *)perf_lists)) {
                 wto_logf("perf: active parts installed");
-                if (shadow_benchmark(GetCommandLineA())) {
+                if (benchmark_details()) {
                     int ok = active_attach(logic_addr(0x100D5F6E));
                     wto_logf("perf: active sampling %s", ok ? "installed" : "unavailable");
                     if (ok) wto_logf("perf: active components %s",
@@ -436,7 +486,7 @@ static void install_battle_perf(void)
             wto_logf("perf: Present installed, window %d s (%s)", PERF_SECONDS, backend->module);
             if (backend == &perf_backends[0]) {
                 char flag[2];
-                int benchmark=shadow_benchmark(GetCommandLineA());
+                int benchmark=benchmark_details();
                 int early=!(GetEnvironmentVariableA("WTO_KEEP_DETAIL",flag,sizeof flag)==1 && flag[0]=='1');
                 int cache=!(GetEnvironmentVariableA("WTO_KEEP_INVERSE",flag,sizeof flag)==1 && flag[0]=='1');
                 if (!cache) wto_logf("perf: original World2 inverse requested");

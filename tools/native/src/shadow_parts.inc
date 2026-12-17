@@ -84,7 +84,7 @@ static int shadow_attach(char *base)
     FlushInstructionCache(GetCurrentProcess(), site, 5);
     {
         char flag[2];
-        int benchmark=shadow_benchmark(GetCommandLineA());
+        int benchmark=benchmark_details();
         int verify=benchmark && !(GetEnvironmentVariableA("WTO_TEST_FAST_BOX",flag,sizeof flag)==1 && flag[0]=='1');
         if (GetEnvironmentVariableA("WTO_KEEP_INDICES",flag,sizeof flag)==1 && flag[0]=='1')
             wto_logf("perf: original World2 indices requested");

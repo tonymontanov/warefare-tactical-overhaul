@@ -20,7 +20,7 @@
 #include "lua50.h"
 #include "md5.h"
 
-#define WTO_VERSION "0.69"
+#define WTO_VERSION "0.73"
 #define LOG_FILE    "wto_log.txt"
 
 static const char GAME_MD5[]  = "ac10071cf5416439402f69bdd1993b55";
@@ -655,7 +655,7 @@ static int l_log(lua_State *L)
 }
 
 /* game.dll checks the post-load prompt here, then clears its own +AB.
- * Preserve the original poll (ECX, ret 12) and acknowledge one load. */
+ * Preserve the original poll (ECX, ret 12) and acknowledge only armed loads. */
 typedef int (__attribute__((fastcall)) *BenchmarkPoll)(void *,int,int,void *,int);
 static BenchmarkPoll benchmark_poll;
 static LONG benchmark_pending;
@@ -675,7 +675,15 @@ static int l_benchmark_load(lua_State *L)
     char *site;
     DWORD old;
     unsigned delta;
-    if (!g_engine_ok || benchmark_poll || !shadow_benchmark(GetCommandLineA())) return 0;
+    static int rearmed;
+    if (!g_engine_ok || !shadow_benchmark(GetCommandLineA())) return 0;
+    if (benchmark_poll) {
+        /* One repeat after the first prompt was consumed on the first map. */
+        if (rearmed || g_air_map != 1 || InterlockedCompareExchange(&benchmark_pending,1,0)) return 0;
+        rearmed = 1;
+        lua_pushboolean(L,1);
+        return 1;
+    }
     site = g_game_base + 0x4C5F2;
     if (!readable(site,sizeof code) || memcmp(site,code,sizeof code) ||
         !VirtualProtect(site,5,PAGE_EXECUTE_READWRITE,&old)) return 0;

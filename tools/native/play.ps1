@@ -16,12 +16,20 @@ param(
     [string]$Graphics = 'Default',
     [switch]$ProfileBattle,
     [switch]$Benchmark,
+    [switch]$Motion,
+    [switch]$Reload,
+    [switch]$BenchLight,
+    [ValidateSet('4_10','8_09')][string]$ArchiveSave,
     [switch]$ExpandAffinity,
     [switch]$KeepAffinity,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
+if (!$Benchmark -and ($Motion -or $Reload -or $BenchLight -or $ArchiveSave)) {
+    throw 'Test options require -Benchmark'
+}
+if ($ArchiveSave -and $Motion) { throw 'Motion route requires 12_01' }
 if ($ExpandAffinity -or $Benchmark) { $ProfileBattle = $true }
 $Deploy  = Join-Path $PSScriptRoot '..\deploy.ps1'
 $Install = Join-Path $PSScriptRoot 'install.ps1'
@@ -56,18 +64,23 @@ $profiles = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Warfare\pro
 function Start-WtoSession {
     if ($Benchmark) {
         . (Join-Path $PSScriptRoot 'benchmark.ps1')
-        Invoke-WtoBenchmark $GameDir $profiles { Start-WtoProcess }
+        $route = @{Motion=$Motion; Reload=$Reload}
+        if ($ArchiveSave) { $route.ArchiveSave = $ArchiveSave }
+        Invoke-WtoBenchmark $GameDir $profiles { Start-WtoProcess } @route
     } else { Start-WtoProcess }
 }
 function Start-WtoProcess {
     $options = @{}
     if ($Benchmark) { $options.ArgumentList = '--wtobench' }
+    $previousLight = $env:WTO_BENCH_LIGHT
     $previousKeep = $env:WTO_KEEP_AFFINITY
     $keepMask = $KeepAffinity -or $previousKeep -eq '1'
     try {
+        if ($BenchLight) { $env:WTO_BENCH_LIGHT = '1' }
         if ($keepMask) { $env:WTO_KEEP_AFFINITY = '1' }
         $gameProcess = Start-Process -FilePath $Exe -WorkingDirectory $GameDir -PassThru -WindowStyle Normal @options
     } finally {
+        if ($BenchLight) { $env:WTO_BENCH_LIGHT = $previousLight }
         if ($keepMask) { $env:WTO_KEEP_AFFINITY = $previousKeep }
     }
     try {
@@ -82,7 +95,9 @@ function Start-WtoProcess {
     finally {
         if ($ProfileBattle -or $Graphics -ne 'Default') { $gameProcess.WaitForExit() }
         if ($Benchmark -and $gameProcess.ExitCode -ne 0) {
-            Write-Warning "Warfare PID $($gameProcess.Id) exit code $($gameProcess.ExitCode). Check Windows application events."
+            $failure = "Warfare PID $($gameProcess.Id) exit code $($gameProcess.ExitCode). Check Windows application events."
+            $gameProcess.Dispose()
+            throw $failure
         }
         $gameProcess.Dispose()
     }

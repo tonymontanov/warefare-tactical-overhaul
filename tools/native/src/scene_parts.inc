@@ -69,6 +69,7 @@ static void __attribute__((fastcall)) pass48400(void *self, int unused, void *fi
     SceneTimeline *t = &perf_timeline;
     int measure;
     pass_mark(1, 0);
+    if (clip_emit && GetCurrentThreadId()==clip_owner) clip_first=1;
     measure = perf_scene_owner == (LONG)GetCurrentThreadId() && t->start && t->pass_mask >= 0;
     if (measure) {
         t->shadow_valid = 0;

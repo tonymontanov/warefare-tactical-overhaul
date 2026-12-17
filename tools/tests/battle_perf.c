@@ -855,6 +855,25 @@ static void check_clip(void)
             assert(clip_seen==CLIP_LIMIT && clip_calls==before+1);
         }
     }
+    {
+        unsigned before=clip_calls;
+        clip_limit=0;
+        box[5]++;
+        view[0x288/4]++;
+        clip_first=1;
+        clip_box(view,box,0,1);
+        clip_box(view,box,0,1);
+        assert(clip_moving && prep.bypassed==2 && clip_calls==before+2);
+        clip_first=1;
+        prep_box(view,0,box,0);
+        prep_box(view,0,box,0);
+        assert(!clip_moving && clip_calls==before+3);
+        view[0x300/4]++;
+        clip_first=1;
+        prep_box(view,0,box,0);
+        assert(clip_moving && clip_calls==before+4);
+        clip_moving=0;
+    }
     puts("World2 shadow clipping OK");
     clip_emit=NULL;
     clip_failed=0;
@@ -1217,6 +1236,27 @@ int main(int argc, char **argv)
         check_renderer(argv[1], &perf_backends[1]);
     }
     perf_frequency = 1000;
+    {
+        static PerfWindow w;
+        pacing_mark(&w, 1, 100, 101, 0, 0);
+        perf_last = 100;
+        pacing_mark(&w, 1, 104, 120, 1, 0);
+        pacing_mark(&w, 1, 125, 160, 1, 0);
+        pacing_mark(&w, 1, 240, 241, 0, 180);
+        assert(w.slow.calls == 1 && w.slow.total == 140 &&
+               w.slow_sim.total == 51 && w.slow_scene.total == 60);
+        perf_last = 240;
+        pacing_mark(&w, 1, 340, 341, 0, 290);
+        perf_last = 340;
+        pacing_mark(&w, 2, 350, 370, 1, 0);
+        pacing_mark(&w, 1, 500, 501, 0, 400);
+        perf_last = 500;
+        pacing_mark(&w, 1, 510, 550, 1, 0);
+        pacing_mark(&w, 1, 640, 641, 0, 540);
+        assert(w.slow.calls == 1);
+        perf_last = 0;
+        pacing_frame.tid = 0;
+    }
     perf_lua_thread = GetCurrentThreadId();
     perf_original = fake_present;
     now = 100;

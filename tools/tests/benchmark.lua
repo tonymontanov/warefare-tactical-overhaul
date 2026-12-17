@@ -62,11 +62,11 @@ wto = {status = function() return false end}
 dofile(script)
 assert(game.enterLogoVideo == logo)
 wto = native
-local function simulate(clock)
+local function simulate(clock, source)
     promptArmed = nil
     tick, logos, loaded, menu, exited, positions = 0, 0, nil, nil, nil, {}
     wto.airClock = clock
-    dofile(script)
+    if source then assert(loadstring(source))() else dofile(script) end
     assert(game.enterLogoVideo ~= logo and not menu)
     local run = coroutine.create(function() game.enterLogoVideo() end)
     while coroutine.status(run) ~= "dead" do
@@ -104,5 +104,35 @@ assert(c[1] == a[1] and c[2] == a[2] and a[3] < b[3] and b[3] < c[3] and c[3] < 
 assert(b[3] - a[3] == 42 * 20 and c[3] - b[3] == 42 * 20 and exited - c[3] == 42 * 20)
 game.enterLogoVideo()
 assert(logos == 1)
+local input = assert(io.open(script, "r"))
+local source = input:read("*a")
+input:close()
+local zooms = 0
+game.setCameraProperties = function(low, high)
+    assert(low >= 200 and high <= 400 and high == low + 10)
+    zooms = zooms + 1
+end
+simulate(clock, (string.gsub(source, "false, false,", "true, false,")))
+assert(exited and zooms == 42 * 20 * 3 and table.getn(positions) == zooms)
+assert(positions[421][1] - positions[1][1] > 79)
+local loads = 0
+game.loadSavedGame = function(name)
+    assert(name == "4_10" and promptArmed and loads < 2)
+    promptArmed = nil
+    loads = loads + 1
+    loaded = tick
+end
+wto.benchmarkLoad = function()
+    assert(not promptArmed)
+    promptArmed = true
+    return true
+end
+simulate(function()
+    if loaded then
+        if loads == 2 and tick <= loaded + 10 then return 13, 1 end
+        return (tick-loaded)/20, loads
+    end
+end, (string.gsub(source, 'false, false, "12_01"', 'false, true, "4_10"')))
+assert(loads == 2 and exited and exited - loaded >= 35*20 and table.getn(positions) == 0)
 os.time = realTime
 print("benchmark OK")

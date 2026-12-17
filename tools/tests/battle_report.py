@@ -7,6 +7,25 @@ from datetime import timedelta
 from battle_report import shadow_samples, active_samples
 
 stamp = '2026-12-14 00:01:10 [wto.dll] '
+from battle_report import pacing, pacing_summary
+
+assert pacing_summary([100000, 200000, 300000]) == [3, 5, 3.33, 3.33, 2, 1, 300]
+route = [stamp + 'version 0.73']
+for v in (1, 2, 3):
+    route.extend([stamp + f'bench: view {v} at 2', stamp + 'pacing: n=1 truncated=0 us 999999',
+                  stamp + 'pacing: n=500 truncated=0 us' + ' 50000'*499 + f' {v*100000}'])
+assert not list(pacing(route))
+route.append(stamp + 'bench: complete')
+assert list(pacing(route))[-1] == ['All', 1500, 19.88, 12.5, 4, 2, 1, 300, '-', '-', '-', '-']
+partial = [route[0], stamp + 'bench: load 12_01', *route[1:4], route[-1]]
+assert not list(pacing(partial))
+partial[1] = stamp + 'bench: load 4_10'
+partial.insert(-2, stamp + 'slow: matched=1 total_ms=130 sim_ms=60 scene_ms=40')
+assert list(pacing(partial))[-1][-4:] == [1, 130, 60, 40]
+assert not list(pacing(route + [stamp + 'version 0.74']))
+for bad in ('n=2 truncated=0 us 1', 'n=1 truncated=1 us 1', 'n=1 truncated=0 us 0'):
+    assert not list(pacing(route[:-1] + [stamp + 'pacing: ' + bad, route[-1]]))
+
 active = []
 for view in range(1,4):
     active.extend([stamp + f'bench: view {view} at 1',
@@ -74,10 +93,12 @@ preps = [prep if line == detail else line for line in route]
 assert not list(shadow_samples(preps, prepare=True))
 preps.append(stamp + 'bench: complete')
 assert list(shadow_samples(preps, prepare=True)) == [
-    [v,1,0,5,100,5,1,0.1,1,15,0.3,23,2,50,1,50,0.2,24,2,0]+['-']*6 for v in range(1,4)]
+    [v,1,0,5,100,5,1,0.1,1,15,0.3,23,2,50,1,50,0.2,24,2,0]+['-']*7 for v in range(1,4)]
 assert not list(shadow_samples([x.replace('adds=50','adds=51') for x in preps], prepare=True))
 clips = [x + ' matched=4 emitted=19 overflow=1 clip_failed=0' if x == prep else x for x in preps]
-assert list(shadow_samples(clips, prepare=True))[0][-6:] == [5,4,80,19,1,0]
+assert list(shadow_samples(clips, prepare=True))[0][-7:] == ['-',5,4,80,19,1,0]
+moving = [x.replace('matched=4','matched=0 bypassed=4') for x in clips]
+assert list(shadow_samples(moving, prepare=True))[0][-7:] == [4,5,0,0,19,1,0]
 assert list(shadow_samples([x.replace('matched=4','matched=6') for x in clips], prepare=True))[0][-6:] == ['-']*6
 streams = [batch if line == detail else line for line in route]
 assert not list(shadow_samples(streams, stream=True))

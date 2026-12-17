@@ -14,6 +14,11 @@ static ClipSet clip_table[2048];
 static Prep1 clip_emit;
 static DWORD clip_owner;
 static int clip_failed;
+/* Compare the first large box's frustum once per shadow pass. A changing
+ * frustum bypasses storage for this pass only. Every actual hit still
+ * requires clip_same, even if the frustum changes within a pass. */
+static int clip_first, clip_moving;
+static unsigned clip_planes[24], clip_corners[24];
 static ClipPoints *clip_record;
 static void *clip_context;
 static unsigned inverse_control(void);
@@ -44,6 +49,18 @@ static unsigned clip_box(void *self,unsigned *box,unsigned flag,int sample)
     Prep2 original=(Prep2)prep_fn[0];
     if (GetCurrentThreadId()!=clip_owner || clip_failed || box_failed || clip_context)
         return original(self,0,box,flag);
+    if (clip_first) {
+        clip_first=0;
+        clip_moving=memcmp(clip_planes,view,96) || memcmp(clip_corners,view+0x78,96);
+        if (clip_moving) {
+            memcpy(clip_planes,view,96);
+            memcpy(clip_corners,view+0x78,96);
+        }
+    }
+    if (clip_moving) {
+        if (sample) ++prep.bypassed;
+        return original(self,0,box,flag);
+    }
     cw=inverse_control();
     if ((cw&63)!=63) return original(self,0,box,flag);
     h=((box[13]*16777619u^box[14])*16777619u^box[15])*2654435761u;
