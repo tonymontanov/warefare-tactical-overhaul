@@ -8,7 +8,8 @@ static WalkFn walk_fn;
 static ListFn list_fn;
 static DetailFn detail_fn;
 static SphereFn sphere_fn;
-static unsigned walk_world;
+/* Module bases remain fixed while the verified call sites are installed. */
+static unsigned walk_world, walk_logic;
 typedef struct {
     unsigned filter, getter, shape, calls, matched, unstable, positive;
     LONGLONG ticks, matched_ticks;
@@ -70,8 +71,9 @@ static unsigned sphere_probe(void *p,void *d,void *box,void *out)
     return result;
 }
 
+#include "walk_filter.h"
 /* Only the verified World2 +15320 getter is a plain field read. */
-static int walk_match(unsigned filter,unsigned getter,const unsigned *fields,const unsigned *obj)
+static inline int walk_match(unsigned filter,unsigned getter,const unsigned *fields,const unsigned *obj)
 {
     unsigned id;
     if (getter!=0x15320 || (filter!=0x31D9D8 && filter!=0x31D9E4)) return 0;
@@ -85,6 +87,9 @@ static int walk_match(unsigned filter,unsigned getter,const unsigned *fields,con
  * temporary hit. Never bypass an unverified second component. */
 static volatile LONG walk_fast;
 typedef unsigned (__attribute__((fastcall)) *WalkFilter)(void *,int,void *);
+#ifdef WTO_CPP
+#define walk_excluded(obj,ray) walk_filter_cpp((obj),(ray),walk_world,walk_logic)
+#else
 static int walk_excluded(unsigned *obj,void *ray)
 {
     unsigned *fields, *vt, *part;
@@ -95,7 +100,7 @@ static int walk_excluded(unsigned *obj,void *ray)
     if (type!=0xC9760 && type!=0xC9CC0) return 0;
     fields=((unsigned **)ray)[6];
     if (!fields) return 0;
-    logic=(unsigned)logic_addr(0x10000000);
+    logic=walk_logic;
     filter=*fields-logic;
     if (filter!=0x31D9D8 && filter!=0x31D9E4) return 0;
     vt=(unsigned *)*obj;
@@ -106,6 +111,7 @@ static int walk_excluded(unsigned *obj,void *ray)
            (*(unsigned **)part)[8]==walk_world+0x1D620 &&
            **(unsigned **)fields==logic+(filter==0x31D9D8 ? 0xE1A60 : 0xE1B60);
 }
+#endif
 
 static unsigned __attribute__((fastcall)) detail_fast(void *obj,int unused,void *ray,void *out,unsigned flag)
 {
@@ -139,7 +145,7 @@ static unsigned __attribute__((fastcall)) detail_probe(void *obj,int unused,void
     part=((unsigned **)obj)[9];
     if (!part) ++walk_current->missing;
     fields=((unsigned **)ray)[6];
-    filter=fields ? *fields-(unsigned)logic_addr(0x10000000) : 0;
+    filter=fields ? *fields-walk_logic : 0;
     getter=(*(unsigned **)obj)[0x94/4]-walk_world;
     shape=part ? (*(unsigned **)part)[8]-walk_world : 0;
     group=walk_group(filter,getter,shape);
@@ -183,6 +189,7 @@ static int walk_attach(char *base,int benchmark,int fast)
     if (!VirtualProtect(start,0x26125-0x254E2,PAGE_EXECUTE_READWRITE,&old)) return 0;
     walk_fast=fast;
     walk_world=(unsigned)base;
+    walk_logic=(unsigned)logic_addr(0x10000000);
     walk_fn=(WalkFn)(base+targets[0]);
     list_fn=(ListFn)(base+targets[1]);
     sphere_fn=(SphereFn)(base+targets[2]);

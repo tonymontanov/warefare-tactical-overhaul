@@ -166,6 +166,38 @@ def fields(line):
     return {k: float(v) for k, v in re.findall(r'\b(\w+)=(-?\d+(?:\.\d+)?)\b', line)}
 
 
+def phase_summary(lines):
+    """Пики включают переходы, чтобы сохранить паузу в начале 8_09."""
+    peaks, draws = [], []
+    view = 0
+    for line in lines:
+        if '[wto.dll] version ' in line:
+            peaks, draws, view = [], [], 0
+        elif '[wto.dll] bench: view ' in line:
+            view += 1
+        elif '[wto.dll] bench: complete' in line:
+            view = 0
+        elif view and ('[wto.dll] sim_peak: ' in line or '[wto.dll] main_parts: ' in line):
+            row = fields(line)
+            sim = '[wto.dll] sim_peak: ' in line
+            keys = ('before ai active visibility after' if sim else 'objects batches aux other').split()
+            values = [row.get(k + '_ms', -1) for k in keys]
+            if min(values) < 0 or abs(sum(values) - row.get('total_ms', -1)) > 0.0031:
+                raise ValueError('Неполная разбивка времени в журнале')
+            if sim:
+                peaks.append((row['total_ms'], view, row['game_s'], *values))
+            else:
+                draws.append((view, row['total_ms'], *values))
+    if peaks:
+        yield ['Peak_ms', 'View', 'WindowEnd_s', 'Before', 'AI', 'Active', 'Visibility', 'After']
+        yield list(max(peaks))
+    if draws:
+        yield ['View', 'Samples', 'Mean_ms', 'Objects', 'Batches', 'Aux', 'Other']
+        for view in sorted({d[0] for d in draws}):
+            samples = [d[1:] for d in draws if d[0] == view]
+            yield [view, len(samples), *(round(mean(c), 4) for c in zip(*samples))]
+
+
 def segment_totals(view, complete):
     """Суммы за полные пробы. Для времени также даём среднее на шаг."""
     groups = defaultdict(list)
@@ -565,6 +597,7 @@ if __name__ == '__main__':
     parser.add_argument('game', nargs='?', type=Path, default=Path(r'D:\Games\Warfare'))
     parser.add_argument('--views', action='store_true', help='Сравнить участки с неизменными координатами камеры')
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--phases', action='store_true', help='Пик симуляции и части MainDraw последнего автотеста')
     mode.add_argument('--pacing', action='store_true', help='Плавность последнего автотеста по полным окнам')
     mode.add_argument('--passes', action='store_true', help='Показать полные замеры проходов внутри BeforeDraw')
     mode.add_argument('--shadows', action='store_true', help='Показать этапы прохода теней и длины списков')
@@ -581,6 +614,13 @@ if __name__ == '__main__':
     args = parser.parse_args()
     root = args.game
     with (root / 'wto_log.txt').open(encoding='ascii', errors='ignore') as log:
+        if args.phases:
+            results = list(phase_summary(log))
+            if not results:
+                raise SystemExit('Нет замеров этапов последнего автотеста')
+            for values in results:
+                print(*values)
+            raise SystemExit(0)
         if args.pacing:
             results = list(pacing(log))
             if not results:

@@ -92,7 +92,11 @@ static void __attribute__((fastcall)) inverse_cached(unsigned *p)
         return;
     }
     inverse_original(p);
-    inverse_store(entry,p,cw);
+#ifdef WTO_CPP
+    if (inverse_sse2) inverse_store_sse2(entry,p,cw);
+    else
+#endif
+        inverse_store(entry,p,cw);
 }
 
 /* Replay the same prefix twice, alternating order. A cold table avoids

@@ -22,13 +22,16 @@ param(
     [ValidateSet('4_10','8_09')][string]$ArchiveSave,
     [switch]$ExpandAffinity,
     [switch]$KeepAffinity,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [string]$ThreadReporter,
+    [string]$BenchmarkDll
 )
 
 $ErrorActionPreference = 'Stop'
 if (!$Benchmark -and ($Motion -or $Reload -or $BenchLight -or $ArchiveSave)) {
     throw 'Test options require -Benchmark'
 }
+if ($ThreadReporter -and !$Benchmark) { throw "Thread reporter requires a benchmark" }
 if ($ArchiveSave -and $Motion) { throw 'Motion route requires 12_01' }
 if ($ExpandAffinity -or $Benchmark) { $ProfileBattle = $true }
 $Deploy  = Join-Path $PSScriptRoot '..\deploy.ps1'
@@ -40,20 +43,22 @@ if (Get-Process -Name 'warfare' -ErrorAction SilentlyContinue) {
 }
 
 # Fail before deploying game data if the native part cannot be installed.
-$WtoSrc = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll'
+if ($BenchmarkDll -and !$Benchmark) { throw 'BenchmarkDll requires -Benchmark' }
+$WtoSrc = $BenchmarkDll
+if (!$WtoSrc) { $WtoSrc = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll' }
 if (-not (Test-Path -LiteralPath $WtoSrc -PathType Leaf)) {
     throw "Missing wto.dll: $WtoSrc. Run tools\native\build.ps1 first."
 }
 if (-not $DryRun) {
     Write-Host '--- native preflight'
-    & $Install -GameDir $GameDir -DryRun
+    & $Install -GameDir $GameDir -WtoSrc $WtoSrc -DryRun
 }
 
 Write-Host '--- mod files'
 & $Deploy -GameDir $GameDir -WithExe -DryRun:$DryRun -Easy:$Easy
 
 Write-Host '--- native part'
-if ($DryRun) { & $Install -GameDir $GameDir -DryRun } else { & $Install -GameDir $GameDir }
+if ($DryRun) { & $Install -GameDir $GameDir -WtoSrc $WtoSrc -DryRun } else { & $Install -GameDir $GameDir -WtoSrc $WtoSrc }
 
 if ($DryRun -or $NoLaunch) { return }
 
@@ -83,7 +88,13 @@ function Start-WtoProcess {
         if ($BenchLight) { $env:WTO_BENCH_LIGHT = $previousLight }
         if ($keepMask) { $env:WTO_KEEP_AFFINITY = $previousKeep }
     }
+    $observer=$null
     try {
+        if ($ThreadReporter) {
+            try {
+                $observer=Start-Process -FilePath $ThreadReporter -WorkingDirectory $GameDir -ArgumentList @("--threads",$gameProcess.Id) -PassThru -WindowStyle Hidden
+            } catch { Write-Warning $_ }
+        }
         if (!$keepMask) {
             try { Initialize-WtoAffinity $gameProcess ([Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity.ToInt64()) }
             catch { Write-Warning $_ }
@@ -94,6 +105,11 @@ function Start-WtoProcess {
     } catch { Write-Warning $_ }
     finally {
         if ($ProfileBattle -or $Graphics -ne 'Default') { $gameProcess.WaitForExit() }
+        if ($observer) {
+            $observer.WaitForExit()
+            if ($observer.ExitCode) { Write-Warning "Thread profile incomplete" }
+            $observer.Dispose()
+        }
         if ($Benchmark -and $gameProcess.ExitCode -ne 0) {
             $failure = "Warfare PID $($gameProcess.Id) exit code $($gameProcess.ExitCode). Check Windows application events."
             $gameProcess.Dispose()

@@ -9,53 +9,79 @@ param(
     [string]$Tcc     = 'D:\Games\_wto_tools\tcc\tcc.exe',
     [string]$GameDir = 'D:\Games\Warfare',
     [string]$Zig = 'D:\Games\_wto_tools\zig14\ziglang\zig.exe',
-    [switch]$COnly
+    [switch]$COnly,
+    [switch]$MeasureKernels,
+    [string]$OutputFile,
+    [hashtable]$BuildInfo
 )
 
 $ErrorActionPreference = 'Stop'
-$Src   = Join-Path $PSScriptRoot 'src'
-$Build = Join-Path $PSScriptRoot 'build'
-$Out   = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll'
+$Src = Join-Path $PSScriptRoot 'src'
+if (-not (Test-Path -LiteralPath $Tcc -PathType Leaf)) { throw "tcc.exe not found: $Tcc" }
+$cpp = !$COnly -and (Test-Path -LiteralPath $Zig -PathType Leaf)
+if ($MeasureKernels -and (!$cpp -or $OutputFile)) { throw "MeasureKernels requires C++ and does not publish a DLL" }
+if (!$cpp -and !$COnly) {
+    if ($OutputFile) { throw "Zig required for C++ build: $Zig" }
+    Write-Warning 'Zig not found, using C geometry'
+}
+$out = if ($OutputFile) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputFile) }
+       else { Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll' }
 
-if (-not (Test-Path -LiteralPath $Tcc)) { throw "tcc.exe not found: $Tcc" }
-New-Item -ItemType Directory -Force -Path $Build | Out-Null
-
-# lua.def: export list of the game's lua.dll, so that wto.dll imports the Lua API from it
-& $Tcc -impdef (Join-Path $GameDir 'bin\outrelease\lua.dll') -o (Join-Path $Build 'lua.def')
-if ($LASTEXITCODE -ne 0) { throw 'tcc -impdef failed' }
-
-# Link freestanding i386 object code directly into the x86 DLL.
-# -COnly keeps a reference build for machines without Zig.
+# Build with a stable PE export name, even when comparing different variants.
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('wto-build-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($temp)
 $obj = Join-Path $temp 'geometry.o'
 $test = Join-Path $temp 'battle.exe'
+$dll = Join-Path $temp 'wto.dll'
+$def = Join-Path $temp 'lua.def'
+$flags = @('-shared','-m32','-O2','-Wall')
+$zigFlags = @()
 try {
+    & $Tcc -impdef (Join-Path $GameDir 'bin\outrelease\lua.dll') -o $def
+    if ($LASTEXITCODE) { throw 'tcc -impdef failed' }
     $extraArgs = @()
-    if (!$COnly -and (Test-Path -LiteralPath $Zig -PathType Leaf)) {
-        & $Zig c++ -target x86-freestanding-none -mcpu=i686 -std=c++17 -DWTO_CPP -O3 -ffreestanding -fno-exceptions -fno-rtti -fno-stack-protector -mstackrealign -c (Join-Path $Src 'geometry.cpp') -o $obj
+    $testArgs = @()
+    $testObj = Join-Path $temp "gap68.o"
+    if ($cpp) {
+        $zigFlags = '-target x86-freestanding-none -mcpu=i686 -std=c++17 -DWTO_CPP -O3 -ffreestanding -fno-exceptions -fno-rtti -fno-stack-protector -mstackrealign -c' -split ' '
+        & $Zig c++ @zigFlags (Join-Path $Src 'runtime.cpp') -o $obj
         if ($LASTEXITCODE) { throw 'C++ geometry build failed' }
         $extraArgs = @('-DWTO_CPP', $obj)
-        & $Tcc -m32 -Wall -I $Src (Join-Path $PSScriptRoot '..\tests\battle_perf.c') @extraArgs -o $test
-        if ($LASTEXITCODE) { throw 'C++ integration build failed' }
-        & $test (Join-Path $GameDir 'bin\outrelease')
-        if ($LASTEXITCODE) { throw 'C++ integration checks failed' }
+        & $Zig c++ @zigFlags (Join-Path $PSScriptRoot "..\tests\gap68.cpp") -o $testObj
+        if ($LASTEXITCODE) { throw "C++ gap68 test build failed" }
+        $testArgs = @($testObj)
         Write-Host 'Geometry: C++17'
-    } else {
-        if (!$COnly) { Write-Warning 'Zig not found, using C geometry' }
-        Write-Host 'Geometry: C'
+    } else { Write-Host 'Geometry: C' }
+    if ($cpp -or $OutputFile) {
+        & $Tcc -m32 -Wall -I $Src (Join-Path $PSScriptRoot '..\tests\battle_perf.c') @extraArgs @testArgs -o $test
+        if ($LASTEXITCODE) { throw 'Geometry integration build failed' }
+        & $test (Join-Path $GameDir 'bin\outrelease')
+        if ($LASTEXITCODE) { throw 'Geometry integration checks failed' }
+        if ($MeasureKernels) {
+            foreach ($name in 'heal_percent','parallel_geometry') {
+                $link = @()
+                if ($name -eq 'parallel_geometry') { $link = @($obj) }
+                & $Zig c++ @zigFlags (Join-Path $PSScriptRoot "..\tests\$name.cpp") -o $testObj
+                if ($LASTEXITCODE) { throw "Failed to compile $name" }
+                & $Tcc -m32 $testObj @link -o $test
+                if ($LASTEXITCODE) { throw "Failed to link $name" }
+                & $test
+                if ($LASTEXITCODE) { throw "Failed to run $name" }
+            }
+            return
+        }
     }
-    & $Tcc -shared -m32 -O2 -Wall -I $Src -o $Out (Join-Path $Src 'wto.c') (Join-Path $Src 'md5.c') (Join-Path $Build 'lua.def') @extraArgs
-    if ($LASTEXITCODE -ne 0) { throw 'tcc build failed' }
+    & $Tcc @flags -I $Src -o $dll (Join-Path $Src 'wto.c') (Join-Path $Src 'md5.c') $def @extraArgs
+    if ($LASTEXITCODE) { throw 'tcc build failed' }
+    if ($cpp) { $flags += '-DWTO_CPP' }
+    if ($null -ne $BuildInfo) { $BuildInfo.flags = @{tcc=$flags; zig=$zigFlags} }
+    [IO.File]::Copy($dll,$out,(!$OutputFile))
 } finally {
-    foreach ($path in @($obj,$test,$temp)) {
+    foreach ($path in @($obj,$testObj,$test,$dll,$def,(Join-Path $temp 'wto.def'))) {
         if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
     }
+    [IO.Directory]::Delete($temp)
 }
 
-# tcc also writes an import definition for the new DLL next to it; the mod does not need it
-$extra = [System.IO.Path]::ChangeExtension((Resolve-Path $Out).Path, '.def')
-if (Test-Path -LiteralPath $extra) { Remove-Item -LiteralPath $extra -Force -Confirm:$false }
-
-$item = Get-Item -LiteralPath $Out
+$item = Get-Item -LiteralPath $out
 Write-Host "Built $($item.FullName), $($item.Length) bytes"

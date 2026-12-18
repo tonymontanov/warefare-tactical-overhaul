@@ -449,6 +449,24 @@ static void check_step_signature(const char *dir)
     f = fopen(path, "rb");
     assert(f);
     check_active_sample(f);
+    {
+        unsigned char tail[0x19FD9E - 0x19FBC1];
+        int i;
+        assert(!fseek(f,0x19FBC1,SEEK_SET));
+        assert(fread(tail,1,sizeof tail,f)==sizeof tail && tail_signature(tail));
+#ifdef WTO_CPP
+        {
+            extern int check_gap68(unsigned char *);
+            assert(check_gap68(tail+(GAP68_BASE-0x1019FBC1u)));
+        }
+#endif
+        for (i=0;i<8;i++) {
+            unsigned k=tail_sites[i].site-0x19FBC1;
+            tail[k+1]^=1;
+            assert(!tail_signature(tail));
+            tail[k+1]^=1;
+        }
+    }
     assert(f && !fseek(f, PERF_STEP_FN - 0x10000000u, SEEK_SET));
     assert(fread(target, 1, sizeof target, f) == sizeof target);
     assert(!fseek(f, PERF_STEP_CALL - 0x10000000u - 2, SEEK_SET));
@@ -497,6 +515,37 @@ static void run_window(int map)
         assert(perf_present(last) == -77);
         battle_perf_tick(map, 20, 2.0);
     }
+}
+
+static void __attribute__((fastcall)) fake_main_three(void *self,int unused,unsigned a,unsigned b,unsigned c)
+{
+    assert(self==last && a==11 && b==22 && c==33);
+    now+=7;
+}
+
+static void __attribute__((fastcall)) fake_main_four(void *self,int unused,unsigned a,unsigned b,unsigned c,unsigned d)
+{
+    assert(d==44);
+    fake_main_three(self,0,a,b,c);
+    now+=4;
+}
+
+static void check_main_calls(void)
+{
+    LONGLONG saved=now;
+    now=100;
+    memset(&stream,0,sizeof stream);
+    main_objects_fn=main_aux_fn=fake_main_three;
+    main_batch_fn=fake_main_four;
+    main_owner=GetCurrentThreadId();
+    main_objects(last,0,11,22,33);
+    main_batches(last,0,11,22,33,44);
+    main_aux(last,0,11,22,33);
+    main_owner=0;
+    main_aux(last,0,11,22,33);
+    assert(now==132 && main_elapsed[0]==7 && main_elapsed[1]==11 && main_elapsed[2]==7);
+    memset(&stream,0,sizeof stream);
+    now=saved;
 }
 
 static void check_scene_parts(FILE *f, char *mock)
@@ -621,6 +670,21 @@ static void check_scene_parts(FILE *f, char *mock)
     assert(!fseek(f, SCENE_DRAW_TARGET, SEEK_SET));
     assert(fread(mock + SCENE_DRAW_TARGET, 1, 0x232, f) == 0x232);
     assert(scene_draw_matches(mock));
+    assert(!fseek(f,0x9B90,SEEK_SET) && fread(mock+0x9B90,1,4,f)==4);
+    assert(!fseek(f,0x440A8,SEEK_SET) && fread(mock+0x440A8,1,9,f)==9);
+    mock[0x9B92]^=1;
+    assert(!main_owner_load(mock));
+    mock[0x9B92]^=1;
+    mock[0x440AB]^=1;
+    assert(!main_owner_load(mock));
+    mock[0x440AB]^=1;
+    deny_write=1;
+    assert(!main_owner_load(mock));
+    deny_write=0;
+    assert(main_owner_load(mock) && !main_owner_load(mock));
+    assert(!memcmp(mock+0x440AA,mock+0x9B90,3));
+    assert((unsigned char)mock[0x440AD]==0x90 && (unsigned char)mock[0x440AE]==0x90);
+    assert((unsigned char)mock[0x440AF]==0x8B);
     mock[SCENE_DRAW_SITE - 4] ^= 1;
     assert(!scene_draw_matches(mock) && scene_points_match(mock));
     mock[SCENE_DRAW_SITE - 4] ^= 1;
@@ -704,6 +768,18 @@ static void check_scene_parts(FILE *f, char *mock)
     assert(pass_points_match(mock));
     assert((unsigned char)mock[SCENE_DRAW_SITE+1] == (0x59 ^ 1));
     memset(scene_original, 0, sizeof scene_original);
+    mock[0x4AEAD]^=1;
+    assert(!main_parts_attach(mock) && (unsigned char)mock[0x4ADB6]==0x26);
+    mock[0x4AEAD]^=1;
+    deny_write=1;
+    assert(!main_parts_attach(mock));
+    deny_write=0;
+    assert(main_parts_attach(mock) && !main_parts_attach(mock));
+    memcpy(&offset,mock+0x4AEAD,4);
+    assert((unsigned)(mock+0x4AEB1)+offset==(unsigned)main_batches);
+    check_main_calls();
+    main_objects_fn=main_aux_fn=0;
+    main_batch_fn=0;
     puts("World2 scene parts OK");
 }
 
@@ -1054,7 +1130,7 @@ static void check_walk(FILE *f)
     {
         unsigned vt[42]={0}, part[4]={0}, *ray[7]={0}, callback=0xE1A60;
         static unsigned tables[(0xCAAB8-0xC9760)/4+9];
-        mock_logic=(unsigned)&callback-0x31D9D8;
+        walk_logic=mock_logic=(unsigned)&callback-0x31D9D8;
         callback+=mock_logic;
         walk_world=(unsigned)tables-0xC9760;
         tables[37]=walk_world+0x15320;
@@ -1076,7 +1152,7 @@ static void check_walk(FILE *f)
         --callback;
         obj[0]=(unsigned)vt;
         assert(!walk_excluded(obj,ray));
-        mock_logic=0;
+        walk_logic=mock_logic=0;
         walk_world=(unsigned)image;
     }
     walk_fn=fake_walk; list_fn=fake_list; detail_fn=fake_detail; sphere_fn=fake_sphere;
@@ -1198,6 +1274,41 @@ static void check_bounds(void)
     bounds_failed=bounds_disagree=bounds_calls=bounds_count=bounds_out=0;
     bounds_original=NULL;
 }
+/* Test both ways, a collision and each bit of the 256-byte geometric key.
+ * No x87 conversion of negative zero, denormals or NaN payloads is allowed. */
+#ifdef WTO_CPP
+static void check_clip_probe(void)
+{
+    unsigned raw[17]={0}, data[55]={0}, *box=raw+1, *view=data+1;
+    ClipSet *set, *a, *b;
+    unsigned i, way;
+    box[13]=0x80000000u;
+    box[14]=0x7fc0beefu;
+    box[15]=1;
+    set=clip_table+clip_slot(box);
+    for (way=0;way<2;way++) {
+        ClipEntry *expected=&set->entries[way];
+        memset(set,0,sizeof *set);
+        memcpy(expected->box,box,64);
+        expected->control=63;
+        set->entries[1-way]=*expected;
+        set->entries[1-way].box[0]=42;
+        assert(clip_probe(clip_table,63,box,(char *)view,&a)==expected && a==set);
+        assert(!clip_probe(clip_table,63^0x400,box,(char *)view,&a) && a==set);
+        for (i=0;i<64*32;i++) {
+            unsigned k=i/32;
+            unsigned *word=k<16 ? box+k : view+(k-16)+(k>=40 ? 6 : 0);
+            *word^=1u<<(i%32);
+            assert(!clip_scalar(clip_table,63,box,(char *)view,&a));
+            assert(!clip_probe(clip_table,63,box,(char *)view,&b) && a==b);
+            *word^=1u<<(i%32);
+        }
+    }
+    memset(set,0,sizeof *set);
+    puts("Shadow cache SSE2 exact keys OK");
+}
+#endif
+
 /* Compare the optimized and scalar paths on unaligned addresses. */
 static void check_geometry(void)
 {
@@ -1206,6 +1317,7 @@ static void check_geometry(void)
     unsigned a[18], b[18], view[56]={0}, planes[26]={0}, corners[26]={0};
     unsigned i, j;
     if (!IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)) return;
+    check_clip_probe();
     for (i=0;i<48*32;i++) {
         unsigned n=1+i/32+(i>=24*32 ? 6 : 0);
         view[n]=1u<<(i%32);
@@ -1243,6 +1355,78 @@ static void check_geometry(void)
 #endif
 }
 
+static unsigned __attribute__((fastcall)) fake_tail(void *p,int unused,unsigned arg)
+{
+    assert(p==last && arg==0xf0123456u);
+    now+=4;
+    return ~arg;
+}
+
+static void check_tail(void)
+{
+    int i;
+    LONGLONG saved=now;
+    now=10;
+    tail_ready=1;
+    perf_phase_owner=GetCurrentThreadId();
+    perf_phase.valid=2;
+    for (i=0;i<8;i++) {
+        tail_fn[i]=fake_tail;
+        assert(tail_sites[i].hook(last,0,0xf0123456u)==~0xf0123456u);
+        now+=i+1;
+    }
+    assert(tail_step.count==8);
+    tail_log(&tail_step,10,now,1);
+    assert(strstr(last,"gap80=1.000") && strstr(last,"gap68=6.000") &&
+           strstr(last,"gapa0=7.000") && strstr(last,"rest=22.000"));
+#ifdef WTO_CPP
+    {
+        extern int check_gap68_log(Gap68 *,const char *);
+        gap68_ready=check_gap68_log(&tail_step.gap,NULL);
+        tail_log(&tail_step,10,now,1);
+        assert(check_gap68_log(&tail_step.gap,last));
+        gap68_ready=0;
+    }
+#endif
+    last[0]=0;
+    tail_log(&tail_step,11,now,1);
+    assert(!last[0]);
+    tail_step.count=0;
+    tail_sites[1].hook(last,0,0xf0123456u);
+    assert(tail_step.count==-1);
+    tail_ready=perf_phase_owner=perf_phase.valid=0;
+    memset(&tail_step,0,sizeof tail_step);
+    memset(tail_fn,0,sizeof tail_fn);
+    now=saved;
+}
+
+#ifdef WTO_CPP
+static void check_frame_limits(void)
+{
+    static double a[8192], b[8192], heap[411];
+    unsigned n,i,seed=1;
+    char actual[13],ref[13];
+    for (n=0;n<=8192;n=n<128?n+1:n*2) {
+        double p,m;
+        for (i=0;i<n;++i) {
+            seed=seed*1664525u+1013904223u;
+            a[i]=b[i]=(seed%997)*0.03125;
+        }
+        heap[n/20+1]=-2;
+        frame_limits(a,n,heap,&p,&m);
+        assert(heap[n/20+1]==-2 && !memcmp(a,b,n*sizeof(double)));
+        qsort(b,n,sizeof(double),perf_compare);
+        assert(p==(n?b[(95*n+99)/100-1]:-1) && m==(n?b[n-1]:-1));
+    }
+    for (i=0;i<10000;i++) {
+        unsigned x=i==0?0:i==1?~0u:i*78299u;
+        *frame_digits(actual,x)=0;
+        sprintf(ref," %u",x);
+        assert(!strcmp(actual,ref));
+    }
+}
+#endif
+
 #include "active_perf.inc"
 #include "draw_perf.inc"
 
@@ -1250,6 +1434,28 @@ int main(int argc, char **argv)
 {
     int i;
     unsigned src[132], out[70], *end, j, add;
+    check_tail();
+#ifdef WTO_CPP
+    check_frame_limits();
+#endif
+    perf_frequency=1000;
+    perf_map=pacing_enabled=1;
+    perf_phase_owner=GetCurrentThreadId();
+    perf_phase.valid=2;
+    perf_phase.ai_begin.QuadPart=20;
+    perf_phase.ai_end.QuadPart=30;
+    perf_phase.vis_begin.QuadPart=90;
+    perf_phase.vis_end.QuadPart=95;
+    perf_finish(10,110,1);
+    perf_finish(10,100,1);
+    perf_finish(25,190,1);
+    assert(perf_windows[0].peak.total==100 && perf_windows[0].peak.before==10 &&
+           perf_windows[0].peak.ai==10 && perf_windows[0].peak.active==60 &&
+           perf_windows[0].peak.visibility==5 && perf_windows[0].peak.after==15);
+    memset(&perf_phase,0,sizeof perf_phase);
+    memset(perf_windows,0,sizeof perf_windows);
+    memset(&pacing_frame,0,sizeof pacing_frame);
+    perf_frequency=perf_map=pacing_enabled=perf_phase_owner=0;
     check_geometry();
     test_active_perf();
     test_draw_perf();

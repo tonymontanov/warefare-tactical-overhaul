@@ -7,7 +7,7 @@ from datetime import timedelta
 from battle_report import shadow_samples, active_samples
 
 stamp = '2026-12-14 00:01:10 [wto.dll] '
-from battle_report import pacing, pacing_summary
+from battle_report import pacing, pacing_summary, phase_summary
 
 assert pacing_summary([100000, 200000, 300000]) == [3, 5, 3.33, 3.33, 2, 1, 300]
 route = [stamp + 'version 0.73']
@@ -25,6 +25,18 @@ assert list(pacing(partial))[-1][-4:] == [1, 130, 60, 40]
 assert not list(pacing(route + [stamp + 'version 0.74']))
 for bad in ('n=2 truncated=0 us 1', 'n=1 truncated=1 us 1', 'n=1 truncated=0 us 0'):
     assert not list(pacing(route[:-1] + [stamp + 'pacing: ' + bad, route[-1]]))
+
+parts = [stamp + 'version 0.85', stamp + 'bench: view 1 at 2',
+         stamp + 'sim_peak: game_s=19.5 total_ms=201 before_ms=2 ai_ms=3 active_ms=190 visibility_ms=5 after_ms=1',
+         stamp + 'main_parts: total_ms=11 objects_ms=5 batches_ms=3 aux_ms=1 other_ms=2',
+         stamp + 'main_parts: total_ms=13 objects_ms=7 batches_ms=3 aux_ms=1 other_ms=2']
+assert list(phase_summary(parts))[1::2] == [[201, 1, 19.5, 2, 3, 190, 5, 1], [1, 2, 12, 6, 3, 1, 2]]
+assert not list(phase_summary(parts + [stamp + 'version 0.85']))
+try:
+    list(phase_summary(parts + [stamp + 'main_parts: total_ms=12']))
+    assert False
+except ValueError:
+    pass
 
 active = []
 for view in range(1,4):

@@ -4,6 +4,7 @@
 #define SHADOW_TARGET 0x43D00u
 static perf_phase_fn shadow_original;
 #include "shadow_sample.inc"
+#include "main_parts.inc"
 #include "shadow_prepare.inc"
 #include "shadow_matrix.inc"
 #include "scene_indices.inc"
@@ -101,6 +102,8 @@ static int shadow_attach(char *base)
         if (benchmark && shadow_sample_attach(base)) {
             wto_logf("perf: shadow sampling installed");
             wto_logf("perf: shadow stream %s",stream_attach(base) ? "installed" : "unavailable");
+            if (stream_copy_fn && scene_draw_original)
+                wto_logf("perf: main parts %s",main_parts_attach(base) ? "installed" : "unavailable");
             wto_logf("perf: shadow preparation %s",prep_attach(base) ? "installed" : "unavailable");
         } else if (benchmark) wto_logf("perf: shadow sampling unavailable");
         if (GetEnvironmentVariableA("WTO_KEEP_CLIP",flag,sizeof flag)==1 && flag[0]=='1')

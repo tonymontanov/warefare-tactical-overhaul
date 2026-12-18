@@ -8,15 +8,6 @@ static int same_frustum(const unsigned *planes,const unsigned *corners,const cha
     return !memcmp(planes,view,96) && !memcmp(corners,view+0x78,96);
 }
 #endif
-#define CLIP_LIMIT 24
-typedef struct {
-    unsigned count, xyz[CLIP_LIMIT][3];
-} ClipPoints;
-typedef struct {
-    unsigned control, box[16], planes[24], corners[24];
-    ClipPoints points;
-} ClipEntry;
-typedef struct { ClipEntry entries[2]; unsigned next; } ClipSet;
 static ClipSet clip_table[2048];
 static Prep1 clip_emit;
 static DWORD clip_owner;
@@ -33,7 +24,7 @@ static int clip_view_equal(const unsigned *planes,const unsigned *corners,const 
 }
 /* Compare the first large box's frustum once per shadow pass. A changing
  * frustum bypasses storage for this pass only. Every actual hit still
- * requires clip_same, even if the frustum changes within a pass. */
+ * requires a full key check, even if the frustum changes within a pass. */
 static int clip_first, clip_moving;
 static unsigned clip_planes[24], clip_corners[24];
 static ClipPoints *clip_record;
@@ -50,15 +41,22 @@ static unsigned __attribute__((fastcall)) clip_point(void *self,int unused,void 
     return clip_emit(self,0,point);
 }
 
-static int clip_same(const ClipEntry *entry,unsigned control,const unsigned *box,const char *view)
+static ClipEntry *clip_scalar(ClipSet *table,unsigned cw,const unsigned *box,
+                              const char *view,ClipSet **selected)
 {
-    return entry->control==control && !memcmp(entry->box,box,64) &&
-           clip_view_equal(entry->planes,entry->corners,view);
+    unsigned i;
+    ClipSet *set=*selected=table+clip_slot(box);
+    for (i=0;i<2;++i) {
+        ClipEntry *entry=&set->entries[i];
+        if (entry->control==cw && !memcmp(entry->box,box,64) &&
+            same_frustum(entry->planes,entry->corners,view)) return entry;
+    }
+    return NULL;
 }
 
 static unsigned clip_box(void *self,unsigned *box,unsigned flag,int sample)
 {
-    unsigned h,cw,result,i;
+    unsigned cw,result,i;
     const char *view=(const char *)self+0x288;
     ClipSet *set;
     ClipEntry *entry=NULL;
@@ -80,14 +78,11 @@ static unsigned clip_box(void *self,unsigned *box,unsigned flag,int sample)
     }
     cw=inverse_control();
     if ((cw&63)!=63) return original(self,0,box,flag);
-    h=((box[13]*16777619u^box[14])*16777619u^box[15])*2654435761u;
-    set=&clip_table[h>>21];
-    for (i=0;i<2;++i) {
-        if (clip_same(&set->entries[i],cw,box,view)) {
-            entry=&set->entries[i];
-            break;
-        }
-    }
+#ifdef WTO_CPP
+    if (clip_sse2) entry=clip_probe(clip_table,cw,box,view,&set);
+    else
+#endif
+        entry=clip_scalar(clip_table,cw,box,view,&set);
     if (entry && !sample) {
         unsigned n=entry->points.count;
         clip_context=self;
@@ -108,16 +103,7 @@ static unsigned clip_box(void *self,unsigned *box,unsigned flag,int sample)
             clip_failed=1;
             wto_logf("perf: shadow clip mismatch, cache disabled");
         } else prep.emitted+=current.count;
-    } else if (current.count<=CLIP_LIMIT) {
-        entry=&set->entries[set->next];
-        set->next^=1;
-        memcpy(entry->box,box,64);
-        memcpy(entry->planes,view,96);
-        memcpy(entry->corners,view+0x78,96);
-        entry->points.count=current.count;
-        memcpy(entry->points.xyz,current.xyz,current.count*12);
-        entry->control=cw;
-    } else if (sample) ++prep.overflow;
+    } else if (!clip_store(set,cw,box,view,&current) && sample) ++prep.overflow;
     return result;
 }
 

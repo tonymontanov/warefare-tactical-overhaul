@@ -33,9 +33,18 @@ static struct {
     LARGE_INTEGER lists;
     int valid;
 } perf_phase;
+#include "sim_tail.inc"
+#ifdef WTO_CPP
+void frame_limits(const double *, unsigned, double *, double *, double *);
+char *frame_digits(char *, unsigned);
+#endif
 typedef struct {
     int count, overflow;
     PerfDuration step, present, ai, active, visibility, manager, lists;
+    struct {
+        LONGLONG total, before, ai, active, visibility, after, tail_begin;
+        SimTail tail;
+    } peak;
     FrameGaps gaps;
     PerfDuration slow, slow_sim, slow_scene;
     double ms[PERF_MAX_SAMPLES];
@@ -182,6 +191,16 @@ static void perf_finish(LONGLONG begin, LONGLONG end, int step)
             LONGLONG a = perf_phase.ai_begin.QuadPart, b = perf_phase.ai_end.QuadPart;
             LONGLONG c = perf_phase.vis_begin.QuadPart, d = perf_phase.vis_end.QuadPart;
             if (begin <= a && a <= b && b <= c && c <= d && d <= end) {
+                if (pacing_enabled && end - begin > w->peak.total) {
+                    w->peak.total = end - begin;
+                    w->peak.before = a - begin;
+                    w->peak.ai = b - a;
+                    w->peak.active = c - b;
+                    w->peak.visibility = d - c;
+                    w->peak.after = end - d;
+                    w->peak.tail_begin = d;
+                    w->peak.tail = tail_step;
+                }
                 perf_add_duration(&w->ai, b - a);
                 perf_add_duration(&w->active, c - b);
                 perf_add_duration(&w->visibility, d - c);
@@ -213,6 +232,10 @@ static void __attribute__((fastcall)) perf_step(void *world, int unused, int dt)
     LONG tid = (LONG)GetCurrentThreadId();
     LONG owner = measure ? InterlockedCompareExchange(&perf_phase_owner, tid, 0) : -1;
     if (measure && (!owner || owner == tid)) perf_phase.valid = 0;
+    if (!owner && tail_ready) tail_step.count=0;
+#ifdef WTO_CPP
+    if (!owner && gap68_ready) memset(&tail_step.gap,0,sizeof tail_step.gap);
+#endif
     perf_step_original(world, 0, dt);
     if (measure && owner != tid && QueryPerformanceCounter(&end))
         perf_finish(begin.QuadPart, end.QuadPart, 1);
@@ -288,6 +311,7 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
     memset(&perf_windows[perf_index].slow, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].slow_sim, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].slow_scene, 0, sizeof(PerfDuration));
+    memset(&perf_windows[perf_index].peak, 0, sizeof perf_windows[0].peak);
     memset(&perf_windows[perf_index].step, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].present, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].ai, 0, sizeof(PerfDuration));
@@ -308,7 +332,10 @@ static void battle_perf_tick(int map, int ms, double seconds)
     static int warned;
     int i, n, units = -1, squads = -1, vehicles = -1, ok;
     LONGLONG reset;
-    double sum = 0;
+    double sum = 0, p95 = -1, maximum = -1;
+#ifdef WTO_CPP
+    double heap[PERF_MAX_SAMPLES/20+1];
+#endif
     if (!g_engine_ok || !perf_frequency) return;
     if (InterlockedCompareExchange(&perf_busy, 1, 0)) return;
     ok = QueryPerformanceCounter(&stamp);
@@ -328,7 +355,13 @@ static void battle_perf_tick(int map, int ms, double seconds)
     n = w->count;
     if (n) {
         for (i = 0; i < n; ++i) sum += w->ms[i];
+#ifdef WTO_CPP
+        frame_limits(w->ms,n,heap,&p95,&maximum);
+#else
         qsort(w->ms, n, sizeof(double), perf_compare);
+        p95 = w->ms[(95*n+99)/100-1];
+        maximum = w->ms[n-1];
+#endif
     }
     wto_logf("perf: map=%d game_s=%.1f units=%d squads=%d vehicles=%d frames=%d avg_ms=%.3f p95_ms=%.3f max_ms=%.3f truncated=%d"
              " sim_ticks=%d sim_total_ms=%.3f sim_avg_ms=%.3f sim_max_ms=%.3f"
@@ -336,7 +369,7 @@ static void battle_perf_tick(int map, int ms, double seconds)
              " ai_calls=%d ai_total_ms=%.3f active_calls=%d active_total_ms=%.3f visibility_calls=%d visibility_total_ms=%.3f"
              " active_parts_n=%d active_manager_ms=%.3f active_lists_ms=%.3f",
              map, seconds, units, squads, vehicles, n, n ? sum/n : -1.0,
-             n ? w->ms[(95*n+99)/100-1] : -1.0, n ? w->ms[n-1] : -1.0, w->overflow,
+             p95, maximum, w->overflow,
              w->step.calls, w->step.total, w->step.calls ? w->step.total / w->step.calls : -1.0,
              w->step.calls ? w->step.peak : -1.0, w->present.calls, w->present.total,
              w->present.calls ? w->present.total / w->present.calls : -1.0,
@@ -348,8 +381,22 @@ static void battle_perf_tick(int map, int ms, double seconds)
     if (pacing_enabled) {
         static char samples[PERF_MAX_SAMPLES * 11 + 1];
         char *out = samples;
-        for (i = 0; i < n; ++i)
-            out += sprintf(out, " %u", (unsigned)(w->ms[i] * 1000.0 + 0.5));
+        double scale = 1000.0 / perf_frequency;
+        if (w->peak.total)
+            wto_logf("sim_peak: map=%d game_s=%.1f total_ms=%.3f before_ms=%.3f ai_ms=%.3f active_ms=%.3f visibility_ms=%.3f after_ms=%.3f",
+                     map, seconds, w->peak.total * scale, w->peak.before * scale,
+                     w->peak.ai * scale, w->peak.active * scale, w->peak.visibility * scale,
+                     w->peak.after * scale);
+        if (w->peak.total && tail_ready)
+            tail_log(&w->peak.tail,w->peak.tail_begin,w->peak.tail_begin+w->peak.after,scale);
+        for (i = 0; i < n; ++i) {
+            unsigned us=(unsigned)(w->ms[i] * 1000.0 + 0.5);
+#ifdef WTO_CPP
+            out=frame_digits(out,us);
+#else
+            out+=sprintf(out," %u",us);
+#endif
+        }
         *out = 0;
         wto_logf("slow: matched=%d total_ms=%.3f sim_ms=%.3f scene_ms=%.3f",
                  w->slow.calls, w->slow.total, w->slow_sim.total, w->slow_scene.total);
@@ -453,6 +500,11 @@ static void install_battle_perf(void)
             fix_call(PERF_AI_CALL, PERF_AI_FN, (void *)perf_ai) &&
             fix_call(PERF_VIS_CALL, PERF_VIS_FN, (void *)perf_visibility)) {
             wto_logf("perf: simulation phases installed");
+            if (pacing_enabled)
+                wto_logf("perf: simulation tail %s",tail_attach() ? "installed" : "unavailable");
+#ifdef WTO_CPP
+            if (tail_ready) wto_logf("perf: gap68 %s",gap68_attach() ? "installed" : "unavailable");
+#endif
             perf_lists_original = (perf_step_fn)logic_addr(PERF_LIST_FN);
             if (perf_lists_signature(logic_addr(PERF_LIST_FN), logic_addr(PERF_LIST_CALL)) &&
                 fix_call(PERF_LIST_CALL, PERF_LIST_FN, (void *)perf_lists)) {

@@ -45,6 +45,23 @@ int same_frustum_sse2(const unsigned *planes, const unsigned *corners, const cha
     return equal_blocks<96>(planes, view) && equal_blocks<96>(corners, view + 0x78);
 }
 
+// A miss still selects the same set for replacement. Only the engine
+// wrapper may write a new entry after it has seen the full point stream.
+static_assert(sizeof(ClipPoints) == 292 && sizeof(ClipEntry) == 552 && sizeof(ClipSet) == 1108);
+__attribute__((target("sse2")))
+ClipEntry *clip_probe(ClipSet *table, unsigned cw, const unsigned *box,
+                      const char *view, ClipSet **selected)
+{
+    auto *set = table + clip_slot(box);
+    *selected = set;
+    for (auto &entry : set->entries) {
+        if (entry.control == cw && equal_blocks<64>(entry.box, box) &&
+            same_frustum_sse2(entry.planes, entry.corners, view))
+            return &entry;
+    }
+    return nullptr;
+}
+
 // A null return means a hit. Validation samples leave the input untouched.
 __attribute__((target("sse2")))
 InverseEntry *inverse_probe(InverseEntry *table, unsigned *p, unsigned cw, int sample)
@@ -65,6 +82,24 @@ void inverse_store(InverseEntry *entry, const unsigned *p, unsigned cw)
     if (inverse_finite(entry->input) && inverse_finite(p)) entry->control = cw;
 }
 
+// Combining the output copy with integer exponent checks avoids a
+// second read and leaves x87 and MXCSR untouched even for signaling NaNs.
+__attribute__((target("sse2")))
+void inverse_store_sse2(InverseEntry *entry, const unsigned *p, unsigned cw)
+{
+    Words invalid = {};
+    constexpr unsigned exponent = 0x7f800000u;
+    for (unsigned i = 0; i < 16; i += 4) {
+        Words a, b;
+        __builtin_memcpy(&a, entry->input + i, 16);
+        __builtin_memcpy(&b, p + i, 16);
+        __builtin_memcpy(entry->output + i, &b, 16);
+        invalid |= (a & exponent) == exponent;
+        invalid |= (b & exponent) == exponent;
+    }
+    if (!__builtin_reduce_or(invalid)) entry->control = cw;
+}
+
 // SSE2 is checked by scene_indices_attach before installing the call.
 // Do not truncate even indices on overflow. World2 merges with OR.
 __attribute__((target("sse2")))
@@ -72,6 +107,8 @@ const unsigned *pack_indices(const unsigned *src, unsigned **output, unsigned pa
 {
     using Lanes = unsigned __attribute__((vector_size(16)));
     unsigned *dst = *output;
+    // Eight independent groups per branch, retaining the four-pair tail.
+    #pragma clang loop unroll_count(8)
     while (pairs >= 4) {
         Lanes a, b;
         __builtin_memcpy(&a, src, 16);
@@ -93,3 +130,7 @@ const unsigned *pack_indices(const unsigned *src, unsigned **output, unsigned pa
     *output = dst;
     return src;
 }
+
+#include "shadow_edges.cpp"
+#include "walk_filter.cpp"
+#include "frame_stats.cpp"

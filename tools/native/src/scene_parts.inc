@@ -115,14 +115,25 @@ static void __attribute__((fastcall)) scene_draw(void *self, int unused, void *f
         else if (!shadow_sampling && t->start && t->main_marks==2 && !(sequence++ % 17)) {
             memset(&stream,0,sizeof stream);
             stream_owner=perf_scene_owner;
+            if (main_objects_fn) {
+                memset(main_elapsed,0,sizeof main_elapsed);
+                main_owner=perf_scene_owner;
+            }
             sample=1;
         }
     }
     scene_draw_original(self, 0, first, second);
-    if (sample) stream_owner=0;
+    if (sample) main_owner=stream_owner=0;
     main_mark(2, &t->draw_end);
-    if (sample && perf_frequency && t->main_marks==3 && t->draw_end>t->draw_begin)
-        stream_report("main",1000.0/perf_frequency,t->draw_end-t->draw_begin);
+    if (sample && perf_frequency && t->main_marks==3 && t->draw_end>t->draw_begin) {
+        double ms=1000.0/perf_frequency;
+        LONGLONG total=t->draw_end-t->draw_begin;
+        LONGLONG other=total-main_elapsed[0]-main_elapsed[1]-main_elapsed[2];
+        stream_report("main",ms,total);
+        if (main_objects_fn && !stream.invalid && other>=0)
+            wto_logf("main_parts: total_ms=%.4f objects_ms=%.4f batches_ms=%.4f aux_ms=%.4f other_ms=%.4f",
+                     total*ms, main_elapsed[0]*ms, main_elapsed[1]*ms, main_elapsed[2]*ms, other*ms);
+    }
 }
 
 static void __attribute__((fastcall)) scene_layers(void *self)
@@ -260,6 +271,12 @@ static int scene_attach_parts(char *base)
     VirtualProtect(start, size, old, &old);
     FlushInstructionCache(GetCurrentProcess(), start, size);
     wto_logf("perf: World2 Main %s", draw ? "installed" : "unavailable");
+    if (draw) {
+        char flag[2];
+        if (GetEnvironmentVariableA("WTO_KEEP_OBJECT_LOAD",flag,sizeof flag)==1 && flag[0]=='1')
+            wto_logf("perf: original World2 object getter requested");
+        else wto_logf("perf: object load %s",main_owner_load(base) ? "inlined" : "unavailable");
+    }
     wto_logf("perf: World2 BeforeDraw %s", passes ? "installed" : "unavailable");
     wto_logf("perf: World2 shadow parts %s", passes && shadow_attach(base) ? "installed" : "unavailable");
     return 1;

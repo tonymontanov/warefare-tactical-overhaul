@@ -14,6 +14,8 @@ try {
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
     if (Get-Command python.exe -ErrorAction SilentlyContinue) {
+        & python.exe -B tools/tests/compare_builds.py
+        if ($LASTEXITCODE) { throw 'Build comparison failed' }
         & python.exe -B tools/tests/battle_report.py
         if ($LASTEXITCODE) { throw 'Battle report failed' }
         & python.exe tools/editor/delta_helmet.py
@@ -32,6 +34,11 @@ try {
     $tcc = 'D:\Games\_wto_tools\tcc\tcc.exe'
     if (Test-Path -LiteralPath $tcc -PathType Leaf) {
         $bin = Join-Path $GameDir 'bin\outrelease'
+        if ((Test-Path -LiteralPath 'D:\Games\_wto_tools\zig14\ziglang\zig.exe') -and
+            (Test-Path -LiteralPath (Join-Path $bin 'lua.dll'))) {
+            & (Join-Path $PSScriptRoot 'tests\build_pair.ps1') -GameDir $GameDir
+            & (Join-Path $PSScriptRoot 'native\test-engine.ps1')
+        } else { Write-Warning 'Build pair skipped: Zig or game lua.dll unavailable' }
         & $tcc -m32 -Wall -I tools/native/src -run tools/tests/path_blocker.c (Join-Path $bin 'logic.dll')
         if ($LASTEXITCODE) { throw 'Native test failed: path_blocker' }
         $rendererArgs = @()

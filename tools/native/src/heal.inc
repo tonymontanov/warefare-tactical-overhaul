@@ -33,6 +33,9 @@ static int g_heal_hooks = 0, g_heal_logged = 0, g_heal_mismatch = 0;
 /* Строка STLport, как в read_string. В обычном имени нет метки аптечки.
  * Проверяем только байты до finish, даже если в конце нет нулевого байта.
  * Имена не кешируем: при загрузке сохранения адреса могут использоваться заново. */
+#ifdef WTO_CPP
+#include "heal_percent.h"
+#endif
 static int heal_name_percent(const char *s)
 {
     const char *start, *finish, *x;
@@ -44,6 +47,11 @@ static int heal_name_percent(const char *s)
     start = (*(const char **)(s + 0x14) == s + 16) ? s : *(const char **)s;
     len = (unsigned)finish - (unsigned)start;
     if (len < 4 || len >= sizeof digits || !readable(start, len)) return 100;
+#ifdef WTO_CPP
+    pct = heal_tag_cpp(start,len);
+    if (!pct) return 100;
+    if (pct > 0) goto valid_tag;
+#endif
     x = start + 2;
     while (x < finish && (x = memchr(x, 'x', finish - x)) != NULL) {
         if (x[-1] == '_' && x[-2] == '_') {
@@ -54,15 +62,17 @@ static int heal_name_percent(const char *s)
             digits[finish - (x + 1)] = 0;
             pct = atoi(digits);
             if (pct <= 0 || pct > 1000) return 100;
-            if (g_heal_logged < 5) {
-                ++g_heal_logged;
-                wto_logf("heal: %.*s heals at %d%%", (int)len, start, pct);
-            }
-            return pct;
+            goto valid_tag;
         }
         ++x;
     }
     return 100;
+valid_tag:
+    if (g_heal_logged < 5) {
+        ++g_heal_logged;
+        wto_logf("heal: %.*s heals at %d%%", (int)len, start, pct);
+    }
+    return pct;
 }
 
 /* Percent of the healing speed of the fighter behind heal. */

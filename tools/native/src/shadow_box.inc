@@ -1,6 +1,7 @@
 /* World2 +3DC60. A large box is expanded to 12 edges. Each corner
  * occurs three times; keep the engine's exact x87 calculation and order
  * of the resulting 24 points. No data lives beyond this invocation. */
+#include "shadow_edges.h"
 typedef unsigned (__attribute__((fastcall)) *CornerFn)(void *,int,unsigned *,unsigned);
 static CornerFn shadow_corner;
 static Prep1 shadow_expand;
@@ -17,9 +18,13 @@ static void __attribute__((fastcall)) shadow_edges(void *box,unsigned *out)
         /* TinyCC leaves the 24-way lookup loop intact. Each line below
          * produces one edge, preserving first use order and x87 writes. */
 #define SHADOW_VERTEX(i,k) shadow_corner(box,0,out+3*(i),k)
+#ifdef WTO_CPP
+#define SHADOW_COPY(i,j) ((void)0)
+#else
 #define SHADOW_COPY(i,j) do { \
     out[3*(i)]=out[3*(j)]; out[3*(i)+1]=out[3*(j)+1]; out[3*(i)+2]=out[3*(j)+2]; \
 } while (0)
+#endif
         SHADOW_VERTEX(0,0);   SHADOW_VERTEX(1,1);
         SHADOW_COPY(2,0);     SHADOW_VERTEX(3,2);
         SHADOW_COPY(4,0);     SHADOW_VERTEX(5,4);
@@ -34,6 +39,9 @@ static void __attribute__((fastcall)) shadow_edges(void *box,unsigned *out)
         SHADOW_COPY(22,18);   SHADOW_COPY(23,11);
 #undef SHADOW_COPY
 #undef SHADOW_VERTEX
+#ifdef WTO_CPP
+        shadow_repeat_points(out);
+#endif
         if (!box_check || !prep_owner || prep_owner!=(LONG)GetCurrentThreadId() ||
             (++prep.edges&31)!=1) return;
     }

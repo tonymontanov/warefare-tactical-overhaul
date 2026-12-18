@@ -22,7 +22,8 @@ param(
     [switch]$SelfTestOn,
     [switch]$SelfTestOff,
     [switch]$TestExeOn,
-    [switch]$TestExeOff
+    [switch]$TestExeOff,
+    [string]$WtoSrc
 )
 
 $ErrorActionPreference = 'Stop'
@@ -124,7 +125,7 @@ if ($TestExeOff) {
 # ---- wto.dll --------------------------------------------------------------------------------------
 # Our own DLL (built by build.ps1). Installed together with the patch, removed by -Restore.
 
-$WtoSrc = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll'
+if (!$WtoSrc) { $WtoSrc = Join-Path $PSScriptRoot '..\..\bin\outrelease\wto.dll' }
 $WtoDst = Join-Path $GameDir 'bin\outrelease\wto.dll'
 
 $state = Get-State
