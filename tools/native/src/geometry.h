@@ -37,6 +37,18 @@ static inline unsigned inverse_slot(const unsigned *p)
 extern "C" {
 #endif
 #ifdef WTO_CPP
+typedef void (__attribute__((fastcall)) *InverseCallback)(unsigned *);
+typedef unsigned long (__attribute__((stdcall)) *InverseThread)(void);
+typedef struct {
+    InverseEntry **table;
+    InverseCallback *original, validate;
+    InverseThread thread;
+    unsigned owner;
+    const volatile long *sampling;
+    const int *failed;
+} InverseContext;
+void inverse_configure(const InverseContext *);
+void __attribute__((fastcall)) inverse_dispatch(unsigned *);
 const unsigned *pack_indices(const unsigned *, unsigned **, unsigned, unsigned);
 ClipEntry *clip_probe(ClipSet *, unsigned, const unsigned *, const char *, ClipSet **);
 InverseEntry *inverse_probe(InverseEntry *, unsigned *, unsigned, int);
@@ -48,7 +60,9 @@ int same_frustum(const unsigned *, const unsigned *, const char *);
 #ifdef __cplusplus
 }
 #endif
+#ifndef __cplusplus
 #include "clip_store.h"
+#endif
 #include "shadow_edges.h"
 #include "walk_filter.h"
 #endif

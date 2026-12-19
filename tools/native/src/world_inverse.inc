@@ -8,7 +8,7 @@ static unsigned inverse_inputs[4096][16];
 static DWORD inverse_owner;
 static int inverse_benchmark, inverse_failed;
 #ifdef WTO_CPP
-static int inverse_sse2;
+static int inverse_sse2, inverse_cpp;
 #endif
 static struct {
     unsigned calls, hits, mismatch;
@@ -115,6 +115,10 @@ static void inverse_report(FILE *log,double ms)
 {
     static unsigned plain[4096][16], cached[4096][16], order;
     static InverseEntry scratch[INVERSE_SLOTS];
+#ifdef WTO_CPP
+    static unsigned candidate[4096][16];
+    LONGLONG c=0;
+#endif
     LONGLONG a=0,b=0;
     unsigned n=inverse_stats.count;
     if (inverse_failed || inverse_owner!=GetCurrentThreadId() ||
@@ -122,6 +126,12 @@ static void inverse_report(FILE *log,double ms)
     if (n) {
         memset(scratch,0,sizeof scratch);
         inverse_table=scratch;
+#ifdef WTO_CPP
+        if (inverse_cpp && (order&1)) {
+            c=inverse_run(inverse_dispatch,candidate,n);
+            memset(scratch,0,sizeof scratch);
+        }
+#endif
         if (order++&1) {
             b=inverse_run(inverse_cached,cached,n);
             a=inverse_run(inverse_original,plain,n);
@@ -129,6 +139,16 @@ static void inverse_report(FILE *log,double ms)
             a=inverse_run(inverse_original,plain,n);
             b=inverse_run(inverse_cached,cached,n);
         }
+#ifdef WTO_CPP
+        if (inverse_cpp && (order&1)) {
+            memset(scratch,0,sizeof scratch);
+            c=inverse_run(inverse_dispatch,candidate,n);
+        }
+        if (inverse_cpp && (!c || memcmp(plain,candidate,n*64))) {
+            ++inverse_stats.mismatch;
+            inverse_failed=1;
+        }
+#endif
         inverse_table=inverse_live;
         if (!a || !b) n=0;
         if (memcmp(plain,cached,n*64)) {
@@ -139,6 +159,11 @@ static void inverse_report(FILE *log,double ms)
     wto_log_line(log,"inverse: calls=%u hits=%u mismatch=%u disabled=%d replay=%u original_us=%.3f cache_us=%.3f",
                  inverse_stats.calls,inverse_stats.hits,inverse_stats.mismatch,inverse_failed,n,
                  a*ms*1000,b*ms*1000);
+#ifdef WTO_CPP
+    if (inverse_cpp && n)
+        wto_log_line(log,"inverse_cpp: n=%u previous_us=%.3f current_us=%.3f mismatch=%u",
+                     n,b*ms*1000,c*ms*1000,inverse_stats.mismatch);
+#endif
 }
 
 static int inverse_attach(char *base,int benchmark)
@@ -157,6 +182,18 @@ static int inverse_attach(char *base,int benchmark)
     inverse_owner=GetCurrentThreadId();
     inverse_benchmark=benchmark;
     inverse_original=(InverseFn)(base+0x16430);
+#ifdef WTO_CPP
+    if (inverse_sse2) {
+        char flag[4];
+        InverseContext context={&inverse_table,&inverse_original,inverse_cached,GetCurrentThreadId,
+                                inverse_owner,benchmark ? &active_sampling : NULL,&inverse_failed};
+        inverse_cpp=!(GetEnvironmentVariableA("WTO_TEST_KEEP_INVERSE_DISPATCH",flag,sizeof flag)==1 && flag[0]=='1');
+        if (inverse_cpp) {
+            inverse_configure(&context);
+            delta=(unsigned)inverse_dispatch-(unsigned)(site+9);
+        }
+    }
+#endif
     memcpy(site+5,&delta,4);
     VirtualProtect(site+5,4,old,&old);
     FlushInstructionCache(GetCurrentProcess(),site+4,5);

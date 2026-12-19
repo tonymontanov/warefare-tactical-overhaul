@@ -418,6 +418,7 @@ static void battle_perf_tick(int map, int ms, double seconds)
                 (unsigned)logic_addr(0x10000000),w->calls.method,w->calls.table);
             if (fd->count) {
                 const LONGLONG *t=w->calls.parts.elapsed;
+                const InnerPeak *a=&w->calls.parts.action;
                 LONGLONG rest=trigger_remaining(&w->calls.parts,fd->peak);
                 if (rest>=0)
                     wto_logf("trigger_parts: fd_step=%u total_ms=%.3f update=%.3f queue=%.3f list1=%.3f list2=%.3f list3=%.3f list4=%.3f extra=%.3f rest=%.3f",
@@ -426,14 +427,23 @@ static void battle_perf_tick(int map, int ms, double seconds)
                 if (rest>=0 && (w->calls.parts.mask&2) && w->calls.parts.actions_plus_one)
                     wto_logf("trigger_id: fd_step=%u raw=%u actions=%u",fd->step,
                              w->calls.parts.raw,w->calls.parts.actions_plus_one-1);
+                if (rest>=0 && (w->calls.parts.mask&2) && a->count && inner_valid(a,t[1]))
+                    wto_logf("action_peak: fd_step=%u n=%u total_ms=%.3f peak_ms=%.3f index=%u type=%u table=%08X method=%08X",
+                        fd->step,a->count,a->total*scale,a->peak*scale,a->index,a->type,a->table,a->method);
             }
             if (dc_ready) {
                 const DcParts *p=&w->calls.graveyard;
+                const InnerPeak *r=p->release, *check=r+1;
                 LONGLONG rest=dc_remaining(p,dc->peak);
                 if (rest>=0)
                     wto_logf("dc_parts: dc_step=%u total_ms=%.3f queue1=%.3f queue2=%.3f timers=%.3f rest=%.3f n1=%d n2=%d nt=%d",
                         dc->step,dc->peak*scale,p->elapsed[0]*scale,p->elapsed[1]*scale,
                         p->elapsed[2]*scale,rest*scale,p->count[0],p->count[1],p->count[2]);
+                if (rest>=0 && (r->count || check->count) && inner_valid(r,p->elapsed[0]) &&
+                    inner_valid(check,p->elapsed[0]-r->total))
+                    wto_logf("release_peak: dc_step=%u n=%u total_ms=%.3f peak_ms=%.3f table=%08X method=%08X check_n=%u check_ms=%.3f check_peak_ms=%.3f",
+                        dc->step,r->count,r->total*scale,r->peak*scale,r->table,r->method,
+                        check->count,check->total*scale,check->peak*scale);
             }
         }
 #endif

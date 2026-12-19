@@ -1,4 +1,31 @@
 #include "gap68.h"
+#include "action_peak.cpp"
+#include "release_peak.cpp"
+
+void inner_finish(InnerPeak *p,long long start,long long stop,unsigned table,unsigned method,
+                  unsigned index,unsigned type)
+{
+    p->busy=0;
+    if (start<=0 || stop<start || p->total>0x7fffffffffffffffLL-(stop-start)) {
+        p->invalid=1;
+        return;
+    }
+    const auto elapsed=stop-start;
+    p->total+=elapsed;
+    if (++p->count==1 || elapsed>p->peak) {
+        p->peak=elapsed;
+        p->table=table;
+        p->method=method;
+        p->index=index;
+        p->type=type;
+    }
+}
+
+int inner_valid(const InnerPeak *p,long long budget)
+{
+    return !p->busy && !p->active && !p->invalid && p->peak>=0 && p->peak<=p->total &&
+           p->total<=budget && (p->count || !p->total);
+}
 
 // Only the three indirect calls inside Logic +19FCC4..+19FD36.
 // Keep the original dt address, ECX and the per-object virtual dispatch.
@@ -23,6 +50,8 @@ static unsigned __attribute__((fastcall)) part(void *self,unsigned edx,void *arg
         if (record) {
             // +197850 may release the queue entry. Snapshot it before dispatch.
             trigger_identity(&sample->parts,arg,readable);
+            sample->parts.action.owner=reinterpret_cast<unsigned>(arg);
+            sample->parts.action.active=1;
             begin=read_clock();
         }
     }
@@ -30,6 +59,10 @@ static unsigned __attribute__((fastcall)) part(void *self,unsigned edx,void *arg
     if (record) {
         const auto end=read_clock();
         auto &p=sample->parts;
+        if constexpr (I==1) {
+            p.action.active=0;
+            p.action.owner=0;
+        }
         if (!begin || end<begin || (p.mask>>I)) p.mask|=0x80;
         else {
             p.mask|=1u<<I;
@@ -91,7 +124,7 @@ static const Site sites[]={
 
 int gap68_prepare(const unsigned char *site,unsigned char *out,Gap68 *data,GapClock clock)
 {
-    static_assert(sizeof(void*)==4 && sizeof(Gap68)==168 && sizeof(TailStats)==184);
+    static_assert(sizeof(void*)==4 && sizeof(InnerPeak)==56 && sizeof(Gap68)==336 && sizeof(TailStats)==352);
     for (const auto &s:gap68::sites)
         if (__builtin_memcmp(site+s.offset,s.original,s.size)) return 0;
     __builtin_memcpy(out,site,GAP68_SIZE);
@@ -147,7 +180,11 @@ unsigned dc_measure(const DcMethods *m,DcParts *p,void *self,void *dt)
                 p->count[i]=int(bytes/stride);
         }
         const auto start=m->clock();
-        if (i==0) m->first(self,0);
+        if (i==0) {
+            p->release[0].active=p->release[1].active=1;
+            m->first(self,0);
+            p->release[0].active=p->release[1].active=0;
+        }
         else if (i==1) m->second(self,0);
         else result=m->timers(self,0,dt);
         const auto stop=m->clock();

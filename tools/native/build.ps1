@@ -58,7 +58,7 @@ try {
         & $test (Join-Path $GameDir 'bin\outrelease')
         if ($LASTEXITCODE) { throw 'Geometry integration checks failed' }
         if ($MeasureKernels) {
-            foreach ($name in 'dyn_names','heal_percent','parallel_geometry') {
+            foreach ($name in 'inverse_dispatch','dyn_names','heal_percent','parallel_geometry') {
                 $link = @()
                 if ($name -ne 'heal_percent') { $link = @($obj) }
                 & $Zig c++ @zigFlags (Join-Path $PSScriptRoot "..\tests\$name.cpp") -o $testObj

@@ -1,5 +1,6 @@
 // Freestanding i386, cdecl. No CRT, exceptions, heap or floating-point math.
 #include "geometry.h"
+#include "clip_store.h"
 static_assert(sizeof(unsigned) == 4 && sizeof(void*) == 4 && sizeof(InverseEntry) == 132);
 
 template<unsigned N>
@@ -98,6 +99,29 @@ void inverse_store_sse2(InverseEntry *entry, const unsigned *p, unsigned cw)
         invalid |= (b & exponent) == exponent;
     }
     if (!__builtin_reduce_or(invalid)) entry->control = cw;
+}
+
+// The engine passes a local 4x4 matrix in ECX. Keep the table and the
+// validation path shared with the reference wrapper, including replay.
+static InverseContext inverse_context;
+void inverse_configure(const InverseContext *context)
+{
+    inverse_context=*context;
+}
+
+__attribute__((target("sse2"),fastcall))
+void inverse_dispatch(unsigned *p)
+{
+    const auto &ctx=inverse_context;
+    if (ctx.thread()!=ctx.owner || *ctx.failed) return (*ctx.original)(p);
+    if (ctx.sampling && unsigned(*ctx.sampling)==ctx.owner) return ctx.validate(p);
+    unsigned short cw;
+    __asm__ volatile ("fnstcw %0" : "=m"(cw));
+    if ((cw&63)!=63) return (*ctx.original)(p);
+    auto *entry=inverse_probe(*ctx.table,p,cw,0);
+    if (!entry) return;
+    (*ctx.original)(p);
+    inverse_store_sse2(entry,p,cw);
 }
 
 // SSE2 is checked by scene_indices_attach before installing the call.

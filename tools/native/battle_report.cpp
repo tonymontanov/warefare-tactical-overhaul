@@ -64,7 +64,15 @@ bool read_values(std::istringstream &in,const char *const (&keys)[N],double (&va
     for (size_t i=0;i<N;i++) {
         const std::string prefix=std::string(keys[i])+"=";
         if (!(in>>word) || word.compare(0,prefix.size(),prefix)) return false;
-        std::istringstream number(word.substr(prefix.size()));
+        auto digits=word.substr(prefix.size());
+        std::istringstream number(digits);
+        if (prefix=="table=" || prefix=="method=") {
+            unsigned address;
+            if (digits.size()!=8 || digits.find_first_not_of("0123456789abcdefABCDEF")!=std::string::npos ||
+                !(number>>std::hex>>address)) return false;
+            values[i]=address;
+            continue;
+        }
         if (!(number>>values[i]) || !number.eof() || !std::isfinite(values[i])) return false;
         if (i>=optionalCounts) {
             if (values[i]<-1 || values[i]>2147483647 || std::floor(values[i])!=values[i]) return false;
@@ -103,6 +111,9 @@ struct CallReport {
     bool selected=false;
     std::string triggerPeak;
     unsigned idStep=0;
+    unsigned actionStep=0,releaseStep=0;
+    double actionBudget=0,releaseBudget=0;
+    std::string actionPeak,releasePeak;
     Calls pendingDc;
     bool selectedDc=false;
     std::string dcPeak;
@@ -141,13 +152,17 @@ struct CallReport {
         if (selected) {
             triggerPeak.clear();
             triggerId.clear();
+            actionPeak.clear();
             logic=base;
             method=m;
             table=t;
         }
         pendingDc=d;
         selectedDc=dc.merge(d);
-        if (selectedDc) dcPeak.clear();
+        if (selectedDc) {
+            dcPeak.clear();
+            releasePeak.clear();
+        }
         return true;
     }
     bool queues(std::istringstream &in,const std::string &line) {
@@ -157,6 +172,8 @@ struct CallReport {
             a[1]!=pendingDc.peak || std::abs(std::accumulate(a+2,a+6,0.)-a[1])>0.00251)
             return false;
         ++dcWindows;
+        releaseStep=pendingDc.step;
+        releaseBudget=a[2];
         if (selectedDc) dcPeak=line;
         pendingDc.count=0;
         return true;
@@ -170,6 +187,8 @@ struct CallReport {
             return false;
         ++breakdowns;
         idStep=pending.step;
+        actionStep=pending.step;
+        actionBudget=a[3];
         if (selected) triggerPeak=line;
         return true;
     }
@@ -184,11 +203,32 @@ struct CallReport {
         idStep=0;
         return true;
     }
+    bool inner(std::istringstream &in,const std::string &line,bool action) {
+        const char *ak[]={"fd_step","n","total_ms","peak_ms","index","type","table","method"};
+        const char *rk[]={"dc_step","n","total_ms","peak_ms","table","method","check_n","check_ms","check_peak_ms"};
+        double a[8],r[9];
+        auto integer=[](double x){return x<=4294967295. && x==std::floor(x);};
+        if (action) {
+            if (!actionStep || !read_values(in,ak,a) || a[0]!=actionStep || !a[1] || !integer(a[1]) ||
+                a[2]>actionBudget || a[3]>a[2] || !integer(a[4]) || !integer(a[5]) || !a[6] || !a[7]) return false;
+            actionStep=0;
+            if (selected) actionPeak=line;
+        } else {
+            if (!releaseStep || !read_values(in,rk,r) || r[0]!=releaseStep || !integer(r[1]) ||
+                !integer(r[6]) || (!r[1] && !r[6]) || r[3]>r[2] || r[8]>r[7] ||
+                r[2]+r[7]>releaseBudget+0.00101 || (!r[6] && r[7]) ||
+                (r[1] ? !r[4] || !r[5] : r[2] || r[4] || r[5])) return false;
+            releaseStep=0;
+            if (selectedDc) releasePeak=line;
+        }
+        return true;
+    }
 };
 
 struct Route {
     CallReport calls;
     double callsEnd=-1;
+    double matrices=0,previousUs=0,currentUs=0;
     int namesMode=-1;
     double nameCalls=0,skippedCopies=0;
     std::vector<View> views;
@@ -209,7 +249,9 @@ struct Route {
         in>>tag;
         if (tag!="trigger_parts:") calls.pending.count=0;
         if (tag!="trigger_id:") calls.idStep=0;
-        if (tag!="trigger_parts:" && tag!="trigger_id:" && tag!="dc_parts:") calls.pendingDc.count=0;
+        if (tag!="trigger_id:" && tag!="action_peak:") calls.actionStep=0;
+        if (tag!="release_peak:") calls.releaseStep=0;
+        if (tag!="trigger_parts:" && tag!="trigger_id:" && tag!="action_peak:" && tag!="dc_parts:") calls.pendingDc.count=0;
         if (tag=="bench:") {
             in>>name;
             if (name=="load") {
@@ -235,7 +277,14 @@ struct Route {
         }
         if (views.empty() || complete) return true;
         View &v=views.back();
-        if (tag=="names:") {
+        if (tag=="inverse_cpp:") {
+            const char *keys[]={"n","previous_us","current_us","mismatch"};
+            double a[4];
+            if (!read_values(in,keys,a) || !a[0] || a[0]>4096 || a[0]!=std::floor(a[0]) || a[3]) return false;
+            matrices+=a[0];
+            previousUs+=a[1];
+            currentUs+=a[2];
+        } else if (tag=="names:") {
             const char *keys[]={"enabled","handle","base","lookup","skip_handle","skip_base","skip_lookup"};
             double a[7];
             if (!read_values(in,keys,a) || (a[0]!=0 && a[0]!=1) ||
@@ -321,6 +370,8 @@ struct Route {
             if (!calls.identify(in,line)) return false;
         } else if (tag=="dc_parts:") {
             if (!calls.queues(in,line)) return false;
+        } else if (tag=="action_peak:" || tag=="release_peak:") {
+            if (!calls.inner(in,line,tag=="action_peak:")) return false;
         } else if (tag=="main_parts:") {
             const char *keys[]={"total_ms","objects_ms","batches_ms","aux_ms","other_ms"};
             double a[5];
@@ -354,11 +405,15 @@ struct Route {
         if (calls.breakdowns) std::printf("FD35 windows_with_parts=%u %s\n",calls.breakdowns,
             calls.triggerPeak.empty() ? "peak breakdown unavailable" : calls.triggerPeak.c_str());
         if (!calls.triggerId.empty()) std::puts(calls.triggerId.c_str());
+        if (!calls.actionPeak.empty()) std::puts(calls.actionPeak.c_str());
         if (calls.fd.count) std::printf("FD35 logic=%08X method=%08X table=%08X\n",
             calls.logic,calls.method,calls.table);
         calls.dc.print("DC640");
         if (calls.dcWindows) std::printf("DC640 windows_with_parts=%u %s\n",calls.dcWindows,
             calls.dcPeak.empty() ? "peak breakdown unavailable" : calls.dcPeak.c_str());
+        if (!calls.releasePeak.empty()) std::puts(calls.releasePeak.c_str());
+        if (matrices) std::printf("Inverse replay n=%.0f previous_ns=%.2f current_ns=%.2f\n",
+            matrices,1000*previousUs/matrices,1000*currentUs/matrices);
         if (namesMode>=0) std::printf("Names enabled=%d calls=%.0f no_copy=%.0f\n",namesMode,nameCalls,skippedCopies);
         index=0;
         for (const auto &v:views) {

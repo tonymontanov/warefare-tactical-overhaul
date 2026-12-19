@@ -1,5 +1,7 @@
 // Runs in the x86 integration test against the actual Logic code bytes.
 #include "../native/src/gap68.h"
+#include "action_peak.cpp"
+#include "release_peak.cpp"
 
 namespace {
 using Hook=unsigned (__attribute__((fastcall)) *)(void *,unsigned,void *);
@@ -163,11 +165,18 @@ extern "C" int check_gap68(unsigned char *site)
     gap68_init_cycles(nullptr);
     if (state.fd_cycles!=500 || state.method!=reinterpret_cast<unsigned>(mock)) return 0;
     TailStats stats{};
+    inner_finish(state.graveyard.release,1,7,10,20,0,0);
+    if (!inner_valid(state.graveyard.release,6) || inner_valid(state.graveyard.release,5)) return 0;
+    inner_finish(state.graveyard.release,3,1,10,20,0,0);
+    if (inner_valid(state.graveyard.release,10)) return 0;
     state.graveyard=DcParts{{10,20,30},{1,2,3},7};
+    inner_finish(state.graveyard.release,1,7,10,20,0,0);
+    inner_finish(state.graveyard.release+1,9,12,0,40,0,0);
     gap68_record(&stats,&state,3,150,1);
     state.graveyard=DcParts{};
     state.elapsed[2]=22;
     state.parts=TriggerParts{{1,2,3,4,5,1,2},127,0,7050,3};
+    inner_finish(&state.parts.action,10,12,20,30,1,42);
     state.dc_cycles=1000;
     gap68_record(&stats,&state,24,80,2);
     state.parts=TriggerParts{};
@@ -180,6 +189,8 @@ extern "C" int check_gap68(unsigned char *site)
     if (gap68_remaining(&state,2)!=-1 || trigger_remaining(&stats.parts,stats.fd.peak)!=4 ||
         stats.parts.raw!=7050 || stats.parts.actions_plus_one!=3 || !check_trigger()) return 0;
     if (dc_remaining(&stats.graveyard,stats.dc.peak)!=90 || !check_dc()) return 0;
+    if (stats.graveyard.release[0].method!=20 || stats.graveyard.release[1].total!=3 ||
+        stats.parts.action.type!=42 || !check_action_peak() || !check_release_peak()) return 0;
     state=Gap68{{29980,10,474150},7,0};
     if (gap68_remaining(&state,504160)!=20) return 0;
     state.invalid=1;

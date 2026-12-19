@@ -6,15 +6,25 @@
 #define TRIGGER_SIZE (0x10198543u - TRIGGER_BASE)
 #define DC_BASE 0x100DC640u
 #define WTO_DC_SIZE 31u
+#define WTO_ACTION_SITE 0x1018E4BEu
+#define WTO_ACTION_SIZE 7u
+#define WTO_RELEASE_SITE 0x100DC413u
+#define WTO_RELEASE_SIZE 0x26u
+typedef struct {
+    long long total,peak;
+    unsigned count,table,method,index,type,active,busy,invalid,owner,reserved;
+} InnerPeak;
 typedef struct {
     long long elapsed[3];
     int count[3];
     unsigned mask;
+    InnerPeak release[2]; /* virtual release, preliminary check */
 } DcParts;
 typedef struct {
     long long elapsed[7];
     unsigned mask, active;
     unsigned raw, actions_plus_one; /* zero means unavailable */
+    InnerPeak action;
 } TriggerParts;
 typedef struct {
     long long elapsed[3];
@@ -41,6 +51,11 @@ extern "C" {
 #endif
 int gap68_prepare(const unsigned char *site, unsigned char *out, Gap68 *data, GapClock clock);
 typedef int (*TriggerReadable)(void *,unsigned);
+typedef int (*InnerPrepare)(const unsigned char *,unsigned char *,InnerPeak *,GapClock,TriggerReadable);
+int action_prepare(const unsigned char *,unsigned char *,InnerPeak *,GapClock,TriggerReadable);
+int release_prepare(const unsigned char *,unsigned char *,InnerPeak *,GapClock,TriggerReadable);
+void inner_finish(InnerPeak *,long long,long long,unsigned,unsigned,unsigned,unsigned);
+int inner_valid(const InnerPeak *,long long);
 typedef unsigned (__attribute__((fastcall)) *DcQueue)(void *,unsigned);
 typedef unsigned (__attribute__((fastcall)) *DcTimers)(void *,unsigned,void *);
 typedef struct {

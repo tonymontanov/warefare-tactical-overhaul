@@ -43,6 +43,27 @@ static int gap68_attach(void)
 
 static int trigger_readable(void *p,unsigned n) { return readable(p,n); }
 
+static void inner_attach(const char *name,unsigned address,unsigned size,InnerPrepare prepare,InnerPeak *data)
+{
+    unsigned char patch[WTO_RELEASE_SIZE], *site=logic_addr(address);
+    char flag[4];
+    DWORD old;
+    if (GetEnvironmentVariableA("WTO_TEST_KEEP_INNER",flag,sizeof flag)==1 && flag[0]=='1') {
+        wto_logf("perf: %s peak disabled",name);
+        return;
+    }
+    if (size>sizeof patch || !readable(site,size) ||
+        !prepare(site,patch,data,gap68_clock,trigger_readable) ||
+        !VirtualProtect(site,size,PAGE_EXECUTE_READWRITE,&old)) {
+        wto_logf("perf: %s peak unavailable",name);
+        return;
+    }
+    memcpy(site,patch,size);
+    VirtualProtect(site,size,old,&old);
+    FlushInstructionCache(GetCurrentProcess(),site,size);
+    wto_logf("perf: %s peak installed",name);
+}
+
 static void dc_attach(void)
 {
     unsigned char *site=logic_addr(DC_BASE);
@@ -53,6 +74,8 @@ static void dc_attach(void)
     }
     dc_ready=readable(site,WTO_DC_SIZE) && dc_prepare(site,&dc_methods,trigger_readable,gap68_clock);
     wto_logf("perf: dc parts %s",dc_ready ? "installed" : "unavailable");
+    if (dc_ready)
+        inner_attach("release",WTO_RELEASE_SITE,WTO_RELEASE_SIZE,release_prepare,tail_step.gap.graveyard.release);
 }
 
 static void trigger_attach(void)
@@ -73,6 +96,7 @@ static void trigger_attach(void)
     VirtualProtect(site,sizeof patch,old,&old);
     FlushInstructionCache(GetCurrentProcess(),site,sizeof patch);
     wto_logf("perf: trigger parts installed");
+    inner_attach("action",WTO_ACTION_SITE,WTO_ACTION_SIZE,action_prepare,&tail_step.gap.parts.action);
 }
 #endif
 
