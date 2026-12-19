@@ -35,7 +35,30 @@ static int gap68_attach(void)
     memcpy(site,patch,sizeof patch);
     VirtualProtect(site,sizeof patch,old,&old);
     FlushInstructionCache(GetCurrentProcess(),site,sizeof patch);
+    gap68_init_cycles((ThreadCycles)GetProcAddress(GetModuleHandleA("kernel32.dll"),"QueryThreadCycleTime"));
     return gap68_ready=1;
+}
+
+static int trigger_readable(void *p,unsigned n) { return readable(p,n); }
+
+static void trigger_attach(void)
+{
+    unsigned char patch[TRIGGER_SIZE], *site=logic_addr(TRIGGER_BASE);
+    char flag[4];
+    DWORD old;
+    if (GetEnvironmentVariableA("WTO_TEST_KEEP_TRIGGER",flag,sizeof flag)==1 && flag[0]=='1') {
+        wto_logf("perf: trigger parts disabled");
+        return;
+    }
+    if (!readable(site,sizeof patch) || !trigger_prepare(site,patch,trigger_readable) ||
+        !VirtualProtect(site,sizeof patch,PAGE_EXECUTE_READWRITE,&old)) {
+        wto_logf("perf: trigger parts unavailable");
+        return;
+    }
+    memcpy(site,patch,sizeof patch);
+    VirtualProtect(site,sizeof patch,old,&old);
+    FlushInstructionCache(GetCurrentProcess(),site,sizeof patch);
+    wto_logf("perf: trigger parts installed");
 }
 #endif
 
@@ -49,6 +72,14 @@ static unsigned tail_run(int slot,void *self,unsigned arg)
             tail_step.start[slot]=stamp.QuadPart;
         else tail_step.count=-1;
     }
+#ifdef WTO_CPP
+    if (measure && slot==6 && gap68_ready) {
+        LONGLONG start=gap68_cycles(), finish;
+        result=tail_fn[slot](self,0,arg);
+        finish=gap68_cycles();
+        tail_step.gap.dc_cycles=start>=0 && finish>=start ? finish-start : -1;
+    } else
+#endif
     result=tail_fn[slot](self,0,arg);
     if (measure && tail_step.count==slot) {
         if (QueryPerformanceCounter(&stamp)) {

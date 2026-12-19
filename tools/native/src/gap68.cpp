@@ -7,6 +7,45 @@ namespace gap68 {
 using Method = unsigned (__attribute__((fastcall)) *)(void *,unsigned,void *);
 static Gap68 *sample;
 static GapClock read_clock;
+static ThreadCycles query_cycles;
+static unsigned trigger_method;
+static TriggerReadable readable;
+
+// Each original thiscall pops one pointer. Preserve ECX, the raw argument
+// and EAX. Only the owner of the enclosing FD35 sample may write timings.
+static Method original[7];
+template<unsigned I>
+static unsigned __attribute__((fastcall)) part(void *self,unsigned edx,void *arg)
+{
+    auto begin=read_clock();
+    const bool record=begin && sample->parts.active;
+    if constexpr (I==1) {
+        if (record) {
+            // +197850 may release the queue entry. Snapshot it before dispatch.
+            trigger_identity(&sample->parts,arg,readable);
+            begin=read_clock();
+        }
+    }
+    const auto result=original[I](self,edx,arg);
+    if (record) {
+        const auto end=read_clock();
+        auto &p=sample->parts;
+        if (!begin || end<begin || (p.mask>>I)) p.mask|=0x80;
+        else {
+            p.mask|=1u<<I;
+            p.elapsed[I]=end-begin;
+        }
+    }
+    return result;
+}
+
+struct DirectCall { unsigned site, target; Method hook; };
+static constexpr DirectCall calls[]={
+    {0x198452,0x2B5270,part<0>},{0x198485,0x197850,part<1>},
+    {0x1984BE,0x194740,part<2>},{0x1984CA,0x1947C0,part<3>},
+    {0x1984D6,0x194840,part<4>},{0x1984E2,0x1948C0,part<5>},
+    {0x19853E,0x194940,part<6>}
+};
 
 template<unsigned Index,unsigned Offset>
 static unsigned __attribute__((fastcall)) measure(void *self,unsigned,void *dt)
@@ -16,13 +55,23 @@ static unsigned __attribute__((fastcall)) measure(void *self,unsigned,void *dt)
     __builtin_memcpy(&table,self,sizeof table);
     __builtin_memcpy(&method,table+Offset,sizeof method);
     const auto begin=read_clock();
+    const auto cycles=Index==2 && begin ? gap68_cycles() : -1;
+    if constexpr (Index==2)
+        if (begin) sample->parts.active=trigger_method==reinterpret_cast<unsigned>(method);
     const auto result=method(self,reinterpret_cast<unsigned>(method),dt);
     if (begin) {
+        if constexpr (Index==2) sample->parts.active=0;
+        const auto finish=Index==2 && cycles>=0 ? gap68_cycles() : -1;
         const auto end=read_clock();
         if (end>=begin) {
             if (sample->mask!=((1u<<Index)-1)) sample->invalid=1;
             sample->mask|=1u<<Index;
             sample->elapsed[Index]=end-begin;
+            if constexpr (Index==2) {
+                sample->fd_cycles=cycles>=0 && finish>=cycles ? finish-cycles : -1;
+                sample->method=reinterpret_cast<unsigned>(method);
+                sample->table=reinterpret_cast<unsigned>(table);
+            }
         }
     }
     return result;
@@ -42,7 +91,7 @@ static const Site sites[]={
 
 int gap68_prepare(const unsigned char *site,unsigned char *out,Gap68 *data,GapClock clock)
 {
-    static_assert(sizeof(void*)==4 && sizeof(Gap68)==32);
+    static_assert(sizeof(void*)==4 && sizeof(Gap68)==128 && sizeof(TailStats)==144);
     for (const auto &s:gap68::sites)
         if (__builtin_memcmp(site+s.offset,s.original,s.size)) return 0;
     __builtin_memcpy(out,site,GAP68_SIZE);
@@ -61,6 +110,54 @@ int gap68_prepare(const unsigned char *site,unsigned char *out,Gap68 *data,GapCl
     return 1;
 }
 
+void trigger_identity(TriggerParts *p,void *arg,TriggerReadable readable)
+{
+    // +197850 reads the packed ID. +2B3520 counts 24-byte entries in [+4,+8).
+    unsigned fields[3];
+    p->actions_plus_one=0;
+    if (!arg || !readable || !readable(arg,sizeof fields)) return;
+    __builtin_memcpy(fields,arg,sizeof fields);
+    const unsigned start=fields[1],end=fields[2];
+    if (end<start || (start&3) || (end-start)%24 || end-start>65536u*24) return;
+    if (end!=start && (!start || !readable(reinterpret_cast<void *>(start),end-start))) return;
+    p->raw=fields[0];
+    p->actions_plus_one=(end-start)/24+1;
+}
+
+int trigger_prepare(const unsigned char *site,unsigned char *out,TriggerReadable readable)
+{
+    constexpr unsigned base=TRIGGER_BASE-0x10000000u;
+    for (const auto &call:gap68::calls) {
+        const auto p=site+(call.site-base);
+        unsigned delta;
+        __builtin_memcpy(&delta,p+1,4);
+        if (*p!=0xe8 || call.site+5+delta!=call.target) return 0;
+    }
+    __builtin_memcpy(out,site,TRIGGER_SIZE);
+    gap68::trigger_method=reinterpret_cast<unsigned>(site);
+    gap68::readable=readable;
+    const unsigned image=gap68::trigger_method-base;
+    unsigned i=0;
+    for (const auto &call:gap68::calls) {
+        gap68::original[i++]=reinterpret_cast<gap68::Method>(image+call.target);
+        const unsigned delta=reinterpret_cast<unsigned>(call.hook)-(image+call.site+5);
+        __builtin_memcpy(out+(call.site-base)+1,&delta,4);
+    }
+    return 1;
+}
+
+long long trigger_remaining(const TriggerParts *p,long long budget)
+{
+    // update and four event lists are mandatory. Queue and extra may be skipped.
+    if (p->active || (p->mask&~0x42u)!=0x3d) return -1;
+    for (unsigned i=0;i<7;++i) {
+        const auto elapsed=p->elapsed[i];
+        if (elapsed<0 || elapsed>budget || (elapsed && !(p->mask&(1u<<i)))) return -1;
+        budget-=elapsed;
+    }
+    return budget;
+}
+
 long long gap68_remaining(const Gap68 *data,long long budget)
 {
     if (data->invalid || (data->mask!=0 && data->mask!=3 && data->mask!=7)) return -1;
@@ -70,4 +167,36 @@ long long gap68_remaining(const Gap68 *data,long long budget)
         budget-=t;
     }
     return budget;
+}
+
+void gap68_init_cycles(ThreadCycles query) { gap68::query_cycles=query; }
+
+long long gap68_cycles()
+{
+    unsigned long long value;
+    // Current thread pseudo-handle. The counter is optional on older systems.
+    if (!gap68::query_cycles || !gap68::query_cycles(reinterpret_cast<void *>(-2),&value)) return -1;
+    return static_cast<long long>(value);
+}
+
+void gap68_record(TailStats *stats,const Gap68 *sample,long long budget,long long dc,unsigned step)
+{
+    if (dc<0 || budget<0 || gap68_remaining(sample,budget)<0) return;
+    auto add=[step](CallStats &s,long long elapsed,long long cycles) {
+        s.total+=elapsed;
+        if (++s.count==1 || elapsed>s.peak) {
+            s.peak=elapsed;
+            s.peak_cycles=cycles;
+            s.step=step;
+        }
+    };
+    add(stats->dc,dc,sample->dc_cycles);
+    if (sample->mask==7) {
+        add(stats->fd,sample->elapsed[2],sample->fd_cycles);
+        if (stats->fd.step==step) {
+            stats->method=sample->method;
+            stats->table=sample->table;
+            stats->parts=sample->parts;
+        }
+    }
 }

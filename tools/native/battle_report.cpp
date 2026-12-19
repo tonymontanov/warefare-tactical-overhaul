@@ -9,6 +9,8 @@
 #include <numeric>
 #include <sstream>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 #include "thread_profile.h"
 
@@ -68,7 +70,105 @@ bool read_values(std::istringstream &in,const char *const (&keys)[N],double (&va
     return !(in>>word);
 }
 
+struct Calls {
+    unsigned long long count=0;
+    double total=0, peak=0, cycles=0, end=0;
+    unsigned step=0;
+    bool merge(const Calls &w) {
+        if (!w.count) return false;
+        const bool update=!count || w.peak>peak;
+        count+=w.count;
+        total+=w.total;
+        if (update) {
+            peak=w.peak;
+            cycles=w.cycles;
+            step=w.step;
+            end=w.end;
+        }
+        return update;
+    }
+    void print(const char *label) const {
+        if (!count) return;
+        std::printf("%s calls=%llu total_ms=%.3f mean_us=%.3f max_ms=%.3f peak_mcycles=%.4f window_end_s=%.1f step=%u\n",
+            label,count,total,1000*total/count,peak,cycles,end,step);
+    }
+};
+
+struct CallReport {
+    Calls fd,dc;
+    Calls pending;
+    bool selected=false;
+    std::string triggerPeak;
+    unsigned idStep=0;
+    std::string triggerId;
+    unsigned breakdowns=0;
+    unsigned logic=0,method=0,table=0;
+    bool read(std::istringstream &in,double end) {
+        std::string word;
+        auto field=[&](const std::string &key,auto &value,bool hex=false) {
+            if (!(in>>word) || word.find(key+"=")!=0) return false;
+            const auto digits=word.substr(key.size()+1);
+            if (std::is_unsigned_v<std::decay_t<decltype(value)>> && digits.find('-')!=std::string::npos)
+                return false;
+            if (hex && (digits.size()!=8 || digits.find_first_not_of("0123456789ABCDEFabcdef")!=std::string::npos))
+                return false;
+            std::istringstream number(digits);
+            if (hex) number>>std::hex;
+            return (number>>value) && number.eof() && std::isfinite(value);
+        };
+        auto sample=[&](const std::string &prefix,Calls &w) {
+            w.end=end;
+            return field(prefix+"_n",w.count) && w.count<=4294967295ULL &&
+                field(prefix+"_total_ms",w.total) && field(prefix+"_max_ms",w.peak) &&
+                field(prefix+"_step",w.step) && field(prefix+"_mcycles",w.cycles) &&
+                w.total>=w.peak && w.peak>=0 && (w.cycles>=0 || w.cycles==-1) &&
+                (w.count ? w.step>0 : !w.step && !w.total && !w.cycles);
+        };
+        Calls f,d;
+        unsigned base,m,t;
+        if (!sample("fd",f) || !sample("dc",d) || !d.count || f.count>d.count ||
+            !field("logic",base,true) || !field("method",m,true) || !field("table",t,true) ||
+            !base || (f.count ? !m || !t : m || t) || (in>>word)) return false;
+        pending=f;
+        selected=fd.merge(f);
+        if (selected) {
+            triggerPeak.clear();
+            triggerId.clear();
+            logic=base;
+            method=m;
+            table=t;
+        }
+        dc.merge(d);
+        return true;
+    }
+    bool trigger(std::istringstream &in,const std::string &line) {
+        const char *keys[]={"fd_step","total_ms","update","queue","list1","list2","list3","list4","extra","rest"};
+        double a[10];
+        // Eight durations and the total are rounded independently to 1 us.
+        if (!pending.count || !read_values(in,keys,a) || a[0]!=pending.step ||
+            a[1]!=pending.peak || std::abs(std::accumulate(a+2,a+10,0.)-a[1])>0.00451)
+            return false;
+        ++breakdowns;
+        idStep=pending.step;
+        if (selected) triggerPeak=line;
+        return true;
+    }
+    bool identify(std::istringstream &in,const std::string &line) {
+        const char *keys[]={"fd_step","raw","actions"};
+        double a[3];
+        if (!idStep || !read_values(in,keys,a) || a[0]!=idStep ||
+            a[1]>4294967295. || a[2]>65536 ||
+            std::floor(a[1])!=a[1] || std::floor(a[2])!=a[2]) return false;
+        const int low=int(unsigned(a[1])&0xffffff);
+        if (selected) triggerId=line+" low24="+std::to_string(low>=0x800000 ? low-0x1000000 : low);
+        idStep=0;
+        return true;
+    }
+};
+
 struct Route {
+    CallReport calls;
+    double callsEnd=-1;
     std::vector<View> views;
     int expected=0;
     bool complete=false, invalid=false, haveSlow=false, havePeak=false;
@@ -85,6 +185,8 @@ struct Route {
         std::istringstream in(line);
         std::string tag, name;
         in>>tag;
+        if (tag!="trigger_parts:") calls.pending.count=0;
+        if (tag!="trigger_id:") calls.idStep=0;
         if (tag=="bench:") {
             in>>name;
             if (name=="load") {
@@ -99,6 +201,7 @@ struct Route {
                 if (complete || haveSlow || !(in>>n>>name) || name!="at" ||
                     n!=views.size()+1 || n>3) return false;
                 views.emplace_back();
+                callsEnd=-1;
                 gapBudget=-1;
                 havePeak=false;
             } else if (name=="complete") {
@@ -135,12 +238,14 @@ struct Route {
             if (v.windows++) v.frames.merge(window);
             window=Frames{};
             haveSlow=havePeak=false;
+            callsEnd=-1;
             gapBudget=-1;
         } else if (tag=="sim_peak:") {
             const char *keys[]={"map","game_s","total_ms","before_ms","ai_ms","active_ms","visibility_ms","after_ms"};
             double a[8];
             if (!read_values(in,keys,a) || std::abs(std::accumulate(a+3,a+8,0.)-a[2])>0.0031) return false;
             havePeak=true;
+            callsEnd=a[1];
             gapBudget=-1;
             after=a[7];
             currentPeak="view="+std::to_string(views.size())+" "+line;
@@ -171,6 +276,14 @@ struct Route {
                 largestGapLine=currentPeak+" "+line;
             }
             gapBudget=-1;
+        } else if (tag=="tail_calls:") {
+            if (callsEnd<0 || !calls.read(in,callsEnd)) return false;
+            callsEnd=-1;
+        } else if (tag=="trigger_parts:") {
+            if (!calls.trigger(in,line)) return false;
+            calls.pending.count=0;
+        } else if (tag=="trigger_id:") {
+            if (!calls.identify(in,line)) return false;
         } else if (tag=="main_parts:") {
             const char *keys[]={"total_ms","objects_ms","batches_ms","aux_ms","other_ms"};
             double a[5];
@@ -200,6 +313,13 @@ struct Route {
         if (largestGap>=0 && largestGapLine!=peakLine+" "+gap)
             std::printf("Largest sampled gap68 %.3f ms: %s\n",largestGap,largestGapLine.c_str());
         if (base && largestGap<0) std::puts("No gap68 breakdown available");
+        calls.fd.print("FD35");
+        if (calls.breakdowns) std::printf("FD35 windows_with_parts=%u %s\n",calls.breakdowns,
+            calls.triggerPeak.empty() ? "peak breakdown unavailable" : calls.triggerPeak.c_str());
+        if (!calls.triggerId.empty()) std::puts(calls.triggerId.c_str());
+        if (calls.fd.count) std::printf("FD35 logic=%08X method=%08X table=%08X\n",
+            calls.logic,calls.method,calls.table);
+        calls.dc.print("DC640");
         index=0;
         for (const auto &v:views) {
             ++index;
@@ -212,6 +332,61 @@ struct Route {
         }
     }
 };
+
+// Keep the last ordinary session even when automated routes were run afterwards.
+struct Battle {
+    struct Window {
+        double map,seconds,units,frames,ms,maximum,ticks,sim,active,visibility;
+    };
+    std::vector<Window> rows;
+    unsigned skipped=0;
+    void add(std::istringstream &in) {
+        const char *keys[]={"map","game_s","units","squads","vehicles","frames","avg_ms","p95_ms",
+            "max_ms","truncated","sim_ticks","sim_total_ms","sim_avg_ms","sim_max_ms","present_calls",
+            "present_total_ms","present_avg_ms","present_max_ms","ai_calls","ai_total_ms","active_calls",
+            "active_total_ms","visibility_calls","visibility_total_ms","active_parts_n","active_manager_ms","active_lists_ms"};
+        double a[27];
+        if (!read_values(in,keys,a) || !a[5] || !a[6] || a[9] || !a[10] ||
+            a[20]!=a[10] || a[22]!=a[10]) {
+            ++skipped;
+            return;
+        }
+        rows.push_back({a[0],a[1],a[2],a[5],a[6],a[8],a[10],a[11],a[21],a[23]});
+    }
+    bool print() const {
+        std::puts("Map Game_s Units Frames FPS Max_ms Sim_ms/step Active_ms/step Visibility_ms/step");
+        double frames=0,ms=0;
+        for (const auto &w:rows) {
+            std::printf("%.0f %.1f %.0f %.0f %.2f %.3f %.3f %.3f %.3f\n",w.map,w.seconds,
+                w.units,w.frames,1000/w.ms,w.maximum,w.sim/w.ticks,w.active/w.ticks,w.visibility/w.ticks);
+            frames+=w.frames;
+            ms+=w.frames*w.ms;
+        }
+        std::printf("Windows=%zu skipped=%u frames=%.0f FPS=%.2f\n",rows.size(),skipped,frames,ms?1000*frames/ms:0);
+        return !rows.empty();
+    }
+};
+
+Battle read_battle(std::istream &input) {
+    Battle last,current;
+    bool ordinary=false;
+    std::string line;
+    while (std::getline(input,line)) {
+        const auto pos=line.find("[wto.dll] ");
+        if (pos==std::string::npos) continue;
+        std::istringstream in(line.substr(pos+10));
+        std::string tag;
+        in>>tag;
+        if (tag=="version") {
+            if (ordinary) last=std::move(current);
+            current=Battle{};
+            ordinary=true;
+        } else if (tag=="bench:") ordinary=false;
+        else if (ordinary && tag=="perf:" && line.find("perf: map=",pos)!=std::string::npos) current.add(in);
+    }
+    if (input.bad()) return {};
+    return ordinary ? current : last;
+}
 
 Route read_route(std::istream &input) {
     Route route;
@@ -233,9 +408,11 @@ Route read_route(std::istream &input) {
 int main(int argc,char **argv) {
     if (argc==3 && std::string(argv[1])=="--threads") return threads::watch(argv[2]);
     const auto *base=argc==3 ? reference(argv[2]) : nullptr;
-    if (argc!=2 && !base) {std::fputs("Usage: battle_report.exe wto_log.txt [route]\n",stderr);return 2;}
+    const bool battle=argc==3 && std::string(argv[2])=="--battle";
+    if (argc!=2 && !base && !battle) {std::fputs("Usage: battle_report.exe wto_log.txt [route|--battle]\n",stderr);return 2;}
     std::ifstream input(argv[1]);
     if (!input) {std::fputs("Cannot open log\n",stderr);return 2;}
+    if (battle) return read_battle(input).print()?0:1;
     auto route=read_route(input);
     if (!route.valid()) {std::fputs("Incomplete or invalid last benchmark\n",stderr);return 1;}
     if (base && !route.matches(base->name)) {std::fputs("Wrong checkpoint for comparison\n",stderr);return 1;}

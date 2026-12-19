@@ -4,9 +4,11 @@ param(
     [string]$GameDir='D:\Games\Warfare',
     [switch]$RunBenchmarks,
     [switch]$ProfileThreads,
-    [switch]$ReportOnly
+    [switch]$ReportOnly,
+    [switch]$Battle
 )
 $ErrorActionPreference='Stop'
+if ($Battle -and !$ReportOnly) { throw 'Use -Battle with -ReportOnly' }
 if ($RunBenchmarks -and $ReportOnly) { throw 'Choose either a new run or the existing log' }
 if ($ProfileThreads -and !$RunBenchmarks) { throw 'Thread profiling requires a benchmark run' }
 $dir=Join-Path $env:TEMP ('wto-report-'+[guid]::NewGuid().ToString('N'))
@@ -19,7 +21,8 @@ try {
     & $Zig c++ -std=c++17 -O2 -Wall -fno-exceptions -fno-rtti $source -o $exe
     if ($LASTEXITCODE) { throw 'C++ report build failed' }
     if (!$RunBenchmarks) {
-        if ($ReportOnly) { & $exe $log } else { & $exe }
+        if ($Battle) { & $exe $log --battle }
+        elseif ($ReportOnly) { & $exe $log } else { & $exe }
         if ($LASTEXITCODE) { throw 'C++ report check failed' }
         return
     }
