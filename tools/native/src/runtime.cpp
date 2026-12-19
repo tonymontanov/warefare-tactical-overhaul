@@ -2,3 +2,4 @@
 #include "geometry.cpp"
 #include "heal_percent.cpp"
 #include "gap68.cpp"
+#include "dyn_names.cpp"

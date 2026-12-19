@@ -354,6 +354,15 @@ static void battle_perf_tick(int map, int ms, double seconds)
     reset = perf_reset;
     InterlockedExchange(&perf_busy, 0);
     if (!w && ok && ms > 0 && reset == stamp.QuadPart) profile_baseline();
+#ifdef WTO_DYN_NAMES
+    if (dyn_names_thread && (w || (ok && reset==stamp.QuadPart)) && GetCurrentThreadId()==dyn_names_thread) {
+        if (w) wto_logf("names: enabled=%d handle=%u base=%u lookup=%u skip_handle=%u skip_base=%u skip_lookup=%u",
+            dyn_names_enabled,dyn_names_total[0],dyn_names_total[1],dyn_names_total[2],
+            dyn_names_skipped[0],dyn_names_skipped[1],dyn_names_skipped[2]);
+        memset(dyn_names_total,0,sizeof dyn_names_total);
+        memset(dyn_names_skipped,0,sizeof dyn_names_skipped);
+    }
+#endif
     if (!w) return;
     if (GetCurrentThreadId() == perf_lua_thread) {
         units = active_unit_count();
@@ -417,6 +426,14 @@ static void battle_perf_tick(int map, int ms, double seconds)
                 if (rest>=0 && (w->calls.parts.mask&2) && w->calls.parts.actions_plus_one)
                     wto_logf("trigger_id: fd_step=%u raw=%u actions=%u",fd->step,
                              w->calls.parts.raw,w->calls.parts.actions_plus_one-1);
+            }
+            if (dc_ready) {
+                const DcParts *p=&w->calls.graveyard;
+                LONGLONG rest=dc_remaining(p,dc->peak);
+                if (rest>=0)
+                    wto_logf("dc_parts: dc_step=%u total_ms=%.3f queue1=%.3f queue2=%.3f timers=%.3f rest=%.3f n1=%d n2=%d nt=%d",
+                        dc->step,dc->peak*scale,p->elapsed[0]*scale,p->elapsed[1]*scale,
+                        p->elapsed[2]*scale,rest*scale,p->count[0],p->count[1],p->count[2]);
             }
         }
 #endif
@@ -521,6 +538,9 @@ static void install_battle_perf(void)
     perf_frequency = frequency.QuadPart;
     perf_step_original = (perf_step_fn)logic_addr(PERF_STEP_FN);
     pacing_enabled = shadow_benchmark(GetCommandLineA());
+#ifdef WTO_DYN_NAMES
+    dyn_names_thread=pacing_enabled ? perf_lua_thread : 0;
+#endif
     if (pacing_enabled) wto_logf("pacing: benchmark %s", benchmark_details() ? "detailed" : "light");
     if (perf_step_signature(logic_addr(PERF_STEP_FN), logic_addr(PERF_STEP_CALL)) &&
         fix_call(PERF_STEP_CALL, PERF_STEP_FN, (void *)perf_step)) {
@@ -536,6 +556,7 @@ static void install_battle_perf(void)
 #ifdef WTO_CPP
             if (tail_ready) wto_logf("perf: gap68 %s",gap68_attach() ? "installed" : "unavailable");
             if (pacing_enabled && gap68_ready) trigger_attach();
+            if (pacing_enabled && gap68_ready) dc_attach();
 #endif
             perf_lists_original = (perf_step_fn)logic_addr(PERF_LIST_FN);
             if (perf_lists_signature(logic_addr(PERF_LIST_FN), logic_addr(PERF_LIST_CALL)) &&

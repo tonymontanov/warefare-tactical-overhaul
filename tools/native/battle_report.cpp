@@ -59,13 +59,16 @@ struct View {
 };
 
 template<size_t N>
-bool read_values(std::istringstream &in,const char *const (&keys)[N],double (&values)[N]) {
+bool read_values(std::istringstream &in,const char *const (&keys)[N],double (&values)[N],size_t optionalCounts=N) {
     std::string word;
     for (size_t i=0;i<N;i++) {
         const std::string prefix=std::string(keys[i])+"=";
         if (!(in>>word) || word.compare(0,prefix.size(),prefix)) return false;
         std::istringstream number(word.substr(prefix.size()));
-        if (!(number>>values[i]) || !number.eof() || !std::isfinite(values[i]) || values[i]<0) return false;
+        if (!(number>>values[i]) || !number.eof() || !std::isfinite(values[i])) return false;
+        if (i>=optionalCounts) {
+            if (values[i]<-1 || values[i]>2147483647 || std::floor(values[i])!=values[i]) return false;
+        } else if (values[i]<0) return false;
     }
     return !(in>>word);
 }
@@ -100,6 +103,10 @@ struct CallReport {
     bool selected=false;
     std::string triggerPeak;
     unsigned idStep=0;
+    Calls pendingDc;
+    bool selectedDc=false;
+    std::string dcPeak;
+    unsigned dcWindows=0;
     std::string triggerId;
     unsigned breakdowns=0;
     unsigned logic=0,method=0,table=0;
@@ -138,7 +145,20 @@ struct CallReport {
             method=m;
             table=t;
         }
-        dc.merge(d);
+        pendingDc=d;
+        selectedDc=dc.merge(d);
+        if (selectedDc) dcPeak.clear();
+        return true;
+    }
+    bool queues(std::istringstream &in,const std::string &line) {
+        const char *keys[]={"dc_step","total_ms","queue1","queue2","timers","rest","n1","n2","nt"};
+        double a[9];
+        if (!pendingDc.count || !read_values(in,keys,a,6) || a[0]!=pendingDc.step ||
+            a[1]!=pendingDc.peak || std::abs(std::accumulate(a+2,a+6,0.)-a[1])>0.00251)
+            return false;
+        ++dcWindows;
+        if (selectedDc) dcPeak=line;
+        pendingDc.count=0;
         return true;
     }
     bool trigger(std::istringstream &in,const std::string &line) {
@@ -169,6 +189,8 @@ struct CallReport {
 struct Route {
     CallReport calls;
     double callsEnd=-1;
+    int namesMode=-1;
+    double nameCalls=0,skippedCopies=0;
     std::vector<View> views;
     int expected=0;
     bool complete=false, invalid=false, haveSlow=false, havePeak=false;
@@ -187,6 +209,7 @@ struct Route {
         in>>tag;
         if (tag!="trigger_parts:") calls.pending.count=0;
         if (tag!="trigger_id:") calls.idStep=0;
+        if (tag!="trigger_parts:" && tag!="trigger_id:" && tag!="dc_parts:") calls.pendingDc.count=0;
         if (tag=="bench:") {
             in>>name;
             if (name=="load") {
@@ -212,7 +235,19 @@ struct Route {
         }
         if (views.empty() || complete) return true;
         View &v=views.back();
-        if (tag=="cpu:" && v.windows>1) {
+        if (tag=="names:") {
+            const char *keys[]={"enabled","handle","base","lookup","skip_handle","skip_base","skip_lookup"};
+            double a[7];
+            if (!read_values(in,keys,a) || (a[0]!=0 && a[0]!=1) ||
+                (namesMode>=0 && namesMode!=a[0])) return false;
+            namesMode=int(a[0]);
+            for (int i=1;i<=3;++i) {
+                if (a[i+3]>a[i] || (!namesMode && a[i+3]) || a[i]>4294967295. ||
+                    std::floor(a[i])!=a[i] || std::floor(a[i+3])!=a[i+3]) return false;
+                nameCalls+=a[i];
+                skippedCopies+=a[i+3];
+            }
+        } else if (tag=="cpu:" && v.windows>1) {
             const char *keys[]={"map","game_s","pid","tid","wall_s","process_pct","simulation_thread_pct","affinity","thread_mask"};
             double a[9];
             if (read_values(in,keys,a) && a[4]>0) {
@@ -284,6 +319,8 @@ struct Route {
             calls.pending.count=0;
         } else if (tag=="trigger_id:") {
             if (!calls.identify(in,line)) return false;
+        } else if (tag=="dc_parts:") {
+            if (!calls.queues(in,line)) return false;
         } else if (tag=="main_parts:") {
             const char *keys[]={"total_ms","objects_ms","batches_ms","aux_ms","other_ms"};
             double a[5];
@@ -320,6 +357,9 @@ struct Route {
         if (calls.fd.count) std::printf("FD35 logic=%08X method=%08X table=%08X\n",
             calls.logic,calls.method,calls.table);
         calls.dc.print("DC640");
+        if (calls.dcWindows) std::printf("DC640 windows_with_parts=%u %s\n",calls.dcWindows,
+            calls.dcPeak.empty() ? "peak breakdown unavailable" : calls.dcPeak.c_str());
+        if (namesMode>=0) std::printf("Names enabled=%d calls=%.0f no_copy=%.0f\n",namesMode,nameCalls,skippedCopies);
         index=0;
         for (const auto &v:views) {
             ++index;

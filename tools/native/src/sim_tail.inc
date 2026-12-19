@@ -5,6 +5,8 @@ typedef unsigned (__attribute__((fastcall)) *TailCall)(void *,int,unsigned);
 #ifdef WTO_CPP
 #include "gap68.h"
 static int gap68_ready;
+static DcMethods dc_methods;
+static int dc_ready;
 #endif
 typedef struct {
     LONGLONG start[8], stop[8];
@@ -41,6 +43,18 @@ static int gap68_attach(void)
 
 static int trigger_readable(void *p,unsigned n) { return readable(p,n); }
 
+static void dc_attach(void)
+{
+    unsigned char *site=logic_addr(DC_BASE);
+    char flag[4];
+    if (GetEnvironmentVariableA("WTO_TEST_KEEP_DC",flag,sizeof flag)==1 && flag[0]=='1') {
+        wto_logf("perf: dc parts disabled");
+        return;
+    }
+    dc_ready=readable(site,WTO_DC_SIZE) && dc_prepare(site,&dc_methods,trigger_readable,gap68_clock);
+    wto_logf("perf: dc parts %s",dc_ready ? "installed" : "unavailable");
+}
+
 static void trigger_attach(void)
 {
     unsigned char patch[TRIGGER_SIZE], *site=logic_addr(TRIGGER_BASE);
@@ -75,7 +89,9 @@ static unsigned tail_run(int slot,void *self,unsigned arg)
 #ifdef WTO_CPP
     if (measure && slot==6 && gap68_ready) {
         LONGLONG start=gap68_cycles(), finish;
-        result=tail_fn[slot](self,0,arg);
+        if (dc_ready && tail_step.count==slot)
+            result=dc_measure(&dc_methods,&tail_step.gap.graveyard,self,(void *)arg);
+        else result=tail_fn[slot](self,0,arg);
         finish=gap68_cycles();
         tail_step.gap.dc_cycles=start>=0 && finish>=start ? finish-start : -1;
     } else

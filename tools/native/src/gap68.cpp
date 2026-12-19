@@ -91,7 +91,7 @@ static const Site sites[]={
 
 int gap68_prepare(const unsigned char *site,unsigned char *out,Gap68 *data,GapClock clock)
 {
-    static_assert(sizeof(void*)==4 && sizeof(Gap68)==128 && sizeof(TailStats)==144);
+    static_assert(sizeof(void*)==4 && sizeof(Gap68)==168 && sizeof(TailStats)==184);
     for (const auto &s:gap68::sites)
         if (__builtin_memcmp(site+s.offset,s.original,s.size)) return 0;
     __builtin_memcpy(out,site,GAP68_SIZE);
@@ -108,6 +108,65 @@ int gap68_prepare(const unsigned char *site,unsigned char *out,Gap68 *data,GapCl
     gap68::sample=data;
     gap68::read_clock=clock;
     return 1;
+}
+
+// Only replace the dispatch inside the existing benchmark hook. Match the
+// entire function, including this, stack argument setup and RET 4.
+int dc_prepare(const unsigned char *site,DcMethods *m,TriggerReadable readable,GapClock clock)
+{
+    constexpr unsigned char body[]={
+        0x56,0x8b,0xf1,0xe8,0x38,0xfc,0xff,0xff,0x8b,0xce,0xe8,0x21,0xfe,0xff,0xff,
+        0x8b,0x44,0x24,0x08,0x50,0x8b,0xce,0xe8,0xa5,0xf2,0xff,0xff,0x5e,0xc2,4,0};
+    static_assert(sizeof body==WTO_DC_SIZE);
+    if (!clock || !readable || __builtin_memcmp(site,body,sizeof body)) return 0;
+    const auto target=[site](unsigned off) {
+        unsigned delta;
+        __builtin_memcpy(&delta,site+off+1,4);
+        return reinterpret_cast<unsigned>(site)+off+5+delta;
+    };
+    *m={reinterpret_cast<DcQueue>(target(3)),reinterpret_cast<DcQueue>(target(10)),
+        reinterpret_cast<DcTimers>(target(22)),readable,clock};
+    return 1;
+}
+
+unsigned dc_measure(const DcMethods *m,DcParts *p,void *self,void *dt)
+{
+    // Earlier callbacks can enqueue work for later phases. Read the vector
+    // bounds at each phase, without touching or retaining the elements.
+    const bool valid=m->readable(self,0x30);
+    unsigned result=0;
+    for (unsigned i=0;i<3;++i) {
+        p->count[i]=-1;
+        if (valid) {
+            unsigned bounds[2];
+            __builtin_memcpy(bounds,static_cast<char *>(self)+0x10+12*i,sizeof bounds);
+            const unsigned stride=i==2 ? 8 : 4;
+            const unsigned bytes=bounds[1]-bounds[0];
+            if (bounds[1]>=bounds[0] && (!bytes || bounds[0]) &&
+                !(bounds[0]&3) && !(bytes%stride))
+                p->count[i]=int(bytes/stride);
+        }
+        const auto start=m->clock();
+        if (i==0) m->first(self,0);
+        else if (i==1) m->second(self,0);
+        else result=m->timers(self,0,dt);
+        const auto stop=m->clock();
+        if (start>0 && stop>=start && p->mask==((1u<<i)-1)) {
+            p->elapsed[i]=stop-start;
+            p->mask|=1u<<i;
+        } else p->mask|=8;
+    }
+    return result;
+}
+
+long long dc_remaining(const DcParts *p,long long budget)
+{
+    if (p->mask!=7) return -1;
+    for (auto elapsed:p->elapsed) {
+        if (elapsed<0 || elapsed>budget) return -1;
+        budget-=elapsed;
+    }
+    return budget;
 }
 
 void trigger_identity(TriggerParts *p,void *arg,TriggerReadable readable)
@@ -191,6 +250,7 @@ void gap68_record(TailStats *stats,const Gap68 *sample,long long budget,long lon
         }
     };
     add(stats->dc,dc,sample->dc_cycles);
+    if (stats->dc.step==step) stats->graveyard=sample->graveyard;
     if (sample->mask==7) {
         add(stats->fd,sample->elapsed[2],sample->fd_cycles);
         if (stats->fd.step==step) {

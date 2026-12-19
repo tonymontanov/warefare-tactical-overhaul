@@ -22,6 +22,63 @@ int readable_header(void *ptr,unsigned n)
     return (ptr==header && n==12) || (reinterpret_cast<unsigned>(ptr)==0x20000 && n==48);
 }
 
+unsigned vectors[12], order;
+int dc_readable(void *self,unsigned n) { return self==vectors && n==sizeof vectors; }
+unsigned __attribute__((fastcall)) first_queue(void *self,unsigned)
+{
+    if (self==vectors && !order) order=1;
+    vectors[8]+=8;
+    return 0;
+}
+unsigned __attribute__((fastcall)) second_queue(void *self,unsigned)
+{
+    if (self==vectors && order==1) order=2;
+    vectors[11]+=24;
+    return 0;
+}
+unsigned __attribute__((fastcall)) timers(void *self,unsigned,void *dt)
+{
+    return self==vectors && order==2 && dt==&stamp ? 0x12345678 : 0;
+}
+bool check_dc()
+{
+    unsigned char code[]={0x56,0x8b,0xf1,0xe8,0x38,0xfc,0xff,0xff,0x8b,0xce,
+        0xe8,0x21,0xfe,0xff,0xff,0x8b,0x44,0x24,0x08,0x50,0x8b,0xce,
+        0xe8,0xa5,0xf2,0xff,0xff,0x5e,0xc2,4,0};
+    DcMethods m{};
+    for (auto &b:code) {
+        b^=1;
+        if (dc_prepare(code,&m,dc_readable,tick)) return false;
+        b^=1;
+    }
+    const unsigned base=reinterpret_cast<unsigned>(code)-0xdc640;
+    if (!dc_prepare(code,&m,dc_readable,tick) ||
+        reinterpret_cast<unsigned>(m.first)!=base+0xdc280 ||
+        reinterpret_cast<unsigned>(m.second)!=base+0xdc470 ||
+        reinterpret_cast<unsigned>(m.timers)!=base+0xdb900) return false;
+    m.first=first_queue;
+    m.second=second_queue;
+    m.timers=timers;
+    vectors[4]=vectors[7]=vectors[8]=vectors[10]=vectors[11]=0x10000;
+    vectors[5]=0x10004;
+    order=0;
+    DcParts p{};
+    if (dc_measure(&m,&p,vectors,&stamp)!=0x12345678 ||
+        p.count[0]!=1 || p.count[1]!=2 || p.count[2]!=3 ||
+        dc_remaining(&p,5)!=2 || dc_remaining(&p,2)!=-1) return false;
+    for (unsigned i=0;i<16;++i) {
+        p.mask=i;
+        if (dc_remaining(&p,3)!=(i==7 ? 0 : -1)) return false;
+    }
+    p=DcParts{};
+    vectors[5]=0x10002;
+    vectors[8]=0;
+    vectors[11]=0x10004;
+    order=0;
+    return dc_measure(&m,&p,vectors,&stamp)==0x12345678 &&
+        p.count[0]==-1 && p.count[1]==-1 && p.count[2]==-1;
+}
+
 bool check_trigger()
 {
     TriggerParts parts{};
@@ -106,7 +163,9 @@ extern "C" int check_gap68(unsigned char *site)
     gap68_init_cycles(nullptr);
     if (state.fd_cycles!=500 || state.method!=reinterpret_cast<unsigned>(mock)) return 0;
     TailStats stats{};
+    state.graveyard=DcParts{{10,20,30},{1,2,3},7};
     gap68_record(&stats,&state,3,150,1);
+    state.graveyard=DcParts{};
     state.elapsed[2]=22;
     state.parts=TriggerParts{{1,2,3,4,5,1,2},127,0,7050,3};
     state.dc_cycles=1000;
@@ -120,6 +179,7 @@ extern "C" int check_gap68(unsigned char *site)
         stats.dc.step!=1 || stats.dc.total!=240 || stats.dc.peak_cycles!=0) return 0;
     if (gap68_remaining(&state,2)!=-1 || trigger_remaining(&stats.parts,stats.fd.peak)!=4 ||
         stats.parts.raw!=7050 || stats.parts.actions_plus_one!=3 || !check_trigger()) return 0;
+    if (dc_remaining(&stats.graveyard,stats.dc.peak)!=90 || !check_dc()) return 0;
     state=Gap68{{29980,10,474150},7,0};
     if (gap68_remaining(&state,504160)!=20) return 0;
     state.invalid=1;

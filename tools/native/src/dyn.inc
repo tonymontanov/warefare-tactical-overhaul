@@ -697,6 +697,36 @@ static void *dyn_detour_n(void *address, void *hook, const unsigned char *expect
     return tramp;
 }
 
+#include "dyn_names.h"
+#ifdef WTO_CPP
+#define WTO_DYN_NAMES
+static int dyn_names_enabled;
+static DWORD dyn_names_thread;
+static unsigned dyn_names_total[3], dyn_names_skipped[3];
+#endif
+
+static int dyn_read_tagged(const char *s,char *out,unsigned cap,unsigned mode)
+{
+    char *start,*cut;
+#ifdef WTO_CPP
+    int measure=dyn_names_thread && GetCurrentThreadId()==dyn_names_thread;
+    if (measure) ++dyn_names_total[mode];
+    if (dyn_names_enabled) {
+        int tagged=dyn_tagged_name(s,out,cap,mode,readable);
+        if (measure && !tagged) ++dyn_names_skipped[mode];
+        return tagged;
+    }
+#endif
+    if (!read_string(s,out,cap)) return 0;
+    start=out;
+    if (mode==DYN_NAME_LOCALE) {
+        if (strncmp(out,"locale/",7) || !(start=strchr(out,'#'))) return 0;
+    }
+    if (!(cut=strstr(start,"__"))) return 0;
+    if (mode!=DYN_NAME_FULL) *cut=0;
+    return 1;
+}
+
 static void *dyn_handle(int kind, void *repo, void *table, void *name, void *extra)
 {
     table_handler_fn orig = g_orig[kind];
@@ -704,7 +734,7 @@ static void *dyn_handle(int kind, void *repo, void *table, void *name, void *ext
     void *obj;
     int i, size;
     full[0] = 0;
-    if (!g_engine_ok || !read_string(name, full, sizeof full) || !strstr(full, "__")) {
+    if (!g_engine_ok || !dyn_read_tagged(name,full,sizeof full,DYN_NAME_FULL)) {
         obj = orig(repo, table, name, extra);
         if (DYN_TRACE && strstr(full, "us_infantry_01")) wto_logf("trace: handler %d %s -> %p", kind, full, obj);
         return obj;
@@ -796,11 +826,8 @@ static lookup_fn   g_orig_lookup = 0;
    and returns it; otherwise returns the original string. */
 static void *dyn_base_name(void *name, char *out)
 {
-    char text[DYN_NAME_MAX + 64], *cut;
-    if (!read_string(name, text, sizeof text)) return name;
-    cut = strstr(text, "__");
-    if (!cut) return name;
-    *cut = 0;
+    char text[DYN_NAME_MAX + 64];
+    if (!dyn_read_tagged(name,text,sizeof text,DYN_NAME_BASE)) return name;
     return make_string(out, text) ? (void *)out : name;
 }
 
@@ -875,10 +902,8 @@ static int l_debug_unit_set(lua_State *L)
 
 static void *__attribute__((fastcall)) hook_lookup(void *repo, int unused, void *type, void *id)
 {
-    char text[DYN_NAME_MAX + 64], base[0x18], *hash, *cut;
-    if (read_string(id, text, sizeof text) && strncmp(text, "locale/", 7) == 0 &&
-        (hash = strchr(text, '#')) != 0 && (cut = strstr(hash, "__")) != 0) {
-        *cut = 0;
+    char text[DYN_NAME_MAX + 64], base[0x18];
+    if (dyn_read_tagged(id,text,sizeof text,DYN_NAME_LOCALE)) {
         if (make_string(base, text)) return g_orig_lookup(repo, 0, type, base);
     }
     return g_orig_lookup(repo, 0, type, id);
@@ -1031,6 +1056,14 @@ static int l_vehicle_info(lua_State *L)
 static void install_dyn_hooks(void)
 {
     if (g_dyn_installed || !g_engine_ok) return;
+#ifdef WTO_CPP
+    {
+        char flag[4];
+        dyn_names_enabled=!DYN_TRACE &&
+            !(GetEnvironmentVariableA("WTO_TEST_KEEP_NAMES",flag,sizeof flag)==1 && flag[0]=='1');
+        wto_logf("dyn: names %s",dyn_names_enabled ? "C++17" : "original");
+    }
+#endif
     g_orig_squads = dyn_detour(LOGIC_FN_SQUADS, hook_squads);
     g_orig_humans = dyn_detour(LOGIC_FN_HUMANS, hook_humans);
     g_orig[DYN_TANK] = dyn_detour(LOGIC_FN_TANKS, hook_tanks);
