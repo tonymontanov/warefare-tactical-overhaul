@@ -13,14 +13,21 @@ try {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$test.ps1")
         if ($LASTEXITCODE) { throw "Failed: $test" }
     }
-    if (Get-Command python.exe -ErrorAction SilentlyContinue) {
-        & python.exe -B tools/tests/compare_builds.py
-        if ($LASTEXITCODE) { throw 'Build comparison failed' }
-        & python.exe -B tools/tests/battle_report.py
-        if ($LASTEXITCODE) { throw 'Battle report failed' }
-        & python.exe tools/editor/delta_helmet.py
-        if ($LASTEXITCODE) { throw 'Delta helmet check failed' }
-    } else { Write-Warning 'Delta helmet rebuild check skipped: Python unavailable' }
+    $zig = 'D:\Games\_wto_tools\zig14\ziglang\zig.exe'
+    $audit = Join-Path $env:TEMP ('wto-source-'+[guid]::NewGuid().ToString('N')+'.exe')
+    try {
+        & $zig c++ -std=c++17 -O1 tools/tests/source_audit.cpp -o $audit
+        if ($LASTEXITCODE) { throw 'Source audit build failed' }
+        & $audit
+        if ($LASTEXITCODE) { throw 'Source audit failed' }
+    } finally {
+        if (Test-Path -LiteralPath $audit) { Remove-Item -LiteralPath $audit }
+    }
+    & (Join-Path $PSScriptRoot 'native\test-engine.ps1')
+    & (Join-Path $PSScriptRoot 'editor\models.ps1') -Mode all -GameDir $GameDir
+    & (Join-Path $PSScriptRoot 'editor\mog93.ps1') -Mode Test
+    & (Join-Path $PSScriptRoot 'editor\mog93.ps1') -Mode Build -Base (Join-Path $GameDir 'basis')
+    & (Join-Path $PSScriptRoot 'editor\map-art.ps1') -Mode All
     if (Test-Path -LiteralPath (Join-Path $GameDir 'basis\sounds') -PathType Container) {
         & (Join-Path $PSScriptRoot 'tests\voices.ps1') -GameDir $GameDir
     } else { Write-Warning 'Audio files skipped: the game sound directory is unavailable' }
@@ -37,7 +44,6 @@ try {
         if ((Test-Path -LiteralPath 'D:\Games\_wto_tools\zig14\ziglang\zig.exe') -and
             (Test-Path -LiteralPath (Join-Path $bin 'lua.dll'))) {
             & (Join-Path $PSScriptRoot 'tests\build_pair.ps1') -GameDir $GameDir
-            & (Join-Path $PSScriptRoot 'native\test-engine.ps1')
         } else { Write-Warning 'Build pair skipped: Zig or game lua.dll unavailable' }
         & $tcc -m32 -Wall -I tools/native/src -run tools/tests/path_blocker.c (Join-Path $bin 'logic.dll')
         if ($LASTEXITCODE) { throw 'Native test failed: path_blocker' }

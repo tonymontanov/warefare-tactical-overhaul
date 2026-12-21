@@ -47,12 +47,32 @@ typedef struct {
     } peak;
 #ifdef WTO_CPP
     TailStats calls;
+    EventTiming navigation;
 #endif
     FrameGaps gaps;
     PerfDuration slow, slow_sim, slow_scene;
     double ms[PERF_MAX_SAMPLES];
 } PerfWindow;
 static PerfWindow perf_windows[2];
+#ifdef WTO_CPP
+static EventTiming nav_step;
+static int nav_ready;
+static LONGLONG nav_clock(void)
+{
+    LARGE_INTEGER stamp;
+    return perf_phase_owner==(LONG)GetCurrentThreadId() && QueryPerformanceCounter(&stamp) ? stamp.QuadPart : 0;
+}
+static int nav_attach(void)
+{
+    unsigned char *a=logic_addr(0x1011EEF0), *b=logic_addr(0x1011EF49);
+    unsigned char *fn=logic_addr(0x102B0FA6);
+    if (!readable(a,12) || !readable(b,12) || !readable(fn,6) ||
+        fn[0]!=0xff || fn[1]!=0x25 || *(unsigned *)(fn+2)!=(unsigned)logic_addr(0x1030D33C) ||
+        !nav_prepare(a,b,(NavUpdate)fn,&nav_step,nav_clock)) return 0;
+    return fix_call(0x1011EEF0,0x102B0FA6,nav_update) &&
+           fix_call(0x1011EF49,0x102B0FA6,nav_update);
+}
+#endif
 static int perf_index, perf_map;
 static LONGLONG perf_frequency, perf_start, perf_last, perf_heartbeat, perf_reset;
 static volatile LONG perf_busy;
@@ -190,6 +210,14 @@ static void perf_finish(LONGLONG begin, LONGLONG end, int step)
             pacing_mark(w, GetCurrentThreadId(), begin, end, step, scene ? scene->start : 0);
         if (!step) perf_record(begin);
         perf_add_duration(step ? &w->step : &w->present, end - begin);
+#ifdef WTO_CPP
+        if (step && nav_ready && perf_phase_owner==(LONG)GetCurrentThreadId() &&
+            !nav_step.busy && nav_step.total<=end-begin) {
+            w->navigation.count+=nav_step.count;
+            w->navigation.total+=nav_step.total;
+            if (nav_step.peak>w->navigation.peak) w->navigation.peak=nav_step.peak;
+        }
+#endif
         if (step && perf_phase_owner == (LONG)GetCurrentThreadId() && perf_phase.valid == 2) {
             LONGLONG a = perf_phase.ai_begin.QuadPart, b = perf_phase.ai_end.QuadPart;
             LONGLONG c = perf_phase.vis_begin.QuadPart, d = perf_phase.vis_end.QuadPart;
@@ -243,6 +271,7 @@ static void __attribute__((fastcall)) perf_step(void *world, int unused, int dt)
     if (!owner && tail_ready) tail_step.count=0;
 #ifdef WTO_CPP
     if (!owner && gap68_ready) memset(&tail_step.gap,0,sizeof tail_step.gap);
+    if (!owner && nav_ready) memset(&nav_step,0,sizeof nav_step);
 #endif
     perf_step_original(world, 0, dt);
     if (measure && owner != tid && QueryPerformanceCounter(&end))
@@ -322,6 +351,7 @@ static PerfWindow *perf_window(int map, int ms, LONGLONG now)
     memset(&perf_windows[perf_index].peak, 0, sizeof perf_windows[0].peak);
 #ifdef WTO_CPP
     memset(&perf_windows[perf_index].calls,0,sizeof(TailStats));
+    memset(&perf_windows[perf_index].navigation,0,sizeof(EventTiming));
 #endif
     memset(&perf_windows[perf_index].step, 0, sizeof(PerfDuration));
     memset(&perf_windows[perf_index].present, 0, sizeof(PerfDuration));
@@ -410,6 +440,9 @@ static void battle_perf_tick(int map, int ms, double seconds)
         if (w->peak.total && tail_ready)
             tail_log(&w->peak.tail,w->peak.tail_begin,w->peak.tail_begin+w->peak.after,scale);
 #ifdef WTO_CPP
+        if (nav_ready)
+            wto_logf("navigation: steps=%d calls=%u total_ms=%.3f peak_ms=%.3f",
+                w->step.calls,w->navigation.count,w->navigation.total*scale,w->navigation.peak*scale);
         if (w->calls.dc.count) {
             const CallStats *fd=&w->calls.fd, *dc=&w->calls.dc;
             wto_logf("tail_calls: fd_n=%u fd_total_ms=%.3f fd_max_ms=%.3f fd_step=%u fd_mcycles=%.4f dc_n=%u dc_total_ms=%.3f dc_max_ms=%.3f dc_step=%u dc_mcycles=%.4f logic=%08X method=%08X table=%08X",
@@ -427,9 +460,14 @@ static void battle_perf_tick(int map, int ms, double seconds)
                 if (rest>=0 && (w->calls.parts.mask&2) && w->calls.parts.actions_plus_one)
                     wto_logf("trigger_id: fd_step=%u raw=%u actions=%u",fd->step,
                              w->calls.parts.raw,w->calls.parts.actions_plus_one-1);
-                if (rest>=0 && (w->calls.parts.mask&2) && a->count && inner_valid(a,t[1]))
+                if (rest>=0 && (w->calls.parts.mask&2) && a->count && inner_valid(a,t[1])) {
                     wto_logf("action_peak: fd_step=%u n=%u total_ms=%.3f peak_ms=%.3f index=%u type=%u table=%08X method=%08X",
                         fd->step,a->count,a->total*scale,a->peak*scale,a->index,a->type,a->table,a->method);
+                    const EventTiming *s=w->calls.parts.spawn;
+                    if (event_valid(s,a->total))
+                        wto_logf("spawn_cost: step=%u squad_n=%u squad_ms=%.3f squad_peak=%.3f car_n=%u car_ms=%.3f car_peak=%.3f",
+                                 fd->step,s[0].count,s[0].total*scale,s[0].peak*scale,s[1].count,s[1].total*scale,s[1].peak*scale);
+                }
             }
             if (dc_ready) {
                 const DcParts *p=&w->calls.graveyard;
@@ -440,10 +478,15 @@ static void battle_perf_tick(int map, int ms, double seconds)
                         dc->step,dc->peak*scale,p->elapsed[0]*scale,p->elapsed[1]*scale,
                         p->elapsed[2]*scale,rest*scale,p->count[0],p->count[1],p->count[2]);
                 if (rest>=0 && (r->count || check->count) && inner_valid(r,p->elapsed[0]) &&
-                    inner_valid(check,p->elapsed[0]-r->total))
+                    inner_valid(check,p->elapsed[0]-r->total)) {
                     wto_logf("release_peak: dc_step=%u n=%u total_ms=%.3f peak_ms=%.3f table=%08X method=%08X check_n=%u check_ms=%.3f check_peak_ms=%.3f",
                         dc->step,r->count,r->total*scale,r->peak*scale,r->table,r->method,
                         check->count,check->total*scale,check->peak*scale);
+                    const EventTiming *s=p->death;
+                    if (event_valid(s,check->total))
+                        wto_logf("death_cost: step=%u killed_n=%u killed_ms=%.3f killed_peak=%.3f burn_n=%u burn_ms=%.3f burn_peak=%.3f",
+                                 dc->step,s[0].count,s[0].total*scale,s[0].peak*scale,s[1].count,s[1].total*scale,s[1].peak*scale);
+                }
             }
         }
 #endif
@@ -567,12 +610,17 @@ static void install_battle_perf(void)
             if (tail_ready) wto_logf("perf: gap68 %s",gap68_attach() ? "installed" : "unavailable");
             if (pacing_enabled && gap68_ready) trigger_attach();
             if (pacing_enabled && gap68_ready) dc_attach();
+            if (pacing_enabled && gap68_ready && dc_ready) event_attach();
 #endif
             perf_lists_original = (perf_step_fn)logic_addr(PERF_LIST_FN);
             if (perf_lists_signature(logic_addr(PERF_LIST_FN), logic_addr(PERF_LIST_CALL)) &&
                 fix_call(PERF_LIST_CALL, PERF_LIST_FN, (void *)perf_lists)) {
                 wto_logf("perf: active parts installed");
                 if (benchmark_details()) {
+#ifdef WTO_CPP
+                    nav_ready=nav_attach();
+                    wto_logf("perf: navigation %s",nav_ready ? "installed" : "unavailable");
+#endif
                     int ok = active_attach(logic_addr(0x100D5F6E));
                     wto_logf("perf: active sampling %s", ok ? "installed" : "unavailable");
                     if (ok) wto_logf("perf: active components %s",

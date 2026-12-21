@@ -1,6 +1,20 @@
 #include "gap68.h"
+#include "event_timing.cpp"
 #include "action_peak.cpp"
 #include "release_peak.cpp"
+
+// Проба кэша одного шага. Движок всегда получает собственный ответ.
+// Совпадение координат не гарантирует, что состояние сцены сохранилось.
+int segment_probe(SegmentSlot *slot,const unsigned *key,unsigned result)
+{
+    unsigned diff=0;
+    for(unsigned i=0;i<10;++i) diff|=slot->key[i]^key[i];
+    const int hit=slot->used && !diff ? (slot->result==(result&255) ? 1 : -1) : 0;
+    __builtin_memcpy(slot->key,key,sizeof slot->key);
+    slot->result=result&255;
+    slot->used=1;
+    return hit;
+}
 
 void inner_finish(InnerPeak *p,long long start,long long stop,unsigned table,unsigned method,
                   unsigned index,unsigned type)
@@ -124,7 +138,7 @@ static const Site sites[]={
 
 int gap68_prepare(const unsigned char *site,unsigned char *out,Gap68 *data,GapClock clock)
 {
-    static_assert(sizeof(void*)==4 && sizeof(InnerPeak)==56 && sizeof(Gap68)==336 && sizeof(TailStats)==352);
+    static_assert(sizeof(void*)==4 && sizeof(InnerPeak)==56 && sizeof(Gap68)==432 && sizeof(TailStats)==448);
     for (const auto &s:gap68::sites)
         if (__builtin_memcmp(site+s.offset,s.original,s.size)) return 0;
     __builtin_memcpy(out,site,GAP68_SIZE);

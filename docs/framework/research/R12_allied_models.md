@@ -27,14 +27,17 @@
 
 ## Проверка и повторная сборка
 
-Запускать из корня проекта с Python 3 и NumPy. Первая команда сверяет файлы с результатом сборки в памяти. С ключом `--write` генератор записывает модели и защищает изменённые файлы от перезаписи. Для восьми ванильных моделей он читает исходники из `D:\Games\Warfare\_wto_vanilla` после установки, до неё — из игры. Остальные исходники берутся из истории Git.
+Запускать из корня проекта. [Скрипт](../../../tools/editor/models.ps1) собирает инструменты C++17 при помощи Zig. Первая команда сверяет результаты всех генераторов в памяти и проверяет модели. Для восьми ванильных моделей генератор читает исходники из `D:\Games\Warfare\_wto_vanilla` после установки, до неё — из игры. Остальные исходники бойцов берутся из истории Git.
 
 ```powershell
-python -B tools/editor/allied_skin.py
-python -B tools/editor/delta_helmet.py
-python -B tools/tests/infantry_meshes.py
-python -B tools/tests/infantry_meshes.py D:\Games\Warfare\basis
+.\tools\editor\models.ps1 -Mode all
+.\tools\editor\models.ps1 -Mode allied_skin
+.\tools\editor\models.ps1 -Mode delta_helmet
+.\tools\editor\models.ps1 -Mode infantry_meshes
+.\tools\editor\models.ps1 -Mode infantry_meshes -Basis 'D:\Games\Warfare\basis'
 ```
+
+Для моделей ЧВК используйте режим `pmc_skin`, для оружия и текстур — `m21` и `infantry_models`. Параметр `-GameDir` задаёт путь к игре, `-Basis` — каталог проверяемых ресурсов. Ключ `-Write` записывает сгенерированные файлы в этот каталог. Перед записью проверьте локальные изменения оружия и вариантов «Дельты». Генераторы `allied_skin` и `pmc_skin` проверяют исходники перед заменой.
 
 Число дорожек FRAT нельзя определить только по версии MLMS. У британцев и сапёров их 21, у других бойцов встречаются 29 или 0. Для `us_sapper_03` отдельно проверяются два диапазона материалов в MPMR и MPM2. Новые грани продолжают второй диапазон. При сборке 05 и 06 «Дельты» [ПНВ](R10_appearance.md) добавляются после остальной экипировки.
 

@@ -2,6 +2,7 @@
 #include "../native/src/gap68.h"
 #include "action_peak.cpp"
 #include "release_peak.cpp"
+#include "event_timing.cpp"
 
 namespace {
 using Hook=unsigned (__attribute__((fastcall)) *)(void *,unsigned,void *);
@@ -190,7 +191,7 @@ extern "C" int check_gap68(unsigned char *site)
         stats.parts.raw!=7050 || stats.parts.actions_plus_one!=3 || !check_trigger()) return 0;
     if (dc_remaining(&stats.graveyard,stats.dc.peak)!=90 || !check_dc()) return 0;
     if (stats.graveyard.release[0].method!=20 || stats.graveyard.release[1].total!=3 ||
-        stats.parts.action.type!=42 || !check_action_peak() || !check_release_peak()) return 0;
+        stats.parts.action.type!=42 || !check_action_peak() || !check_release_peak() || !check_events()) return 0;
     state=Gap68{{29980,10,474150},7,0};
     if (gap68_remaining(&state,504160)!=20) return 0;
     state.invalid=1;

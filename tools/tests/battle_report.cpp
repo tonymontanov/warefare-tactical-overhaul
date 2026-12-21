@@ -2,8 +2,10 @@
 #include "../native/battle_report.cpp"
 #undef NDEBUG
 #include <cassert>
+#include "report_compat.h"
 
 int main() {
+    reports::checks::all();
     assert(reference("static")->avg==23.21 && reference("8_09_reload")->low==21.84 && !reference("unknown"));
     const threads::Sample a{100,{{1,{0,10}},{2,{4,15}},{3,{7,60}}}};
     const threads::Sample b{1100,{{1,{0,7500010}},{2,{5,25}},{3,{7,40}},{4,{8,20}}}};
@@ -53,7 +55,13 @@ int main() {
     const std::string withQueue=std::string(parts).replace(parts.find("update=3 queue=0"),16,"update=1 queue=2");
     const std::string action="[wto.dll] action_peak: fd_step=1 n=3 total_ms=2 peak_ms=1.5 index=1 type=8 table=04ABCDEF method=04000000\n";
     const std::string release="[wto.dll] release_peak: dc_step=3 n=1 total_ms=0.08 peak_ms=0.08 table=04ABCDEF method=04000000 check_n=2 check_ms=0.02 check_peak_ms=0.01\n";
-    auto nested=parse(header+peak+first+withQueue+id+action+dc+release+slow+times+slow+times+done);
+    const std::string spawn="[wto.dll] spawn_cost: step=1 squad_n=2 squad_ms=1.5 squad_peak=1 car_n=0 car_ms=0 car_peak=0\n";
+    const std::string death="[wto.dll] death_cost: step=3 killed_n=1 killed_ms=0.01 killed_peak=0.01 burn_n=1 burn_ms=0.01 burn_peak=0.01\n";
+    auto nested=parse(header+peak+first+withQueue+id+action+spawn+dc+release+death+slow+times+slow+times+done);
+    assert(!nested.calls.spawnCost.empty() && !nested.calls.deathCost.empty());
+    assert(!measure(first+withQueue+id+action+spawn+spawn).valid());
+    assert(!measure(first+dc+release+spawn).valid());
+    assert(!measure(first+dc+release+std::string(death).replace(death.find("ms=0.01"),7,"ms=0.04")).valid());
     assert(nested.valid() && !nested.calls.actionPeak.empty() && !nested.calls.releasePeak.empty());
     assert(!measure(first+parts+id+action).valid());
     assert(!measure(first+withQueue+id+action+action).valid());

@@ -64,6 +64,31 @@ static void inner_attach(const char *name,unsigned address,unsigned size,InnerPr
     wto_logf("perf: %s peak installed",name);
 }
 
+static void event_attach(void)
+{
+    unsigned i;
+    unsigned char patch[4][5],*site[4];
+    DWORD old;
+    char flag[4];
+    if (GetEnvironmentVariableA("WTO_TEST_KEEP_INNER",flag,sizeof flag)==1 && flag[0]=='1') return;
+    for (i=0;i<4;i++) {
+        site[i]=logic_addr(event_site(i));
+        if (!readable(site[i],8) || !event_prepare(i,site[i],patch[i],&tail_step.gap,gap68_clock)) {
+            wto_logf("perf: event signature unavailable %u",i);
+            return;
+        }
+    }
+    for (i=0;i<4;i++) {
+        if (!VirtualProtect(site[i],5,PAGE_EXECUTE_READWRITE,&old)) {
+            wto_logf("perf: event timing unavailable %u",i);
+            continue;
+        }
+        memcpy(site[i],patch[i],5);
+        VirtualProtect(site[i],5,old,&old);
+        FlushInstructionCache(GetCurrentProcess(),site[i],5);
+    }
+}
+
 static void dc_attach(void)
 {
     unsigned char *site=logic_addr(DC_BASE);

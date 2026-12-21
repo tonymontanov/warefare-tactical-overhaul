@@ -114,6 +114,10 @@ struct CallReport {
     unsigned actionStep=0,releaseStep=0;
     double actionBudget=0,releaseBudget=0;
     std::string actionPeak,releasePeak;
+    std::string spawnCost,deathCost;
+    unsigned eventStep=0;
+    double eventBudget=0;
+    bool spawning=false;
     Calls pendingDc;
     bool selectedDc=false;
     std::string dcPeak;
@@ -153,6 +157,7 @@ struct CallReport {
             triggerPeak.clear();
             triggerId.clear();
             actionPeak.clear();
+            spawnCost.clear();
             logic=base;
             method=m;
             table=t;
@@ -162,6 +167,7 @@ struct CallReport {
         if (selectedDc) {
             dcPeak.clear();
             releasePeak.clear();
+            deathCost.clear();
         }
         return true;
     }
@@ -211,6 +217,9 @@ struct CallReport {
         if (action) {
             if (!actionStep || !read_values(in,ak,a) || a[0]!=actionStep || !a[1] || !integer(a[1]) ||
                 a[2]>actionBudget || a[3]>a[2] || !integer(a[4]) || !integer(a[5]) || !a[6] || !a[7]) return false;
+            eventStep=actionStep;
+            eventBudget=a[2];
+            spawning=true;
             actionStep=0;
             if (selected) actionPeak=line;
         } else {
@@ -218,9 +227,25 @@ struct CallReport {
                 !integer(r[6]) || (!r[1] && !r[6]) || r[3]>r[2] || r[8]>r[7] ||
                 r[2]+r[7]>releaseBudget+0.00101 || (!r[6] && r[7]) ||
                 (r[1] ? !r[4] || !r[5] : r[2] || r[4] || r[5])) return false;
+            eventStep=releaseStep;
+            eventBudget=r[7];
+            spawning=false;
             releaseStep=0;
             if (selectedDc) releasePeak=line;
         }
+        return true;
+    }
+    bool event(std::istringstream &in,const std::string &line,bool spawn) {
+        const char *sk[]={"step","squad_n","squad_ms","squad_peak","car_n","car_ms","car_peak"};
+        const char *dk[]={"step","killed_n","killed_ms","killed_peak","burn_n","burn_ms","burn_peak"};
+        double a[7];
+        if (!eventStep || spawning!=spawn || !(spawn ? read_values(in,sk,a) : read_values(in,dk,a)) ||
+            a[0]!=eventStep || a[2]+a[5]>eventBudget+0.00101 || (!a[1] && !a[4])) return false;
+        for (int i:{1,4}) if (a[i]!=std::floor(a[i]) || a[i]>4294967295. ||
+            (!a[i] && a[i+1]) || a[i+2]>a[i+1]) return false;
+        if (spawn && selected) spawnCost=line;
+        if (!spawn && selectedDc) deathCost=line;
+        eventStep=0;
         return true;
     }
 };
@@ -251,7 +276,8 @@ struct Route {
         if (tag!="trigger_id:") calls.idStep=0;
         if (tag!="trigger_id:" && tag!="action_peak:") calls.actionStep=0;
         if (tag!="release_peak:") calls.releaseStep=0;
-        if (tag!="trigger_parts:" && tag!="trigger_id:" && tag!="action_peak:" && tag!="dc_parts:") calls.pendingDc.count=0;
+        if (tag!="spawn_cost:" && tag!="death_cost:") calls.eventStep=0;
+        if (tag!="trigger_parts:" && tag!="trigger_id:" && tag!="action_peak:" && tag!="spawn_cost:" && tag!="dc_parts:") calls.pendingDc.count=0;
         if (tag=="bench:") {
             in>>name;
             if (name=="load") {
@@ -372,6 +398,8 @@ struct Route {
             if (!calls.queues(in,line)) return false;
         } else if (tag=="action_peak:" || tag=="release_peak:") {
             if (!calls.inner(in,line,tag=="action_peak:")) return false;
+        } else if (tag=="spawn_cost:" || tag=="death_cost:") {
+            if (!calls.event(in,line,tag=="spawn_cost:")) return false;
         } else if (tag=="main_parts:") {
             const char *keys[]={"total_ms","objects_ms","batches_ms","aux_ms","other_ms"};
             double a[5];
@@ -406,12 +434,14 @@ struct Route {
             calls.triggerPeak.empty() ? "peak breakdown unavailable" : calls.triggerPeak.c_str());
         if (!calls.triggerId.empty()) std::puts(calls.triggerId.c_str());
         if (!calls.actionPeak.empty()) std::puts(calls.actionPeak.c_str());
+        if (!calls.spawnCost.empty()) std::puts(calls.spawnCost.c_str());
         if (calls.fd.count) std::printf("FD35 logic=%08X method=%08X table=%08X\n",
             calls.logic,calls.method,calls.table);
         calls.dc.print("DC640");
         if (calls.dcWindows) std::printf("DC640 windows_with_parts=%u %s\n",calls.dcWindows,
             calls.dcPeak.empty() ? "peak breakdown unavailable" : calls.dcPeak.c_str());
         if (!calls.releasePeak.empty()) std::puts(calls.releasePeak.c_str());
+        if (!calls.deathCost.empty()) std::puts(calls.deathCost.c_str());
         if (matrices) std::printf("Inverse replay n=%.0f previous_ns=%.2f current_ns=%.2f\n",
             matrices,1000*previousUs/matrices,1000*currentUs/matrices);
         if (namesMode>=0) std::printf("Names enabled=%d calls=%.0f no_copy=%.0f\n",namesMode,nameCalls,skippedCopies);
@@ -499,8 +529,10 @@ Route read_route(std::istream &input) {
 }
 }
 
+#include "report_cli.h"
 #ifndef WTO_REPORT_TEST
 int main(int argc,char **argv) {
+    if (argc>=2 && (std::string(argv[1])=="--report" || std::string(argv[1])=="--compare")) return reports::cli(argc,argv);
     if (argc==3 && std::string(argv[1])=="--threads") return threads::watch(argv[2]);
     const auto *base=argc==3 ? reference(argv[2]) : nullptr;
     const bool battle=argc==3 && std::string(argv[2])=="--battle";

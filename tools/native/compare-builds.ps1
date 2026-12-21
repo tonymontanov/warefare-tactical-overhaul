@@ -44,7 +44,6 @@ function Get-WtoSha([string]$Path) {
 if (Get-Process warfare -ErrorAction SilentlyContinue) { throw 'Warfare is running' }
 if (Get-ChildItem Env: | Where-Object Name -Match '^WTO_(KEEP_|TEST_)') { throw 'Unset WTO_KEEP_* and WTO_TEST_* for comparison' }
 if (Test-Path "$options.wto-session") { throw 'Unfinished graphics session' }
-$python = (Get-Command python.exe).Source
 $normalHash = Get-WtoSha $normal
 if ((Get-WtoSha $installed) -ne $normalHash) { throw 'Install the normal build with play.ps1 -NoLaunch first' }
 $settings = Get-WtoRenderSettings
@@ -89,5 +88,5 @@ try {
         if ((Get-WtoSha $installed) -ne $normalHash) { throw 'Normal DLL restore failed' }
     }
 }
-& $python -B (Join-Path $PSScriptRoot '..\compare_builds.py') $OutputDir
+& (Join-Path $PSScriptRoot 'test-engine.ps1') -CompareDir $OutputDir
 if ($LASTEXITCODE) { throw 'Invalid comparison' }

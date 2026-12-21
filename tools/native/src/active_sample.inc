@@ -25,6 +25,11 @@ static struct {
     ActiveGroup nested[8];
     unsigned scope;
     AiSegment seen[512];
+#ifdef WTO_CPP
+    SegmentSlot cache[512];
+    unsigned matches,stale;
+    LONGLONG matched_ticks;
+#endif
     AiSegmentStats segments[2][3];
     unsigned state_count;
     int used, invalid;
@@ -247,6 +252,15 @@ static unsigned measure_segment(unsigned site,const void *a,const void *b,unsign
     stats->ticks+=end.QuadPart-start.QuadPart;
     ++stats->calls;
     if (!(result&255)) ++stats->rejected;
+#ifdef WTO_CPP
+    {
+        int match=segment_probe(&active_probe.cache[hash&511],key,result);
+        if (match>0) {
+            ++active_probe.matches;
+            active_probe.matched_ticks+=end.QuadPart-start.QuadPart;
+        } else if (match<0) ++active_probe.stale;
+    }
+#endif
     for (i=0;i<512;++i) {
         AiSegment *entry=&active_probe.seen[(hash+i)&511];
         if (!entry->used) {
@@ -386,6 +400,10 @@ static void active_end(LONGLONG finish)
                  p[0].count,p[0].ticks*ms,p[1].count,p[1].ticks*ms,p[2].count,p[2].ticks*ms,
                  p[3].count,p[3].ticks*ms,p[4].count,p[4].ticks*ms,active_probe.heal_checks);
     }
+#ifdef WTO_CPP
+    if (segment_ready) wto_log_line(log,"segment_probe: matches=%u stale=%u matched_ms=%.3f",
+        active_probe.matches,active_probe.stale,active_probe.matched_ticks*ms);
+#endif
     if (segment_ready) for (i=0;i<2;++i) for (j=0;j<3;++j) {
         AiSegmentStats *s=&active_probe.segments[i][j];
         wto_log_line(log,"active_segment: mode=%d site=%d calls=%u ms=%.3f repeats=%u changed=%u overflow=%u rejected=%u",

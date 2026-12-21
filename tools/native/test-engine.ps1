@@ -5,9 +5,14 @@ param(
     [switch]$RunBenchmarks,
     [switch]$ProfileThreads,
     [switch]$ReportOnly,
+    [string]$CompareDir,
+    [string]$Report,
+    [switch]$Views,
+    [switch]$PacingAndPhases,
     [switch]$Battle
 )
 $ErrorActionPreference='Stop'
+if ($CompareDir -or $Report -or $Views -or $PacingAndPhases) { $ReportOnly=$true }
 if ($Battle -and !$ReportOnly) { throw 'Use -Battle with -ReportOnly' }
 if ($RunBenchmarks -and $ReportOnly) { throw 'Choose either a new run or the existing log' }
 if ($ProfileThreads -and !$RunBenchmarks) { throw 'Thread profiling requires a benchmark run' }
@@ -18,10 +23,22 @@ $log=Join-Path $GameDir 'wto_log.txt'
 $source=Join-Path $PSScriptRoot 'battle_report.cpp'
 if (!$RunBenchmarks -and !$ReportOnly) { $source=Join-Path $PSScriptRoot '..\tests\battle_report.cpp' }
 try {
-    & $Zig c++ -std=c++17 -O2 -Wall -fno-exceptions -fno-rtti $source -o $exe
+    & $Zig c++ -std=c++17 -O2 -Wall -fno-exceptions -fno-rtti $source -ladvapi32 -lshell32 -o $exe
     if ($LASTEXITCODE) { throw 'C++ report build failed' }
     if (!$RunBenchmarks) {
-        if ($Battle) { & $exe $log --battle }
+        if ($CompareDir) { & $exe --compare $CompareDir }
+        elseif ($PacingAndPhases) {
+            & $exe --report $GameDir --pacing
+            if ($LASTEXITCODE) { throw 'Incomplete pacing' }
+            & $exe --report $GameDir --phases
+        }
+        elseif ($Report -or $Views) {
+            $options=@()
+            if ($Views) { $options+='--views' }
+            if ($Report -and $Report -ne 'windows') { $options+="--$Report" }
+            & $exe --report $GameDir @options
+        }
+        elseif ($Battle) { & $exe $log --battle }
         elseif ($ReportOnly) { & $exe $log } else { & $exe }
         if ($LASTEXITCODE) { throw 'C++ report check failed' }
         return

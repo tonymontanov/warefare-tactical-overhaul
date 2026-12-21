@@ -1,0 +1,183 @@
+#pragma once
+#include "../editor/mesh_io.h"
+namespace mesh {
+// Столбцы SpreadsheetML определяются по локальным именам и пропускам ss:Index.
+inline vector<pair<string,string>> models(fs::path p,int column) {
+    auto b=read(p);
+    auto stream=SHCreateMemStream((const BYTE*)b.data(),b.size());
+    require(stream!=nullptr);
+    IXmlReader* xml=nullptr;
+    auto create=reinterpret_cast<decltype(&CreateXmlReader)>(
+        GetProcAddress(LoadLibraryExW(L"xmllite.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32),"CreateXmlReader"));
+    require(create && create(__uuidof(IXmlReader),(void**)&xml,nullptr)==S_OK);
+    require(xml->SetInput(stream)==S_OK);
+    stream->Release();
+    int cell=0;
+    bool data=false;
+    string name,value;
+    vector<pair<string,string>> rows;
+    XmlNodeType node;
+    HRESULT status;
+    while((status=xml->Read(&node))==S_OK) {
+        const wchar_t* w;
+        if(node==XmlNodeType_Element || node==XmlNodeType_EndElement) {
+            require(xml->GetLocalName(&w,nullptr)==S_OK);
+            wstring tag=w;
+            if(node==XmlNodeType_EndElement) {
+                if(tag==L"Data") data=false;
+                if(tag==L"Cell" && cell==column && !name.empty()) rows.emplace_back(name,value);
+                continue;
+            }
+            if(tag==L"Row") {cell=0;name.clear();}
+            else if(tag==L"Cell") {
+                value.clear();
+                ++cell;
+                if(xml->MoveToAttributeByName(L"Index",L"urn:schemas-microsoft-com:office:spreadsheet")==S_OK) {
+                    require(xml->GetValue(&w,nullptr)==S_OK);
+                    cell=stoi(w);
+                    xml->MoveToElement();
+                }
+                if(cell==column && !name.empty() && xml->IsEmptyElement()) rows.emplace_back(name,"");
+            } else if(tag==L"Data") data=!xml->IsEmptyElement();
+        } else if(data && (node==XmlNodeType_Text || node==XmlNodeType_CDATA)) {
+            require(xml->GetValue(&w,nullptr)==S_OK);
+            wstring text=w;
+            if(cell==1 || cell==column) (cell==1?name:value).append(text.begin(),text.end());
+        }
+    }
+    xml->Release();
+    require(status==S_FALSE,"invalid spreadsheet "+p.string());
+    return rows;
+}
+inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
+    Bytes b=read(path);
+    auto u=[&](size_t o){return size_t(get(b,o));};
+    auto stem=path.stem().string();
+    expect(b,0,"MLMS");
+    size_t textures=0;
+    for(size_t p=0;(p=b.find("people\\",p))!=string::npos;) {
+        p+=7;
+        size_t end=p;
+        while(end<b.size() && (isalnum((B)b[end]) || b[end]=='_')) ++end;
+        if(end==p || b.compare(end,5,".tga\0",5)) continue;
+        ++textures;
+        auto name=b.substr(p,end-p);
+        auto rel=fs::path("textures/people")/(name+".dds");
+        auto texture=root/rel;
+        if(!fs::exists(texture) && (name=="us_cia_01_high" || name=="us_infantry_01_high"))
+            texture=game/"basis"/rel;
+        expect(read(texture),0,"DDS ");
+    }
+    require(textures==(stem=="us_sapper_03"?2:1),path.string()+" textures");
+    require(u(4)==1 || u(4)==2);
+    size_t trlt=find(b,"TRLT"),n=u(trlt+4),dir=u(trlt+16);
+    expect(b,dir,"RFAR");
+    expect(b,dir+8,"MPEB");
+    vector<string> tags={"POST","INDX","MTID","MPMR","MPM2","UV00","IDNT","VNRM"};
+    if(u(4)==1) {tags.erase(tags.begin()+6);tags.erase(tags.begin()+4);}
+    if(skin) tags.insert(tags.end(),{"LCBN","LBOM","BONS","BNWT"});
+    require(u(dir+4)==tags.size());
+    map<string,size_t> off;
+    for(size_t i=0;i<tags.size();++i) {
+        auto tag=tags[i];
+        auto pos=u(dir+12+4*i);
+        expect(b,pos,tag);
+        require(u(pos+4)==pos+8);
+        expect(b,pos+8,tag=="LCBN"?"RFAR":"VLAR");
+        off[tag]=pos+16;
+    }
+    auto arrayAt=[&](string tag,size_t count,size_t width,bool floats=false) {
+        size_t start=off.at(tag);
+        require(u(start-4)==count && start+count*width<=b.size(),path.string()+" "+tag);
+        if(floats) for(size_t i=0;i<count*width;i+=4) require(isfinite(get<float>(b,start+i)));
+        return start;
+    };
+    arrayAt("POST",n,12,true); arrayAt("UV00",n,8,true);
+    auto norm=arrayAt("VNRM",n,12,true);
+    for(size_t i=0;i<n;++i) {
+        double d=0;
+        for(int j=0;j<3;++j) {double f=get<float>(b,norm+12*i+j*4); d+=f*f;}
+        require(abs(sqrt(d)-1)<=0.00011,path.string()+" normal");
+    }
+    auto f=u(off["MTID"]-4);
+    require(f && n);
+    auto idx=arrayAt("INDX",3*f,2),mat=arrayAt("MTID",f,2);
+    for(size_t i=0;i<3*f;i++) require(get<H>(b,idx+2*i)<n);
+    auto ranges=[&](string tag,string mark,size_t total){
+        size_t start=arrayAt(tag,textures,10),cursor=0;
+        for(size_t j=0;j<textures;++j,start+=10) {
+            expect(b,start,mark);
+            auto count=get<H>(b,start+8);
+            require(get<H>(b,start+4)==j && get<H>(b,start+6)==cursor && count);
+            require(cursor+count<=total);
+            if(tag=="MPMR") for(size_t i=cursor;i<cursor+count;++i) require(get<H>(b,mat+2*i)==j);
+            cursor+=count;
+        }
+        require(cursor==total);
+    };
+    ranges("MPMR","MTRG",f);
+    if(u(4)==2) {
+        ranges("MPM2","MTR2",n);
+        auto ids=arrayAt("IDNT",n,4);
+        for(size_t i=0;i<n;i++) require(u(ids+4*i)<n);
+    }
+    if(skin) {
+        auto bones=u(off["LCBN"]-4);
+        expect(b,off["LCBN"],"FRAM");
+        for(size_t i=0;i<bones;++i) expect(b,u(off["LCBN"]+4+i*4),"FRAM");
+        arrayAt("LBOM",bones,64,true);
+        auto ids=arrayAt("BONS",4*n,1),weights=arrayAt("BNWT",4*n,4,true);
+        for(size_t i=0;i<n;i++) {
+            float sum=0;
+            for(size_t j=4*i;j<4*i+4;++j) {
+                float v=get<float>(b,weights+j*4);
+                require(v<=0 || B(b[ids+j])<bones);
+                sum+=v;
+            }
+            require(abs(sum-1)<=1.001e-5);
+        }
+    }
+    size_t anim=u(60),tracks=u(anim+24);
+    expect(b,anim,"VLAR"); expect(b,anim+8,"ANTR"); expect(b,tracks,"VLAR");
+    const set<string> fixed={"us_cia_op_01","wt_delta_01","wt_delta_04","wt_delta_05","wt_delta_06",
+        "us_pmc_01","us_pmc_02","us_pmc_03","us_pmc_06"};
+    size_t count=!skin?1:fixed.count(stem)?0:stem.rfind("uk_infantry_",0)==0||stem.rfind("us_sapper_",0)==0?21:29;
+    require(u(tracks+4)==count,path.string()+" tracks");
+    for(size_t i=0;i<count;++i) {
+        size_t p=tracks+8+i*36;
+        expect(b,p,"FRATSTRF");
+        for(auto j=p+12;j<p+36;j+=4) if(u(j)!=0xffffffff) expect(b,u(j),"VLAR");
+        if(!skin) for(auto j:{p+12,p+20}) {
+            auto t=u(j);
+            require(u(t+4)==2 && !u(t+8) && u(t+12)==u(anim+20));
+        }
+    }
+    cout<<path.filename().string()<<" "<<n<<" "<<f<<" "<<count<<"\n";
+}
+inline void check(fs::path root,fs::path game) {
+    auto species=root/"scripts/species";
+    map<string,string> guns;
+    for(auto& row:models(species/"guns.xml",22)) guns[row.first]=row.second;
+    const map<string,string> expected={{"inf_m4","m4"},{"wto_inf_m4_opt","m4lcu"},{"inf_m4lcu","m4lcu"},
+        {"inf_m16","m16"},{"wto_inf_m16_opt","m16lcu"},{"inf_m16lcu","m16lcu"},{"inf_minimi","minimi"},
+        {"wto_inf_minimi_opt","wto_m240_opt"},{"inf_minimi_optics","wto_m249"},
+        {"wto_inf_minimi_optics_opt","wto_m249_opt"},{"inf_m60","minimi"},{"inf_m21","wto_m21"}};
+    set<string> weapons,skins,wanted;
+    for(auto& [key,id]:expected) {
+        require(guns[key]=="models/other/"+id+".mld",key);
+        weapons.insert(id);
+    }
+    cout<<"MLD / vertices / triangles / tracks\n";
+    for(auto& id:weapons) validate(root,game,root/"models/other"/(id+".mld"),false);
+    for(auto& [key,id]:models(species/"humans.xml",13))
+        if(!key.rfind("us_",0)||!key.rfind("sw_",0)||!key.rfind("wto_",0)) skins.insert(id);
+    for(auto& [key,n]:groups) for(int i=1;i<=n;++i) wanted.insert(numbered(key,i));
+    for(int i=1;i<=6;++i) wanted.insert(numbered("us_pmc",i));
+    require(skins==wanted,"humans.xml mesh list");
+    for(auto& id:skins) {
+        auto dir=root/"animations/new/skin";
+        validate(root,game,dir/(id+".mld"),true);
+        if(id=="us_pmc_04" || id=="us_pmc_05") validate(root,game,dir/(id+"_lod1.mld"),true);
+    }
+}
+}

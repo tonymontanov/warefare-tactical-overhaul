@@ -15,16 +15,22 @@ typedef struct {
     unsigned count,table,method,index,type,active,busy,invalid,owner,reserved;
 } InnerPeak;
 typedef struct {
+    long long total,peak;
+    unsigned count,busy;
+} EventTiming;
+typedef struct {
     long long elapsed[3];
     int count[3];
     unsigned mask;
     InnerPeak release[2]; /* virtual release, preliminary check */
+    EventTiming death[2];
 } DcParts;
 typedef struct {
     long long elapsed[7];
     unsigned mask, active;
     unsigned raw, actions_plus_one; /* zero means unavailable */
     InnerPeak action;
+    EventTiming spawn[2];
 } TriggerParts;
 typedef struct {
     long long elapsed[3];
@@ -50,6 +56,16 @@ typedef int (__attribute__((stdcall)) *ThreadCycles)(void *,unsigned long long *
 extern "C" {
 #endif
 int gap68_prepare(const unsigned char *site, unsigned char *out, Gap68 *data, GapClock clock);
+unsigned event_site(unsigned index);
+int event_prepare(unsigned index,const unsigned char *site,unsigned char *patch,Gap68 *sample,GapClock clock);
+int event_valid(const EventTiming *pair,long long budget);
+typedef void (*NavUpdate)(int);
+int nav_prepare(const unsigned char *,const unsigned char *,NavUpdate,EventTiming *,GapClock);
+void nav_update(int);
+typedef struct {
+    unsigned key[10],used,result;
+} SegmentSlot;
+int segment_probe(SegmentSlot *,const unsigned *,unsigned);
 typedef int (*TriggerReadable)(void *,unsigned);
 typedef int (*InnerPrepare)(const unsigned char *,unsigned char *,InnerPeak *,GapClock,TriggerReadable);
 int action_prepare(const unsigned char *,unsigned char *,InnerPeak *,GapClock,TriggerReadable);
