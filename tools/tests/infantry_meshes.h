@@ -103,6 +103,25 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     require(f && n);
     auto idx=arrayAt("INDX",3*f,2),mat=arrayAt("MTID",f,2);
     for(size_t i=0;i<3*f;i++) require(get<H>(b,idx+2*i)<n);
+    if(stem>="wt_delta_01" && stem<="wt_delta_04" && stem.size()==11) {
+        // Руки и ноги разбиты на новые грани. У головы сохраняются даже
+        // порядок обхода и индексы исходных треугольников.
+        auto base=read(game/"basis/animations/new/skin"/("us_"+stem.substr(3)+".mld"));
+        using Triangle=array<H,3>;
+        multiset<Triangle> triangles;
+        for(size_t i=0;i<f;i++)triangles.insert(get<Triangle>(b,idx+6*i));
+        auto p=find(base,"POST")+16,ix=find(base,"INDX")+16;
+        size_t checked=0;
+        for(U i=0;i<get(base,ix-4);i+=3){
+            auto tri=get<Triangle>(base,ix+i*2);
+            if(!all_of(tri.begin(),tri.end(),[&](H v){return get<float>(base,p+12*v+8)>1.53f;}))continue;
+            auto it=triangles.find(tri);
+            require(it!=triangles.end(),stem+" head triangle");
+            triangles.erase(it);
+            ++checked;
+        }
+        require(checked>0,stem+" empty head");
+    }
     auto ranges=[&](string tag,string mark,size_t total){
         size_t start=arrayAt(tag,textures,10),cursor=0;
         for(size_t j=0;j<textures;++j,start+=10) {
@@ -118,8 +137,20 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     ranges("MPMR","MTRG",f);
     if(u(4)==2) {
         ranges("MPM2","MTR2",n);
+        if(textures==2){
+            auto boundary=get<H>(b,off["MPM2"]+8);
+            for(size_t i=0;i<3*f;i++)
+                require((get<H>(b,idx+2*i)>=boundary)==(get<H>(b,mat+2*(i/3))==1),
+                        stem+" material vertex range");
+        }
         auto ids=arrayAt("IDNT",n,4);
-        for(size_t i=0;i<n;i++) require(u(ids+4*i)<n);
+        for(size_t i=0;i<n;i++) {
+            auto other=u(ids+4*i);
+            require(other<n);
+            if(skin) for(size_t j=0;j<12;j+=4)
+                require(get<float>(b,off["POST"]+12*i+j)==get<float>(b,off["POST"]+12*other+j),
+                        stem+" IDNT position");
+        }
     }
     if(skin) {
         auto bones=u(off["LCBN"]-4);
@@ -131,10 +162,41 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
             float sum=0;
             for(size_t j=4*i;j<4*i+4;++j) {
                 float v=get<float>(b,weights+j*4);
-                require(v<=0 || B(b[ids+j])<bones);
+                require(v>=0 && v<=1 && (v==0 || B(b[ids+j])<bones),stem+" bone weight");
                 sum+=v;
             }
             require(abs(sum-1)<=1.001e-5);
+        }
+        if(stem.rfind("us_pmc_",0)==0 && stem.find("_lod")==string::npos){
+            // Проверяем обе стороны независимо. Вершины около локтя должны
+            // следовать за плечом и предплечьем, а пальцы — за своей кистью.
+            vector<string> names;
+            for(size_t i=0;i<bones;i++){
+                auto name=u(u(off["LCBN"]+4+i*4)+8);
+                auto end=b.find(char(0),name);
+                require(end!=string::npos,stem+" bone name");
+                names.push_back(b.substr(name,end-name));
+            }
+            for(int side:{-1,1}){
+                string arm=side>0?"Bip01_L_":"Bip01_R_";
+                size_t elbow=0,hand=0;
+                for(size_t i=0;i<n;i++){
+                    float x=side*get<float>(b,off["POST"]+12*i);
+                    if(x<.38f)continue;
+                    double upper=0,lower=0,palm=0;
+                    for(size_t j=i*4;j<i*4+4;j++){
+                        auto w=get<float>(b,weights+j*4);
+                        if(!w)continue;
+                        const auto& bone=names.at(B(b[ids+j]));
+                        if(bone==arm+"UpperArm")upper+=w;
+                        if(bone==arm+"Forearm")lower+=w;
+                        if(bone==arm+"Hand" || bone.rfind(arm+"Finger",0)==0)palm+=w;
+                    }
+                    if(x<.56f && upper>.05 && lower>.05)++elbow;
+                    if(x>.78f && palm>.9)++hand;
+                }
+                require(elbow>=8 && hand>=100,stem+" "+arm+"elbow or hand");
+            }
         }
     }
     size_t anim=u(60),tracks=u(anim+24);

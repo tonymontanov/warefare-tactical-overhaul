@@ -73,12 +73,12 @@ struct Weapon {
     void ring(double x,double end,double z,double r,int shade,double y=0,int cap=-1) {
         loft({{x,z,r,r},{end,z,r,r}},shade,8,y,cap);
     }
-    void strip(vector<array<double,5>> rows,int shade) {
+    void strip(vector<array<double,5>> rows,int shade,double baseSlope=0) {
         vector<Ring> rings;
         for(auto [x,y,z,w,h]:rows){
             Ring r;
             for(auto [a,b]:vector<array<double,2>>{{-w,-h},{w,-h},{w,h},{-w,h}})
-                r.push_back({(x+a)*.001,(y+b)*.001,z*.001});
+                r.push_back({(x+a)*.001,(y+b)*.001,(z+(rings.empty()?a*baseSlope:0))*.001});
             rings.push_back(r);
         }
         join(rings,shade,-1,-1);
@@ -97,78 +97,135 @@ struct Weapon {
         bar(-174,-91,z+16,3,3,GREEN);
         bar(-75,-40,z+26,8,2,RUBBER);
     }
-    void detail(double x, double end, double z) {
-        bar(x,end,z,27,10,DARK);
-        bar(x+6,end-5,z+2,28,5,BLACK);
-        bar(x+8,end-6,z-8,28,2,EDGE);
+    // Выпуклый контур в профиль, обход от нижней кромки против часовой стрелки.
+    void profile(initializer_list<array<double,2>> outline,double width,int shade,double y=0) {
+        vector<Ring> sides(2);
+        for(auto [x,z]:outline) {
+            sides[0].push_back({x*.001,(y+width)*.001,z*.001});
+            sides[1].push_back({x*.001,(y-width)*.001,z*.001});
+        }
+        join(sides,shade,-1,-1);
+    }
+    void rifleStock(bool compact) {
+        if(compact) {
+            ring(-425,-216,67,15,METAL);
+            loft({{-445,67,20,22},{-424,67,22,23},{-297,67,20,20},{-290,67,18,17}},RUBBER,12);
+            profile({{-444,-44},{-405,-32},{-302,48},{-294,67},{-445,68}},16,RUBBER);
+            profile({{-452,-49},{-438,-45},{-442,89},{-452,91}},22,BLACK);
+            profile({{-394,0},{-331,34},{-310,49},{-402,47}},13,DARK);
+            profile({{-382,18},{-367,15},{-314,31},{-318,39}},17,BLACK);
+            for(double y:{-16.,16.}) {
+                bar(-430,-417,24,2,18,BLACK,y);
+                bar(-411,-397,16,2,4,BLACK,y);
+                bar(-420,-313,57,4,3,DARK,y);
+            }
+        } else {
+            loft({{-502,21,21,71},{-481,23,23,69},{-298,55,20,36},
+                  {-244,65,18,25},{-220,66,17,22}},RUBBER,12);
+            profile({{-506,-53},{-494,-49},{-500,92},{-512,92}},21,BLACK);
+            bar(-493,-468,-48,6,5,DARK,0,4);
+        }
+        ring(-234,-218,67,21,BLACK);
+        ring(-224,-217,67,22,DARK);
+    }
+    void rifleLower() {
+        // Шейка рукоятки, расширение ладони и наклон пятки.
+        strip({{-244,0,-84,25,13},{-236,0,-65,25,15},{-211,0,-6,23,15},
+               {-202,0,12,23,14},{-199,0,26,22,14}},RUBBER,-.32);
+        profile({{-273,-80},{-220,-97},{-214,-85},{-267,-72}},16,BLACK);
+        for(int i=0;i<5;i++)
+            bar(-259+i*5,-220+i*5,-64+i*12,15.5,1.4,DARK,0,-12);
+        profile({{-216,23},{-193,14},{-43,14},{-43,49},{-225,48}},16,METAL);
+        bar(-192,-119,-22,8,3,DARK,0,-3);
+        profile({{-199,-24},{-188,-25},{-177,17},{-192,17}},8,DARK);
+        profile({{-160,-9},{-151,-13},{-143,13},{-156,16}},4,BLACK);
+        bar(-157,-144,-10,4,2,BLACK,0,-5);
+        // Нижняя кромка горловины повторяет наклон магазина.
+        profile({{-123,-26},{-49,-11},{-41,44},{-121,44}},20,METAL);
+        bar(-126,-46,-26,21,3,DARK,0,16);
+        strip({{-62,0,-140,33,13},{-75,0,-92,32,13},{-83,0,-52,32,13},
+               {-85,0,4,32,13}},DARK,.32);
+        for(double x:{-21.,-7.,7.,21.})
+            strip({{-63+x,0,-137+x*.32,3,14},{-75+x,0,-92,3,14},
+                   {-83+x,0,-52,3,14},{-85+x,0,-9,3,14}},METAL);
+        bar(-99,-25,-152,15,4,BLACK,0,24);
+        for(double y:{-17.,17.}){
+            bar(-204,-195,33,2,4,BLACK,y);
+            bar(-190,-168,28,2,3,DARK,y,5);
+            bar(-145,-135,27,2,4,BLACK,y);
+            bar(-123,-114,39,4,10,DARK,y);
+        }
+    }
+    void rifleSight(bool scope) {
+        if(scope) {
+            // Отдельная оптика винтовок. У пулемётов свой прицел и основание.
+            bar(-207,-41,92,14,5,DARK);
+            bar(-190,-63,99,16,6,BLACK);
+            for(int x=-186;x<-65;x+=12)bar(x,x+8,105,17,3,METAL);
+            profile({{-177,106},{-74,106},{-95,128},{-165,128}},12,DARK);
+            loft({{-218,142,17,17},{-211,142,19,19},{-174,142,19,19},
+                  {-167,142,15,15},{-109,142,16,16},{-60,142,26,26},
+                  {-43,142,26,26}},RUBBER,16,0,GLASS,GLASS);
+            for(int x:{-217,-205,-178})ring(x,x+6,142,20,BLACK);
+            ring(-152,-119,142,19,DARK);
+            bar(-145,-127,161,9,6,BLACK);
+            bar(-146,-126,142,24,8,BLACK);
+            bar(-128,-56,159,3,2,GREEN,0,11);
+            bar(-64,-42,168,7,3,BLACK);
+        } else {
+            bar(-225,-33,94,14,4,DARK);
+            profile({{-213,96},{-192,96},{-167,142},{-190,142}},12,DARK);
+            profile({{-185,131},{-42,123},{-42,132},{-189,145}},11,DARK);
+            profile({{-54,96},{-34,96},{-41,131},{-53,131}},11,DARK);
+            bar(-205,-175,145,14,6,BLACK);
+            bar(-203,-193,153,12,4,DARK);
+            bar(-196,-179,132,15,8,METAL);
+        }
     }
     void rifle(bool compact, bool scope) {
-        double end=compact?372:512;
-        if(compact) {
-            ring(-404,-208,69,18,DARK);
-            loft({{-443,30,20,60},{-412,37,22,55},{-313,72,21,20},{-293,72,18,17}},RUBBER);
-            bar(-426,-307,13,10,9,DARK,0,39);
-            bar(-381,-336,35,13,5,METAL,0,14);
-            bar(-452,-438,26,22,67,BLACK);
-            for(double x : {-429,-416,-403}) {
-                bar(x,x+5,43,23,29,DARK);
-            }
+        double end=compact?372:512, a=end-204;
+        rifleStock(compact);
+        rifleLower();
+        loft({{-226,66,17,22},{-212,66,20,25},{-35,66,20,25},
+              {-14,66,17,21}},METAL,12);
+        bar(-222,-22,50,21,7,DARK);
+        bar(-231,-206,87,24,4,BLACK);
+        bar(-154,-64,68,21,9,BLACK);
+        bar(-151,-67,69,22,6,DARK,-1);
+        ring(-158,-60,57,3,METAL,-22);
+        profile({{-174,58},{-155,58},{-159,77},{-172,76}},7,DARK,-20);
+        bar(-212,-182,58,8,7,DARK,-20,11);
+        bar(-215,-208,57,10,9,BLACK,-20);
+        bar(-104,-46,27,3,3,DARK,19);
+        rifleSight(scope);
+
+        // Короткое цевьё с боковыми планками и длинное с плавным сужением.
+        loft({{-26,67,25,26},{-18,67,35,36},{0,67,33,34}},BLACK,12);
+        loft({{-2,67,32,34},{a-8,67,26,28},{a,67,25,27}},RUBBER,12);
+        int count=compact?8:12;
+        for(int i=0;i<count;i++){
+            double x=7+(a-16)*i/count,w=34-6*x/a;
+            loft({{x,67,w,w+2},{x+7,67,w,w+2}},DARK,12);
+            bar(x+1,x+6,68+w,7,2,BLACK);
         }
-        else {
-            loft({{-501,23,21,69},{-470,25,24,68},{-319,53,21,40},{-254,64,19,29},{-225,67,18,23}},RUBBER);
-            bar(-512,-497,23,22,72,BLACK);
-            bar(-485,-310,78,20,4,DARK);
-            bar(-498,-475,-40,8,12,DARK);
+        if(compact)for(double y:{-31.,31.}) {
+            bar(4,a-7,67,3,9,DARK,y);
+            for(int x=6;x<a-13;x+=12)bar(x,x+7,67,5,8,BLACK,y);
         }
-        ring(-235,-213,67,24,BLACK);
-        loft({{-225,63,20,32},{-204,64,25,36},{-20,64,24,36},{-6,65,20,31}},METAL);
-        bar(-215,-37,37,21,22,DARK);
-        bar(-224,-9,98,17,5,BLACK);
-        detail(-148,-51,72);
-        bar(-209,-191,74,26,11,RUBBER);
-        bar(-188,-172,42,24,6,EDGE,0,6);
-        loft({{-224,-76,14,13},{-208,-46,17,44},{-186,1,16,49},{-158,19,13,18}},RUBBER);
-        bar(-227,-194,-78,16,10,BLACK,0,7);
-        bar(-182,-100,-15,8,4,DARK);
-        bar(-169,-158,2,8,18,DARK);
-        bar(-147,-136,4,5,14,METAL,0,-5);
-        bar(-113,-42,16,23,26,METAL);
-        strip({{-45,0,-146,30,16},{-65,0,-81,30,16},{-76,0,-32,30,16},{-76,0,10,30,16}},METAL);
-        for(double x : {-19,0,19}) {
-            strip({{-50+x,0,-131,3,17},{-65+x,0,-81,3,17},{-76+x,0,-32,3,17},{-76+x,0,-18,3,17}},DARK);
-        }
-        bar(-78,-10,-150,18,7,BLACK,0,10);
-        double a = end-204;
-        ring(-15,8,67,35,BLACK);
-        loft({{5,67,31,32},{a-12,67,26,27},{a,67,24,25}},RUBBER);
-        for(double x=14;x<a-5;x+=compact?19:22) {
-            double w = 34-x*5/a;
-            loft({{x,67,w,w},{x+8,67,w,w}},DARK);
-        }
-        if(compact) {
-            for(double y : {-31,31}) {
-                bar(11,a-9,67,4,9,METAL,y);
-                for(double x=14;x<a-18;x+=15) {
-                    bar(x,x+7,67,5,8,BLACK,y);
-                }
-            }
-        }
-        ring(a-6,a+10,67,30,BLACK);
-        ring(a+9,end-42,67,11,METAL);
-        ring(a+37,a+54,67,15,DARK);
-        bar(a+34,a+46,109,7,40,BLACK);
-        bar(a+2,a+40,79,7,10,DARK,0,51);
-        bar(a+29,a+48,145,9,7,DARK);
-        if(scope) {
-            optics(145);
-        }
-        else {
-            bar(-207,-184,124,13,22,DARK);
-            bar(-191,-45,136,11,7,DARK);
-            bar(-66,-35,131,10,8,DARK,0,-29);
-            bar(-211,-181,149,14,6,BLACK);
-        }
-        tip(end,67);
+        ring(a-6,a+2,67,29,BLACK);
+        ring(a,end-43,67,10,METAL);
+        ring(a+3,a+14,67,15,DARK);
+        ring(a+37,a+49,67,15,DARK);
+        bar(a+4,a+49,77,10,6,DARK);
+        profile({{a+3,82},{a+15,82},{a+39,139},{a+30,139}},6,DARK);
+        profile({{a+36,81},{a+49,81},{a+43,140},{a+33,140}},6,DARK);
+        bar(a+29,a+46,139,8,4,BLACK);
+        for(double y:{-7.,7.})bar(a+30,a+45,148,1.5,7,DARK,y);
+        bar(a+35,a+39,146,2,5,BLACK);
+        ring(end-51,end-42,67,13,BLACK);
+        ring(end-43,end,67,12,DARK);
+        for(int x:{-41,-34,-6})ring(end+x,end+x+4,67,13,BLACK);
+        for(double y:{-11.,11.})bar(end-28,end-10,67,1.5,2,BLACK,y);
     }
     void tip(double end, double z) {
         ring(end-52,end-36,z,14,DARK);

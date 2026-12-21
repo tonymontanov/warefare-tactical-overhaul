@@ -40,9 +40,9 @@ foreach ($number in '01','02','03','04') {
             [Array]::Copy($original,$uv.Offset,$normalized,$uv.Offset,8*$uv.Count)
             if (!$encoding.GetString($normalized).Equals($expected)) { throw "$name changed outside UV00 and asset IDs" }
         } else {
-            # Near meshes append equipment. Check the original geometry and skinning
-            # at their relocated offsets, then compare the original UV range below.
-            $arrays = @{ POST=12; INDX=2; VNRM=12; IDNT=4; MTID=2; BONS=1; BNWT=4; LBOM=64 }
+            # Subdivision replaces limb triangles. The C++ mesh check compares
+            # the original head triangles. Original vertices keep their indices.
+            $arrays = @{ POST=12; VNRM=12; IDNT=4; MTID=2; BONS=1; BNWT=4; LBOM=64 }
             foreach ($tag in $arrays.Keys) {
                 $stride = $arrays[$tag]
                 $before = Get-MeshArray $original $tag $stride
@@ -111,4 +111,4 @@ foreach ($number in '01','02','03','04') {
         }
     }
 }
-Write-Host 'Delta UV OK: 8 meshes, 232 face vertices, 84 mirrored pairs. Original geometry preserved.'
+Write-Host 'Delta UV OK: 8 meshes, 232 face vertices, 84 mirrored pairs. Original vertex data preserved.'

@@ -29,15 +29,15 @@ foreach ($row in $humans.GetElementsByTagName('Row')) {
 }
 # Delta 05 and 06 share the materials of 04 and 01 at both distances.
 $skins = @{
-    wt_delta_01   = 'wt_delta_01_high',   'wt_delta_01_barret', 166196,31705
-    wt_delta_02   = 'wt_delta_02_high',   'wt_delta_01_m16',    162917,29382
-    wt_delta_03   = 'wt_delta_02_high',   'wt_delta_01_minimi', 164904,30857
-    wt_delta_04   = 'wt_delta_01_high',   'wt_delta_01_gl',     160624,28757
-    wt_delta_05   = 'wt_delta_01_high',   'wt_delta_01_gl',     180976,35989
-    wt_delta_06   = 'wt_delta_01_high',   'wt_delta_01_barret', 186548,38937
-    wt_rangers_01 = 'wt_rangers_01_high', 'wt_rangers_01_gl',   147040,31041
-    wt_rangers_02 = 'wt_rangers_01_high', 'wt_rangers_01_m4',   135184,27985
-    wt_rangers_03 = 'wt_rangers_01_high', 'wt_rangers_01_m24',  152409,33986
+    wt_delta_01   = 'wt_delta_01_high',   'wt_delta_01_barret', 202148,31705
+    wt_delta_02   = 'wt_delta_02_high',   'wt_delta_01_m16',    198869,29382
+    wt_delta_03   = 'wt_delta_02_high',   'wt_delta_01_minimi', 200856,30857
+    wt_delta_04   = 'wt_delta_01_high',   'wt_delta_01_gl',     190232,28757
+    wt_delta_05   = 'wt_delta_01_high',   'wt_delta_01_gl',     210584,35989
+    wt_delta_06   = 'wt_delta_01_high',   'wt_delta_01_barret', 222500,38937
+    wt_rangers_01 = 'wt_rangers_01_high', 'wt_rangers_01_gl',   181368,31041
+    wt_rangers_02 = 'wt_rangers_01_high', 'wt_rangers_01_m4',   168944,27985
+    wt_rangers_03 = 'wt_rangers_01_high', 'wt_rangers_01_m24',  186553,33986
 }
 if (Compare-Object @($skins.Keys) @($used.Keys)) { throw 'Unexpected or unused Delta / Ranger skin IDs in humans.xml' }
 $textures = @{}

@@ -68,9 +68,9 @@ struct Models {
     void delta() const {
         struct Variant {int from,to;string suffix,digest;};
         const Variant variants[]={
-        {4,5,"","cffc2ad6067c301e5cec2b25d4b52b2273771b2e1c3be0e79e77eed984af9362"},
+        {4,5,"","b0b82125d94bba928605cd8554574fc5132f2facdbf479231627e7aafd76a2a1"},
         {4,5,"_lod1","115f3429fea8dd856b6aa018a4522ad8d3e7e13700b6a17577bda6a48ca0613c"},
-        {1,6,"","5fab7ef42d824853a5fdbd2415a0f6242aa0de707603f0d1f30afa9cd5de8287"},
+        {1,6,"","c61c3dbf17db572eb3753dfd9915227a4a7d65a97acd74fee3888dc30d719e64"},
         {1,6,"_lod1","ff576e345fe7dece1f9a09e55231646286207872736dad7df460bf083bf69d31"},
         };
         for(auto [from,to,suffix,digest]:variants){

@@ -1,5 +1,6 @@
 #pragma once
 #include "skin.h"
+#include "pmc_arms.h"
 namespace mesh {
 struct Contractor:Skin {
     Contractor(const Bytes& data,int variant):Skin(data,variant==4||variant==5){
@@ -9,6 +10,17 @@ struct Contractor:Skin {
             refine();
         }else colors={{199,162},{202,157},{228,143},{215,141},{193,131},{224,148}};
         for(auto& c:colors)for(auto& x:c)x=(x+.5)/320;
+        if(variant==3){
+            // При замене каски на шапку часть треугольников стянули в точку.
+            // Удаляем их лишь при одинаковой привязке во всех позах.
+            auto collapsed=[&](Face tri){
+                auto [a,b,c]=tri;
+                return p[a]==p[b]&&p[a]==p[c]&&bones[a]==bones[b]&&bones[a]==bones[c]
+                    &&weights[a]==weights[b]&&weights[a]==weights[c];
+            };
+            faces.erase(remove_if(faces.begin(),faces.end(),collapsed),faces.end());
+        }
+        contractorArms(*this);
         equipment(variant);
     }
     static float dot(V a,V b){
@@ -129,10 +141,12 @@ struct Contractor:Skin {
         double y=cap?-7:39,z=cap?1633:1615,yy=cap?-116:-66,zz=cap?1651:1653;
         bool glasses=cap||variant==2||variant==3;
         for(double s:{-1.,1.}){
-            solid({s*73,y,z},{70,23,81},1,s*1.57,15);
-            solid({s*90,y,z},{56,21,68},4,s*1.57,12);
-            solid({s*102,y,z},{30,5,39},0,s*1.57,8);
-            solid({s*86,y+4,z+43},{15,12,56},1,s*1.57,3);
+            if(cap){
+                solid({s*73,y,z},{70,23,81},1,s*1.57,15);
+                solid({s*90,y,z},{56,21,68},4,s*1.57,12);
+                solid({s*102,y,z},{30,5,39},0,s*1.57,8);
+                solid({s*86,y+4,z+43},{15,12,56},1,s*1.57,3);
+            }
             if(glasses){
                 solid({s*38,yy,zz},{69,11,37},0,s*.42,9);
                 solid({s*40,yy-5,zz-1},{59,9,29},1,s*.42,7);
@@ -140,9 +154,10 @@ struct Contractor:Skin {
             }
         }
         if(glasses)solid({0,yy-12,zz+8},{25,11,12},0,0,3);
-        if(variant%2==0){
-            Point end={31,cap?-141.:-85.,z-56};
-            strap({95,y-18,z-8},end,7,7,1);
+        if(variant==4){
+            Point end={25,-135.,1599},bend={78,-105.,1592};
+            strap({95,y-14,z-8},bend,7,7,1);
+            strap(bend,end,7,7,1);
             solid(end,{37,20,19},0,0,7);
         }
         bind(cap?7:0);

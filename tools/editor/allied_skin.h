@@ -27,6 +27,7 @@ inline const map<string,vector<Pair>> palette={
 };
 struct Uniform:Skin {
     Ring original;
+    vector<Face> originalFaces=faces;
     B head,chest;
     Uniform(const Bytes& data,string group):Skin(data,get(data,4)==1){
         auto pos=data.rfind("people\\");
@@ -54,7 +55,7 @@ struct Uniform:Skin {
     // Луч вдоль оси Y до передней поверхности одежды в исходной позе.
     double front(double x,double z){
         double result=INFINITY;
-        for(auto [i,j,k]:faces){
+        for(auto [i,j,k]:originalFaces){
             if(i>=original.size()||j>=original.size()||k>=original.size())continue;
             auto a=original[i],u=original[j]-a,v=original[k]-a;
             double det=u[0]*v[2]-u[2]*v[0];
@@ -75,21 +76,6 @@ struct Uniform:Skin {
                 section.push_back({(rx+s)*x,y+(ry+s)*v,top+k});
             if(i)bridge(prev,section,color);
             prev=section;
-        }
-    }
-    void headset(double y,double width,bool mic,int color){
-        for(double s:{-1.,1.}){
-            double turn=pi*.5*s;
-            solid({s*(width-14),y,1621},{68,36,83},0,turn,16);
-            solid({s*width,y,1624},{59,20,69},color,turn,15);
-            solid({s*(width+11),y,1620},{27,6,37},1,turn,7);
-            strap({s*(width+10),y+9,1631},{s*(width-9),y+7,1685},12,8,1);
-        }
-        if(mic){
-            Point mouth={24,y-133,1584},bend={82,y-100,1577};
-            strap({width+6,y-8,1614},bend,7,7,0);
-            strap(bend,mouth,7,7,0);
-            solid(mouth,{39,23,21},0,.29,8);
         }
     }
     void goggles(double y,double z,int color){
@@ -131,10 +117,9 @@ struct Uniform:Skin {
         }
     }
     void customize(string group,int i){
+        if(group=="wt_rangers")balanceSleeves();
+        refine(group=="us_cia");
         if(group=="us_cia"){
-            solid({81,-10,1628},{19,29,39},0,0,7);
-            strap({81,-7,1620},{70,33,1590},6,6,1);
-            strap({70,33,1590},{51,31,1520},6,6,1);
             bind(chest);
             double y=front(85,1394);
             solid({85,y-3,1394},{47,20,61},0,.18,4);
@@ -147,18 +132,13 @@ struct Uniform:Skin {
             band(89,115,0,1701,0,11,12);
             solid({30,-112,1741},{45,17,45},2,.34,9);
             solid({33,-122,1742},{23,5,26},4,.34,8);
-            headset(4,87,i==1||i==3,2);
         } else if(group=="us_seal"){
             band(103,120,-2,1712,2,24,3);
-            headset(0,89,true,2);
         } else if(group=="us_cia_op"){
             goggles(-69,1685,2);
-            headset(41,99,true,2);
         } else if(group=="us_tank_crew"){
-            headset(0,119,true,2);
             band(121,132,-6,1694,2,17,15);
         } else if(group=="wt_delta"){
-            headset(0,107,true,2);
             band(111,138,-4,1704,1,16,16);
             for(double s:{-1.,1.}){
                 solid({s*104,-10,1701},{72,16,25},2,s*pi/2,6);
@@ -168,7 +148,6 @@ struct Uniform:Skin {
             double y=i==2&&(group=="uk_infantry"||group=="us_sapper")?-24:0;
             band(109,135,y-13,1703,2,19,19);
             if((group=="uk_infantry"&&i==1)||(group=="us_infantry"&&i==2))goggles(y-129,1727,2);
-            if(group!="us_infantry")headset(y,99,group=="wt_rangers"||group=="us_sapper"||i==1,2);
         }
         bind(chest);
         if(group=="us_green_beret"||group=="us_infantry"||group=="us_seal"){
@@ -193,6 +172,161 @@ struct Uniform:Skin {
         } else if(group=="us_cia_op"){
             for(int x:{-105,105})pouch(x,1421,57,83,2,31);
         }
+    }
+    // У трёх рейнджеров кольца локтей смещены по весам в разные стороны.
+    // Разметка как у зелёных беретов с той же сеткой рукава.
+    void balanceSleeves(){
+        for(U i=0;i<original.size();i++){
+            auto [x,y,z]=original[i];
+            double r=abs(x);
+            B upper=x<0?10:13,lower=x<0?16:14;
+            if(r>425&&r<555&&z>1300&&z<1500){
+                require(bones[i][0]==upper||bones[i][0]==lower,"unexpected elbow");
+                if(r<465||r>500){
+                    bones[i]={r<465?upper:lower,255,255,255};
+                    weights[i]={1,0,0,0};
+                }else{
+                    bones[i]={upper,lower,255,255};
+                    weights[i]={.5f,.5f,0,0};
+                }
+            }
+            if(r>715&&r<790&&bones[i][0]==lower){
+                bool hand=r>766||(y< -30&&y> -37&&r>741)||(r>758&&abs(y)<8&&z<1360);
+                bones[i]={lower,B(hand?lower+1:255),255,255};
+                weights[i]=hand?Weights{.5f,.5f,0,0}:Weights{1,0,0,0};
+            }
+        }
+    }
+    U bodyVertices=0,bodyFaces=0;
+    void refine(bool agent){
+        // Верхние слои одежды и лицо остаются исходными. У рюкзака
+        // us_sapper_03 свой материал, его диапазон переносим целиком.
+        U count=get<H>(src,find(src,"MTRG")+8);
+        U base=cap?p.size():get<H>(src,find(src,"MTR2")+8);
+        bool two=get(src,find(src,"MPMR")+12)==2;
+        require(count<=faces.size()&&base<=p.size());
+        using Edge=pair<H,H>;
+        map<Edge,H> split;
+        struct Shift {Point sum{}; U samples=0; double limit=.012;};
+        map<pair<V,V>,Shift> shared;
+        auto dot=[](Point a,Point b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];};
+        // На складках костюма агента нормали соседних вершин местами
+        // направлены навстречу друг другу. Оставляем эти грани целыми
+        // с обеих сторон шва, иначе интерполяция даёт тёмные треугольники.
+        if(agent)for(auto t:faces){
+            auto [i,j,k]=t;
+            auto d=unpack(p[j])-unpack(p[i]),e=unpack(p[k])-unpack(p[i]);
+            Point axis={d[1]*e[2]-d[2]*e[1],d[2]*e[0]-d[0]*e[2],d[0]*e[1]-d[1]*e[0]};
+            if(any_of(t.begin(),t.end(),[&](H v){return dot(axis,unpack(n[v]))<=.25*norm(axis);}))
+                for(int s=0;s<3;s++)shared[minmax(p[t[s]],p[t[(s+1)%3]])].limit=0;
+        }
+        for(U f=0;f<count;f++)for(int k=0;k<3;k++){
+            auto t=faces[f];
+            H a=t[k],b=t[(k+1)%3],c=t[(k+2)%3];
+            require(a<base&&b<base&&c<base);
+            auto [x,y,z]=(original[a]+original[b])*.5;
+            bool legs=z>60&&z<980;
+            bool arms=z>1030&&z<1530&&abs(x)>185&&abs(x)<690;
+            if(!legs&&!arms)continue;
+            Point d=unpack(p[b])-unpack(p[a]);
+            double len=norm(d);
+            if(len<.024)continue;
+            auto& shift=shared[minmax(p[a],p[b])];
+            // У длинных узких граней ограничиваем прогиб по высоте
+            // треугольника, чтобы контур не перегнулся через соседнее ребро.
+            Point side=unpack(p[c])-unpack(p[a]);
+            double height=norm(side-d*(dot(side,d)/(len*len)));
+            shift.limit=min({shift.limit,len*.16,height*.18});
+            if(!split.emplace(minmax(a,b),0).second)continue;
+            Point u=unpack(n[a]),v=unpack(n[b]);
+            shift.sum=shift.sum+(v*dot(v,d)-u*dot(u,d))*.125;
+            shift.samples++;
+        }
+        // У копий ребра вдоль шва UV одна позиция, свои UV и нормали.
+        U before=p.size();
+        map<V,U> identity;
+        for(auto& [edge,index]:split){
+            auto [a,b]=edge;
+            auto& shift=shared.at(minmax(p[a],p[b]));
+            Point move=shift.sum*(1./shift.samples);
+            if(norm(move)<.00025||shift.limit<.00025)continue;
+            move=move*min(1.,shift.limit/norm(move));
+            auto mid=pack((unpack(p[a])+unpack(p[b]))*.5+move);
+            Point axis=unpack(n[a])+unpack(n[b]);
+            if(norm(axis)<1e-6)axis=unpack(n[a]);
+            map<B,double> influence;
+            for(H i:{a,b})for(int j=0;j<4;j++)
+                if(weights[i][j]>0)influence[bones[i][j]]+=weights[i][j];
+            vector<pair<double,B>> ranked;
+            for(auto [bone,w]:influence)ranked.emplace_back(w,bone);
+            sort(ranked.rbegin(),ranked.rend());
+            if(ranked.size()>4)ranked.resize(4);
+            Bones joints={255,255,255,255};
+            Weights blend{};
+            double total=0;
+            for(auto [w,bone]:ranked)total+=w;
+            require(total>0&&p.size()<65535);
+            for(U j=0;j<ranked.size();j++){
+                joints[j]=ranked[j].second;
+                blend[j]=ranked[j].first/total;
+            }
+            index=H(p.size());
+            p.push_back(mid);n.push_back(pack(unit(axis)));
+            bones.push_back(joints);weights.push_back(blend);
+            uv.push_back({(uv[a][0]+uv[b][0])*.5f,(uv[a][1]+uv[b][1])*.5f});
+            if(!cap)ids.push_back(identity.emplace(mid,index).first->second);
+        }
+        vector<Face> old;
+        old.swap(faces);
+        auto midpoint=[&](H a,H b)->H{
+            auto it=split.find(minmax(a,b));
+            return it==split.end()?0:it->second;
+        };
+        for(U f=0;f<count;f++){
+            auto [a,b,c]=old[f];
+            H ab=midpoint(a,b),bc=midpoint(b,c),ca=midpoint(c,a);
+            if(!ab&&!bc&&!ca){faces.push_back(old[f]);continue;}
+            if(ab&&bc&&ca){
+                faces.insert(faces.end(),{{a,ab,ca},{ab,b,bc},{ca,bc,c},{ab,bc,ca}});
+                continue;
+            }
+            // Начинаем с разделённого ребра после целого.
+            while(!ab||ca){
+                swap(a,b);swap(b,c);
+                swap(ab,bc);swap(bc,ca);
+            }
+            if(!bc)faces.insert(faces.end(),{{a,ab,c},{ab,b,c}});
+            else{
+                faces.push_back({ab,b,bc});
+                if(norm(unpack(p[a])-unpack(p[bc]))<norm(unpack(p[c])-unpack(p[ab])))
+                    faces.insert(faces.end(),{{a,ab,bc},{a,bc,c}});
+                else faces.insert(faces.end(),{{a,ab,c},{ab,bc,c}});
+            }
+        }
+        if(!two)return;
+        bodyFaces=faces.size();bodyVertices=base+p.size()-before;
+        faces.insert(faces.end(),old.begin()+count,old.end());
+        auto slide=[&](auto& list){rotate(list.begin()+base,list.begin()+before,list.end());};
+        slide(p);slide(n);slide(uv);slide(ids);slide(weights);slide(bones);
+        auto remap=[&](U i){return i<base?i:i<before?i+bodyVertices-base:i-before+base;};
+        for(auto& t:faces)for(H& j:t)j=H(remap(j));
+        for(auto& j:ids)j=remap(j);
+    }
+    Bytes encode() const {
+        Bytes out=Skin::encode();
+        if(bodyFaces){
+            auto ranges=[&](string tag,U boundary,U total){
+                auto pos=find(out,tag);
+                put(out,pos+8,H(boundary));
+                put(out,pos+16,H(boundary));
+                put(out,pos+18,H(total-boundary));
+            };
+            ranges("MTRG",bodyFaces,faces.size());
+            ranges("MTR2",bodyVertices,p.size());
+            auto pos=find(out,"MTID")+16;
+            for(U i=0;i<bodyFaces;i++)put(out,pos+2*i,H(0));
+        }
+        return out;
     }
 };
 }
