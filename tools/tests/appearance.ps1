@@ -7,6 +7,7 @@ $doc.XmlResolver = $null
 $doc.Load((Join-Path $Root 'scripts\species\humans.xml'))
 $expected = @{
     us_delta_01_minimi = 'wt_delta_05'
+    us_delta_01_m60 = 'wt_delta_05'
     us_delta_sniper_m24 = 'wt_delta_06'
     us_delta_01_minimi__v90__ginf_c4__rinf_m16__twto_inf_m16_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt = 'wt_delta_05'
     us_delta_01_minimi__h110__v77__a110__rinf_m16__twto_inf_hk41_opt__rinf_minimi_optics__twto_inf_minimi_optics_opt = 'wt_delta_05'

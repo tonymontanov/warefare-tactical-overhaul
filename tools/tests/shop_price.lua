@@ -128,6 +128,51 @@ local group = member("us_green_beret_val", "inf_c4")
 engineers("us_delta_01_engineer", {delta,delta,delta}, "none")
 engineers("us_green_berets", {member("us_green_beret_ptur", "inf_atr"),
     member("us_green_beret_gl", "inf_hand_gl"), member("us_green_beret_sniper", "inf_barret"),
-    member("us_green_beret_mg", "inf_minimi")}, "none")
+    member("us_green_beret_m60", "inf_m60")}, "none")
 engineers("us_green_berets_group", {group,group,group,group}, "c4")
+
+-- Прежние сценарные комплекты имеют фиксированные полные цены в squads.xml.
+local fs = "us_pmc_fs_01"
+local old249 = fs .. "__c50__m3__twto_pmcfs_m249_m9"
+local oldSmaw = fs .. "__c20__m3__twto_pmcfs_smaw_m9"
+WTO.infos[fs] = {members = {man,man,member("wto_pmcfs_m60_m9","inf_m60")}, specialty = 0, cost = 160}
+function wto.squadInfo(n)
+    if n == old249 then return {cost = 230} end
+    if n == oldSmaw then return {cost = 200} end
+    return {cost = 160 + extra(n)}
+end
+for _, initial in ipairs({fs, old249, oldSmaw}) do
+    name, points = initial, 500
+    local total = points + wto.squadInfo(name).cost
+    WTO.panelOpen("garrison", 1)
+    WTO.panelApply()
+    assert(name == initial and points == 500)
+    for _, item in ipairs({{"m240",180},{"m249",230},{"smaw",200},{"m79",220},
+                           {"mm1",250},{"m320",235},{"m60",160}}) do
+        WTO.panel.state.spw = item[1]
+        WTO.panelApply()
+        assert(points + item[2] == total and WTO.panel.cardPrice == item[2], name)
+        local _, st = WTO.parseName(name)
+        assert(st.spw == item[1])
+    end
+    assert(name == fs)
+end
+
+-- Штатный рейнджер уже оплачен в резерве. Снятие и возврат гренадера
+-- не меняют общую сумму КО, отдельный гранатомётчик стоит 80 КО.
+local rangers = "us_rangers_01"
+WTO.infos[rangers] = {members = {man,man,man,man,man,man}, specialty = 0, cost = 300}
+function wto.squadInfo(n) return {cost = 300 + extra(n)} end
+local ready = rangers .. "__c170__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m60"
+name, points = ready, 500
+for _, choice in ipairs({{nil,nil,340},{nil,"smaw",420},{"m320","smaw",535},{"mm1",nil,470}}) do
+    WTO.panelOpen("garrison", 1)
+    local comp = WTO.panel.state.comp
+    comp.gr[1], comp.gl[1] = choice[1], choice[2]
+    WTO.panelApply()
+    assert(WTO.panel.cardPrice == choice[3] and points + choice[3] == 970, name)
+    local _, saved = WTO.parseName(name)
+    assert(saved.comp.mg[1] == "m60" and saved.comp.gr[1] == choice[1] and saved.comp.gl[1] == choice[2])
+end
+assert(name == ready and points == 500)
 print("WTO shop_price OK")

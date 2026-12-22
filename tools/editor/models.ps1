@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('all','m21','infantry_models','pmc_skin','allied_skin','delta_helmet','infantry_meshes')]
+    [ValidateSet('all','m21','infantry_models','ordnance','support_variants','weapon_boxes','pmc_skin','allied_skin','delta_helmet','infantry_meshes','population','crew_poses')]
     [string]$Mode='all',
     [string]$Basis=(Join-Path $PSScriptRoot '..\..\basis'),
     [string]$GameDir='D:\Games\Warfare',
@@ -14,11 +14,26 @@ $temp=Join-Path $env:TEMP ('wto-models-'+[guid]::NewGuid().ToString('N'))
 $exe=Join-Path $temp 'models.exe'
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..\..')
 try {
-    & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'models.cpp') -municode -lshlwapi -lbcrypt -o $exe
-    if($LASTEXITCODE){throw 'Model build failed'}
     $action=if($Write){'write'}else{'verify'}
-    & $exe $Mode.ToLowerInvariant() $Basis $GameDir $action
-    if($LASTEXITCODE){throw "Model check failed ($Mode)"}
+    if ($Mode -notin 'population','crew_poses') {
+        & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'models.cpp') -municode -lshlwapi -lbcrypt -o $exe
+        if($LASTEXITCODE){throw 'Model build failed'}
+        & $exe $Mode.ToLowerInvariant() $Basis $GameDir $action
+        if($LASTEXITCODE){throw "Model check failed ($Mode)"}
+    }
+    if ($Mode -in 'all','population','crew_poses') {
+        $people=Join-Path $temp 'population.exe'
+        & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'population.cpp') -municode -lshlwapi -lbcrypt -lgdiplus -lgdi32 -o $people
+        if($LASTEXITCODE){throw 'Population build failed'}
+        if ($Mode -ne 'crew_poses') {
+            & $people $action $Basis $GameDir
+            if($LASTEXITCODE){throw 'Population check failed'}
+        }
+        if ($Mode -ne 'population') {
+            & $people crew_poses $Basis $GameDir
+            if($LASTEXITCODE){throw 'Crew poses failed'}
+        }
+    }
 } finally {
     Pop-Location
     Get-ChildItem -LiteralPath $temp -File | Remove-Item

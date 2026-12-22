@@ -6,7 +6,7 @@ local function member(name, mount)
     return { name = name, mounts = { mount } }
 end
 local rifle = member("us_pmc_01", "inf_m16")
-local support = member("wto_pmcfs_m240_m9", "inf_minimi")
+local support = member("wto_pmcfs_m60_m9", "inf_m60")
 local function squad(members)
     return { members = members, specialty = 0, cost = 180 }
 end
@@ -51,7 +51,9 @@ local fixed = rebuild("us_delta_01", optic)
 assert(string.find(fixed, tag), fixed)
 assert(rebuild(fixed .. "__rinf_minimi__twto_inf_minimi_opt") == fixed)
 local specialist = rebuild("us_pmc_fs_01", optic)
-assert(rebuild(specialist .. "__m3__twto_pmcfs_m240o_m9") == specialist)
+local m240 = rebuild("us_pmc_fs_01", function(state) optic(state) state.spw = "m240" end)
+assert(string.find(m240, "__twto_pmcfs_m240_m9"), m240)
+assert(rebuild(specialist .. "__m3__twto_pmcfs_m240o_m9") == m240)
 local other = rebuild("us_pmc_fs_01", function(state) optic(state) state.spw = "m249" end)
 assert(string.find(other, "__twto_pmcfs_m249_m9"), other)
 local sniper = rebuild("us_rangers_sniper_01", function(state) state.snw[2] = "magnum" end)

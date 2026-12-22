@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="85" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="91" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -259,11 +259,11 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s64"><Data ss:Type="String">inf_hand_gl</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Противопехотный гранатомёт MM-1</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Противопехотный гранатомёт ММ-1</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_hand_gl_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">40-мм автоматический гранатомёт револьверного типа.&#10;Может использоваться отрядом рейнджеров, &quot;Дельтой&quot; и саудовскими гвардейцами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Автоматический 40-мм гранатомёт револьверного типа.&#10;Использует те же осколочные гранаты, что M79 и M320.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_hand_gl_add</Data></Cell>
@@ -506,6 +506,30 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">inf_m60_add</Data></Cell>
+    <Cell><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m79</Data></Cell>
+    <Cell><Data ss:Type="String">Гранатомёт M79</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m79_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Однозарядный 40-мм гранатомёт. Боезапас бойца — 24 гранаты.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m79_add</Data></Cell>
+    <Cell><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m320</Data></Cell>
+    <Cell><Data ss:Type="String">Гранатомёт M320</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m320_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Однозарядный 40-мм гранатомёт. Боезапас бойца — 30 гранат.&#10;Интервал между выстрелами — 4 секунды. Разброс вдвое меньше, чем у M79.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m320_add</Data></Cell>
     <Cell><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>

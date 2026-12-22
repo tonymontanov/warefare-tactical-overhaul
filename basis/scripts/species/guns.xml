@@ -348,7 +348,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="157" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="25" ss:ExpandedRowCount="159" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="289.5"/>
@@ -3431,7 +3431,7 @@
     <Cell><Data ss:Type="String">ammo_762x51:500</Data></Cell>
     <Cell><Data ss:Type="String">stay</Data></Cell>
     <Cell><Data ss:Type="String">0.5</Data></Cell>
-    <Cell ss:Index="22"><Data ss:Type="String">models/other/minimi.mld</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_m60.mld</Data></Cell>
     <Cell><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
     <Cell><Data ss:Type="String">machinegun</Data></Cell>
    </Row>
@@ -3452,6 +3452,52 @@
     <Cell><Data ss:Type="String">muss_ammo:60</Data></Cell>
     <Cell><Data ss:Type="String">move</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">wto_inf_m79</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">W1. M79</Data></Cell>
+    <Cell><Data ss:Type="String">3.2</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">inf_hand_gl</Data></Cell>
+    <Cell><Data ss:Type="String">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.7</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/av/mm1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">zero</Data></Cell>
+    <Cell><Data ss:Type="String">4-6</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:24</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_m79.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell><Data ss:Type="String">hand_grenade_launcher</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">wto_inf_m320</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">W1. M320</Data></Cell>
+    <Cell><Data ss:Type="String">4</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">0</Data></Cell>
+    <Cell><Data ss:Type="String">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.7</Data></Cell>
+    <Cell><Data ss:Type="String">shot_auto_small</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="String">gun/av/mm1</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">zero</Data></Cell>
+    <Cell><Data ss:Type="String">4-6</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
+    <Cell><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:30</Data></Cell>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_m320.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
+    <Cell><Data ss:Type="String">hand_grenade_launcher</Data></Cell>
    </Row>
    <Row>
     <Cell ss:Index="13" ss:StyleID="s76"/>

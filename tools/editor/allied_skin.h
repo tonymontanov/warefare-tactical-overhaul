@@ -29,6 +29,7 @@ struct Uniform:Skin {
     Ring original;
     vector<Face> originalFaces=faces;
     B head,chest;
+    explicit Uniform(const Bytes& data):Skin(data,get(data,4)==1){}
     Uniform(const Bytes& data,string group):Skin(data,get(data,4)==1){
         auto pos=data.rfind("people\\");
         require(pos!=string::npos,"missing texture");

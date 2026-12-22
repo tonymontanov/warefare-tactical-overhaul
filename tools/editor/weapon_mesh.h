@@ -7,12 +7,82 @@ using Face=array<H,3>;
 enum Shade {BLACK,RUBBER,METAL,EDGE,GREEN,KHAKI,GLASS,DARK};
 struct Weapon {
     bool m21;
+    double uvLength=.66;
     float dz=0;
     vector<V> vertices,normals;
     vector<array<float,2>> uv;
     vector<Face> faces;
     using Ring=vector<Point>;
     explicit Weapon(bool sniper):m21(sniper){}
+    using P=Point;
+    vector<size_t> parts;
+    static P add(P p,P v,double k=1) {
+        for(int i=0;i<3;i++)p[i]+=v[i]*k;
+        return p;
+    }
+    static P cross(P a,P b){
+        return {a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};
+    }
+    static P unit(P a) {
+        double d=sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2]);
+        require(d>1e-8,"empty axis");
+        for(double& f:a)f/=d;
+        return a;
+    }
+    // У каждой детали должен быть путь к корпусу. Проверяем разделяющие
+    // плоскости выпуклых оболочек по нормалям граней и попарным произведениям направлений рёбер.
+    void checkAssembly(const string& id) {
+        require(!parts.empty() && parts.front()==0,id+" empty assembly");
+        struct Hull {vector<P> points,axes,edges;};
+        vector<Hull> hulls(parts.size());
+        auto dot=[](P a,P b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];};
+        auto insert=[&](vector<P>& values,P d){
+            if(dot(d,d)<1.e-24)return;
+            d=unit(d);
+            for(P a:values)if(abs(dot(a,d))>.99999999)return;
+            values.push_back(d);
+        };
+        for(size_t j=0;j<parts.size();j++){
+            Hull& h=hulls[j];
+            set<V> points;
+            for(size_t t=parts[j];t<(j+1<parts.size()?parts[j+1]:faces.size());++t){
+                P p[3];
+                for(int l=0;l<3;l++){
+                    V v=vertices[faces[t][l]];
+                    p[l]={v[0],v[1],v[2]};
+                    if(points.insert(v).second)h.points.push_back(p[l]);
+                }
+                P a=add(p[1],p[0],-1),b=add(p[2],p[0],-1);
+                insert(h.axes,cross(a,b));
+                for(auto e:{a,b,add(a,b,-1)})insert(h.edges,e);
+            }
+        }
+        auto connected=[&](const Hull& a,const Hull& b){
+            auto separates=[&](P d){
+                auto interval=[&](const Hull& h){
+                    double lo=1e9,hi=-1e9;
+                    for(auto p:h.points){double x=dot(p,d);lo=min(lo,x);hi=max(hi,x);}
+                    return pair<double,double>{lo,hi};
+                };
+                auto [l,r]=interval(a);auto [s,t]=interval(b);
+                return max(l,s)-min(r,t)>1.e-6*sqrt(dot(d,d));
+            };
+            for(auto& h:{&a,&b})for(P n:h->axes)if(separates(n))return false;
+            for(auto u:a.edges)for(auto v:b.edges)if(separates(cross(u,v)))return false;
+            return true;
+        };
+        vector<size_t> queue={0};
+        vector<bool> seen(parts.size());seen[0]=true;
+        for(size_t i=0;i<queue.size();i++)for(size_t j=1;j<parts.size();j++)
+            if(!seen[j] && connected(hulls[queue[i]],hulls[j])){
+                seen[j]=true;queue.push_back(j);
+            }
+        for(size_t j=1;j<parts.size();j++)if(!seen[j]){
+            auto p=hulls[j].points[0];
+            cerr<<id<<" detached "<<j<<" "<<p[0]<<" "<<p[1]<<" "<<p[2]<<"\n";
+        }
+        require(queue.size()==parts.size(),id+" disconnected assembly");
+    }
     void face(const Ring& p,int shade) {
         size_t start=vertices.size();
         require(p.size()>=3 && start+p.size()<65536);
@@ -24,7 +94,7 @@ struct Weapon {
         double lo=1e6,hi=-1e6,sum=0;
         for(auto [x,y,z]:p){lo=min(lo,-z+y*.45); hi=max(hi,-z+y*.45);sum+=z;}
         for(auto [x,y,z]:p){
-            double u=.5+x*.66+y*.28,v=(shade+.5+.77*(-z+y*.45-lo-.5*(hi-lo))/max(.05,hi-lo))/8;
+            double u=.5+x*uvLength+y*.28,v=(shade+.5+.77*(-z+y*.45-lo-.5*(hi-lo))/max(.05,hi-lo))/8;
             if(shade==GLASS){u=.5+y*2;v=(shade+.5-(z-sum/p.size())*10)/8;}
             if(m21){
                 u=shade==6?.5+.60*y:.5+.86*x;
@@ -38,6 +108,7 @@ struct Weapon {
         for(unsigned i=1;i+1<p.size();++i) faces.push_back({H(start),H(start+i),H(start+i+1)});
     }
     void join(vector<Ring>& rings,int shade,int cap,int rear) {
+        parts.push_back(faces.size());
         auto first=rings.front();
         reverse(first.begin(),first.end());
         face(first,rear<0?shade:rear);
@@ -240,39 +311,60 @@ struct Weapon {
     void support(bool compact, bool scope) {
         double start=compact?-622:-672, end=compact?452:672;
         int tone=compact?GREEN:RUBBER;
-        loft({{start+10,17,27,83},{start+47,22,28,78},{-492,52,24,45},{-391,54,22,38},{-336,54,26,48}},tone);
-        bar(start,start+17,17,28,89,BLACK);
-        bar(start+17,-509,91,21,12,DARK);
+        if(compact){
+            // Скелетный приклад раннего М249, просвет между тягами.
+            loft({{-613,72,22,25},{-578,72,23,26},{-405,72,18,18},{-360,70,23,23}},DARK);
+            profile({{-610,-48},{-578,-44},{-361,36},{-363,58}},16,RUBBER);
+            profile({{-620,-54},{-574,-42},{-555,75},{-619,90}},19,RUBBER);
+            bar(-622,-607,19,24,73,BLACK);
+            bar(-439,-366,59,17,11,DARK,0,-17);
+        }else{
+            loft({{-663,19,22,70},{-624,22,26,66},{-525,43,23,43},
+                  {-468,51,19,32},{-404,51,19,31},{-359,54,23,43}},RUBBER,12);
+            profile({{start,-55},{-656,-52},{-650,91},{start,94}},26,BLACK);
+            bar(-649,-520,86,17,5,DARK);
+            bar(-652,-617,-49,8,7,DARK);
+        }
         bar(-368,-336,55,28,52,BLACK);
-        bar(-345,25,54,36,51,DARK);
+        loft({{-352,55,29,44},{-332,55,34,48},{-188,55,34,48},
+              {-148,59,34,44},{12,59,34,44},{27,58,27,35}},DARK);
         bar(-337,16,89,38,14,METAL);
         bar(-299,14,110,30,8,RUBBER);
         bar(-310,3,118,20,4,DARK);
         bar(-311,-275,126,14,12,BLACK);
         bar(-337,-223,14,38,6,METAL);
-        for(double x : {-321,-290,-257,-214,-178,-33}) {
-            bar(x,x+9,60,39,7,EDGE);
+        for(double side:{-1.,1.}){
+            bar(-331,11,30,3,4,METAL,side*34);
+            bar(-331,-202,74,3,5,BLACK,side*34);
+            for(double x:{-319,-288,-245,-214,-178,-31})
+                bar(x,x+8,55,3,4,EDGE,side*35);
         }
         bar(-192,-52,91,39,8,BLACK);
         bar(-182,-66,93,40,3,DARK);
-        loft({{-346,-108,16,15},{-334,-75,18,50},{-301,-36,18,59},{-271,-4,14,20}},RUBBER);
-        bar(-346,-306,-121,17,9,BLACK,0,10);
+        strip({{-335,0,-119,26,14},{-331,0,-96,25,17},
+               {-298,0,-20,22,15},{-288,0,17,23,15}},RUBBER,-.22);
+        profile({{-365,-119},{-311,-132},{-305,-118},{-359,-106}},17,BLACK);
+        for(int i=0;i<5;i++)bar(-349+i*6,-311+i*6,-92+i*14,17,2,DARK,0,-8);
         bar(-302,-213,-43,10,5,METAL);
         bar(-225,-214,-20,9,24,DARK);
         bar(-267,-257,-9,6,18,DARK);
-        loft({{-180,-34,61,65},{-165,-36,73,71},{-46,-36,73,71},{-32,-32,64,63}},GREEN,4);
+        double depth=compact?151:123;
+        strip({{-110,0,-depth,compact?72.:54.,55},{-110,0,-depth+16,75,61},
+               {-107,0,11,76,58}},GREEN);
         bar(-183,-30,18,76,15,RUBBER);
-        bar(-175,-42,-95,74,7,DARK);
-        for(double x : {-159,-80}) {
-            bar(x,x+17,-32,75,60,KHAKI);
-            bar(x-2,x+19,-22,77,11,DARK);
+        for(double side:{-1.,1.}){
+            for(double x:{-160,-78}){
+                bar(x,x+15,-depth*.45,3,depth*.44,compact?DARK:KHAKI,side*60);
+                bar(x-2,x+18,-26,4,8,BLACK,side*63);
+            }
+            bar(-130,-95,-65,3,14,RUBBER,side*61);
         }
-        bar(-131,-94,-48,75,12,RUBBER);
+        bar(-171,-49,-depth+6,57,6,DARK);
         bar(-56,-36,61,52,24,DARK);
         for(double x=-147;x<-59;x+=13) {
             bar(x,x+8,55,46,8,KHAKI);
         }
-        double a=compact?119:240;
+        double a=compact?165:236;
         double b = end-161;
         ring(4,end-45,69,15,METAL);
         ring(5,b+7,18,14,DARK);
@@ -280,6 +372,8 @@ struct Weapon {
         for(double x=25;x<a-11;x+=19) {
             loft({{x,43,39,45},{x+8,43,39,45}},DARK);
         }
+        for(double side:{-1.,1.})for(double x=27;x<a-21;x+=25)
+            bar(x,x+14,60,4,6,BLACK,side*37);
         bar(20,a-11,83,21,8,METAL);
         for(double x=31;x<a-23;x+=24) {
             bar(x,x+12,82,23,6,BLACK);
@@ -295,9 +389,10 @@ struct Weapon {
             strip({{b-6,sign*91,-166,9,10},{b-6,sign*60,-67,9,10}},DARK);
             bar(b-28,b+8,-166,12,6,BLACK,sign*91);
         }
-        bar(-15,3,132,12,33,DARK);
-        bar(0,109,158,12,9,RUBBER);
-        bar(97,112,118,9,42,DARK);
+        bar(12,48,87,9,8,DARK,0,61);
+        ring(41,compact?151:189,148,12,RUBBER);
+        for(int x=49;x<(compact?145:185);x+=14)ring(x,x+5,148,13,DARK);
+        bar(5,27,92,15,12,METAL);
         if(scope) {
             optics(165);
         }
@@ -305,7 +400,10 @@ struct Weapon {
     }
     void marksman() {
         loft({{-.51,-.059,.022,.061},{-.49,-.059,.024,.062}},5);
-        loft({{-.49,-.059,.024,.061},{-.30,-.037,.023,.052},{-.253,-.048,.021,.036},{-.216,-.060,.019,.028},{-.172,-.031,.020,.034},{-.132,-.016,.025,.039},{.048,-.010,.026,.031},{.224,.001,.019,.021}},0);
+        loft({{-.49,-.059,.024,.061},{-.395,-.045,.023,.055},{-.30,-.037,.023,.052},
+              {-.253,-.048,.021,.036},{-.216,-.060,.019,.028},{-.192,-.050,.020,.032},
+              {-.172,-.031,.020,.034},{-.132,-.016,.025,.039},{.048,-.010,.026,.031},
+              {.195,-.002,.021,.023},{.224,.001,.019,.021}},0,12);
         loft({{-.46,.001,.019,.010},{-.417,.007,.022,.017},{-.302,.010,.022,.018},{-.279,.004,.021,.015}},1);
         bar(-.153,.038,.030,.023,.022,2);
         bar(-.153,-.119,.056,.025,.009,3);
@@ -320,8 +418,8 @@ struct Weapon {
         for(double x : {.46,.475,.49}) {
             loft({{x,.028,.015,.015},{x+.004,.028,.015,.015}},4);
         }
-        loft({{-.061,-.070,.019,.048},{.002,-.079,.019,.054}},2,4);
-        bar(-.063,.004,-.124,.021,.007,3);
+        loft({{-.061,-.070,.019,.048},{.002,-.068,.019,.054}},2,4);
+        bar(-.063,.004,-.117,.021,.007,3,0,-.005);
         for(double x : {-.049,-.032,-.015}) {
             bar(x,x+.005,-.078,.020,.034,3);
         }
@@ -336,6 +434,16 @@ struct Weapon {
             loft({{x,.110,r,r},{x+.010,.110,r,r}},2,12);
         }
         bar(-.056,-.030,.133,.019,.012,2);
+        for(double y:{-.023,.023}){
+            bar(-.130,.180,-.007,.003,.003,1,y,.008);
+            bar(-.198,-.151,-.053,.002,.003,1,y,.030);
+        }
+        for(int i=0;i<9;i++)bar(.045+i*.016,.055+i*.016,.033,.022,.005,3);
+        bar(-.147,-.093,.040,.006,.007,4,-.024);
+        bar(-.139,-.132,-.054,.004,.014,3);
+        for(double y:{-.013,.013})bar(.46,.49,.028,.002,.003,5,y);
+        bar(-.192,-.184,.109,.029,.005,2);
+        bar(-.081,-.055,.110,.025,.009,2);
     }
 
     Bytes encode(string id) {
@@ -350,6 +458,10 @@ struct Weapon {
             offset={.295073f,-.00745f,.067455f};
             support(id.find("249")!=string::npos,id.find("_opt")!=string::npos);
         }
+        return serialize(id,offset);
+    }
+    Bytes serialize(string id,V offset,float duration=47.84f,float scale=1.f,float qw=1.f) {
+        checkAssembly(id);
         Bytes out;
         auto emit=[&](auto v){
             if constexpr(is_same_v<decltype(v),int>) append(out,U(v));
@@ -357,12 +469,13 @@ struct Weapon {
             else append(out,v);
         };
         auto write=[&](auto... vs){(emit(vs),...);};
+        const bool wood=m21 || id=="wto_m79" || id=="aksu" || id=="rpk74" || id=="wto_rpk74_opt";
         string name=m21?"wto_m21_marksman_skin":"wto_"+id;
         name.resize(21,'_');
         U null=0xffffffff;
         write("MLMS",2,20,"STRT",68,"RFAR",2,"MSEX",40,56,"MGEO",161,269,333,
               "ANIM",0,null,"VLAR",85,"Anim-1",B(0),"BaseTexture",B(0),"Default Name",B(0),name,B(0),
-              m21?"people\\wto_m21_woodgrain01.tga":"people\\wto_infantry_metal1.tga",B(0));
+              wood?"people\\wto_m21_woodgrain01.tga":"people\\wto_infantry_metal1.tga",B(0));
         require(out.size()==161);
         U n=vertices.size(),t=faces.size();
         require(n<65536 && t<65536);
@@ -377,7 +490,7 @@ struct Weapon {
             }
             require(orientation>0 && abs(sqrt(length)-1)<1.001e-5,id+" face orientation");
         }
-        write("VLAR",1,"FRAMSTRF",108,null,array<float,12>{1,0,0,0,0,1,0,0,0,0,1,0},offset,1.f,
+        write("VLAR",1,"FRAMSTRF",108,null,array<float,12>{scale,0,0,0,0,scale,0,0,0,0,scale,0},offset,1.f,
             317,"OPTS",261,"VLAR",0,"VLAR",1,"MSPCSTRF",108,"TRLT",n,4,null,365,
             "OPTS",null,"RFAR",1,"MSPC",277,"VLAR",1,"MSMTSTRF",95,445,
             "OPTS",null,"RFAR",8,"MPEB",Bytes(32,0),"STROSTRF",130,"VLAR",1,
@@ -399,10 +512,11 @@ struct Weapon {
         block("VNRM",n);for(auto p:normals)emit(p);
         U tail=out.size();
         put(out,60,tail);
-        write("VLAR",1,"ANTRSTRF",76,47.84f,tail+132,"VLAR",2,0,47.84f,"VLAR",2,offset,offset,
-              "VLAR",2,0,47.84f,"VLAR",2,array<float,8>{0,0,0,1,0,0,0,1},"VLAR",1,"FRATSTRF",
+        if(duration==0)write("VLAR",1,"ANTRSTRF",76,0,tail+28,"VLAR",0);
+        else write("VLAR",1,"ANTRSTRF",76,duration,tail+132,"VLAR",2,0,duration,"VLAR",2,offset,offset,
+              "VLAR",2,0,duration,"VLAR",2,array<float,8>{0,0,0,qw,0,0,0,qw},"VLAR",1,"FRATSTRF",
               108,tail+28,tail+44,tail+28,tail+92,null,null);
-        require(out.size()==tail+176);
+        require(out.size()==tail+(duration==0?36:176));
         if(!m21) cout<<id<<"  ";
         cout<<n<<" vertices, "<<t<<" triangles\n";
         return out;

@@ -10,12 +10,13 @@
 #   wto_<family>_<weapon>   a support fighter (machine gunner, grenadier, sniper): a copy of the rifleman
 #                           with another main weapon, its ammunition and the animation set; the models
 #                           of the family are given to the weapons in turn.
-# Rows generated earlier are removed first, so the script can be run again after the catalog below
+# Rows generated earlier are refreshed in place to keep their table indices when the catalog below
 # is changed. The same weapon ids live in basis\scripts\lua\wto.lua (WTO.ROLES, WTO.SQUADS) - keep them
 # in step. Design: docs\framework\design\upgrade_panel_spec.md, section 2.
 use strict;
 use warnings;
 
+my $humans_only = @ARGV == 1 && $ARGV[0] eq '--humans-only';
 my $HUMANS = 'basis/scripts/species/humans.xml';
 my $SQUADS = 'basis/scripts/species/squads.xml';
 
@@ -31,7 +32,7 @@ my @FAMILIES = (
     # Unique squads keep the composition of the game (decision of the user, 2026-11-11): the fifth element
     # is the full list of members; only the riflemen differ in models.
     [ us_delta    => 'us_delta_01_m16',    'us_delta_01',    [qw(wt_delta_03 wt_delta_01 wt_delta_02 wt_delta_04)],
-      [qw(us_delta_01_m16 wto_us_delta_rifle2 wto_us_delta_rifle3 us_delta_01_barret us_delta_01_minimi us_delta_01_gl)] ],
+      [qw(us_delta_01_m16 wto_us_delta_rifle2 wto_us_delta_rifle3 us_delta_01_barret us_delta_01_m60 us_delta_01_gl)] ],
     # W0: "Pekhota soyuznikov" is five riflemen; a machine gunner and a grenadier come from the panel (decision of
     # the user, 2026-11-17; was three riflemen, the machine gunner eng_infantry_02 and the sniper eng_infantry_03)
     [ uk          => 'eng_infantry_01',    'uk_infantry',    [qw(uk_infantry_01 uk_infantry_02 uk_infantry_03)],
@@ -74,7 +75,7 @@ my @WEAPONS = (
     [ m24   => 'inf_m24',           'ammo_762x51s:120',             'us_rangers_01_m24'      ],
     [ m99   => 'inf_barret',        'ammo_50cal_s2:100',            'us_rangers_sniper_m99'  ],
     [ smaw  => 'inf_bazooka',       'inf_bazooka:6 inf_bazooka2:6', 'us_infantry_01_bazooka' ],
-    [ mm1   => 'inf_hand_gl',       'inf_hand_gl:120',              'us_rangers_01_gl'       ],
+    [ mm1   => 'inf_hand_gl',       'inf_hand_gl:120',              'us_rangers_01_gl',       { rifle => 1 } ],
     [ rpo   => 'inf_rpo',           'inf_rpo:4',                    'us_bunker_trooper_01'   ],
     [ jav   => 'inf_atr',           'inf_atr:4',                    'us_infantry_01_ptur'    ],
     [ sting => 'inf_stinger',       'inf_aam:4',                    'us_infantry_01_pzrk'    ],
@@ -95,6 +96,8 @@ my @WEAPONS = (
     # W1. Новые записи в конце списка сохраняют порядок моделей бойцов.
     [ m21    => 'inf_m21',          'wto_ammo_m21:240',             'us_rangers_sniper_m16lcu' ],
     [ m60    => 'inf_m60',          'ammo_762x51:500',              'us_infantry_01_minimi' ],
+    [ m79    => 'wto_inf_m79',     'inf_hand_gl:24',              'us_rangers_01_gl',       { rifle => 1 } ],
+    [ m320    => 'wto_inf_m320',     'inf_hand_gl:30',              'us_rangers_01_gl',       { rifle => 1 } ],
 );
 # The sniper rifles M24, M99, SVDM fire cartridges with a minimum distance of 40 m (decision of the user, 2026-11-14).
 
@@ -102,7 +105,7 @@ my @WEAPONS = (
 # (id => gun mount, ammunition); the squad itself is a copy of the row of $FS_SOURCE in squads.xml.
 # Since 2026-11-14 the panel no longer offers jav, sting, m24, m99 to the group, nor jav, sting to grenadiers
 # (`legacy` in wto.lua); their rows stay here for the saves that already have such fighters.
-my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm rpk74m rpg29 m72);      # W3: rpk74m rpg29 m72
+my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm rpk74m rpg29 m72 m60);      # W3: rpk74m rpg29 m72
 my @FS_AUX = ( [ m9 => 'inf_beretta9mm', 'ammo_9mm:75' ], [ mp5 => 'inf_hkmp5', 'ammo_9mm:225' ], [ hk => 'inf_hk41', 'ammo_556:120' ] );
 my ($FS_SQUAD, $FS_SOURCE) = ('wto_fire_support', 'us_smaw_team_01');
 my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
@@ -116,7 +119,7 @@ my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
 my @FS_GROUPS = (
     { prefix => 'wto_fs_',    template => 'us_infantry_01_m16',  rifle => 'inf_m16', weapons => \@FS_WEAPONS },   # $RIFLE_MOUNT
     { prefix => 'wto_pmcfs_', template => 'us_pmc_escort_ak101', rifle => 'inf_m16', model => [qw(us_pmc_01 us_pmc_04)],
-      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum qmf m21 m60)] },   # W3: qmf
+      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum qmf m21 m60 m79 m320)] },   # W3: qmf
 );
 
 # what is replaced in the template row
@@ -231,29 +234,7 @@ sub optic_copy {
     return $row;
 }
 
-# 1. remove the rows generated earlier
-my $removed = 0;
-my $pos = 0;
-while ((my $s = index($text, '<Row', $pos)) >= 0) {
-    my $e = index($text, '</Row>', $s);
-    last if $e < 0;
-    $e += length('</Row>');
-    my $row = substr($text, $s, $e - $s);
-    my ($first) = $row =~ /<Data[^>]*>(.*?)<\/Data>/s;
-    # W3: a name with "__" is a fixed copy of a prototype with tags made by hand (the PMC squads on the map
-    # "Nit sudby", tools\editor\spawn_squad_proto.pl), not a generated row: it stays
-    if (defined $first && $first =~ /^wto_/ && index($first, '__') < 0) {
-        my $ws = $s;                                    # take the indentation and the line end before the row too
-        $ws-- while $ws > 0 && substr($text, $ws - 1, 1) =~ /[ \t\r\n]/;
-        substr($text, $ws, $e - $ws) = '';
-        $removed++;
-        $pos = $ws;
-    } else {
-        $pos = $e;
-    }
-}
-
-# 2. build the new rows
+# Build the new rows
 my @rows;
 my %riflemen;                                           # family => names of its riflemen, by model number
 for my $fam (@FAMILIES) {
@@ -340,7 +321,42 @@ for my $g (@FS_GROUPS) {
     }
 }
 
-# 3. insert them after the last row of the first table and fix the row count
+my (%pending, @ids);
+for my $row (@rows) {
+    my ($id) = $row =~ /<Data[^>]*>([^<]+)<\/Data>/ or die "missing human id\n";
+    die "duplicate human $id\n" if exists $pending{$id};
+    push @ids, $id;
+    $pending{$id} = $row;
+}
+# Update by sysname before appending new rows. Tagged scenario copies keep their positions.
+my $removed = 0;
+my $pos = 0;
+while ((my $s = index($text, '<Row', $pos)) >= 0) {
+    my $e = index($text, '</Row>', $s);
+    last if $e < 0;
+    $e += length('</Row>');
+    my $row = substr($text, $s, $e - $s);
+    my ($first) = $row =~ /<Data[^>]*>(.*?)<\/Data>/s;
+    # W3: a name with "__" is a fixed copy of a prototype with tags made by hand (the PMC squads on the map
+    # "Nit sudby", tools\editor\spawn_squad_proto.pl), not a generated row: it stays
+    if (defined $first && $first =~ /^wto_/ && index($first, '__') < 0) {
+        if (exists $pending{$first}) {
+            my $new = delete $pending{$first};
+            substr($text, $s, $e - $s) = $new;
+            $pos = $s + length($new);
+            next;
+        }
+        my $ws = $s;                                    # take the indentation and the line end before the row too
+        $ws-- while $ws > 0 && substr($text, $ws - 1, 1) =~ /[ \t\r\n]/;
+        substr($text, $ws, $e - $ws) = '';
+        $removed++;
+        $pos = $ws;
+    } else {
+        $pos = $e;
+    }
+}
+
+@rows = map { $pending{$_} } grep { exists $pending{$_} } @ids;
 my $table_end = index($text, '</Table>');
 die "no </Table>\n" if $table_end < 0;
 my $last_row = rindex($text, '</Row>', $table_end);
@@ -352,7 +368,9 @@ my $count = fix_row_count(\$text, $HUMANS);
 spit($HUMANS, $text);
 printf "humans.xml: removed %d old rows, added %d rows; rows in the table: %d\n", $removed, scalar(@rows), $count;
 
-# 4. squads.xml: the riflemen of every squad take the models in turn
+exit 0 if $humans_only;
+
+# squads.xml: the riflemen of every squad take the models in turn
 my $squads = slurp($SQUADS);
 for my $fam (@FAMILIES) {
     my ($family, $rifleman, $squad, $models, $fixed, $opt) = @$fam;

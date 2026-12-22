@@ -46,13 +46,14 @@ sub find_row {
 
 sub remove_generated {
     my ($t) = @_;
+    my %generated = map { ("wto_${_}_opt" => 1) } (@RIFLES, @MGS);
     my ($removed, $pos) = (0, 0);
     while ((my $s = index($$t, '<Row', $pos)) >= 0) {
         my $e = index($$t, '</Row>', $s);
         last if $e < 0;
         $e += length('</Row>');
         my ($first) = substr($$t, $s, $e - $s) =~ /<Data[^>]*>(.*?)<\/Data>/s;
-        if (defined $first && $first =~ /^wto_inf_/) {
+        if (defined $first && exists $generated{$first}) {
             my $ws = $s;
             $ws-- while $ws > 0 && substr($$t, $ws - 1, 1) =~ /[ \t\r\n]/;
             substr($$t, $ws, $e - $ws) = '';

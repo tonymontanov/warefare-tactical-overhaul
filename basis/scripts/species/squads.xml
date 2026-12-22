@@ -784,7 +784,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">saudi_guard_01</Data></Cell>
-    <Cell><Data ss:Type="String">saudi_guard_02</Data></Cell>
+    <Cell><Data ss:Type="String">saudi_guard_02_m60</Data></Cell>
     <Cell><Data ss:Type="String">saudi_guard_03</Data></Cell>
     <Cell><Data ss:Type="String">saudi_guard_04</Data></Cell>
     <Cell><Data ss:Type="String">saudi_guard_01</Data></Cell>
@@ -985,7 +985,7 @@
     <Cell><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmcfs_m240_m9</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmcfs_m60_m9</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -995,7 +995,7 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">180</Data></Cell>
+    <Cell><Data ss:Type="Number">160</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
@@ -1018,7 +1018,7 @@
     <Cell><Data ss:Type="String">wto_us_delta_rifle2</Data></Cell>
     <Cell><Data ss:Type="String">wto_us_delta_rifle3</Data></Cell>
     <Cell><Data ss:Type="String">us_delta_01_barret</Data></Cell>
-    <Cell><Data ss:Type="String">us_delta_01_minimi</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_01_m60</Data></Cell>
     <Cell><Data ss:Type="String">us_delta_01_gl</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_delta_voices</Data></Cell>
     <Cell><Data ss:Type="String">none</Data></Cell>
@@ -1162,10 +1162,10 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_mg_team_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m249</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m249</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m240</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m240</Data></Cell>
+    <Cell><Data ss:Type="String">us_mg_team_m60_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_mg_team_m60_01</Data></Cell>
+    <Cell><Data ss:Type="String">us_mg_team_m60_02</Data></Cell>
+    <Cell><Data ss:Type="String">us_mg_team_m60_02</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1242,7 +1242,7 @@
     <Cell><Data ss:Type="String">us_green_beret_ptur</Data></Cell>
     <Cell><Data ss:Type="String">us_green_beret_gl</Data></Cell>
     <Cell><Data ss:Type="String">us_green_beret_sniper</Data></Cell>
-    <Cell><Data ss:Type="String">us_green_beret_mg</Data></Cell>
+    <Cell><Data ss:Type="String">us_green_beret_m60</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_green_beret_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>

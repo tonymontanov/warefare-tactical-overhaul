@@ -919,8 +919,8 @@
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s82"><Data ss:Type="String">inf_hand_gl</Data></Cell>
     <Cell ss:StyleID="s81"><Data ss:Type="String">40мм гр.</Data></Cell>
-    <Cell><Data ss:Type="String">40мм осколочные гранаты</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Гранаты для 40-мм револьверного гранатомёта MM-1. &#10;Эффективны против пехоты и лёгкой техники.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell><Data ss:Type="String">40-мм осколочные гранаты</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Эти 40-мм гранаты подходят для M79, ММ-1 и M320.&#10;Эффективны против пехоты и лёгкой техники.&#10;Стрельба ведётся с места.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">

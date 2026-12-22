@@ -2,7 +2,11 @@
 #include "delta_helmet.h"
 #include "pmc_skin.h"
 #include "weapon_atlas.h"
+#include "firearms.h"
+#include "ordnance.h"
+#include "support_variants.h"
 #include "../tests/infantry_meshes.h"
+#include "../tests/launchers.h"
 
 namespace mesh {
 
@@ -33,10 +37,48 @@ struct Models {
         require(read(path)==data,"mismatch: "+path.string());
     }
     void arms(bool sniper) const {
+        if(!sniper)for(auto& [id,spec]:firearms)
+            verify("models/other/"+id+".mld",Firearm().make(id,spec));
         for(auto id:weapons)if(sniper==(id=="wto_m21"))
             verify("models/other/"+id+".mld",Weapon(sniper).encode(id));
         verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
         if(sniper)verify("scripts/lboxes/models/other/wto_m21.lbox",read(game/"basis/scripts/lboxes/models/other/m16lcu.lbox"));
+    }
+    void launchers() const {
+        map<string,Bytes> generated;
+        for(auto& [id,hash]:ordnanceSources)
+            generated[id]=Ordnance().build(id,ordnanceSource(id,game));
+        for(auto& [id,data]:generated)verify("models/other/"+id+".mld",data);
+    }
+    void variants() const {
+        map<fs::path,Bytes> generated;
+        const fs::path rel="scripts/lboxes/models/other";
+        for(string id:{"wto_m60","wto_m79","wto_m320"}){
+            const bool belt=id=="wto_m60";
+            auto b=SupportVariant().build(id);
+            auto offset=get<V>(b,find(b,"FRAM")+64);
+            auto p=find(b,"POST")+16;
+            float front=-1;
+            for(U i=0;i<get(b,p-4);++i)front=max(front,get<float>(b,p+12*i));
+            auto box=read(game/"basis"/rel/(belt?"minimi.lbox":"gl.lbox"));
+            string marker="sight01\tsight\tpyramid\t";
+            auto start=find(box,marker)+marker.size(),end=box.find('\t',start);
+            require(end!=string::npos && box.find("attachment01\t")!=string::npos,id+" template");
+            box.replace(start,end-start,to_string(front+offset[0])+" "+to_string(offset[1])+" "+
+                        to_string(offset[2]+(belt?.069f:.047f)));
+            generated[rel/(id+".lbox")]=box;
+            generated["models/other/"+id+".mld"]=b;
+        }
+        for(auto& [path,b]:generated)verify(path,b);
+    }
+    void missingBoxes() const {
+        const fs::path rel="scripts/lboxes/models/other";
+        verify(rel/"ar_val_p.lbox",read(basis/rel/"wto_qmf.lbox"));
+        verify(rel/"mp5a2.lbox",read(game/"basis"/rel/"hk41.lbox"));
+        auto box=read(game/"basis"/rel/"hkmp5.lbox");
+        string previous="0.296796 0.000918451 0.127753";
+        box.replace(find(box,previous),previous.size(),"0.297518 0.000628 0.155553");
+        verify(rel/"shotgun.lbox",box);
     }
     void uniforms(bool pmc) const {
         map<string,Bytes> generated;
@@ -101,10 +143,17 @@ int wmain(int argc,wchar_t** argv){
         };
         if(want(L"m21"))run.arms(true);
         if(want(L"infantry_models"))run.arms(false);
+        if(want(L"ordnance"))run.launchers();
+        if(want(L"support_variants"))run.variants();
+        if(want(L"weapon_boxes"))run.missingBoxes();
         if(want(L"pmc_skin"))run.uniforms(true);
         if(want(L"allied_skin"))run.uniforms(false);
         if(want(L"delta_helmet"))run.delta();
-        if(want(L"infantry_meshes"))check(run.basis,run.game);
+        if(want(L"infantry_meshes")){
+            check(run.basis,run.game);
+            checkLaunchers(run.basis);
+            checkSupportBoxes(run.basis,run.game);
+        }
         require(known,"unknown mode");
     }catch(const exception& error){
         cerr<<"models: "<<error.what()<<"\n";

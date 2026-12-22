@@ -215,7 +215,7 @@ function WTO.runCommandFile()
 		if (string.find(line, "^namecheck") ~= nil) then
 			for _, n in ipairs({ "us_infantry_01", "us_infantry_01__h110__v81__a110__c80", "us_infantry_01__v121__a90__s110__rinf_m16__tinf_m4", "us_rangers_01__rinf_m4__tinf_hk41", "us_rangers_sniper_01__a110", "us_infantry_01__c80__b2", "us_delta_01__c60__b1__ginf_c4", "us_rangers_01", "us_rangers_01__c330__m4__twto_us_rangers_m24__m5__twto_us_rangers_rpo__m6__twto_us_rangers_m249", "us_infantry_01__m7__twto_us_infantry_m240" }) do
 				local base, state, other = WTO.parseName(n)
-				WTO.log("namecheck " .. n .. " => " .. base .. " vest=" .. state.vest .. " armor=" .. state.armor .. " optics=" .. state.optics .. " special=" .. tostring(state.special) .. " mg=" .. table.concat(state.comp.mg, "+") .. " gl=" .. table.concat(state.comp.gl, "+") .. " sn=" .. table.concat(state.comp.sn, "+") .. " rifle=" .. tostring(state.rifle) .. " (base " .. tostring(WTO.baseRifle(base)) .. ") => " .. WTO.buildName(base, state, other))
+				WTO.log("namecheck " .. n .. " => " .. base .. " vest=" .. state.vest .. " armor=" .. state.armor .. " optics=" .. state.optics .. " special=" .. tostring(state.special) .. " mg=" .. table.concat(state.comp.mg, "+") .. " gr=" .. table.concat(state.comp.gr, "+") .. " gl=" .. table.concat(state.comp.gl, "+") .. " sn=" .. table.concat(state.comp.sn, "+") .. " rifle=" .. tostring(state.rifle) .. " (base " .. tostring(WTO.baseRifle(base)) .. ") => " .. WTO.buildName(base, state, other))
 			end
 			local base, state, other = WTO.parseName("us_rangers_01")
 			state.vest = "heavy" state.armor = "heavy" state.optics = "better"
@@ -473,19 +473,24 @@ WTO.SLOTS =
 -- `imports` in WTO.SQUADS (the PMC, decision of the user, 2026-11-15); other squads keep it while they have it.
 WTO.ROLES =
 {
-	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 60, weapons = {
-		{ id = "m240", title = "M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм." },
-		-- W1 / Могдадишо 93
-		{ id = "m60", title = "M60", cost = -20, desc = "Пулемётчик стоит на 20 КО дешевле, чем с M240. Точность и темп стрельбы снижены." },
+	-- W1. Первый вариант выдаётся при добавлении бойца. Полные цены прежних комплектов сохранены.
+	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 40, weapons = {
+		{ id = "m60", title = "M60", cost = 0, desc = "Штатный пулемёт. Пулемётчик стоит на 20 КО дешевле, чем с M240. Точность и темп стрельбы снижены." },
+		{ id = "m240", title = "M240", cost = 20, desc = "Единый пулемёт под патрон 7,62 мм." },
 		-- W3, 2026-11-26 (user): no longer "with optics"; its own model, a little weaker than M240, longer bursts, more ammunition
-		{ id = "m249", title = "M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше." },
-		{ id = "pkm",  title = "ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
+		{ id = "m249", title = "M249", cost = 70, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше." },
+		{ id = "pkm",  title = "ПКМ", cost = 60, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
 		-- W3, 2026-11-15: RPK-74M, OSV-96, RPG-29 from Syrian Warfare; M72 LAW and "Magnum" - vanilla models
-		{ id = "rpk74m", title = "РПК-74М", cost = 30, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
+		{ id = "rpk74m", title = "РПК-74М", cost = 50, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
+	} },
+	-- W1. Отдельное место гренадера. Цены комплектов прежние, винтовка остаётся у бойца.
+	{ id = "gr", title = "Гренадер", plural = "Гренадеры", cost = 100, weapons = {
+		{ id = "m79", title = "M79", cost = 0, desc = "Однозарядный 40-мм гранатомёт и винтовка отряда. Боезапас бойца — 24 гранаты." },
+		{ id = "mm1", title = "ММ-1", cost = 30, desc = "Автоматический 40-мм гранатомёт против пехоты и винтовка отряда." },
+		{ id = "m320", title = "M320", cost = 15, desc = "Однозарядный 40-мм гранатомёт и винтовка отряда. Боезапас бойца — 30 гранат. Интервал между выстрелами — 4 секунды. Разброс вдвое меньше, чем у M79." },
 	} },
 	{ id = "gl", title = "Гранатомётчик", plural = "Гранатомётчики", cost = 80, weapons = {
 		{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт." },
-		{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
 		{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
 		{ id = "rpg29", title = "РПГ-29", cost = 100, import = true, desc = "Противотанковый гранатомёт со 105-мм тандемной кумулятивной и термобарической гранатами: пробиваемость почти вдвое выше, чем у SMAW." },
 		{ id = "m72",   title = "M72 LAW", cost = 20, desc = "Пять лёгких одноразовых 66-мм гранатомётов: слабее SMAW и бьют ближе, но боец сохраняет свою винтовку." },
@@ -523,29 +528,26 @@ WTO.OPTIC_MG =
 -- brought by a trigger) is offered "fewer" until it takes more.
 WTO.SQUADS =
 {
-	-- W3, 2026-11-25 (user): the marines have one machine gunner with M240 by default and keep at least one; one more
-	-- machine gunner and one grenadier can be taken. No sniper (decision of the user, 2026-11-14); a sniper bought
-	-- earlier can only be removed.
+	-- W1. Морпехи начинают с одного пулемётчика с M60. Можно добавить второго и гранатомётчика.
+	-- Снайпера из старого сохранения можно только снять.
 	us_infantry_01 = { family = "us_infantry", caps = { mg = 2, gl = 1 }, mins = { mg = 1 } },
-	-- W3, 2026-11-25 (user): the rangers have a machine gunner with M240 and a grenadier with MM-1 by default and keep
-	-- at least one of each; one more of each can be taken. No snipers: a sniper bought earlier can only be removed.
-	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gl = 2 }, mins = { mg = 1, gl = 1 } },
+	-- W1. Штатного гренадера с ММ-1 можно снять. Гранатомётчик занимает отдельное место.
+	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gr = 1, gl = 2 }, mins = { mg = 1 } },
 	-- W3: the PMC (decisions of the user, 2026-11-15). `imports = true`: the panel offers them the trophy and
 	-- imported weapons too (`import` in WTO.SLOTS, WTO.ROLES, WTO.SPECIAL_WEAPONS); the army gets only its own.
 	-- All PMC carry the M16 by default (decision of the user, 2026-11-15); other rifles are chosen in the panel.
-	-- «Отряд ЧВК»: four riflemen with models of their own; a machine gunner and a sniper, up to one of each,
-	-- replace riflemen (the squad stays four men); no grenadiers
-	us_pmc_team_01 = { family = "pmc",         caps = { mg = 1, sn = 1 }, imports = true },
+	-- «Отряд ЧВК» начинает с четырёх стрелков. На каждого специалиста уходит место стрелка.
+	us_pmc_team_01 = { family = "pmc",         caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
 	-- «Оперативники ЧВК» - three riflemen, up to one machine gunner and one sniper (decision of the user,
 	-- 2026-11-16); they come to a shop with both, see WTO.DEFAULTS. Since 2026-11-15 (rework of the PMC)
 	-- they are in no shop: the row stays for the saves and the crews of Humvees on the map «Нить судьбы».
-	us_pmc_escort_01 = { family = "pmc_escort", caps = { mg = 1, sn = 1 }, imports = true },
+	us_pmc_escort_01 = { family = "pmc_escort", caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
 	-- «Группа огневой поддержки ЧВК»: two riflemen and a specialist on place 3 with a machine gun,
 	-- a grenade launcher or a sniper rifle - any weapon of the roles `roles` of WTO.ROLES (title, description and
 	-- price - role + weapon - come from there; see specialWeapons below). The specialist is the prototype
 	-- <prefix><weapon id>_<auxiliary weapon id> of humans.xml (tools\native\gen_humans.pl).
 	us_pmc_fs_01   = { caps = {}, fixed = true, imports = true,
-	                   specialist = { place = 3, weapon = "m240", aux = "m9", prefix = "wto_pmcfs_", roles = { "mg", "gl", "sn" } } },
+	                   specialist = { place = 3, weapon = "m60", aux = "m9", prefix = "wto_pmcfs_", roles = { "mg", "gr", "gl", "sn" } } },
 	-- «Расчёт ПТРК ЧВК»: two riflemen and a man with the ATGM "Metis"; only equipment and rifles
 	us_pmc_atgm_01 = { caps = {}, fixed = true, imports = true },
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
@@ -594,10 +596,10 @@ WTO.SQUADS =
 -- 2026-11-16; rows of squads.xml and, for its men with C-4, humans.xml).
 WTO.DEFAULTS =
 {
-	us_pmc_escort_01 = { comp = { mg = { "m249" }, sn = { "m16lcu" } } },
+	us_pmc_escort_01 = { comp = { mg = { "m60" }, sn = { "m16lcu" } } },
 	-- W3, 2026-11-25 (user): the marines and the rangers, see `mins` in WTO.SQUADS
-	us_infantry_01   = { comp = { mg = { "m240" } } },
-	us_rangers_01    = { comp = { mg = { "m240" }, gl = { "mm1" } } },
+	us_infantry_01   = { comp = { mg = { "m60" } } },
+	us_rangers_01    = { comp = { mg = { "m60" }, gr = { "mm1" } } },
 }
 
 -- Special weapons of the specialist of the fire support group (ids as in WTO.ROLES and gen_humans.pl).
@@ -607,10 +609,11 @@ WTO.DEFAULTS =
 WTO.SPECIAL_WEAPONS =
 {
 	{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт. Штатное оружие группы." },
+	{ id = "m60",   title = "Пулемёт M60", cost = 0, desc = "Штатный пулемёт пехоты. Группа становится пулемётным расчётом." },
 	{ id = "m240",  title = "Пулемёт M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм: группа становится пулемётным расчётом." },
 	{ id = "m249",  title = "Пулемёт M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее M240, зато очередь вдвое длиннее и патронов вдвое больше." },   -- W3, 2026-11-26
 	{ id = "pkm",   title = "Пулемёт ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
-	{ id = "mm1",   title = "ММ-1", cost = 50, desc = "Автоматический 40-мм гранатомёт против пехоты." },
+	{ id = "mm1",   title = "ММ-1", cost = 50, legacy = true, desc = "Автоматический 40-мм гранатомёт из прежнего комплекта группы." },
 	{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
 	-- W3, 2026-11-15
 	{ id = "rpk74m", title = "Пулемёт РПК-74М", cost = 30, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: группа становится пулемётным расчётом." },
@@ -1195,7 +1198,11 @@ function WTO.parseName(sysname)
 	end
 	-- fighters stand on the last places of the squad, the first of them on the very last one
 	table.sort(fighters, function(a, b) return a.place > b.place end)
-	for _, fighter in ipairs(fighters) do table.insert(state.comp[fighter.role], fighter.weapon) end
+	for _, fighter in ipairs(fighters) do
+		-- Раньше в двух местах gl могли стоять ММ-1 и SMAW в любом порядке.
+		if fighter.role == "gr" and state.comp.gl[1] then state.glFirst = true end
+		table.insert(state.comp[fighter.role], fighter.weapon)
+	end
 	return base, state, other
 end
 
@@ -1311,7 +1318,11 @@ function WTO.buildName(base, state, other)
 	if (squad ~= nil and squad.family ~= nil) then
 		local list = {}
 		for _, role in ipairs(WTO.ROLES) do
-			for _, weapon in ipairs(state.comp[role.id]) do table.insert(list, weapon) end
+			local id = role.id
+			if state.glFirst then
+				if id == "gr" then id = "gl" elseif id == "gl" then id = "gr" end
+			end
+			for _, weapon in ipairs(state.comp[id]) do table.insert(list, weapon) end
 		end
 		local size = baseSize(base)
 		local count = table.getn(list)
@@ -1793,6 +1804,10 @@ local function panelRows(unit)
 	-- weapons of the fire support group and of the snipers
 	if (tab == "weapons" and squad ~= nil and squad.specialist ~= nil) then
 		local header = nil
+		local function grenadier(id)
+			local role = weaponById(id)
+			return squad.specialist.roles ~= nil and role ~= nil and role.id == "gr"
+		end
 		for _, weapon in ipairs(specialWeapons(squad)) do
 			local id = weapon.id
 			if (offered(weapon, base) or applied.spw == id) then
@@ -1801,18 +1816,27 @@ local function panelRows(unit)
 				table.insert(rows, {
 					text = weapon.title, title = "Специальное оружие: " .. weapon.title, desc = weapon.desc,
 					chosen = (state.spw == id),
-					select = function(st) st.spw = id end,
+					select = function(st)
+						if grenadier(id) then st.spaux = "m9" end
+						st.spw = id
+					end,
 				})
 			end
 		end
-		table.insert(rows, { header = "Вспомогательное оружие специалиста" })
-		for _, weapon in ipairs(WTO.AUX) do
-			local id = weapon.id
-			table.insert(rows, {
-				text = weapon.title, title = "Вспомогательное оружие: " .. weapon.title, desc = weapon.desc,
-				chosen = (state.spaux == id),
-				select = function(st) st.spaux = id end,
-			})
+		-- У гренадера уже есть винтовка. Из прежнего комплекта можно вернуться к M9.
+		local fixedAux = grenadier(state.spw)
+		if not fixedAux or state.spaux ~= "m9" then
+			table.insert(rows, { header = "Вспомогательное оружие специалиста" })
+			for _, weapon in ipairs(WTO.AUX) do
+				local id = weapon.id
+				if not fixedAux or id == "m9" or id == state.spaux then
+					table.insert(rows, {
+						text = weapon.title, title = "Вспомогательное оружие: " .. weapon.title, desc = weapon.desc,
+						chosen = (state.spaux == id),
+						select = function(st) st.spaux = id end,
+					})
+				end
+			end
 		end
 	end
 	if (tab == "weapons" and squad ~= nil and squad.snipers ~= nil and state.snw ~= nil) then
@@ -1888,7 +1912,10 @@ local function panelRows(unit)
 						select = function(st)
 							local list = st.comp[roleId]
 							while (table.getn(list) > count) do table.remove(list) end
-							while (table.getn(list) < count) do table.insert(list, firstWeapon) end
+							while (table.getn(list) < count) do
+								local k = table.getn(list) + 1
+								table.insert(list, (k > offered and applied.comp[roleId][k]) or firstWeapon)
+							end
 						end,
 					})
 				end
@@ -1908,7 +1935,8 @@ local function panelRows(unit)
 				table.insert(rows, { header = staffed and group or (group .. " — отряд не укомплектован") })
 				for _, weapon in ipairs(role.weapons) do
 					local id = weapon.id
-					if (offered(weapon, base) or applied.comp[role.id][k] == id) then
+					local closed = roleId == "gr" and place > (squad.caps.gr or 0)
+					if ((not closed and offered(weapon, base)) or applied.comp[role.id][k] == id) then
 						table.insert(rows, {
 							text = weapon.title,
 							title = group .. ": " .. weapon.title,

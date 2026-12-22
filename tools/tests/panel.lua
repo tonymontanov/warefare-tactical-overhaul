@@ -89,4 +89,190 @@ unit.sysname = "tank_m113_m240_arm"
 openPanel()
 assert(marked())
 WTO.panelClose()
+
+-- Панель показывает десять строк. Проверяем выбор ниже видимой области
+-- через прокрутку и кнопки, затем восстанавливаем комплект по имени.
+local function selectVisible(index)
+    local p = WTO.panel
+    assert(index > 0 and index <= table.getn(p.rows))
+    for step = 1, table.getn(p.rows) do
+        if index <= p.scroll then WTO.onWheel(true)
+        elseif index > p.scroll + WTO.ROWS then WTO.onWheel(false)
+        else
+            WTO.onClick("wto_Buy" .. (index - p.scroll))
+            return
+        end
+    end
+    error("unreachable panel row " .. index)
+end
+unit.type = 3
+local function rowIndex(label)
+    for i, row in ipairs(WTO.panel.rows) do
+        if row.text == label and not row.disabled then return i end
+    end
+end
+local function setCount(group, count)
+    WTO.onClick("wto_Tab2")
+    local found = false
+    for i, row in ipairs(WTO.panel.rows) do
+        if row.header then found = string.find(row.header, group, 1, true) end
+        if found and row.text == count and not row.disabled then selectVisible(i) return end
+    end
+    error(group .. " " .. count)
+end
+local function prepare(id, size)
+    local guys = {}
+    for i = 1, size do table.insert(guys, member) end
+    WTO.infos[id] = {members = guys, specialty = 0, cost = 180}
+end
+local grenades = {{"M79","m79",100}, {"M320","m320",115}, {"ММ-1","mm1",130}}
+for id, size in pairs({us_pmc_fs_01=3, us_rangers_01=6, us_pmc_team_01=4, us_pmc_escort_01=3}) do
+    prepare(id, size)
+    local b, s, o = WTO.parseName(id)
+    assert(WTO.baseRifle(id) == "inf_m16")
+    if WTO.DEFAULTS[id] then
+        for role, choices in pairs(WTO.DEFAULTS[id].comp) do s.comp[role] = choices end
+    end
+    unit.sysname = WTO.buildName(b, s, o)
+    openPanel()
+    local st = WTO.panel.state
+    if id == "us_rangers_01" then
+        assert(st.comp.gr[1] == "mm1" and not st.comp.gl[1] and st.comp.mg[1] == "m60")
+        assert(unit.sysname == id .. "__c170__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m60")
+        setCount("Гренадеры", "нет")
+        setCount("Гранатомётчики", "1")
+        assert(not st.comp.gr[1] and st.comp.gl[1] == "smaw")
+        setCount("Гранатомётчики", "2")
+        setCount("Пулемётчики", "2")
+        setCount("Гренадеры", "1")
+        assert(st.comp.gl[2] == "smaw" and st.comp.mg[2] == "m60")
+    elseif id == "us_pmc_fs_01" then
+        assert(st.spw == "m60")
+        WTO.onClick("wto_Tab3")
+        selectVisible(rowIndex("Автомат HK"))
+        assert(st.spaux == "hk")
+    else
+        assert(not st.comp.gr[1])
+        if id == "us_pmc_escort_01" then setCount("Снайперы", "нет") end
+        setCount("Гренадеры", "1")
+    end
+    WTO.onClick("wto_Tab3")
+    -- У специалиста при смене роли снимается также выбранный выше HK за 50 КО.
+    local start = WTO.priceOf(id, st) - (st.spw and 90 or 100)
+    for _, option in ipairs(grenades) do
+        selectVisible(rowIndex(option[1]))
+        assert((st.spw or st.comp.gr[1]) == option[2])
+        if st.spw then
+            assert(st.spaux == "m9" and not rowIndex("Автомат HK") and not rowIndex("Пистолет M9"))
+        end
+        assert(WTO.priceOf(id, st) == start + option[3])
+        st.sight, st.rifle = "optic", "inf_m4"
+        local name = WTO.buildName(id, st, WTO.panel.other)
+        local base2, state2, other2 = WTO.parseName(name)
+        assert(string.find(name, "__rinf_m16__twto_inf_m4_opt"))
+        assert(string.len(name) < 256 and (state2.spw or state2.comp.gr[1]) == option[2])
+        assert(name == WTO.buildName(base2, state2, other2))
+        st.sight, st.rifle = "mech", "inf_m16"
+    end
+    WTO.panelClose()
+end
+
+-- Полный доступный состав рейнджеров помещается в имя и список тегов движка.
+local b, maxed, rest = WTO.parseName("us_rangers_01")
+maxed.comp.mg, maxed.comp.gl, maxed.comp.gr = {"m249","m249"}, {"smaw","smaw"}, {"m320"}
+maxed.armor, maxed.vest, maxed.optics, maxed.special = "heavy", "heavy", "better", "c4"
+maxed.sight, maxed.rifle = "optic", "inf_hk41"
+local full = WTO.buildName(b, maxed, rest)
+local _, tags = string.gsub(full, "__", "")
+assert(string.len(full) < 256 and tags <= 32, full)
+local b2, fullState, tail = WTO.parseName(full)
+assert(full == WTO.buildName(b2, fullState, tail), full)
+
+-- Прежний специалист ЧВК сохраняет оружие. При переходе на M9 повторной покупки HK нет.
+unit.sysname = "us_pmc_fs_01__c140__m3__twto_pmcfs_mm1_hk"
+openPanel()
+WTO.onClick("wto_Tab3")
+assert(rowIndex("Автомат HK") and not rowIndex("Пистолет-пулемёт MP5K"))
+selectVisible(rowIndex("Пистолет M9"))
+assert(WTO.panel.state.spaux == "m9" and not rowIndex("Автомат HK"))
+WTO.panelClose()
+
+-- Обе расстановки прежней пары отряда рейнджеров сохраняют порядок мест.
+for _, pair in ipairs({{"mm1","smaw"},{"smaw","mm1"}}) do
+    local name = "us_rangers_01__c270__m4__twto_us_rangers_" .. pair[1] ..
+        "__m5__twto_us_rangers_" .. pair[2] .. "__m6__twto_us_rangers_m240"
+    local b, st, other = WTO.parseName(name)
+    assert(WTO.buildName(b, st, other) == name)
+end
+
+-- Снятый с продажи гренадер сохраняется без возможности смены на другой вариант.
+for _, id in ipairs({"us_infantry_01","uk_infantry","us_cia_team_01","wto_fire_support"}) do
+    prepare(id, 5)
+    local text = table.concat(WTO.debugRows(id, 3), "\n")
+    for _, option in ipairs(grenades) do assert(not string.find(text, option[1], 1, true)) end
+end
+unit.sysname = "us_infantry_01__c100__m5__twto_us_infantry_m79"
+openPanel()
+WTO.onClick("wto_Tab3")
+assert(rowIndex("M79") and not rowIndex("ММ-1") and not rowIndex("M320"))
+setCount("Гренадеры", "нет")
+assert(not WTO.panel.state.comp.gr[1])
+setCount("Гренадеры", "1")
+assert(WTO.panel.state.comp.gr[1] == "m79")
+WTO.panelClose()
+
+-- Добавление пулемётчика через вкладку комплектации, включая отряды
+-- без пулемётчика в таблице и без стартовой выдачи через DEFAULTS.
+for id, squad in pairs(WTO.SQUADS) do
+    if squad.caps.mg and not squad.fixed then
+        WTO.infos[id] = {members = {member,member,member,member}, specialty = 0, cost = 200}
+        unit.sysname = id
+        openPanel()
+        WTO.onClick("wto_Tab2")
+        for i, row in ipairs(WTO.panel.rows) do
+            if row.header and string.find(row.header, "Пулемётчики") then
+                selectVisible(i + 2)
+                break
+            end
+        end
+        assert(WTO.panel.state.comp.mg[1] == "m60", id)
+        WTO.onClick("wto_Tab3")
+        for _, item in ipairs({{"M240",60},{"M249",110},{"M60",40}}) do
+            local index = 0
+            for i, row in ipairs(WTO.panel.rows) do
+                if row.text == item[1] and not row.disabled then index = i break end
+            end
+            selectVisible(index)
+            local s = WTO.panel.state
+            assert(WTO.priceOf(id, s) == item[2], id)
+            local _, saved = WTO.parseName(WTO.buildName(id, s, WTO.panel.other))
+            assert(saved.comp.mg[1] == string.lower(item[1]), id)
+        end
+        WTO.panelClose()
+    end
+end
+
+-- При создании резерва явное снаряжение и техника должны остаться как есть.
+local preset = "us_infantry_01__c60__m7__twto_us_infantry_m240"
+local reserve = {}
+for _, id in ipairs({"us_infantry_01", "us_rangers_01", "us_pmc_escort_01", preset}) do
+    table.insert(reserve, {type = 3, sysname = id})
+end
+table.insert(reserve, {type = 0, sysname = "tank_m113_m240"})
+WTO.loadNative = function() return true end
+wto.getPool = function() return {reserve = reserve} end
+local replacements = 0
+function WTO.setPrototype(list, index, name)
+    assert(list == "reserve" and index <= 3)
+    replacements = replacements + 1
+    reserve[index].sysname = name
+    return true
+end
+WTO.applyDefaults()
+WTO.applyDefaults()
+assert(replacements == 3 and reserve[4].sysname == preset and reserve[5].sysname == "tank_m113_m240")
+for i = 1, 3 do
+    local _, saved = WTO.parseName(reserve[i].sysname)
+    assert(saved.comp.mg[1] == "m60")
+end
 print("WTO panel OK")
