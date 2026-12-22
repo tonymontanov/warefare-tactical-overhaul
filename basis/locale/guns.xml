@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="91" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="94" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -531,6 +531,18 @@
    <Row>
     <Cell><Data ss:Type="String">wto_inf_m320_add</Data></Cell>
     <Cell><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_svd</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперская винтовка СВД</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svd_desc</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Самозарядная снайперская винтовка Драгунова.&#10;Использует стандартные патроны калибра 7,62x54 мм.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svd_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
 </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

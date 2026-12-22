@@ -54,6 +54,17 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     auto u=[&](size_t o){return size_t(get(b,o));};
     auto stem=path.stem().string();
     expect(b,0,"MLMS");
+    // У исходного импорта Q Mini Fix другая структура материалов и текстуры other.
+    // Эталон целиком закреплён на версии d35801e, генератор его не перезаписывает.
+    if(stem=="wto_qmf"){
+        require(sha(b)=="c3270ea544ad3b347ebe7b17dd62885819648caa0f6e3bd636290fbf0c34fd40","Q Mini Fix changed");
+        for(string name:{"qmf","qmf_s"}){
+            require(b.find("other\\"+name+".tga")!=string::npos,"Q Mini Fix material");
+            expect(read(root/"textures/other"/(name+".dds")),0,"DDS ");
+        }
+        cout<<"wto_qmf.mld  d35801e SHA-256 OK\n";
+        return;
+    }
     size_t textures=0;
     for(size_t p=0;(p=b.find("people\\",p))!=string::npos;) {
         p+=7;
@@ -224,7 +235,7 @@ inline void check(fs::path root,fs::path game) {
     map<string,string> guns;
     for(auto& row:models(species/"guns.xml",22)) guns[row.first]=row.second;
     const map<string,string> expected={{"inf_m4","m4"},{"wto_inf_m4_opt","m4lcu"},{"inf_m4lcu","m4lcu"},
-        {"inf_m16","m16"},{"wto_inf_m16_opt","m16lcu"},{"inf_m16lcu","m16lcu"},{"inf_minimi","minimi"},
+        {"inf_m16","m16"},{"wto_inf_m16_opt","m16lcu"},{"inf_m16lcu","wto_sdmr"},{"inf_minimi","minimi"},
         {"wto_inf_minimi_opt","wto_m240_opt"},{"inf_minimi_optics","wto_m249"},
         {"wto_inf_minimi_optics_opt","wto_m249_opt"},{"inf_m60","wto_m60"},{"inf_m21","wto_m21"},
         {"wto_inf_m79","wto_m79"},{"wto_inf_m320","wto_m320"},
@@ -234,7 +245,7 @@ inline void check(fs::path root,fs::path game) {
         {"inf_barret","barret"},{"inf_osv96","sv94"},{"inf_hk41","hk41"},{"wto_inf_hk41_opt","wto_hk41_opt"},
         {"inf_mp5a2","mp5a2"},{"inf_m24","m24"},{"inf_magnum","wto_magnum"},{"inf_qmf","wto_qmf"},
         {"inf_ak101","ak74m"},{"wto_inf_ak101_opt","wto_ak74m_opt"},{"inf_val","ar_val_p"},
-        {"inf_svdm","svd"},{"inf_hkmp5","hkmp5"},{"inf_shotgun","shotgun"},{"inf_aksu74","aksu"},
+        {"inf_svd","wto_svd"},{"inf_svdm","svd"},{"inf_hkmp5","hkmp5"},{"inf_shotgun","shotgun"},{"inf_aksu74","aksu"},
         {"inf_pkm","pk"},{"wto_inf_pkm_opt","wto_pkm_opt"},{"inf_rpkm74","rpk74"},{"wto_inf_rpkm74_opt","wto_rpk74_opt"}};
     for(auto& [key,file]:guns)if(!file.empty() && file!="mesh")require(expected.count(key),key+" untested weapon");
     set<string> weapons,skins,wanted;
@@ -243,7 +254,7 @@ inline void check(fs::path root,fs::path game) {
         weapons.insert(id);
     }
     cout<<"MLD / vertices / triangles / tracks\n";
-    require(weapons.size()==41 && expected.size()==45,"weapon inventory");
+    require(weapons.size()==43 && expected.size()==46,"weapon inventory");
     for(auto& id:weapons){
         validate(root,game,root/"models/other"/(id+".mld"),false);
         auto rel=fs::path("scripts/lboxes/models/other")/(id+".lbox");

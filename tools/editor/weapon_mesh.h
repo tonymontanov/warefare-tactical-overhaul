@@ -131,7 +131,7 @@ struct Weapon {
                 double c=cos(angle)/cos(pi/sides),s=sin(angle)/cos(pi/sides);
                 // Верхняя грань прямоугольника должна быть строго горизонтальна.
                 if(sides==4 && i==1) s=sin(pi/4)/cos(pi/4);
-                double scale=m21?1:.001;
+                double scale=.001;
                 r.push_back({x*scale,(y+w*c)*scale,(z+h*s)*scale});
             }
             rings.push_back(r);
@@ -253,23 +253,7 @@ struct Weapon {
             bar(-196,-179,132,15,8,METAL);
         }
     }
-    void rifle(bool compact, bool scope) {
-        double end=compact?372:512, a=end-204;
-        rifleStock(compact);
-        rifleLower();
-        loft({{-226,66,17,22},{-212,66,20,25},{-35,66,20,25},
-              {-14,66,17,21}},METAL,12);
-        bar(-222,-22,50,21,7,DARK);
-        bar(-231,-206,87,24,4,BLACK);
-        bar(-154,-64,68,21,9,BLACK);
-        bar(-151,-67,69,22,6,DARK,-1);
-        ring(-158,-60,57,3,METAL,-22);
-        profile({{-174,58},{-155,58},{-159,77},{-172,76}},7,DARK,-20);
-        bar(-212,-182,58,8,7,DARK,-20,11);
-        bar(-215,-208,57,10,9,BLACK,-20);
-        bar(-104,-46,27,3,3,DARK,19);
-        rifleSight(scope);
-
+    void rifleHandguard(double a,bool compact){
         // Короткое цевьё с боковыми планками и длинное с плавным сужением.
         loft({{-26,67,25,26},{-18,67,35,36},{0,67,33,34}},BLACK,12);
         loft({{-2,67,32,34},{a-8,67,26,28},{a,67,25,27}},RUBBER,12);
@@ -284,7 +268,28 @@ struct Weapon {
             for(int x=6;x<a-13;x+=12)bar(x,x+7,67,5,8,BLACK,y);
         }
         ring(a-6,a+2,67,29,BLACK);
-        ring(a,end-43,67,10,METAL);
+    }
+    void rifle(bool compact, bool scope, bool sdm=false) {
+        double end=compact?372:512, a=end-204;
+        rifleStock(compact);
+        rifleLower();
+        loft({{-226,66,17,22},{-212,66,20,25},{-35,66,20,25},
+              {-14,66,17,21}},METAL,12);
+        bar(-222,-22,50,21,7,DARK);
+        bar(-231,-206,87,24,4,BLACK);
+        bar(-154,-64,68,21,9,BLACK);
+        bar(-151,-67,69,22,6,DARK,-1);
+        ring(-158,-60,57,3,METAL,-22);
+        profile({{-174,58},{-155,58},{-159,77},{-172,76}},7,DARK,-20);
+        bar(-212,-182,58,8,7,DARK,-20,11);
+        bar(-215,-208,57,10,9,BLACK,-20);
+        bar(-104,-46,27,3,3,DARK,19);
+        if(sdm) sdmScope();
+        else rifleSight(scope);
+
+        if(sdm) sdmHandguard(a);
+        else rifleHandguard(a,compact);
+        ring(a,end-43,67,sdm?12:10,METAL);
         ring(a+3,a+14,67,15,DARK);
         ring(a+37,a+49,67,15,DARK);
         bar(a+4,a+49,77,10,6,DARK);
@@ -398,58 +403,15 @@ struct Weapon {
         }
         tip(end,69);
     }
-    void marksman() {
-        loft({{-.51,-.059,.022,.061},{-.49,-.059,.024,.062}},5);
-        loft({{-.49,-.059,.024,.061},{-.395,-.045,.023,.055},{-.30,-.037,.023,.052},
-              {-.253,-.048,.021,.036},{-.216,-.060,.019,.028},{-.192,-.050,.020,.032},
-              {-.172,-.031,.020,.034},{-.132,-.016,.025,.039},{.048,-.010,.026,.031},
-              {.195,-.002,.021,.023},{.224,.001,.019,.021}},0,12);
-        loft({{-.46,.001,.019,.010},{-.417,.007,.022,.017},{-.302,.010,.022,.018},{-.279,.004,.021,.015}},1);
-        bar(-.153,.038,.030,.023,.022,2);
-        bar(-.153,-.119,.056,.025,.009,3);
-        bar(-.088,.053,.048,.019,.008,4);
-        loft({{.034,.026,.024,.016},{.199,.026,.021,.015},{.223,.024,.018,.012}},1);
-        bar(.206,.229,.012,.022,.030,3);
-        loft({{.225,.028,.011,.011},{.468,.028,.010,.010}},2);
-        loft({{.223,.003,.009,.009},{.376,.006,.009,.009}},3);
-        bar(.365,.383,.020,.014,.026,2);
-        bar(.374,.385,.055,.006,.016,3);
-        loft({{.458,.028,.014,.014},{.516,.028,.014,.014}},3,8,0,5);
-        for(double x : {.46,.475,.49}) {
-            loft({{x,.028,.015,.015},{x+.004,.028,.015,.015}},4);
-        }
-        loft({{-.061,-.070,.019,.048},{.002,-.068,.019,.054}},2,4);
-        bar(-.063,.004,-.117,.021,.007,3,0,-.005);
-        for(double x : {-.049,-.032,-.015}) {
-            bar(x,x+.005,-.078,.020,.034,3);
-        }
-        bar(-.145,-.064,-.075,.008,.005,3);
-        bar(-.153,-.142,-.061,.009,.017,3);
-        bar(-.078,-.069,-.055,.009,.022,3);
-        for(double x : {-.100,.010}) {
-            bar(x,x+.020,.079,.016,.028,3);
-        }
-        loft({{-.195,.110,.024,.024},{-.130,.110,.024,.024},{-.115,.110,.016,.016},{.037,.110,.016,.016},{.088,.110,.032,.032},{.128,.110,.032,.032}},3,12,0,6);
-        for(auto [x,r]: vector<pair<double,double>>{{-.190,.026},{-.106,.020},{.004,.020},{.117,.034}}) {
-            loft({{x,.110,r,r},{x+.010,.110,r,r}},2,12);
-        }
-        bar(-.056,-.030,.133,.019,.012,2);
-        for(double y:{-.023,.023}){
-            bar(-.130,.180,-.007,.003,.003,1,y,.008);
-            bar(-.198,-.151,-.053,.002,.003,1,y,.030);
-        }
-        for(int i=0;i<9;i++)bar(.045+i*.016,.055+i*.016,.033,.022,.005,3);
-        bar(-.147,-.093,.040,.006,.007,4,-.024);
-        bar(-.139,-.132,-.054,.004,.014,3);
-        for(double y:{-.013,.013})bar(.46,.49,.028,.002,.003,5,y);
-        bar(-.192,-.184,.109,.029,.005,2);
-        bar(-.081,-.055,.110,.025,.009,2);
-    }
-
+#include "sniper_us.h"
     Bytes encode(string id) {
         V offset;
         if(m21){marksman();offset={.210408f,-.000798f,.037809f};}
-        else if(id[0]=='m' && id!="minimi"){
+        else if(id=="wto_sdmr"){
+            dz=-.014f;
+            offset={.210408f,-.000798f,.037809f};
+            rifle(false,true,true);
+        } else if(id[0]=='m' && id!="minimi"){
             bool scope=id.find("lcu")!=string::npos;
             dz=scope?-.014f:0;
             offset=scope?V{.210408f,-.000798f,.037809f}:V{.222548f,.001396f,.040808f};
@@ -469,7 +431,7 @@ struct Weapon {
             else append(out,v);
         };
         auto write=[&](auto... vs){(emit(vs),...);};
-        const bool wood=m21 || id=="wto_m79" || id=="aksu" || id=="rpk74" || id=="wto_rpk74_opt";
+        const bool wood=m21 || id=="wto_m79" || id=="wto_svd" || id=="aksu" || id=="rpk74" || id=="wto_rpk74_opt";
         string name=m21?"wto_m21_marksman_skin":"wto_"+id;
         name.resize(21,'_');
         U null=0xffffffff;
@@ -522,5 +484,5 @@ struct Weapon {
         return out;
     }
 };
-inline const vector<string> weapons={"m4","m4lcu","m16","m16lcu","minimi","wto_m240_opt","wto_m249","wto_m249_opt","wto_m21"};
+inline const vector<string> weapons={"m4","m4lcu","m16","m16lcu","minimi","wto_m240_opt","wto_m249","wto_m249_opt","wto_m21","wto_sdmr"};
 }

@@ -14,14 +14,14 @@ inline const map<string,GunSpec> firearms=[]{
     m["ak74m"]=m["wto_ak74m_opt"]={-220.6,702.8,90.1,33,{0,0,0},0};
     m["rpk74"]=m["wto_rpk74_opt"]={-205.7,867.5,89.25,36,{0,0,0},0};
     m["aksu"]={-258.7,258.7,74.35,-185,{.226685f,.000110f,.010706f},16};
-    m["ar_val_p"]=m["wto_qmf"]={-416.3,429.2,51.55,-88,{.115257f,.003603f,.017578f},0,1.106425f};
+    m["ar_val_p"]={-416.3,429.2,51.55,-88,{.115257f,.003603f,.017578f},0,1.106425f};
     m["barret"]={-630.3,630.3,57.65,-263,{.30745f,-.000498f,.042576f},47.84f};
     m["sv94"]={-836.7,698.1,97.85,-482,{.521087f,0,-.008089f},0};
     m["hk41"]=m["wto_hk41_opt"]=m["mp5a2"]={-459.5,459.5,92.85,-127,{.156398f,.002568f,.033874f},16};
     m["hkmp5"]=m["shotgun"]={-170.3,170.3,92.4,-103,{.127218f,.000628f,.063153f},16};
     m["m24"]={-602.6,602.6,28.6,-313,{.345574f,.003088f,.044471f},16};
     m["pk"]=m["wto_pkm_opt"]={-536.6,536.6,83,-239,{.270591f,-.003242f,.006959f},22.4f};
-    m["svd"]={-567.7,567.7,33.3,-287,{.321334f,.002746f,.048397f},22.4f};
+    m["wto_svd"]=m["svd"]={-567.7,567.7,33.3,-287,{.321334f,.002746f,.048397f},22.4f};
     m["wto_magnum"]={-650.6,650.6,29.9,-309,{.345532f,.003441f,.087917f},47.84f};
     return m;
 }();
@@ -312,25 +312,18 @@ struct Firearm:Weapon {
         bar(end-34,end-21,-16,11,23,BLACK);
         bar(end-15,end-9,17,4,4,EDGE);
     }
-    void quiet(bool bolt){
+    void quiet(){
         stock(METAL,true);grip(RUBBER);receiver(186);
-        if(bolt){
-            bar(95,154,-84,14,47,METAL);
-            bar(92,157,-130,16,6,BLACK);
-            bar(3,68,4,9,6,EDGE,-23);
-            bar(0,10,-11,7,19,DARK,-34);
-        }else{
-            strip({{146,0,-151,30,14},{131,0,-97,31,15},{122,0,-38,30,15}},DARK,.3);
-            bar(114,176,-159,15,4,BLACK,0,18);
-        }
-        ring(175,end,0,bolt?19:22,DARK);
-        double h=bolt?345:280;
+        strip({{146,0,-151,30,14},{131,0,-97,31,15},{122,0,-38,30,15}},DARK,.3);
+        bar(114,176,-159,15,4,BLACK,0,18);
+        ring(175,end,0,22,DARK);
+        double h=280;
         loft({{161,0,25,33},{h,0,24,30}},RUBBER);
         for(double x=176;x<h-12;x+=19)bar(x,x+10,1,25,9,BLACK);
         ring(h,end,0,23,METAL);
         for(double x:{h+2,h+17,end-40,end-11})ring(x,x+8,0,24,BLACK);
-        if(!bolt)post(end-51);
-        glass(-71,74,bolt);
+        post(end-51);
+        glass(-71,74,false);
     }
     void belt(){
         // Сквозной полимерный приклад с широким затыльником и окном для руки.
@@ -402,90 +395,9 @@ struct Firearm:Weapon {
         for(double y:{-15.,15.})bar(end-48,end-9,0,2,4,BLACK,y);
         if(optic)glass(-69,82,true);
     }
-    void precision(bool mag,bool svd){
-        if(svd){
-            // Единый вырез приклада тянется до тыльной стороны рукоятки.
-            bar(back,back+16,-36,23,70,BLACK);
-            bar(back+9,-21,5,17,15,DARK,0,-12);
-            bar(back+20,back+133,27,19,10,RUBBER);
-            bar(back+9,back+52,-35,17,54,DARK);
-            bar(back+7,-25,-95,15,12,DARK,0,-34);
-            bar(-48,3,-22,17,26,DARK);
-        }
-        else{
-            int tone=mag?KHAKI:GREEN;
-            loft({{back,-30,20,68},{back+38,-30,24,69},{-124,-18,22,49},
-                  {-58,-44,17,25},{-21,-48,19,28},{32,-28,23,30},{164,-24,24,26}},tone,12);
-            bar(back,back+14,-30,24,69,BLACK);
-            loft({{back+34,30,22,11},{-121,30,20,12}},RUBBER);
-        }
-        double h=svd?476:mag?512:470;
-        ring(-30,end,0,mag?14:11,METAL);
-        bar(-27,197,4,22,22,DARK);
-        bar(-70,168,28,16,6,BLACK);
-        if(svd){
-            bar(-22,94,-30,18,14,DARK);
-            bar(26,90,-32,19,6,METAL);
-            bar(-12,10,-20,20,7,BLACK);
-            grip(RUBBER);
-        }else{
-            bar(0,89,-77,8,4,DARK);bar(78,87,-56,8,24,DARK);
-            bar(33,39,-53,6,16,METAL);
-            bar(0,109,8,8,6,EDGE,-21);
-            bar(0,10,-8,7,17,BLACK,-31);
-            bar(-4,14,-28,11,8,RUBBER,-33);
-        }
-        if(mag||svd){
-            strip({{146,0,-139,35,16},{130,0,-83,35,16},{128,0,-23,35,16}},DARK,.22);
-            bar(110,183,-145,17,5,BLACK,0,15);
-            for(double x:{110.,124.,138.,152.})bar(x,x+5,-98,17,30,METAL,0,13);
-        }
-        loft({{156,-15,24,32},{h-25,-11,21,26},{h,-11,18,21}},svd?KHAKI:mag?KHAKI:GREEN);
-        ring(h-9,h+5,-6,24,BLACK);
-        if(svd){
-            ring(161,h+60,22,12,METAL);
-            for(double x=197;x<h-28;x+=33)bar(x,x+19,2,23,6,BLACK);
-            post(end-104);tip(end,0);
-        }else{
-            ring(end-23,end,0,14,BLACK);
-            bipod(h-29);
-            if(mag)tip(end,0);
-        }
-        glass(-120,74,true);
-    }
-    void heavy(bool bullpup){
-        if(bullpup){
-            bar(back,back+20,-28,23,72,RUBBER);
-            loft({{back+12,0,30,46},{back+46,0,33,49},{208,0,32,47},{252,0,28,43}},KHAKI);
-            bar(back+24,-121,43,24,8,RUBBER);
-            bar(-160,200,-42,23,11,DARK);
-            bar(-160,202,48,18,7,DARK);
-            for(double x=80;x<219;x+=29)bar(x,x+16,4,34,7,BLACK);
-        }else{
-            stock(KHAKI);receiver(293);
-            bar(-20,260,32,27,18,DARK);
-            bar(94,206,-94,20,63,METAL);
-            bar(90,212,-153,23,9,BLACK);
-            for(double x=116;x<192;x+=22)bar(x,x+6,-92,21,52,DARK);
-        }
-        grip(RUBBER);
-        ring(188,end-94,0,18,METAL);
-        double h=bullpup?260:505;
-        if(!bullpup){
-            ring(255,h,0,27,BLACK);
-            ring(277,311,0,34,METAL);
-            bar(308,h,-30,19,17,DARK);
-            bar(286,316,5,35,38,DARK);
-        }
-        bipod(h-24);
-        ring(end-126,end-83,0,22,BLACK);
-        loft({{end-91,0,27,24},{end-72,0,41,31},{end,0,42,32}},DARK,4);
-        for(double x:{end-67,end-36})bar(x,x+19,0,43,24,BLACK);
-        bar(end-7,end,0,43,32,METAL);
-        ring(end-3,end,0,15,BLACK);
-        glass(-71,96,true);
-        bar(-43,196,54,17,8,BLACK);
-    }
+#include "sniper_heavy.h"
+#include "sniper_classic.h"
+#include "sniper_bolt.h"
     Bytes make(const string& id,const GunSpec& spec){
         back=spec.rear-spec.grip;end=spec.tip-spec.grip;
         optic=id.find("_opt")!=string::npos;
@@ -494,10 +406,14 @@ struct Firearm:Weapon {
         else if(id=="hk41"||id=="wto_hk41_opt"||id=="hkmp5"||id=="mp5a2")
             hk(id=="mp5a2"||id=="hkmp5",id=="hkmp5");
         else if(id=="shotgun")shotgun();
-        else if(id=="wto_qmf"||id=="ar_val_p")quiet(id=="wto_qmf");
+        else if(id=="ar_val_p")quiet();
         else if(id=="pk"||id=="wto_pkm_opt")belt();
-        else if(id=="m24"||id=="svd"||id=="wto_magnum")precision(id=="wto_magnum",id=="svd");
-        else if(id=="barret"||id=="sv94")heavy(id=="barret");
+        else if(id=="m24")remington24();
+        else if(id=="svd")dragunov();
+        else if(id=="wto_svd")classicSvd();
+        else if(id=="wto_magnum")lapua();
+        else if(id=="barret")barrett99();
+        else if(id=="sv94")osv96();
         else require(false,id);
         for(auto& q:vertices){
             q[0]+=float(spec.grip*.001);

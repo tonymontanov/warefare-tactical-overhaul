@@ -43,6 +43,10 @@ struct Models {
             verify("models/other/"+id+".mld",Weapon(sniper).encode(id));
         verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
         if(sniper)verify("scripts/lboxes/models/other/wto_m21.lbox",read(game/"basis/scripts/lboxes/models/other/m16lcu.lbox"));
+        else {
+            verify("scripts/lboxes/models/other/wto_sdmr.lbox",read(game/"basis/scripts/lboxes/models/other/m16lcu.lbox"));
+            verify("scripts/lboxes/models/other/wto_svd.lbox",read(game/"basis/scripts/lboxes/models/other/svd.lbox"));
+        }
     }
     void launchers() const {
         map<string,Bytes> generated;

@@ -3,6 +3,7 @@
 #include "population_sources.h"
 #include "population_view.h"
 #include "population_rigid.h"
+#include "population_svd.h"
 #include "../tests/crew_poses.h"
 
 namespace mesh {
@@ -211,7 +212,7 @@ int wmain(int argc,wchar_t** argv){
             crewPoses(populationBasis,populationGame);
             return 0;
         }
-        require(mode=="verify"||mode=="sample"||mode=="write"||mode=="preview"||mode=="audit");
+        require(mode=="verify"||mode=="sample"||mode=="write"||mode=="preview"||mode=="audit"||mode=="svd_preview");
         set<string> names;
         for(auto& row:models(populationBasis/"scripts/species/humans.xml",13))
             if(!row.second.empty()&&row.second!="mesh")names.insert(row.second);
@@ -219,8 +220,25 @@ int wmain(int argc,wchar_t** argv){
         for(int i=1;i<=6;i++)names.erase(numbered("us_pmc",i));
         require(names.size()==populationSources.size()&&names.size()==80,"unexpected model inventory");
         map<string,Bytes> pending;
+        map<string,string> expected;
+        auto stage=[&](string key,const Bytes& src,const Bytes& out,const Bytes& previous){
+            auto path=dir/(key+".mld");
+            if(mode=="write"){
+                if(fs::exists(path)){
+                    auto current=read(path);
+                    if(current==out)return;
+                    require(current==src||current==previous,"local edits "+key);
+                    expected[key]=sha(current);
+                }
+                pending.emplace(key,out);
+            }else if(mode!="sample"&&mode!="audit"&&mode!="svd_preview")require(read(path)==out,"mismatch "+key);
+        };
+        unique_ptr<Sheet> svd;
+        if(mode=="svd_preview")svd=make_unique<Sheet>(4);
+        int line=0;
         for(auto& name:names){
             id=name;
+            if(svd&&!embeddedSvd.count(id))continue;
             if(mode=="sample"&&id!="ar_infantry_01_ak"&&id!="ar_mojahed_01_ak"&&
                id!="civil_01_skinned"&&id!="girl_01_skinned"&&id!="saudi_crew_01")continue;
             auto src=original(id);
@@ -230,19 +248,27 @@ int wmain(int argc,wchar_t** argv){
             cout<<id<<" "<<model.faces.size()<<" "<<model.adjusted;
             checkModel(src,out,id);
             cout<<endl;
-            auto path=dir/(id+".mld");
-            if(mode=="write"){
-                if(fs::exists(path)){
-                    auto current=read(path);
-                    if(current==out)continue;
-                    require(current==src,"local edits");
-                }
-                pending.emplace(id,out);
-            }else if(mode!="sample"&&mode!="audit")require(read(path)==out,"mismatch");
+            if(!embeddedSvd.count(id)){stage(id,src,out,src);continue;}
+            auto& spec=embeddedSvd.at(id);
+            auto lod=id+"_lod1";
+            auto rel=fs::path("basis/animations/new/skin")/(lod+".mld");
+            auto backup=populationGame/"_wto_vanilla"/rel;
+            auto low=read(fs::exists(backup)?backup:populationGame/rel);
+            require(sha(low)==spec.distantSha,"unexpected original "+lod);
+            auto nearOut=removeSvd(out,get(src,find(src,"POST")+12),spec,false);
+            auto farOut=removeSvd(low,get(low,find(low,"POST")+12),spec,true);
+            stage(id,src,nearOut,out);
+            stage(lod,low,farOut,low);
+            if(svd){
+                auto clip=animation(id,0);
+                for(int level=0;level<=1;level++,line++)for(int col=0;col<=1;col++)
+                    render(*svd->image,col,line,level?(col?farOut:low):(col?nearOut:out),clip,.65,574,{.41,0,1.18});
+            }
         }
+        if(svd)svd->write(fs::temp_directory_path()/"population_svd.png");
         for(auto& [key,bytes]:pending){
             auto path=dir/(key+".mld");
-            require(!fs::exists(path)||sha(read(path))==populationSources.at(key),"local edits "+key);
+            require(expected.count(key)?fs::exists(path)&&sha(read(path))==expected.at(key):!fs::exists(path),"local edits "+key);
             save(path,bytes);
             require(read(path)==bytes,"write verification "+key);
         }

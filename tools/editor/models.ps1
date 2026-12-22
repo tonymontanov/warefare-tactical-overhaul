@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('all','m21','infantry_models','ordnance','support_variants','weapon_boxes','pmc_skin','allied_skin','delta_helmet','infantry_meshes','population','crew_poses')]
+    [ValidateSet('all','m21','infantry_models','ordnance','support_variants','weapon_boxes','pmc_skin','allied_skin','delta_helmet','infantry_meshes','population','crew_poses','weapon_sheets')]
     [string]$Mode='all',
     [string]$Basis=(Join-Path $PSScriptRoot '..\..\basis'),
     [string]$GameDir='D:\Games\Warfare',
@@ -15,7 +15,13 @@ $exe=Join-Path $temp 'models.exe'
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..\..')
 try {
     $action=if($Write){'write'}else{'verify'}
-    if ($Mode -notin 'population','crew_poses') {
+    if ($Mode -eq 'weapon_sheets') {
+        & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'weapon_sheets.cpp') -municode -lshlwapi -lbcrypt -lgdiplus -lgdi32 -o $exe
+        if($LASTEXITCODE){throw 'Weapon sheet build failed'}
+        $dest = if ($Write) { 'docs/framework/research/weapons' } else { $temp }
+        & $exe $Basis $GameDir $dest
+        if($LASTEXITCODE){throw 'Weapon sheet render failed'}
+    } elseif ($Mode -notin 'population','crew_poses') {
         & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'models.cpp') -municode -lshlwapi -lbcrypt -o $exe
         if($LASTEXITCODE){throw 'Model build failed'}
         & $exe $Mode.ToLowerInvariant() $Basis $GameDir $action
