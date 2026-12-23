@@ -57,7 +57,7 @@ struct Models {
     void variants() const {
         map<fs::path,Bytes> generated;
         const fs::path rel="scripts/lboxes/models/other";
-        for(string id:{"wto_m60","wto_m79","wto_m320"}){
+        for(string id:{"wto_m60","wto_m79","wto_m320","wto_mm1"}){
             const bool belt=id=="wto_m60";
             auto b=SupportVariant().build(id);
             auto offset=get<V>(b,find(b,"FRAM")+64);
@@ -78,7 +78,13 @@ struct Models {
     void missingBoxes() const {
         const fs::path rel="scripts/lboxes/models/other";
         verify(rel/"ar_val_p.lbox",read(basis/rel/"wto_qmf.lbox"));
-        verify(rel/"mp5a2.lbox",read(game/"basis"/rel/"hk41.lbox"));
+        verify(rel/"wto_ak47.lbox",read(basis/rel/"ak74m.lbox"));
+        verify(rel/"wto_pk.lbox",read(game/"basis"/rel/"pk.lbox"));
+        verify(rel/"wto_rpk.lbox",read(basis/rel/"rpk74.lbox"));
+        auto mp=read(game/"basis"/rel/"hk41.lbox");
+        string sight="0.60788 0.00317742 0.126049";
+        mp.replace(find(mp,sight),sight.size(),"0.421398 0.002568 0.126724");
+        verify(rel/"mp5a2.lbox",mp);
         auto box=read(game/"basis"/rel/"hkmp5.lbox");
         string previous="0.296796 0.000918451 0.127753";
         box.replace(find(box,previous),previous.size(),"0.297518 0.000628 0.155553");

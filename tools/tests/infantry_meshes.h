@@ -214,7 +214,7 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     expect(b,anim,"VLAR"); expect(b,anim+8,"ANTR"); expect(b,tracks,"VLAR");
     const set<string> fixed={"us_cia_op_01","wt_delta_01","wt_delta_04","wt_delta_05","wt_delta_06",
         "us_pmc_01","us_pmc_02","us_pmc_03","us_pmc_06"};
-    const set<string> staticWeapons={"ak74m","wto_ak74m_opt","rpk74","wto_rpk74_opt","sv94","ar_val_p",
+    const set<string> staticWeapons={"wto_ak47","wto_rpk","ak74m","wto_ak74m_opt","rpk74","wto_rpk74_opt","sv94","ar_val_p",
         "wto_qmf","rpg29","metis","podnos","rpoa"};
     size_t count=!skin?!staticWeapons.count(stem):fixed.count(stem)?0:stem.rfind("uk_infantry_",0)==0||stem.rfind("us_sapper_",0)==0?21:29;
     if(!skin)require((count==0)==(u(anim+20)==0),stem+" duration");
@@ -240,12 +240,13 @@ inline void check(fs::path root,fs::path game) {
         {"wto_inf_minimi_optics_opt","wto_m249_opt"},{"inf_m60","wto_m60"},{"inf_m21","wto_m21"},
         {"wto_inf_m79","wto_m79"},{"wto_inf_m320","wto_m320"},
         {"inf_bazooka","gl_smaw"},{"inf_rpg29","rpg29"},{"inf_m72","wto_m72"},{"inf_atr","javelin"},
-        {"inf_metis","metis"},{"inf_igla","igla"},{"inf_stinger","stinger"},{"inf_hand_gl","gl"},
+        {"inf_metis","metis"},{"inf_igla","igla"},{"inf_stinger","stinger"},{"inf_hand_gl","wto_mm1"},
         {"inf_striker","gl"},{"inf_mortar","podnos"},{"inf_mortar_us","podnos"},{"inf_rpo","rpoa"},
         {"inf_barret","barret"},{"inf_osv96","sv94"},{"inf_hk41","hk41"},{"wto_inf_hk41_opt","wto_hk41_opt"},
         {"inf_mp5a2","mp5a2"},{"inf_m24","m24"},{"inf_magnum","wto_magnum"},{"inf_qmf","wto_qmf"},
         {"inf_ak101","ak74m"},{"wto_inf_ak101_opt","wto_ak74m_opt"},{"inf_val","ar_val_p"},
         {"inf_svd","wto_svd"},{"inf_svdm","svd"},{"inf_hkmp5","hkmp5"},{"inf_shotgun","shotgun"},{"inf_aksu74","aksu"},
+        {"inf_ak47","wto_ak47"},{"inf_pk","wto_pk"},{"inf_rpk","wto_rpk"},
         {"inf_pkm","pk"},{"wto_inf_pkm_opt","wto_pkm_opt"},{"inf_rpkm74","rpk74"},{"wto_inf_rpkm74_opt","wto_rpk74_opt"}};
     for(auto& [key,file]:guns)if(!file.empty() && file!="mesh")require(expected.count(key),key+" untested weapon");
     set<string> weapons,skins,wanted;
@@ -254,7 +255,7 @@ inline void check(fs::path root,fs::path game) {
         weapons.insert(id);
     }
     cout<<"MLD / vertices / triangles / tracks\n";
-    require(weapons.size()==43 && expected.size()==46,"weapon inventory");
+    require(weapons.size()==47 && expected.size()==49,"weapon inventory");
     for(auto& id:weapons){
         validate(root,game,root/"models/other"/(id+".mld"),false);
         auto rel=fs::path("scripts/lboxes/models/other")/(id+".lbox");

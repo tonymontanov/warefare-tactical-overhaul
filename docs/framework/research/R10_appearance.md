@@ -20,7 +20,7 @@
 
 Предпросмотр обычной «Дельты» вне игры. Сверху исходная модель, затем новая вблизи и на удалении.
 
-![Лицо и профиль бойца «Дельты»](delta_helmet.png)
+[Архив · Лицо и профиль бойца «Дельты»](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/delta_helmet.png)
 
 ## Причина и исправление
 

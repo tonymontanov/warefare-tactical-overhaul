@@ -20,7 +20,7 @@
 | stinger | 126 → 2396 | Открытая рамка вместо сплошной плоскости |
 | igla | 160 → 2444 | Торцы, опорная поверхность и нижний блок |
 
-[Гранатомёты и РПО](ordnance-launchers.png) · [Комплексы и миномёт](ordnance-systems.png)
+[Гранатомёты и РПО](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/ordnance-launchers.png) · [Комплексы и миномёт](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/ordnance-systems.png)
 
 ## Совместимость и приёмка
 

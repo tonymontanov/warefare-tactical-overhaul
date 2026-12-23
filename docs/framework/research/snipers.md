@@ -34,7 +34,7 @@
 При проверке в игре отдалить камеру от каждого бойца, затем приблизить.
 Должна быть видна одна СВД. При выстреле вспышка ожидается у среза ствола.
 
-## [М-24 и «Магнум»](snipers-m24.png)
+## [М-24 и «Магнум»](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/snipers-m24.png)
 
 У [М-24](https://www.proxibid.com/lotinformation/49409888/remington-m24-sws-sniper-rifle)
 цельная тёмная ложа, регулируемый затыльник и сложенные сошки.
@@ -42,7 +42,7 @@
 магазин. За ориентир взято [семейство Accuracy International AW под .338 Lapua](https://www.snipershide.com/shooting/threads/wts-accuracy-international-97-sm-338-lapua-mag-green-1-5-chassis.7223479/).
 Точная модификация в игре не указана.
 
-## [СВДМ, ОСВ-96 и Barrett M99](snipers-svd.png)
+## [СВДМ, ОСВ-96 и Barrett M99](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/snipers-svd.png)
 
 У [СВДМ](https://www.imfdb.org/images/5/5f/SVDM.jpg) переработаны рамочный
 приклад, накладки, профиль магазина и оптика. У [ОСВ-96](https://war-russia.info/images/72/OSV96.jpg)

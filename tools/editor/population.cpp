@@ -3,7 +3,7 @@
 #include "population_sources.h"
 #include "population_view.h"
 #include "population_rigid.h"
-#include "population_svd.h"
+#include "population_external.h"
 #include "../tests/crew_poses.h"
 
 namespace mesh {
@@ -212,7 +212,8 @@ int wmain(int argc,wchar_t** argv){
             crewPoses(populationBasis,populationGame);
             return 0;
         }
-        require(mode=="verify"||mode=="sample"||mode=="write"||mode=="preview"||mode=="audit"||mode=="svd_preview");
+        bool compare=mode=="svd_preview"||mode=="external_preview";
+        require(mode=="verify"||mode=="sample"||mode=="write"||mode=="preview"||mode=="audit"||compare);
         set<string> names;
         for(auto& row:models(populationBasis/"scripts/species/humans.xml",13))
             if(!row.second.empty()&&row.second!="mesh")names.insert(row.second);
@@ -231,14 +232,14 @@ int wmain(int argc,wchar_t** argv){
                     expected[key]=sha(current);
                 }
                 pending.emplace(key,out);
-            }else if(mode!="sample"&&mode!="audit"&&mode!="svd_preview")require(read(path)==out,"mismatch "+key);
+            }else if(mode!="sample"&&mode!="audit"&&!compare)require(read(path)==out,"mismatch "+key);
         };
         unique_ptr<Sheet> svd;
         if(mode=="svd_preview")svd=make_unique<Sheet>(4);
         int line=0;
         for(auto& name:names){
             id=name;
-            if(svd&&!embeddedSvd.count(id))continue;
+            if(compare&&(!embeddedWeapons.count(id)||(svd&&id.find("_svd")==string::npos)))continue;
             if(mode=="sample"&&id!="ar_infantry_01_ak"&&id!="ar_mojahed_01_ak"&&
                id!="civil_01_skinned"&&id!="girl_01_skinned"&&id!="saudi_crew_01")continue;
             auto src=original(id);
@@ -248,21 +249,30 @@ int wmain(int argc,wchar_t** argv){
             cout<<id<<" "<<model.faces.size()<<" "<<model.adjusted;
             checkModel(src,out,id);
             cout<<endl;
-            if(!embeddedSvd.count(id)){stage(id,src,out,src);continue;}
-            auto& spec=embeddedSvd.at(id);
+            if(!embeddedWeapons.count(id)){stage(id,src,out,src);continue;}
+            auto& spec=embeddedWeapons.at(id);
             auto lod=id+"_lod1";
             auto rel=fs::path("basis/animations/new/skin")/(lod+".mld");
             auto backup=populationGame/"_wto_vanilla"/rel;
             auto low=read(fs::exists(backup)?backup:populationGame/rel);
             require(sha(low)==spec.distantSha,"unexpected original "+lod);
-            auto nearOut=removeSvd(out,get(src,find(src,"POST")+12),spec,false);
-            auto farOut=removeSvd(low,get(low,find(low,"POST")+12),spec,true);
+            auto nearOut=removeWeapon(out,get(src,find(src,"POST")+12),spec,false);
+            auto farOut=removeWeapon(low,get(low,find(low,"POST")+12),spec,true);
+            for(int level=0;level<2;level++)for(int k=0;k<2;k++){
+                Skin body(level?farOut:nearOut,true);
+                pose(body,animation(id,k));
+                for(auto& q:body.p)for(float x:q)require(isfinite(x)&&abs(x)<5,"weapon pose");
+            }
             stage(id,src,nearOut,out);
             stage(lod,low,farOut,low);
-            if(svd){
+            if(compare){
+                unique_ptr<Sheet> pair;
+                if(!svd)pair=make_unique<Sheet>(2);
+                auto& view=svd?*svd:*pair;
                 auto clip=animation(id,0);
                 for(int level=0;level<=1;level++,line++)for(int col=0;col<=1;col++)
-                    render(*svd->image,col,line,level?(col?farOut:low):(col?nearOut:out),clip,.65,574,{.41,0,1.18});
+                    render(*view.image,col,svd?line:level,level?(col?farOut:low):(col?nearOut:out),clip,.65,574,{.41,0,1.18});
+                if(pair)pair->write(fs::temp_directory_path()/("population_"+id+".png"));
             }
         }
         if(svd)svd->write(fs::temp_directory_path()/"population_svd.png");

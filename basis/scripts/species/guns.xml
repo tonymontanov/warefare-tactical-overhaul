@@ -2556,7 +2556,7 @@
     <Cell><Data ss:Type="String">inf_hand_gl:120</Data></Cell>
     <Cell><Data ss:Type="String">stay</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
-    <Cell ss:Index="22"><Data ss:Type="String">models/other/gl.mld</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_mm1.mld</Data></Cell>
     <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
     <Cell><Data ss:Type="String">hand_grenade_launcher</Data></Cell>
    </Row>
@@ -2870,6 +2870,8 @@
     <Cell><Data ss:Type="String">ammo_762x39:240</Data></Cell>
     <Cell><Data ss:Type="String">move</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_ak47.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_ak74</Data></Cell>
@@ -3085,6 +3087,8 @@
     <Cell><Data ss:Type="String">ammo_762x54:500</Data></Cell>
     <Cell><Data ss:Type="String">stay</Data></Cell>
     <Cell ss:StyleID="s99"><Data ss:Type="String">0.5</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_pk.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
     <Cell ss:Index="24" ss:StyleID="s100"/>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="13.5">
@@ -3198,6 +3202,8 @@
     <Cell><Data ss:Type="String">ammo_545:360</Data></Cell>
     <Cell><Data ss:Type="String">move</Data></Cell>
     <Cell ss:StyleID="s67"><Data ss:Type="String">0.3</Data></Cell>
+    <Cell ss:Index="22"><Data ss:Type="String">models/other/wto_rpk.mld</Data></Cell>
+    <Cell><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s84"><Data ss:Type="String">inf_rpo</Data></Cell>

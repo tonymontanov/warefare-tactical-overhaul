@@ -6,10 +6,10 @@
 
 Слева в каждой паре показан оригинал, справа результат. Изображения получены программным рендером сеток с игровыми текстурами и первыми кадрами клипов. Освещение и выбор позы в движке могут отличаться.
 
-- [Пехотинец и ополченец](population_combat.png)
-- [Гражданские](population_civil.png)
-- [Поддерживающая рука спереди и в профиль](population_grip.png)
-- [Посадка кисти и устранение выступа за шеей](population_detail.png)
+- [Пехотинец и ополченец](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/population_combat.png)
+- [Гражданские](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/population_civil.png)
+- [Поддерживающая рука спереди и в профиль](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/population_grip.png)
+- [Посадка кисти и устранение выступа за шеей](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/population_detail.png)
 
 ## Что изменилось
 

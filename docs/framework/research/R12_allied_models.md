@@ -38,7 +38,7 @@
 
 ## М-4 и М-16 · 22 декабря
 
-На [сравнении в профиль](rifles-compare.png) сверху вниз показаны прежняя и новая М-4, затем прежняя и новая М-16 с ACOG. Отдельно показаны [М-4 с ACOG и обычная М-16](rifles-variants.png). Это рендеры сеток вне игры с условной окраской материалов.
+На [сравнении в профиль](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/rifles-compare.png) сверху вниз показаны прежняя и новая М-4, затем прежняя и новая М-16 с ACOG. Отдельно показаны [М-4 с ACOG и обычная М-16](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/rifles-variants.png). Это рендеры сеток вне игры с условной окраской материалов.
 
 Ванильные `m4.mld` и `m16lcu.mld` имеют одинаковую длину около 1025 мм. В моде сохранены разные силуэты М-4 (824 мм) и М-16 (1024 мм). Данные FRAM и ключи анимации оставлены прежними. Модель `m16lcu` также используется у SDM-R.
 
@@ -50,13 +50,13 @@
 
 У бойцов ЧВК 04 и 05 кисти имели форму клина. Теперь рукава построены заново от середины плеча до манжет. У всех шести бойцов изменены форма предплечья и распределение весов костей. Ладонь, большой палец и четыре согнутых пальца смоделированы отдельно. Добавленные гарнитуры оставлены только у двух бойцов в кепках.
 
-![Синяя и светлая кепки, поза стрельбы st_shoot_m16](pmc-arms.png)
+[Архив · Синяя и светлая кепки, поза стрельбы st_shoot_m16](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/pmc-arms.png)
 
-![Обе модели в профиль, поза готовности st_aware_m16](pmc-ready.png)
+[Архив · Обе модели в профиль, поза готовности st_aware_m16](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/pmc-ready.png)
 
 У остальных союзников скруглены руки и ноги. Раньше левый и правый локти рейнджеров были по-разному привязаны к плечу и предплечью. После исправления сгибы симметричны. Модели оружия, игровые анимации и дальние файлы не менялись.
 
-![Боец ЧВК в каске и рейнджер](infantry-arms.png)
+[Архив · Боец ЧВК в каске и рейнджер](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/infantry-arms.png)
 
 ## Бойцы
 
@@ -74,11 +74,11 @@
 | Экипажи | 4 | Исходные шлемы без дополнительных наушников |
 | ЦРУ | 2 | Удостоверение у агента, очки у оперативника |
 
-Предыдущая версия от 13 декабря показана на старых сравнениях [ЧВК](pmc-skins.png) и [остальных союзников](allied-skins.png).
+Предыдущая версия от 13 декабря показана на старых сравнениях [ЧВК](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/pmc-skins.png) и [остальных союзников](allied-skins.png).
 
 ## Оружие
 
-Пути в столбце 22 таблицы `guns.xml` сохранены. Изменения общих файлов видны у всех использующих их отрядов. У `inf_hand_gl` и `inf_striker` общий файл `gl.mld`, у обоих миномётных расчётов — `podnos.mld`. М‑60 по-прежнему использует модель `minimi.mld` из [первой партии](infantry_models.png).
+Пути в столбце 22 таблицы `guns.xml` сохранены. Изменения общих файлов видны у всех использующих их отрядов. У `inf_hand_gl` и `inf_striker` общий файл `gl.mld`, у обоих миномётных расчётов — `podnos.mld`. М‑60 по-прежнему использует модель `minimi.mld` из [первой партии](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/infantry_models.png).
 
 Вторая партия оружия отменена. Как и до неё, для `us_green_berets_group` таблица ссылается на отсутствующую модель `ar_val_p.mld`.
 

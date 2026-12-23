@@ -8,8 +8,8 @@ namespace mesh {
 // сечения проверяется по геометрии, независимо от параметров генератора.
 inline void checkSupportBoxes(const fs::path& root,const fs::path& game) {
     auto dir=fs::path("scripts/lboxes/models/other");
-    for(string id:{"wto_m60","wto_m79","wto_m320"}){
-        string donor=id=="wto_m60"?"minimi":"gl";
+    for(string id:{"wto_m60","wto_m79","wto_m320","wto_mm1","mp5a2"}){
+        string donor=id=="mp5a2"?"hk41":id=="wto_m60"?"minimi":"gl";
         auto box=read(root/dir/(id+".lbox")),old=read(game/"basis"/dir/(donor+".lbox"));
         string marker="sight01\tsight\tpyramid\t";
         auto at=find(box,marker);
