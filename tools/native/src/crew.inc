@@ -4,6 +4,7 @@
  * values come from 10024410. This is independent of the shop category. */
 #define CREW_LIGHT 4
 #define CREW_HEAVY 8
+#define CREW_SAUDI_PERCENT 85
 #define CREW_AI_VT 0x1031C0F0u
 #define CREW_CTRL_VT 0x10327BC8u
 #define CREW_VIS_VT 0x1031D048u
@@ -24,6 +25,7 @@ static int crew_percent(const char *id, int kind)
     tag = strstr(base, "__");
     len = tag ? (int)(tag - base) : (int)strlen(base);
     if (len == 14 && !strncmp(base, "us_btr_crew_01", 14)) return 100;
+    if (len == 18 && !strncmp(base, "saudi_tank_crew_01", 18)) return CREW_SAUDI_PERCENT;
     if (len == 15 && !strncmp(base, "us_tank_crew_01", 15))
         return kind == CREW_LIGHT ? 80 : 100;
     if ((len > 3 && !strncmp(base, "us_", 3)) ||
@@ -82,11 +84,11 @@ static int crew_for_entity(char *entity)
     }
     if (!read_string(source, name, sizeof name) || !name[0]) return 100;
     pct = crew_percent(name, kind);
-    bit = pct == 60 ? 1u : pct == 80 ? 2u : 4u;
+    bit = pct == 60 ? 1u : pct == 80 ? 2u : pct == CREW_SAUDI_PERCENT ? 8u : 4u;
     if (!(seen & bit)) {
         const char *id = strrchr(name, '#');
         id = id ? id + 1 : name;
-        if (!strncmp(id, "us_", 3) || !strncmp(id, "wto_fire_support", 16)) {
+        if (pct == CREW_SAUDI_PERCENT || !strncmp(id, "us_", 3) || !strncmp(id, "wto_fire_support", 16)) {
             seen |= bit;
             wto_logf("crew: %d%% class=%s squad=%s", pct,
                      kind == CREW_LIGHT ? "vehicle" : "tank", id);
@@ -106,7 +108,8 @@ static float __attribute__((fastcall)) crew_radius(char *vis)
 {
     float normal = *(float *)(vis + 0x48) * *(float *)(vis + 0x44);
     if (*(void **)vis != logic_addr(CREW_VIS_VT)) return normal;
-    return crew_scale(normal, crew_for_entity(crew_ref(vis, 8)));
+    int pct = crew_for_entity(crew_ref(vis, 8));
+    return pct == CREW_SAUDI_PERCENT ? normal : crew_scale(normal, pct);
 }
 
 /* The experience component copies calculated ranges into the caller's local

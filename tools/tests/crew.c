@@ -20,7 +20,7 @@ static void *logic_addr(unsigned);
 static int logged;
 static void wto_logf(const char *fmt, int pct, const char *kind, const char *id)
 {
-    assert(*kind && *id && (pct==60 || pct==80 || pct==100));
+    assert(*kind && *id && (pct==60 || pct==80 || pct==85 || pct==100));
     logged++;
 }
 #include "../native/src/crew.inc"
@@ -135,6 +135,15 @@ int main(void)
     assert(crew_scale(25.0f,100)==25.0f);
     assert(crew_for_entity(0)==100);
     assert(logged==3);
+    current="scripts/species/squads.txt#saudi_tank_crew_01__x200";
+    assert(crew_radius(vis)==100.0f && crew_limit(motion)==21.25f);
+    assert(crew_period_a(xp,0,out,original)==out && out[0]==1200.0f/85.0f);
+    assert(crew_period_b(xp,0,out,original)==out && out[1]==2400.0f/85.0f);
+    assert(crew_deviation(xp,0,out,original)==out && out[5]==7200.0f/85.0f);
+    assert(crew_percent("saudi_tank_crew_010",8)==100);
+    assert(crew_percent("saudi_tank_crew_01",4)==85);
+    current="us_tank_crew_01";
+    assert(crew_limit(motion)==25.0f && logged==4);
     puts("Crew OK");
     return 0;
 }

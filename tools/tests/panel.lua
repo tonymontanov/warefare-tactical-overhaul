@@ -276,3 +276,71 @@ for i = 1, 3 do
     assert(saved.comp.mg[1] == "m60")
 end
 print("WTO panel OK")
+
+-- Проверяем фактические строки панели и сохранение уровня брони при смене оружия.
+local function chooseVehicle(kind, source, label, expected)
+    unit.type, unit.sysname, unit.passengers = kind, source, nil
+    openPanel()
+    selectVisible(assert(rowIndex(label), source))
+    assert(WTO.panel.state.variant == expected, source)
+    local name = WTO.buildVehicleName(source, WTO.panel.state, {})
+    assert(name == expected, name)
+    WTO.panelClose()
+end
+for _, suffix in ipairs({"", "_arm", "_arm2"}) do
+    chooseVehicle(2, "car_hummer_m240"..suffix, "Пулемёт M134", "car_hummer_m134"..suffix)
+    chooseVehicle(0, "tank_m113_m240"..suffix, "Пулемёт M134", "tank_m113_m134"..suffix)
+end
+chooseVehicle(1, "vertolet_kiowa_base", "Снайперская винтовка", "vertolet_kiowa_sdmr")
+chooseVehicle(1, "vertolet_kiowa_base", "Пулемёт M249", "vertolet_kiowa_m249")
+chooseVehicle(1, "vertolet_uh1h", "M61 «Вулкан»", "vertolet_huey_m61")
+chooseVehicle(1, "vertolet_uh1h", "Гранатомёт M40", "vertolet_huey_m40")
+chooseVehicle(1, "vertolet_oh6_base", "Два M134", "vertolet_oh6_mg")
+chooseVehicle(1, "vertolet_oh6_base", "Два M134 и НУРС", "vertolet_oh6_nurs")
+chooseVehicle(1, "vertolet_apache_longbow_base", "Мульти", "vertolet_apache_longbow_nurs")
+assert(WTO.vehicleVariant("car_hummer_woodland") == nil)
+unit.sysname, unit.passengers = "vertolet_oh6_base", {{sysname = stock, type = 3}}
+WTO.vinfos.vertolet_oh6_mg.capacity = 0
+WTO.vinfos.vertolet_oh6_nurs.capacity = 0
+openPanel()
+assert(not rowIndex("Два M134") and not rowIndex("Два M134 и НУРС"))
+WTO.panelClose()
+
+dofile("basis/scripts/lua/reserves.lua")
+local shop
+function addCar(id, n) shop[id] = (shop[id] or 0) + n end
+addHeli, addTank, addSquad = addCar, addCar, addCar
+for i, mission in ipairs({"intro","mission_camp","a3_region","mission3a","region1","mission11a"}) do
+    shop = {}
+    Reserves[mission]()
+    if i <= 4 then
+        assert(shop.car_landrover110 == i)
+        for id in pairs(shop) do assert(not string.find(id, "^car_hummer")) end
+    else
+        assert(shop.car_hummer_woodland and shop.car_hummer_m240)
+        if i > 5 then assert(not shop.car_landrover110) end
+    end
+    if i == 3 or i == 4 then assert(shop.tank_us_warrior and shop.tank_us_challenger2 and shop.tank_us_leclerc) end
+    if i == 5 then
+        -- W2 TEST. Вся партия доступна без переключения вариантов в панели.
+        local count = 0
+        for _, n in pairs(shop) do count = count + n end
+        assert(count <= 62, count)
+        for _, id in ipairs({"car_btr60","car_hummer_woodland","car_landrover110","car_scud",
+            "tank_us_leclerc","tank_us_warrior","tank_us_challenger2"}) do
+            assert(shop[id] == 1, id)
+        end
+        for _, family in ipairs(WTO.VEHICLE_FAMILIES) do
+            for _, weapon in ipairs(family.weapons) do
+                if weapon.id == "m134" or family.id == "oh6" or family.id == "apache_longbow"
+                    or (family.id == "kiowa" and (weapon.id == "sdmr" or weapon.id == "m249"))
+                    or (family.id == "huey" and weapon.id ~= "base") then
+                    for _, id in ipairs(weapon.variants) do assert(shop[id] == 1, id) end
+                end
+            end
+        end
+        print("Pilgrim reserve " .. count)
+    end
+end
+assert(shop.vertolet_oh6_base and shop.vertolet_uh1h and shop.vertolet_kiowa_base and shop.vertolet_apache_longbow_base)
+print("WTO vehicle panel and reserves OK")

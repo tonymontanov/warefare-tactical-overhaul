@@ -1,0 +1,12 @@
+version	1							
+korpus.land_wheel01	land_wheel	box	0.184 0.883 -1.86	0 0 0 1	2.94992 0.595712 0.135321			
+korpus.land_wheel02	land_wheel	box	0.184 -0.883 -1.86	0 0 0 1	2.80044 0.615874 0.135321			
+korpus.land_wheel03	land_wheel	box	-5.084 0 -0.948	0 0 0 1	0.450586 0.563094 0.387376			
+korpus.crew	module	box	-2.15171 0.0578047 3.34642	0 1 0 0	15.9563 11.4693 6.67812			
+korpus.flare01	sight	pyramid	1.13 0.42 -1.188	-0.0933368 0.0667462 0.577197 0.808502	0.352203 0.0781008 0.0710057			
+korpus.flare02	sight	pyramid	1.13 -0.42 -1.188	0.0261889 0.0594406 -0.402338 0.913182	0.352203 0.0781008 0.0710057			
+korpus.exhaustsmoke01	exhaustsmoke	pyramid	-1.966 0.055 -0.572	0 0 -0.995565 -0.0940641	0.352203 0.0781008 0.0710057			
+korpus.exhaustsmoke02	exhaustsmoke	pyramid	-1.966 -0.055 -0.572	0 0 -0.993867 0.11057	0.352203 0.0781008 0.0710057			
+korpus.exhaust_broken_engine	exhaust_broken_module	pyramid	-0.112653 0.145819 0.637985	-0.303927 0.112392 -0.887314 -0.328128	0.352203 0.0781008 0.0710057			
+korpus.bashnya02.turret01.sight01	sight	pyramid	1.244 -1.048 -0.923	0 0 0 1	0.352203 0.0781008 0.0710057			
+korpus.bashnya01.turret02.sight01	sight	pyramid	1.244 1.048 -0.923	0 0 0 1	0.352203 0.0781008 0.0710057			

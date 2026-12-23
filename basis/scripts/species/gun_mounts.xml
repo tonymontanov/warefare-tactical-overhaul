@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="260" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="273" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -1365,7 +1365,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">black_hawk_machine_gun</Data></Cell>
-    <Cell ss:StyleID="s69"><Data ss:Type="String">mg_m60</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_blackhawk_m60</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">black_hawk_machine_gun_hor,black_hawk_machine_gun_ver</Data></Cell>
     <Cell><Data ss:Type="String">korpus.bashnya02.turret01.sight01</Data></Cell>
    </Row>
@@ -2040,6 +2040,87 @@
     <Cell><Data ss:Type="String">wto_inf_m320</Data></Cell>
     <Cell><Data ss:Type="String">none,none</Data></Cell>
     <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_hummer_m134</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">wto_mg_m134</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">hummer_machine_gun_hor,hummer_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.man01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_m113_m134</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">wto_mg_m134</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">m113_machine_gun_hor,m113_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.man01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_btr60_gun</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">wto_mg_sgmb</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_btr60_hor,btr70_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.man01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_kiowa_sdmr</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_sdmr</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_sdmr_hor,black_hawk_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya02.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_kiowa_m249</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_m249</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_air_side_hor,black_hawk_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya02.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_huey_m61</Data></Cell>
+    <Cell><Data ss:Type="String">cg_m61</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_air_side_hor,black_hawk_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya02.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_huey_m40</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_m40</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_air_side_hor,black_hawk_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya02.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_oh6_left</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_m134</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_oh6_left_hor,wto_oh6_left_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya01.turret02.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_oh6_right</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_m134</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">wto_oh6_right_hor,wto_oh6_right_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya02.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_lb_machine_gun</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_cg_m230</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">apache_machine_gun_hor,apache_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_lb_ptur</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_rl_agm114</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">apache_ptur_hor,apache_ptur_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.sight01,korpus.sight02,korpus.sight03,korpus.sight04,korpus.sight05,korpus.sight06,korpus.sight07,korpus.sight08</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_lb_stinger</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_rl_aim9</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">apache_stinger_hor,apache_stinger_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.sight09,korpus.sight10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_lb_nurs</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_rl_m261</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">apache_nurs_hor,apache_nurs_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.sight11,korpus.sight12</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

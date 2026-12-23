@@ -74,7 +74,7 @@
 | Экипажи | 4 | Исходные шлемы без дополнительных наушников |
 | ЦРУ | 2 | Удостоверение у агента, очки у оперативника |
 
-Предыдущая версия от 13 декабря показана на старых сравнениях [ЧВК](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/pmc-skins.png) и [остальных союзников](allied-skins.png).
+Предыдущая версия от 13 декабря показана на старых сравнениях [ЧВК](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/85e0e5f/docs/framework/research/pmc-skins.png) и [остальных союзников](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/a266e2842760c66d5dec9588988c6f749d1f8f0b/docs/framework/research/allied-skins.png).
 
 ## Оружие
 

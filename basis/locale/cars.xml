@@ -219,7 +219,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="95" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="100" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s63">
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s63" ss:Width="130.5"/>
@@ -531,8 +531,8 @@
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_landrover110</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">«Ленд Ровер» 110</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Лёгкая машина для разведки и перевозки четырёх бойцов. На турели установлен крупнокалиберный пулемёт M2. Бак вмещает 120 единиц топлива. Для ремонта в машине есть 600 единиц запчастей.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_m198</Data></Cell>
@@ -708,6 +708,31 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_guntruck</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (РСЗО)</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Пикап Toyota Hilux с реактивной системой залпового огня Type 63 в кузове: 24 107-мм реактивных снаряда. Накрывает площадь с большого расстояния, но сама машина уязвима — держите её позади. Десанта не берёт.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">БТР-60ПА</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Колёсный бронетранспортёр с открытой пулемётной установкой СГМБ калибра 7,62 мм. Перевозит восемь бойцов и прикрывает высадку огнём по пехоте и лёгкой технике.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_woodland</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» Woodland</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Высокий кузов в лесном камуфляже вмещает шесть десантников. Машина несёт 600 единиц снабжения, пулемёт M240 и дымовые гранатомёты. Дополнительная броня не устанавливается.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» (M134)</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до трёх бойцов.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134_arm</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.1 (M134)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до трёх бойцов.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134_arm2</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.2 (M134)</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до трёх бойцов.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

@@ -1,0 +1,77 @@
+/*************************************************************************************
+vertolet_kiowa_burn
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  vehicle/wto_oh6_livery_burn.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+vertolet_kiowa_burn	simple/tex_only
+Texture = vehicle/wto_oh6_livery_burn
+.
+
+#vertolet_kiowa_burn
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+
+/*************************************************************************************
+vertolet_apache_burn
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  vehicle/vertolet_apache_burn.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+vertolet_apache_burn	simple/tex_only
+Texture = vehicle/vertolet_apache_burn
+.
+
+#vertolet_apache_burn
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+
+/*************************************************************************************
+blades
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  vehicle/vertolet_blade_burn.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+blades	simple/tex_only
+Texture = vehicle/vertolet_blade_burn
+.
+
+#blades
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}

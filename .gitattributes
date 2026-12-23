@@ -1,0 +1,17 @@
+# В таблицах LBOX разделители пустых полей в конце строки значимы.
+basis/scripts/lboxes/models/vehicles/wto_kiowa_*.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/wto_uh1h_*.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/wto_oh6_*.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/car_btr60*.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/car_hummer_m134*.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/car_hummer_woodland.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/car_landrover110.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/vehicles/tank_m113_m134*.lbox -text whitespace=-blank-at-eol
+
+# Генераторы сверяют материалы побайтно, включая окончания строк донора.
+basis/materials/models/vehicles/car_btr60*.mats -text whitespace=cr-at-eol
+basis/materials/models/vehicles/car_landrover110.mats -text whitespace=cr-at-eol
+basis/materials/models/vehicles/wto_kiowa_*.mats -text whitespace=cr-at-eol
+basis/materials/models/vehicles/wto_uh1h_*.mats -text whitespace=cr-at-eol
+basis/materials/models/vehicles/wto_oh6_*.mats -text whitespace=cr-at-eol
+basis/materials/models/vehicles/ammo/wto_scud.mats -text whitespace=cr-at-eol

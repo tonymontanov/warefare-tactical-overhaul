@@ -194,7 +194,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="helicopters">
-  <Table ss:ExpandedColumnCount="260" ss:ExpandedRowCount="91" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="260" ss:ExpandedRowCount="98" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="150.75"/>
    <Column ss:Width="29.25"/>
@@ -1787,7 +1787,7 @@
         html:Color="#000000">&#10;7,4</Font></ss:Data></Comment></Cell>
     <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">medium</Data></Cell>
-    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">287.5</Data></Cell>
     <Cell><Data ss:Type="Number">140</Data></Cell>
     <Cell><Data ss:Type="Number">240</Data></Cell>
     <Cell><Data ss:Type="Number">250</Data></Cell>
@@ -1797,17 +1797,17 @@
     <Cell ss:StyleID="s70"/>
     <Cell ss:StyleID="s71"><Data ss:Type="String">infantry,light_vehicle,medium_vehicle</Data></Cell>
     <Cell ss:StyleID="s71"/>
-    <Cell><Data ss:Type="String">apache_machine_gun,apache_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">shell_30hei:600, shell_30du:600, light_flare:60</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_machine_gun,apache_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_lb_shell_30hei:600,wto_lb_shell_30du:600,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1725</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">apache_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_base.mld</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_longbow_base.mld</Data></Cell>
     <Cell><Data ss:Type="String">apache_voices</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">yes</Data></Cell>
@@ -1852,7 +1852,7 @@
         x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;7,4</Font></ss:Data></Comment></Cell>
     <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">medium</Data></Cell>
-    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">287.5</Data></Cell>
     <Cell><Data ss:Type="Number">140</Data></Cell>
     <Cell><Data ss:Type="Number">240</Data></Cell>
     <Cell><Data ss:Type="Number">250</Data></Cell>
@@ -1862,17 +1862,17 @@
     <Cell ss:StyleID="s70"/>
     <Cell ss:StyleID="s71"><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
     <Cell ss:StyleID="s71"/>
-    <Cell><Data ss:Type="String">apache_machine_gun,apache_ptur,apache_nurs,apache_stinger, apache_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">shell_30hei:600, shell_30du:600, missile_hydra70:38, missile_agm114:8, missile_sidewinder:2, light_flare:60</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_machine_gun,wto_lb_ptur,wto_lb_nurs,wto_lb_stinger,apache_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_lb_shell_30hei:600,wto_lb_shell_30du:600,wto_lb_missile_hydra70:38,wto_lb_missile_agm114:8,wto_lb_missile_sidewinder:2,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="Number">2500</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">2875</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">apache_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_nurs.mld</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_longbow_nurs.mld</Data></Cell>
     <Cell><Data ss:Type="String">apache_voices</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">yes</Data></Cell>
@@ -1917,7 +1917,7 @@
         x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;7,4</Font></ss:Data></Comment></Cell>
     <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">medium</Data></Cell>
-    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">287.5</Data></Cell>
     <Cell><Data ss:Type="Number">140</Data></Cell>
     <Cell><Data ss:Type="Number">240</Data></Cell>
     <Cell><Data ss:Type="Number">250</Data></Cell>
@@ -1927,17 +1927,17 @@
     <Cell ss:StyleID="s70"/>
     <Cell ss:StyleID="s71"><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
     <Cell ss:StyleID="s71"/>
-    <Cell><Data ss:Type="String">apache_machine_gun,apache_ptur apache_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">shell_30hei:600, shell_30du:600, missile_agm114:16, light_flare:60</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_machine_gun,wto_lb_ptur,apache_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_lb_shell_30hei:600,wto_lb_shell_30du:600,wto_lb_missile_agm114:16,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="Number">3000</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">3450</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">apache_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_ptur.mld</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_longbow_ptur.mld</Data></Cell>
     <Cell><Data ss:Type="String">apache_voices</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">yes</Data></Cell>
@@ -1982,7 +1982,7 @@
         html:Color="#000000">&#10;7,4</Font></ss:Data></Comment></Cell>
     <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">medium</Data></Cell>
-    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">287.5</Data></Cell>
     <Cell><Data ss:Type="Number">140</Data></Cell>
     <Cell><Data ss:Type="Number">240</Data></Cell>
     <Cell><Data ss:Type="Number">250</Data></Cell>
@@ -1992,17 +1992,17 @@
     <Cell ss:StyleID="s70"/>
     <Cell ss:StyleID="s71"><Data ss:Type="String">light_vehicle,medium_vehicle,tank,heavy_vehicle,helicopter</Data></Cell>
     <Cell ss:StyleID="s71"/>
-    <Cell><Data ss:Type="String">apache_machine_gun,apache_ptur apache_stinger,apache_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">shell_30hei:600, shell_30du:600, missile_agm114:8, missile_sidewinder:4, light_flare:60</Data></Cell>
+    <Cell><Data ss:Type="String">wto_lb_machine_gun,wto_lb_ptur,wto_lb_stinger,apache_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_lb_shell_30hei:600,wto_lb_shell_30du:600,wto_lb_missile_agm114:8,wto_lb_missile_sidewinder:4,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="Number">2500</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">2875</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">apache_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
-    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_stinger.mld</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/vertolet_apache_longbow_stinger.mld</Data></Cell>
     <Cell><Data ss:Type="String">apache_voices</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
     <Cell><Data ss:Type="String">yes</Data></Cell>
@@ -2140,6 +2140,444 @@
     <Cell><Data ss:Type="Number">8</Data></Cell>
     <Cell><Data ss:Type="Number">0.5</Data></Cell>
     <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">vertolet_kiowa_sdmr</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">31.67</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;190</Font></ss:Data></Comment></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">0.215</Data><Comment
+      ss:Author="KryaK"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">KryaK:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;3</Font></ss:Data></Comment></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">130</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">wto_kiowa_sdmr</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ammo_556:240</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1150</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base,troops</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_kiowa_sdmr.mld</Data></Cell>
+    <Cell><Data ss:Type="String">kiowa_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_b</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">vertolet_kiowa_m249</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">31.67</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;190</Font></ss:Data></Comment></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">0.215</Data><Comment
+      ss:Author="KryaK"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">KryaK:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;3</Font></ss:Data></Comment></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">130</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">wto_kiowa_m249,kiowa_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ammo_556:1000,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1200</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base,troops</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_kiowa_m249.mld</Data></Cell>
+    <Cell><Data ss:Type="String">kiowa_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_b</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">vertolet_huey_m61</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">37.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">14</Data></Cell>
+    <Cell><Data ss:Type="Number">2000</Data></Cell>
+    <Cell><Data ss:Type="Number">1000</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="Number">140</Data></Cell>
+    <Cell><Data ss:Type="Number">240</Data></Cell>
+    <Cell><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle,medium_vehicle</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">wto_huey_m61,uh1v_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">shell_20api:1140,shell_20hei:1140,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">uh1v_base,troops</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_uh1h_m61.mld</Data></Cell>
+    <Cell><Data ss:Type="String">uh1h_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/3</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_a</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s82"><Data ss:Type="String">vertolet_huey_m40</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">37.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">14</Data></Cell>
+    <Cell><Data ss:Type="Number">2000</Data></Cell>
+    <Cell><Data ss:Type="Number">1000</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="Number">140</Data></Cell>
+    <Cell><Data ss:Type="Number">240</Data></Cell>
+    <Cell><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">wto_huey_m40,uh1v_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_air_40mm:400,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1300</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">uh1v_base,troops</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_uh1h_m40.mld</Data></Cell>
+    <Cell><Data ss:Type="String">uh1h_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/3</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_a</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="Number">0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">vertolet_oh6_base</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="Number">31.67</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;190</Font></ss:Data></Comment></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">0.215</Data><Comment
+      ss:Author="KryaK"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">KryaK:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;3</Font></ss:Data></Comment></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">130</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">kiowa_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">900</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base,troops</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_oh6_transport.mld</Data></Cell>
+    <Cell><Data ss:Type="String">kiowa_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_b</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">vertolet_oh6_mg</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">31.67</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
+    <Cell><Data ss:Type="Number">0.35</Data><Comment ss:Author="KryaK"><ss:Data
+       xmlns="http://www.w3.org/TR/REC-html40"><B><Font html:Face="Tahoma"
+         x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">KryaK:</Font></B><Font
+        html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+        html:Color="#000000">&#10;3</Font></ss:Data></Comment></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">130</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">wto_oh6_left,wto_oh6_right,kiowa_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_air_762:4000,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1300</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_oh6_mg.mld</Data></Cell>
+    <Cell><Data ss:Type="String">kiowa_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_e</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s66"><Data ss:Type="String">vertolet_oh6_nurs</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">31.67</Data></Cell>
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">300</Data></Cell>
+    <Cell><Data ss:Type="Number">454</Data></Cell>
+    <Cell><Data ss:Type="Number">0.35</Data><Comment ss:Author="KryaK"><ss:Data
+       xmlns="http://www.w3.org/TR/REC-html40"><B><Font html:Face="Tahoma"
+         x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">KryaK:</Font></B><Font
+        html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+        html:Color="#000000">&#10;3</Font></ss:Data></Comment></Cell>
+    <Cell ss:Index="16"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:Index="23"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">130</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">250</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">helicopter</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+    <Cell><Data ss:Type="String">wto_oh6_left,wto_oh6_right,kiowa_nurs,kiowa_flare</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_air_762:4000,missile_hydra70:14,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">1700</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">kiowa_base</Data></Cell>
+    <Cell><Data ss:Type="String">usa</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">us_heli_crew_01</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell><Data ss:Type="String">models/vehicles/wto_oh6_attack.mld</Data></Cell>
+    <Cell><Data ss:Type="String">kiowa_voices</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">heli</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">hellicopter_down</Data></Cell>
+    <Cell ss:Index="53" ss:StyleID="s75"/>
+    <Cell ss:StyleID="s75"/>
+    <Cell><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">spots/Plague_spot_e</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
+    <Cell ss:Index="65" ss:StyleID="Default"><Data ss:Type="String">2-15:he200 ap90</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">tank_down_1</Data></Cell>
    </Row>

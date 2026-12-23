@@ -1,0 +1,47 @@
+/*************************************************************************************
+blades
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  vehicle/vertolet_blade.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+blades	simple/tex_only
+Texture = vehicle/vertolet_blade
+.
+
+#blades
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+
+/*******alpha_blades*******/
+alpha_blades transparent/tex_alpha
+Texture = vehicle/blade_kiowa
+.
+/*******vertolet_kiowa*******/
+vertolet_kiowa simple/tex_color_mask_specular_map
+Texture = vehicle/vertolet_kiowa
+SpecularMap = vehicle/vertolet_kiowa_spec
+MaskColor={1,1,1,0}
+SpecularPower=40
+SpecularIntensity=1
+.
+/*******glass*******/
+glass simple/tex_ref_cube
+Texture = vehicle/vertolet_kiowa
+Reflection = ref_maps/desert
+.
+
+wto_kiowa_crew simple/tex_only
+Texture = people/us_tank_crew
+.

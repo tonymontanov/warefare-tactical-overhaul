@@ -292,7 +292,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="48" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="51" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="138"/>
@@ -595,20 +595,45 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_challenger2</Data></Cell>
-    <Cell ss:StyleID="s67"><Data ss:Type="String">«Челленджер-2» (США)</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Британский «Челленджер-2» с американским экипажем. Доступен для покупки в операциях «Змея» и «Оазис».</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Челленджер-2» (сауд.)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Основной боевой танк союзников. Саудовский экипаж снижает скорость, точность и скорострельность на 15%.</Data></Cell>
     <Cell ss:StyleID="s69"/>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_leclerc</Data></Cell>
-    <Cell ss:StyleID="s67"><Data ss:Type="String">«Леклерк» (США)</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Французский «Леклерк» с американским экипажем. Союзная версия сохраняет характеристики исходной машины.</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Леклерк» (сауд.)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Основной боевой танк союзников. Саудовский экипаж снижает скорость, точность и скорострельность на 15%.</Data></Cell>
     <Cell ss:StyleID="s69"/>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_warrior</Data></Cell>
-    <Cell ss:StyleID="s67"><Data ss:Type="String">«Десерт Уорриор» (США)</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Боевая машина пехоты «Десерт Уорриор» с американским экипажем. Вмещает до семи бойцов десанта. Доступна в операциях «Змея» и «Оазис».</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Десерт Уорриор» (сауд.)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Боевая машина пехоты вмещает семерых десантников. Саудовский экипаж снижает скорость, точность и скорострельность на 15%.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_m134</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113 (M134)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до одиннадцати бойцов.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_m134_arm</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.1 (M134)</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" html:Size="8" html:Color="#000000">dieman:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;MG- machine gun</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до одиннадцати бойцов.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_m113_m134_arm2</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">M113, Мк.2 (M134)</Data><Comment
+      ss:Author="Sergej Zagursky"><ss:Data
+       xmlns="http://www.w3.org/TR/REC-html40"><B><Font html:Face="Tahoma"
+         html:Size="8" html:Color="#000000">Sergej Zagursky:</Font></B><Font
+        html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;противокумулятивную сетку можно заменить на решетчатые экраны</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до одиннадцати бойцов.</Data></Cell>
     <Cell ss:StyleID="s69"/>
    </Row>
   </Table>

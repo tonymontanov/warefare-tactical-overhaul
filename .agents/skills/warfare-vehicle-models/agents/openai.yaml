@@ -1,0 +1,4 @@
+interface:
+  display_name: "Warfare — модели техники"
+  short_description: "Модели машин и авиации, турели, экипажи и карточки"
+  default_prompt: "Примени $warfare-vehicle-models, доработай модель техники по моим замечаниям и покажи результат в игре."

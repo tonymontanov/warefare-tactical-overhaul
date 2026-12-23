@@ -1,0 +1,6 @@
+name	type
+korpus.bashnya.turret01.sight01	pyramid	2.096 0 2.265	1 0 6.54207e-10 7.39433e-08
+korpus.exhaust02	pyramid	-2.50039 -1.2785 1.22834	0.480442 0 -0.197208 0.854567
+korpus.exhaust01	pyramid	-2.50039 1.27127 1.22834	0.480442 0 -0.197208 0.854567
+korpus.exhaustsmoke01	pyramid	-3.76187 -1.26184 1.57588	-7.54979e-08 0 0 1
+korpus.exhaustsmoke02	pyramid	-3.76088 1.23588 1.56663	-7.54979e-08 0 0 1

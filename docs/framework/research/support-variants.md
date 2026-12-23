@@ -1,6 +1,6 @@
 # М-60, М-79 и М-320
 
-[Сравнение с М-240 по сеткам MLD вне игры](support-variants.png)
+[Сравнение с М-240 по сеткам MLD вне игры](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/a266e2842760c66d5dec9588988c6f749d1f8f0b/docs/framework/research/support-variants.png)
 
 У существующего `inf_m60` заменена модель на `wto_m60`. Приклад, цевьё,
 сошки и лента отличают его от М-240. Характеристики М-60 сохранены.

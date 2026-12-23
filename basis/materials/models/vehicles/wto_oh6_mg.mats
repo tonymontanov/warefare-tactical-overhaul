@@ -1,0 +1,21 @@
+wto_oh6_crew simple/tex_only
+Texture = people/us_tank_crew
+.
+
+/*******alpha_blades*******/
+alpha_blades transparent/tex_alpha
+Texture = vehicle/blade_kiowa
+.
+/*******vertolet_kiowa*******/
+vertolet_kiowa simple/tex_color_mask_specular_map
+Texture = vehicle/wto_oh6_livery
+SpecularMap = vehicle/wto_oh6_livery_spec
+MaskColor={1,1,1,0}
+SpecularPower=40
+SpecularIntensity=1
+.
+/*******glass*******/
+glass simple/tex_ref_cube
+Texture = vehicle/wto_oh6_livery
+Reflection = ref_maps/desert
+.

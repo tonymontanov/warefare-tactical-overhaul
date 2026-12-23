@@ -1,0 +1,38 @@
+/*************************************************************************************
+infantry
+{
+	cull  back
+	surfaceParam  nolightmap
+	surfaceParam  nonsolid
+	surfaceParam  trans
+	{
+		map  people/us_tank_crew_______.tga
+		blendFunc  ONE ZERO
+	}
+}
+**************************************************************************************/
+
+infantry	simple/tex_only
+Texture = people/us_tank_crew_______
+.
+
+#infantry
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}
+
+/*******landrover_rule*******/
+landrover_rule transparent/tex_alpha
+Texture = vehicle/car_landrover110
+.
+/*******landrover*******/
+landrover simple/tex_color_mask_specular_map
+Texture = vehicle/car_landrover110
+SpecularMap = vehicle/car_landrover110_spec
+MaskColor={1,1,1,0}
+SpecularPower=90
+SpecularIntensity=0.7
+.

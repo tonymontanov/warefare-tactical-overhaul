@@ -129,7 +129,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="29" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="36" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s63">
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s63" ss:Width="126"/>
@@ -158,8 +158,8 @@
    </Row>
    <Row ss:StyleID="s74">
     <Cell ss:StyleID="s75"><Data ss:Type="String">vertolet_apache_longbow_base</Data></Cell>
-    <Cell ss:StyleID="s79"><Data ss:Type="String">«Апач»</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Основной ударный вертолёт армии США, получивший боевое крещение во время операции в Панаме и до сих пор исправно служащий в разных концах света. Главная задача - разведка боем, уничтожение мобильных групп огнём 30-мм автоматического орудия.</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">«Апач Лонгбоу» (пушка)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Надвтулочная РЛС увеличивает дальность обзора и огня на 15% по сравнению с обычным «Апачем». Вооружение — пушка M230.</Data></Cell>
     <Cell ss:StyleID="s76"/>
    </Row>
    <Row ss:StyleID="s68">
@@ -176,8 +176,8 @@
    </Row>
    <Row ss:StyleID="s74">
     <Cell ss:StyleID="s75"><Data ss:Type="String">vertolet_apache_longbow_nurs</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">«Апач» (Мульти)</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Основной ударный вертолёт армии США, получивший боевое крещение во время операции в Панаме и до сих пор исправно служащий в разных концах света. В данном варианте вертолёт подготовлен для решения любых задач. Помимо 30-мм орудия вооружён осколочными неуправляемыми реактивными снарядами, противотанковыми управляемыми ракетами. В качестве оборонительного вооружения дополнительно установлены 2 ракеты класса &quot;воздух-воздух&quot;.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">«Апач Лонгбоу» (мульти)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Надвтулочная РЛС увеличивает дальность обзора и огня на 15% по сравнению с обычным «Апачем». Вооружение — пушка M230, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».</Data></Cell>
     <Cell ss:StyleID="s76"/>
    </Row>
    <Row ss:StyleID="s68">
@@ -188,8 +188,8 @@
    </Row>
    <Row ss:StyleID="s74">
     <Cell ss:StyleID="s75"><Data ss:Type="String">vertolet_apache_longbow_ptur</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">«Апач» (ПТУР)</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Основной ударный вертолёт армии США, получивший боевое крещение во время операции в Панаме и до сих пор исправно служащий в разных концах света. Самый родной для &quot;Апачей&quot; вид оружия - противотанковые управляемые ракеты. Именно ими, помимо 30-мм орудия, вооружён данный экземпляр. Несёт максимально возможное количество ракет - 16 шт. Отличное противотанковое средство, если, конечно, у противника нет средств ПВО.</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">«Апач Лонгбоу» (ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Надвтулочная РЛС увеличивает дальность обзора и огня на 15% по сравнению с обычным «Апачем». Вооружение — пушка M230, 16 ПТУР «Хеллфайр».</Data></Cell>
     <Cell ss:StyleID="s76"/>
    </Row>
    <Row ss:StyleID="s68">
@@ -200,8 +200,8 @@
    </Row>
    <Row ss:StyleID="s74">
     <Cell ss:StyleID="s75"><Data ss:Type="String">vertolet_apache_longbow_stinger</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">«Апач» (ПТУР, РВВ)</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Основной ударный вертолёт армии США, получивший боевое крещение во время операции в Панаме и до сих пор преданно служащий в разных концах света. Главная задача данной модификации - прикрытие наземных и вертолётных групп от бронетехники и вертолётов противника. Вооружён 4-мя ракетами класса &quot;воздух-воздух&quot;,  8-ю противотанковыми ракетами и 30-мм автоматическим орудием. </Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">«Апач Лонгбоу» (ПТУР, РВВ)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Надвтулочная РЛС увеличивает дальность обзора и огня на 15% по сравнению с обычным «Апачем». Вооружение — пушка M230, 8 ПТУР «Хеллфайр» и 4 ракеты «воздух — воздух».</Data></Cell>
     <Cell ss:StyleID="s76"/>
    </Row>
    <Row ss:StyleID="s68">
@@ -314,6 +314,46 @@
     <Cell><Data ss:Type="String">vertolet_uh1h</Data></Cell>
     <Cell><Data ss:Type="String">«Хьюи»</Data></Cell>
     <Cell><Data ss:Type="String">UH-1H «Ирокез», которого все зовут «Хьюи», — символ войны во Вьетнаме и самый массовый вертолёт в истории: построено больше 16 тысяч машин. Простой и надёжный «рабочий конь» армейской авиации: высаживает до 14 десантников, вывозит раненых, подвозит грузы. Брони и собственного оружия у этой модификации нет, только отстрел тепловых ловушек, поэтому в горячую зону высадки он идёт под прикрытием «Кобр» и «Апачей». Дешевле «Блэк Хока», но и медленнее его.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s68">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">vertolet_kiowa_sdmr</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">«Кайова Уорриор» (снайп.)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелок у правой двери ведёт одиночный огонь из винтовки SDM-R. В запасе 240 патронов. Вертолёт берёт на борт двух десантников. Тепловых ловушек нет.</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row ss:StyleID="s68">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">vertolet_kiowa_m249</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">«Кайова Уорриор» (пулемет)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелок у правой двери прикрывает разведчиков огнём из пулемёта M249. Вертолёт берёт на борт двух десантников.</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">vertolet_huey_m61</Data></Cell>
+    <Cell><Data ss:Type="String">«Хьюи» (автопушка)</Data></Cell>
+    <Cell><Data ss:Type="String">У правой двери установлена автоматическая пушка M61 «Вулкан», как на зенитной установке M163. Вмещает до 14 десантников.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">vertolet_huey_m40</Data></Cell>
+    <Cell><Data ss:Type="String">«Хьюи» (гранатомет)</Data></Cell>
+    <Cell><Data ss:Type="String">Автоматический гранатомёт у правой двери прикрывает высадку осколочными гранатами. Вмещает до 14 десантников.</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s68">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">vertolet_oh6_base</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">OH-6</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Лёгкий вертолёт без вооружения. На боковых скамьях размещаются четыре бойца, по двое с каждого борта.</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row ss:StyleID="s68">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">vertolet_oh6_mg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">OH-6 (пулемет)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Два бортовых пулемёта M134 позволяют быстро подавить пехоту на открытой местности. Мест для десанта нет.</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row ss:StyleID="s68">
+    <Cell ss:StyleID="s70"><Data ss:Type="String">vertolet_oh6_nurs</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">OH-6 (пулемет, НУРС)</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Штурмовой вариант с двумя пулемётами M134 и 14 неуправляемыми ракетами. Мест для десанта нет.</Data></Cell>
+    <Cell ss:StyleID="s72"/>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

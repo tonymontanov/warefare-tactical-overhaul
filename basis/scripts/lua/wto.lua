@@ -655,6 +655,7 @@ WTO.VEHICLE_FAMILIES =
 	  weapons = {
 		{ id = "truck",   title = "Транспорт", desc = "Без вооружения. Берёт до 7 человек (боевые варианты — до 3).", variants = { "car_hummer_truck" } },
 		{ id = "m240",    title = "Пулемёт M240", desc = "Единый пулемёт 7,62 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_m240", "car_hummer_m240_arm", "car_hummer_m240_arm2" } },
+		{ id = "m134", title = "Пулемёт M134", desc = "Шестиствольный пулемёт 7,62 мм и дымовые гранатомёты. Вдвое выше темп огня, точность на 15% ниже, чем у M240.", variants = { "car_hummer_m134", "car_hummer_m134_arm", "car_hummer_m134_arm2" } },
 		{ id = "m2",      title = "Пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм на турели и дымовые гранатомёты.", variants = { "car_hummer_pulemet", "car_hummer_pulemet_arm", "car_hummer_pulemet_arm2" } },
 		{ id = "mk19",    title = "Гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт на турели и дымовые гранатомёты.", variants = { "car_hummer_40mm", "car_hummer_40mm_arm", "car_hummer_40mm_arm2" } },
 		{ id = "tow",     title = "ПТУР TOW", desc = "Противотанковый ракетный комплекс TOW, 6 ракет, и дымовые гранатомёты.", variants = { "car_hummer_ptur" } },
@@ -668,6 +669,7 @@ WTO.VEHICLE_FAMILIES =
 		"Решётчатые экраны на корпусе." },
 	  weapons = {
 		{ id = "m240", title = "Пулемёт M240", desc = "Единый пулемёт 7,62 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_m240", "tank_m113_m240_arm", "tank_m113_m240_arm2" } },
+		{ id = "m134", title = "Пулемёт M134", desc = "Шестиствольный пулемёт 7,62 мм. Вдвое выше темп огня, точность на 15% ниже, чем у M240. До 11 человек десанта.", variants = { "tank_m113_m134", "tank_m113_m134_arm", "tank_m113_m134_arm2" } },
 		{ id = "m2",   title = "Пулемёт M2", desc = "Крупнокалиберный пулемёт «Браунинг» 12,7 мм. Берёт до 11 человек десанта.", variants = { "tank_m113_base", "tank_m113_arm", "tank_m113_arm2" } },
 		{ id = "mk19", title = "Гранатомёт Mk.19", desc = "Автоматический 40-мм гранатомёт. Берёт до 11 человек десанта.", variants = { "tank_m113_40mm_base", "tank_m113_40mm_arm", "tank_m113_40mm_arm2" } },
 		{ id = "tow",  title = "Пулемёт M2 и ПТУР TOW", desc = "Крупнокалиберный пулемёт и пусковая установка TOW, 2 ракеты. Берёт до 11 человек десанта.", variants = { "tank_m113_missile" } },
@@ -712,9 +714,21 @@ WTO.VEHICLE_FAMILIES =
 	{ id = "kiowa", levels = {}, weapons = {
 		{ id = "base", title = "Без вооружения", desc = "Разведывательный вертолёт без вооружения.", variants = { "vertolet_kiowa_base" } },
 		{ id = "nurs", title = "НУРС", desc = "14 неуправляемых ракет.", variants = { "vertolet_kiowa_nurs" } },
+		{ id = "sdmr", title = "Снайперская винтовка", desc = "Стрелок сидит лицом к открытой правой двери. Единственное оружие — винтовка SDM-R. Дымов и тепловых ловушек нет.", variants = { "vertolet_kiowa_sdmr" } },
+		{ id = "m249", title = "Пулемёт M249", desc = "Стрелок с ручным пулемётом M249 у открытой правой двери.", variants = { "vertolet_kiowa_m249" } },
+	} },
+	{ id = "huey", levels = {}, weapons = {
+		{ id = "base", title = "Транспорт", desc = "UH-1H без бортового вооружения. До 14 человек десанта.", variants = { "vertolet_uh1h" } },
+		{ id = "m61", title = "M61 «Вулкан»", desc = "20-мм автоматическая пушка у открытой правой двери.", variants = { "vertolet_huey_m61" } },
+		{ id = "m40", title = "Гранатомёт M40", desc = "Автоматический 40-мм гранатомёт у открытой правой двери.", variants = { "vertolet_huey_m40" } },
+	} },
+	{ id = "oh6", levels = {}, weapons = {
+		{ id = "base", title = "Десантный", desc = "До четырёх бойцов на наружных скамьях, по два с каждого борта.", variants = { "vertolet_oh6_base" } },
+		{ id = "mg", title = "Два M134", desc = "Два шестиствольных пулемёта по бортам. Без десанта.", variants = { "vertolet_oh6_mg" } },
+		{ id = "nurs", title = "Два M134 и НУРС", desc = "Два шестиствольных пулемёта и блоки неуправляемых ракет. Без десанта.", variants = { "vertolet_oh6_nurs" } },
 	} },
 	{ id = "apache_longbow", levels = {}, weapons = {
-		{ id = "base",    title = "Пушка", desc = "«Апач Лонгбоу»: только 30-мм автоматическая пушка.", variants = { "vertolet_apache_longbow_base" } },
+		{ id = "base",    title = "Пушка", desc = "30-мм пушка. У всех вариантов Longbow дальность стрельбы и обзора на 15% выше, чем у обычного «Апача».", variants = { "vertolet_apache_longbow_base" } },
 		{ id = "multi",   title = "Мульти", desc = "Пушка, 38 НУРС, 8 ПТУР «Хеллфайр» и 2 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_nurs" } },
 		{ id = "ptur",    title = "ПТУР", desc = "Пушка и 16 ПТУР «Хеллфайр».", variants = { "vertolet_apache_longbow_ptur" } },
 		{ id = "ptur_aa", title = "ПТУР и РВВ", desc = "Пушка, 8 ПТУР «Хеллфайр» и 4 ракеты «воздух — воздух».", variants = { "vertolet_apache_longbow_stinger" } },

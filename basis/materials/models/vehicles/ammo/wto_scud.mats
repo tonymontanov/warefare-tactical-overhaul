@@ -1,0 +1,11 @@
+missile01 simple/tex_only
+Texture = vehicle/car_scud
+.
+
+#missile01
+{
+    material_type = "none"
+    cursor_transparent = "0"
+    physics_transparent = "0"
+    logic_transparent = "0"
+}
