@@ -100,6 +100,10 @@ struct Models {
             if(pmc){
                 Contractor model(raw,i);
                 out=model.encode();
+                if(model.cap){
+                    auto lod="animations/new/skin/"+id+"_lod1.mld";
+                    verify(lod,Contractor(raw,i,true).encode(),!write||read(basis/lod)==raw);
+                }
             }else if(group=="wt_delta"&&i>=5){
                 out=helmet(generated.at(numbered(group,i==5?4:1)),false);
             }else{

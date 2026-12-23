@@ -230,8 +230,37 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     }
     cout<<path.filename().string()<<" "<<n<<" "<<f<<" "<<count<<"\n";
 }
+// WTO.buildName занимает места с конца в порядке mg, gr, sn.
+inline void checkPmcTeam(const fs::path& species) {
+    map<string,string> skin;
+    for(auto& [id,model]:models(species/"humans.xml",13))
+        if(id.rfind("us_pmc_",0)==0 || id.rfind("wto_pmc_",0)==0)
+            require(skin.emplace(id,model).second,"duplicate "+id);
+    vector<string> team;
+    for(int col=2;col<=6;++col)
+        for(auto& [id,member]:models(species/"squads.xml",col))
+            if(id=="us_pmc_team_01" && !member.empty())team.push_back(member);
+    require(team.size()==4,"PMC team size");
+    set<string> seen;
+    int total=0;
+    for(string mg:{"","m60","m240","m249","pkm","rpk74m"})
+    for(string gr:{"","m79","mm1","m320"})
+    for(string sn:{"","m16lcu","m21","m24","m99","svdm","osv96","magnum","qmf"}){
+        auto members=team;
+        size_t place=members.size();
+        for(auto& id:{mg,gr,sn})if(!id.empty())members[--place]="wto_pmc_"+id;
+        set<string> unique;
+        for(auto& id:members)unique.insert(skin.at(id));
+        require(unique.size()==4 && unique.count("us_pmc_02"),"PMC FAST "+mg+"/"+gr+"/"+sn);
+        seen.insert(unique.begin(),unique.end());
+        ++total;
+    }
+    require(seen==set<string>{"us_pmc_01","us_pmc_02","us_pmc_03","us_pmc_04","us_pmc_05","us_pmc_06"},"PMC skins");
+    cout<<"PMC FAST: "<<total<<" loadouts, 4 distinct skins per team, 6 overall\n";
+}
 inline void check(fs::path root,fs::path game) {
     auto species=root/"scripts/species";
+    checkPmcTeam(species);
     map<string,string> guns;
     for(auto& row:models(species/"guns.xml",22)) guns[row.first]=row.second;
     const map<string,string> expected={{"inf_m4","m4"},{"wto_inf_m4_opt","m4lcu"},{"inf_m4lcu","m4lcu"},

@@ -3,9 +3,11 @@
 #include "pmc_arms.h"
 namespace mesh {
 struct Contractor:Skin {
-    Contractor(const Bytes& data,int variant):Skin(data,variant==4||variant==5){
+    Contractor(const Bytes& data,int variant,bool distant=false):Skin(data,variant==4||variant==5){
         pmc=true;
         if(cap){
+            trousers();
+            if(distant)return;
             colors={{205,242},{26,211},{49,54},{49,62},{68,36},{8,5}};
             refine();
         }else colors={{199,162},{202,157},{228,143},{215,141},{193,131},{224,148}};
@@ -31,6 +33,68 @@ struct Contractor:Skin {
         float len=sqrt(dot(a,a));
         for(auto& x:a)x/=len;
         return a;
+    }
+    // У 04 и 05 один крой, но разные номера вершин на швах UV.
+    // Сужаем вокруг оси каждой ноги до подразделения ближней сетки.
+    void trousers(){
+        require(p.size()==260 && faces.size()==282,"PMC trousers source");
+        int cuffs=0,knees=0;
+        for(auto& q:p){
+            auto [x,y,z]=q;
+            float side=x<0?-1.f:1.f;
+            if(z<.02f && y>.18f){
+                q[1]=.168f;
+            }else if(z>.09f && z<.20f && (abs(x)<.20f || abs(x)>.305f)){
+                bool rear=y>.10f;
+                q[0]=side*(abs(x)<.20f?.187f:.309f);
+                q[1]=rear?.183f:.033f;
+                q[2]=rear?.172f:.177f;
+                ++cuffs;
+            }else if(z>.47f && z<.57f){
+                float centre=side>0?.169f:-.162f;
+                q[0]=centre+.73f*(x-centre);
+                q[1]=.042f+.76f*(y-.042f);
+                ++knees;
+            }else if(z>.84f && z<.89f && abs(x)>.15f){
+                q[0]-=side*.013f;
+            }
+        }
+        require(cuffs==10 && knees==14,"PMC trouser rings");
+        // Под краем штанины ботинок уже. Разделяем сечения, сохраняя
+        // исходные швы и одинаковую привязку их дубликатов к скелету.
+        map<H,H> ankle;
+        for(H i=0;i<260;i++)if(p[i][2]>.17f && p[i][2]<.18f){
+            auto [x,y,z]=p[i];
+            ankle[i]=H(p.size());
+            float centre=x>0?.251f:-.251f;
+            p.push_back({centre+.76f*(x-centre),.106f+.72f*(y-.106f),z-.026f});
+            uv.push_back(uv[i]);
+            n.push_back(n[i]);
+            bones.push_back(bones[i]);
+            weights.push_back(weights[i]);
+        }
+        vector<Face> hem;
+        for(auto& f:faces){
+            if(min({p[f[0]][2],p[f[1]][2],p[f[2]][2]})>.10f)continue;
+            for(int j=0;j<3;j++){
+                H a=f[j],b=f[(j+1)%3];
+                if(ankle.count(a)&&ankle.count(b)){
+                    H u=ankle.at(a),v=ankle.at(b);
+                    hem.push_back({a,b,v});
+                    hem.push_back({v,u,a});
+                }
+            }
+            for(auto& i:f)if(ankle.count(i))i=ankle.at(i);
+        }
+        require(hem.size()==16,"PMC cuffs");
+        faces.insert(faces.end(),hem.begin(),hem.end());
+        Ring average(p.size());
+        for(auto [a,b,c]:faces)if(min({p[a][2],p[b][2],p[c][2]})<.90f){
+            auto axis=normal(unpack(p[b])-unpack(p[a]),unpack(p[c])-unpack(p[a]));
+            for(auto i:{a,b,c})average[i]=average[i]+axis;
+        }
+        for(U i=0;i<p.size();i++)if(p[i][2]<.90f && norm(average[i])>1e-6)
+            n[i]=pack(unit(average[i]));
     }
     void refine(){
         // Новые координаты козырька храним в double до упаковки файла.

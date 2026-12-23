@@ -8459,7 +8459,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8501,7 +8501,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8585,7 +8585,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s2:100 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8837,7 +8837,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8879,7 +8879,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8963,7 +8963,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9089,7 +9089,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_127_s2:100 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9257,7 +9257,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -15644,7 +15644,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -16655,7 +16655,7 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>

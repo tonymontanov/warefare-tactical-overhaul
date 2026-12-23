@@ -37,12 +37,7 @@ my @FAMILIES = (
     # the user, 2026-11-17; was three riflemen, the machine gunner eng_infantry_02 and the sniper eng_infantry_03)
     [ uk          => 'eng_infantry_01',    'uk_infantry',    [qw(uk_infantry_01 uk_infantry_02 uk_infantry_03)],
       [qw(eng_infantry_01 wto_uk_rifle2 wto_uk_rifle3 eng_infantry_01 wto_uk_rifle2)] ],
-    # The PMC team of W3 (decision of the user, 2026-11-15): six men, each with a model of his own and the M4 by
-    # default. Support fighters take their places from the last one, so they get the models of the last places.
-    # Since the rework of the PMC (W3, 2026-11-15) the squad is four men (us_pmc_01..04 in squads.xml) with up to one
-    # machine gunner and one sniper; the six models and the fighters below stay as they were (the squads on the map
-    # "Nit sudby" are six men with the fighters wto_pmc_m16lcu and wto_pmc_m240). All PMC carry the M16 by default
-    # since 2026-11-15 (decision of the user; was M4 here, AK-101 in pmc_escort and wto_pmcfs_).
+    # W3. The four riflemen stay in squads.xml. Specialists replace them from the end.
     [ pmc         => 'us_pmc_01',          'us_pmc_team_01', [qw(us_pmc_01 us_pmc_02 us_pmc_03 us_pmc_04 us_pmc_05 us_pmc_06)],
       undef, { own => 1, fighter_models => [qw(us_pmc_06 us_pmc_05 us_pmc_04 us_pmc_03)] } ],
     # W3: "Operativniki ChVK" (decision of the user, 2026-11-16): three riflemen with AK-101 (models: helmet, tan cap,
@@ -274,6 +269,13 @@ for my $fam (@FAMILIES) {
         ($mount, $ammo) = ("$mount $rifle", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};    # W3: keeps his rifle
 
         my $model = $fighter_models->[$n++ % scalar @$fighter_models];
+        # The PMC team keeps FAST on place 1. Its three roles need distinct models
+        # even when all are selected. Preserve the old rotation for legacy weapons.
+        if ($family eq 'pmc') {
+            $model = 'us_pmc_06' if $id =~ /^(m60|m240|m249|pkm|rpk74m)$/;
+            $model = 'us_pmc_05' if $id =~ /^(m79|mm1|m320)$/;
+            $model = 'us_pmc_04' if $id =~ /^(m16lcu|m21|m24|m99|svdm|osv96|magnum|qmf)$/;
+        }
         my $row = $template;
         $row =~ s/>\Q$rifleman\E<\/Data>/>wto_${family}_$id<\/Data>/ or die "name of $rifleman\n";
         $row =~ s/>\Q$models->[0]\E<\/Data>/>$model<\/Data>/ or die "model of $rifleman\n";
