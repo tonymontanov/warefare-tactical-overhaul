@@ -1,0 +1,4 @@
+interface:
+  display_name: "Warfare — оптимизация движка"
+  short_description: "Разбор просадок FPS и проверка сборок Warfare в бою"
+  default_prompt: "Примени $warfare-engine-performance, разбери последний бой в Warfare и предложи один измеримый эксперимент по оптимизации."
