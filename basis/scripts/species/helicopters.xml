@@ -1606,7 +1606,7 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,heavy_vehicle</Data></Cell>
     <Cell ss:StyleID="s71"/>
     <Cell><Data ss:Type="String">mi8_gun mi8_ptur mi8_nurs,mi8_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">ammo_127:1200,missile_falanx:8,missile_uv3257:64,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ammo_127:1200,missile_shturmb:8,missile_uv3257:64,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">2300</Data></Cell>
@@ -1666,7 +1666,7 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
     <Cell ss:StyleID="s71"/>
     <Cell><Data ss:Type="String">mi8_ptur,mi8_nurs,mi8_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">missile_falanx:8,missile_uv3257:64,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">missile_shturmb:8,missile_uv3257:64,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">300</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">2000</Data></Cell>

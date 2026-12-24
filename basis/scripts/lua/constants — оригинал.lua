@@ -1,9 +1,0 @@
-TANK = "tank"
-CAR = "car"
-HELI = "heli"
-SQUAD = "squad"
-PLAYER = "usa"
-OBJECT_DONE_SUFFIX = "_shadow"
-DEMO = false
-DEMO_MISSIONS = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 }
-ALL_MISSIONS_AVAILABLE = false

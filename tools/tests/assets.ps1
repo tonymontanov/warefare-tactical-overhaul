@@ -110,21 +110,18 @@ foreach ($kind in $cards.Keys) {
         }
     }
 }
-# Contours in ots must use the same projection as the portrait under them.
+# Each T-55 uses its own mesh and projection. See vehicle_assets.ps1 for mask coverage.
 $ui = Join-Path $Root 'textures\ui\pictures'
 $parts = @('tech_pic\{0}')
 foreach ($part in 'bash','engine','ekipazh','gun','shassi') {
     foreach ($state in '','_black','_red') { $parts += "ots\{0}_$part$state" }
 }
 foreach ($pattern in $parts) {
-    $reference = Join-Path $ui (($pattern -f 'sw_tank_t55_base') + '.tga')
-    Test-Card ($pattern -f 'sw_tank_t55_base')
-    $expected = (Get-FileHash -LiteralPath $reference).Hash
-    foreach ($id in 'sw_tank_t55a','sw_tank_t55mv') {
+    $hashes = foreach ($id in 'sw_tank_t55_base','sw_tank_t55a','sw_tank_t55mv') {
+        Test-Card ($pattern -f $id)
         $path = Join-Path $ui (($pattern -f $id) + '.tga')
-        if ((Get-FileHash -LiteralPath $path).Hash -ne $expected) {
-            throw "Check T-55 portrait and damage overlay alignment: $path"
-        }
+        (Get-FileHash -LiteralPath $path).Hash
     }
+    if (($hashes | Sort-Object -Unique).Count -ne 3) { throw "Duplicate T-55 texture: $pattern" }
 }
 Write-Host 'Assets OK: 18 models, 14 materials, 14 lboxes, 3 DDS, 29 localized units, 74 TGA plus 48 T-55 textures'

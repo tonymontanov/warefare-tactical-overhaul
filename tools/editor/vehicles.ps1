@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Path $dir | Out-Null
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..\..')
 try {
     $ground=@{Zig=$Zig;Write=$Write}
-    if($Preview){$ground.Preview='docs/framework/research/vehicles'}
+    if($Preview){$ground.Preview='docs/research/vehicles'}
     & "$PSScriptRoot\ground.ps1" @ground
     foreach($src in 'editor/scud','editor/aviation','editor/vehicle_cards','tests/vehicle_tables'){
         $exe=Join-Path $dir ((Split-Path $src -Leaf)+'.exe')

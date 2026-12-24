@@ -28,8 +28,7 @@ static int crew_percent(const char *id, int kind)
     if (len == 18 && !strncmp(base, "saudi_tank_crew_01", 18)) return CREW_SAUDI_PERCENT;
     if (len == 15 && !strncmp(base, "us_tank_crew_01", 15))
         return kind == CREW_LIGHT ? 80 : 100;
-    if ((len > 3 && !strncmp(base, "us_", 3)) ||
-        (len == 16 && !strncmp(base, "wto_fire_support", 16))) return 60;
+    if (len > 3 && !strncmp(base, "us_", 3)) return 60;
     return 100;
 }
 
@@ -88,7 +87,7 @@ static int crew_for_entity(char *entity)
     if (!(seen & bit)) {
         const char *id = strrchr(name, '#');
         id = id ? id + 1 : name;
-        if (pct == CREW_SAUDI_PERCENT || !strncmp(id, "us_", 3) || !strncmp(id, "wto_fire_support", 16)) {
+        if (pct == CREW_SAUDI_PERCENT || !strncmp(id, "us_", 3)) {
             seen |= bit;
             wto_logf("crew: %d%% class=%s squad=%s", pct,
                      kind == CREW_LIGHT ? "vehicle" : "tank", id);

@@ -23,6 +23,8 @@ void writeLayer(fs::path p,const Layer& pixels){
 }
 void card(string name,string model,fs::path out,bool portraitOnly=false){
     bool air=name.find("vertolet_")==0;
+    bool t55=name=="sw_tank_t55a" || name=="sw_tank_t55mv";
+    vector<GroundHit> hits;
     // Калибровка по внешнему контуру и колёсам оригинальных M240 каждого уровня.
     // Woodland использует базовое шасси. Камера не зависит от высоты крыши.
     const CardCamera base{.704059,.324756,-.00371038,79.1485,48.7781,18.0661,.216346};
@@ -42,7 +44,7 @@ void card(string name,string model,fs::path out,bool portraitOnly=false){
         Layer raw{};
         Bitmap frame(width,height,width*4,PixelFormat32bppARGB,(BYTE*)raw.data());
         Graphics g(&frame);
-        drawGround(g,v,0,0,width,height,air?.55:.60,.29,.84,visible,camera);
+        drawGround(g,v,0,0,width,height,air?.55:.60,.29,.84,visible,camera,t55?&hits:nullptr);
         g.Flush(FlushIntentionSync);
         return raw;
     };
@@ -83,6 +85,28 @@ void card(string name,string model,fs::path out,bool portraitOnly=false){
         }
     };
     if(air){overlay("ekipazh",raw);return;}
+    if(t55){
+        // Граница моторного отделения по передней стенке korpus.engine из LBOX.
+        const double engineFront=name=="sw_tank_t55a"?-.97804:-1.139665;
+        const array<string,5> labels={"shassi","engine","ekipazh","bash","gun"};
+        vector<Layer> layers(labels.size());
+        for(int y=0;y<height;y++)for(int x=0;x<width;x++){
+            array<int,5> votes{};
+            for(int dy:{0,1})for(int dx:{0,1}){
+                auto& hit=hits[(2*y+dy)*2*width+2*x+dx];
+                if(!hit.part)continue;
+                auto& part=hit.part->name;
+                if(part.rfind("track",0)==0 || part.rfind("st_wheel",0)==0)votes[0]++;
+                else if(part=="korpus")votes[hit.position[0]<engineFront?1:2]++;
+                else if(part=="turret01" && hit.position[2]<2.2)votes[4]++;
+                else votes[3]++;
+            }
+            auto winner=max_element(votes.begin(),votes.end());
+            if(*winner)layers[winner-votes.begin()][y*width+x]=0xff000000;
+        }
+        for(size_t i=0;i<labels.size();i++)overlay(labels[i],layers[i]);
+        return;
+    }
     set<string> gun={"turret01","bashnya"},wheels;
     auto frames=locations(v);
     for(auto& p:v.parts)if(p.name.find("wheel")!=string::npos && frames.at(p.name)[13]<0)
@@ -164,14 +188,19 @@ void preview(const fs::path& out){
         y+=210;
     }
     CLSID png={0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0,0,0xf8,0x1e,0xf3,0x2e}};
-    require(page.Save(L"docs/framework/research/vehicles/vehicle_cards.png",&png,nullptr)==Ok,"preview");
+    require(page.Save(L"docs/research/vehicles/vehicle_cards.png",&png,nullptr)==Ok,"preview");
 }
 int run(int argc,char** argv){
     if(argc==2 && string(argv[1])=="preview"){preview("basis/textures/ui/pictures");return 0;}
     bool cars=argc==3 && string(argv[2])=="cars";
-    require((argc==2 || cars) && (string(argv[1])=="write" || string(argv[1])=="verify"),"vehicle_cards write|verify [cars]");
+    bool t55=argc==3 && string(argv[2])=="t55";
+    require((argc==2 || cars || t55) && (string(argv[1])=="write" || string(argv[1])=="verify"),"vehicle_cards write|verify [cars|t55]");
     writeCards=string(argv[1])=="write";
     fs::path out="basis/textures/ui/pictures";
+    if(!cars){
+        for(string id:{"sw_tank_t55a","sw_tank_t55mv"})card(id,id,out);
+        if(t55){cout<<"T-55 cards OK"<<endl;return 0;}
+    }
     // Магазин ищет карточку по sysname. В бою у этих машин остаются общие
     // схемы повреждений car_bus и car_civilian из столбца tech_pic.
     if(cars || !writeCards){

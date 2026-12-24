@@ -7,7 +7,7 @@
  * mine is shown" (+0x18) of the MineVisualFacet behind the handle at mine+0x24 without checking that the facet
  * exists; the engine releases visual facets (MineVisualFacet::yieldFacet in the symbols of the editor), and a mine
  * whose facet is gone crashes the game. Four crash dumps of the user (2026-11-28/29, "Dead Man", waiting for the
- * king's airplane) have the same place and stack (docs\framework\tasks\BUGS.md, B-20).
+ * king's airplane) have the same place and stack (docs\development\BUGS.md, B-20).
  * The fix: the two calls go to wrappers. A mine without a visual facet is treated as a shown one - the branch the
  * engine itself takes for a shown mine: the check gets a stand-in facet with the flag set for the time of the call,
  * the show is skipped (there is nothing to show). Everything else of the mines (going off, damage) is untouched.

@@ -2504,16 +2504,6 @@
             <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="837">
-            <Name>a_spawnGroupToZone</Name>
-            <Param>chinok_team</Param>
-            <Param>squad</Param>
-            <Param>us_mg_team_01</Param>
-            <Param>zone_spawn_heli</Param>
-            <Param>royal_family</Param>
-            <Param>reserve</Param>
-            <Param>prm=?</Param>
-        </Action>
         <Action guid="838">
             <Name>a_spawnGroupToZone</Name>
             <Param>chinok_team</Param>

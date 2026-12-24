@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="105" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="98" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -982,22 +982,6 @@
     <Cell><Data ss:Type="Number">200</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">pmc</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell><Data ss:Type="String"></Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">160</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_metis</Data></Cell>
@@ -1113,38 +1097,6 @@
     <Cell><Data ss:Type="Number">260</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_smaw_team_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
-    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
-    <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_ptur_voices</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell><Data ss:Type="String"></Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">200</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">wto_fire_support</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
-    <Cell><Data ss:Type="String">wto_us_infantry_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">wto_fire_team_en</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell><Data ss:Type="String"></Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">200</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_mortar_team_01</Data></Cell>
     <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
     <Cell><Data ss:Type="String">us_mortar_01</Data></Cell>
@@ -1159,23 +1111,6 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_mg_team_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m60_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m60_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m60_02</Data></Cell>
-    <Cell><Data ss:Type="String">us_mg_team_m60_02</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">wto_us_mgteam</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell><Data ss:Type="String"></Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">250</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_infantry_ptur_squad_01</Data></Cell>
@@ -1357,7 +1292,7 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row>
-   <Row ss:Index="70">
+   <Row ss:Index="66">
     <Cell ss:Index="14" ss:StyleID="s87" />
    </Row>
    <Row>
@@ -1368,22 +1303,6 @@
    </Row>
    <Row>
     <Cell ss:Index="14" ss:StyleID="s85" />
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_pathfinders</Data></Cell>
-    <Cell><Data ss:Type="String">us_pathfinders_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_pathfinders_02</Data></Cell>
-    <Cell><Data ss:Type="String">us_pathfinders_03</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pathfinders</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">commando</Data></Cell>
-    <Cell><Data ss:Type="String">us_commando</Data></Cell>
-    <Cell><Data ss:Type="String">engineer</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\us_pathfinders</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">280</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_bunker_team</Data></Cell>
@@ -1417,38 +1336,6 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">420</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_pmc_fs_01__c50__m3__twto_pmcfs_m249_m9</Data></Cell>
-    <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">pmc</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell><Data ss:Type="String"></Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">230</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Data></Cell>
-    <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">pmc</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell><Data ss:Type="String"></Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\pwc</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">200</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_rangers_sniper_01__m2__tus_rangers_sniper_magnum</Data></Cell>

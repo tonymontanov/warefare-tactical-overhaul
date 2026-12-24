@@ -264,7 +264,7 @@ inline void check(fs::path root,fs::path game) {
     map<string,string> guns;
     for(auto& row:models(species/"guns.xml",22)) guns[row.first]=row.second;
     const map<string,string> expected={{"inf_m4","m4"},{"wto_inf_m4_opt","m4lcu"},{"inf_m4lcu","m4lcu"},
-        {"inf_m16","m16"},{"wto_inf_m16_opt","m16lcu"},{"inf_m16lcu","wto_sdmr"},{"inf_minimi","minimi"},
+        {"inf_m16","m16"},{"wto_inf_m16_opt","wto_m16_acog"},{"inf_m16lcu","wto_sdmr"},{"inf_minimi","minimi"},
         {"wto_inf_minimi_opt","wto_m240_opt"},{"inf_minimi_optics","wto_m249"},
         {"wto_inf_minimi_optics_opt","wto_m249_opt"},{"inf_m60","wto_m60"},{"inf_m21","wto_m21"},
         {"wto_inf_m79","wto_m79"},{"wto_inf_m320","wto_m320"},

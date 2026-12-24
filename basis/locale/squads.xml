@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="70" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="65" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -405,12 +405,6 @@
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЦРУ</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Официально Вашингтон об их пребывании в стране ничего не знает. Весьма досадное обстоятельство, если троице оперативников понадобится выручка. Впрочем, в Управление берут людей, которые и сами умеют устраивать неприятности.</Data></Cell>
    </Row>
-      <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">us_mg_team_01</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Пулемётная команда</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">В Корпусе морской пехоты считают, что пулемётного огня много не бывает. Четверо приверженцев этой теории могут надолго закрыть дорогу неприятельской пехоте. Позаботьтесь только, чтобы машина с патронами не отстала.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine machine gun team — four fighters: two with M249 and two with M240. Specialized in suppressing infantry and light vehicles. Can drive light ground vehicles.</Data></Cell>
-   </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_green_berets</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Зелёные береты</Data></Cell>
@@ -436,18 +430,6 @@
     <Cell ss:StyleID="s77"><Data ss:Type="String">NATO troops attached to the expeditionary force as allied infantry. A squad of five riflemen with M-16s; in the upgrade panel one rifleman can be replaced with a machine gunner and another with a grenadier. All carry an M9 pistol, frag and smoke grenades. A versatile infantry squad for supporting the main force.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">us_pathfinders</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Следопыты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Разведотряд Следопытов армии США. Специализируются на глубинной разведке и обнаружении мин. Вооружены винтовками SDM-R, пистолетами-пулемётами МП-5, осколочными и дымовыми гранатами, зарядами С-4. Высокая маскировка и обзор. Обнаруживают и обезвреживают мины.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Pathfinders recon team. Specialize in deep reconnaissance and mine detection. Armed with SDM-R marksman rifles, MP5 submachine guns, frag and smoke grenades, and C4 charges. High stealth and vision. Can detect and clear mines.</Data></Cell>
-   </Row>
-   <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">us_smaw_team_01</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Гранатомётчики / РПО</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Морские пехотинцы прозвали свой штурмовой гранатомёт карманной артиллерией. Нести такую «карманную» ношу приходится на плече, зато у первой же занятой противником постройки желающих помочь расчёту хоть отбавляй.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can drive light ground vehicles and request air support.</Data></Cell>
-   </Row>
-   <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mortar_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Миномётный расчёт</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Старый спор пехоты с артиллерией о том, сколько времени положено ждать огневой поддержки, морпехи решили по-своему. Свой 81-мм миномёт они носят с собой. Дайте расчёту время развернуться и укажите цель за укрытием.</Data></Cell>
@@ -464,20 +446,9 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">Клиенту обещали доставить его в целости и точно в срок. За выполнение обоих пунктов отвечают трое оперативников. До начала стрельбы старший сидит рядом с водителем и лично выбирает дорогу.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">В контракте предусмотрительно оговорена доплата за работу под огнём. Этим ребятам она полагается чаще других — именно они остаются прикрывать колонну, когда заказчик уже мчится к ближайшему блокпосту.</Data></Cell>
-   </Row>
-   <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Расчёт ПТРК ЧВК</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Собственной бронетехникой фирма пока не обзавелась. Зато раздобыла трофейный «Метис» и наняла человека, умеющего с ним обращаться. Берегите ракеты — выписать со склада новую партию на частную компанию будет непросто.</Data></Cell>
-   </Row>
-   <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">wto_fire_support</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Морпехи</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Когда передовая рота просит огоньку, к ней командируют этих морпехов. Места в машине они занимают немного, а за лишнюю пару рук в разгар боя командир отделения скажет спасибо.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps fire support group: two riflemen with M16 rifles and a heavy weapon specialist. By default the specialist carries a SMAW launcher and an M9 pistol; the upgrade window can give him an RPO flamethrower, an MM-1 grenade launcher or an M240 or M249 machine gun, and another sidearm.</Data></Cell>
    </Row>
 <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_01</Data></Cell>

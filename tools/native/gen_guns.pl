@@ -22,7 +22,7 @@ my @MGS = qw(inf_minimi inf_minimi_optics inf_pkm inf_rpkm74);
 my $FACTOR = 0.8;                             # scattering of the copy relative to the rifle
 my $SUFFIX = ' с оптикой';
 # W3, 2026-11-17 (user): the copy with optics may have its own model (column 22 "mesh"); otherwise the rifle's one
-my %MESH = (inf_m16 => 'models/other/m16lcu.mld', inf_m4 => 'models/other/m4lcu.mld',
+my %MESH = (inf_m16 => 'models/other/wto_m16_acog.mld', inf_m4 => 'models/other/m4lcu.mld',
     # W3, 2026-11-26: the models with a scope added by the external W3 optics generator
     inf_hk41 => 'models/other/wto_hk41_opt.mld', inf_ak101 => 'models/other/wto_ak74m_opt.mld',
     inf_minimi => 'models/other/wto_m240_opt.mld', inf_minimi_optics => 'models/other/wto_m249_opt.mld',

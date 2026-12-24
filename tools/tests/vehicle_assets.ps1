@@ -44,13 +44,37 @@ foreach ($id in $vehicles) {
         $layers += if ($id -eq 'tank_us_warrior') { 'gruz' } else { 'bash' }
     }
     if ($id -eq 'car_btr60' -or $id -like 'tank_m113_m134*') { $layers += 'gruz' }
+    $renderedTank = $id -in 'sw_tank_t55a','sw_tank_t55mv'
+    if ($renderedTank) {
+        $portrait = [IO.File]::ReadAllBytes((Join-Path $ui "tech_pic\$id.tga"))
+        $covered = [bool[]]::new(170*110)
+    }
     foreach ($layer in $layers) {
         $base = "ots\${id}_$layer"
         $bounds = Get-ImageBounds $base
         foreach ($suffix in '_black','_red') {
             if ((Get-ImageBounds "$base$suffix") -ne $bounds) { throw "Shifted damage overlay: $base$suffix" }
         }
+        if ($renderedTank) {
+            $mask = [IO.File]::ReadAllBytes((Join-Path $ui "$base.tga"))
+            $black = [IO.File]::ReadAllBytes((Join-Path $ui "${base}_black.tga"))
+            $red = [IO.File]::ReadAllBytes((Join-Path $ui "${base}_red.tga"))
+            for ($i=0; $i -lt $covered.Length; $i++) {
+                $alpha = 21+4*$i
+                if ($mask[$alpha] -ne $black[$alpha] -or $mask[$alpha] -ne $red[$alpha]) {
+                    throw "Mismatched damage states: $base pixel $i"
+                }
+                if (!$mask[$alpha]) { continue }
+                if ($covered[$i] -or $portrait[$alpha] -lt 65) { throw "Misaligned tank module: $base pixel $i" }
+                $covered[$i] = $true
+            }
+        }
         $count += 3
+    }
+    if ($renderedTank) {
+        for ($i=0; $i -lt $covered.Length; $i++) {
+            if ($portrait[21+4*$i] -gt 128 -and !$covered[$i]) { throw "Uncovered tank pixel: $id pixel $i" }
+        }
     }
 }
 # The two Huey variants share the portrait and crew overlay.

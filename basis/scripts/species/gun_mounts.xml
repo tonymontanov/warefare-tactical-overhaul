@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="273" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="272" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -631,12 +631,6 @@
     <Cell ss:StyleID="s72"><Data ss:Type="String">gl_902b</Data></Cell>
     <Cell><Data ss:Type="String">t55_main_gun_hor,t55_gl_ver</Data></Cell>
     <Cell><Data ss:Type="String">korpus.bashnya.sight02</Data></Cell>
-   </Row>
-   <Row>
-    <Cell><Data ss:Type="String">sw_t55_main_gun</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">sw_gun_d10t2c</Data></Cell>
-    <Cell ss:StyleID="s69"><Data ss:Type="String">t55_main_gun_hor,t55_main_gun_ver</Data></Cell>
-    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">sw_t55_machine_gun</Data></Cell>

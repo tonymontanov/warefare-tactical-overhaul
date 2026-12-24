@@ -353,7 +353,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="48" ss:ExpandedRowCount="135" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="48" ss:ExpandedRowCount="130" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="232.5"/>
@@ -2211,56 +2211,7 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s90"><Data ss:Type="String">missile_shturmb</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="String">Пусковая установка ПТУР &quot;Штурм-Б&quot; Ми-24</Data><Comment
-      ss:Author="Napalm"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
-         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
-         html:Color="#000000">Napalm:</Font></B><Font html:Face="Tahoma"
-        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;кумулятивный</Font></ss:Data></Comment></Cell>
-    <Cell ss:StyleID="s92"><Data ss:Type="String">9:tank,8:heavy_vehicle,8:medium_vehicle,1:ground</Data></Cell>
-    <Cell ss:StyleID="s79"><Data ss:Type="String">cm750 1-4:he70 1-8:fr40 1-2:fl50</Data></Cell>
-    <Cell><Data ss:Type="Number">2</Data></Cell>
-    <Cell><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="String">-0.5:0.9</Data></Cell>
-    <Cell ss:Index="10"><Data ss:Type="Number">50</Data></Cell>
-    <Cell ss:StyleID="s77"/>
-    <Cell ss:StyleID="s77"/>
-    <Cell ss:StyleID="s85"><Data ss:Type="Number">30</Data></Cell>
-    <Cell><Data ss:Type="Number">250</Data></Cell>
-    <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell ss:Index="17"><Data ss:Type="Number">9000</Data></Cell>
-    <Cell><Data ss:Type="String">tracer_ptur</Data></Cell>
-    <Cell><Data ss:Type="Number">3</Data></Cell>
-    <Cell ss:Index="21"><Data ss:Type="String">line</Data></Cell>
-    <Cell><Data ss:Type="String">missile</Data></Cell>
-    <Cell><Data ss:Type="String">land_missile</Data></Cell>
-    <Cell><Data ss:Type="String">models\vehicles\ammo\vertolet_BlackHawk_missile.mld</Data></Cell>
-    <Cell><Data ss:Type="Number">8</Data></Cell>
-    <Cell><Data ss:Type="Number">0.3</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_cu_earth</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_cu_stone</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_cu_metal</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_cu_stone</Data></Cell>
-    <Cell><Data ss:Type="String">hit_water_auto:2</Data></Cell>
-    <Cell><Data ss:Type="String">blast/hg_rgo</Data></Cell>
-    <Cell><Data ss:Type="String">blast/hg_rgo</Data></Cell>
-    <Cell><Data ss:Type="String">blast/hg_rgo</Data></Cell>
-    <Cell><Data ss:Type="String">blast/hg_rgo</Data></Cell>
-    <Cell><Data ss:Type="String">blast/hg_rgo</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">10</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">10</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">10</Data></Cell>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell><Data ss:Type="String">Ammunition/tow_off</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/tow_off</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/tow</Data></Cell>
-    <Cell><Data ss:Type="Number">4</Data></Cell>
-    <Cell ss:Index="48"><Data ss:Type="Number">500</Data></Cell>
-   </Row>
-   <Row>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">missile_falanx</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="String">Пусковая установка ПТУР &quot;Фаланга&quot; Ми-8</Data><Comment
+    <Cell ss:StyleID="s91"><Data ss:Type="String">ПТУР для Ми-24 и Ми-8</Data><Comment
       ss:Author="Napalm"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
          html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
          html:Color="#000000">Napalm:</Font></B><Font html:Face="Tahoma"
@@ -3429,7 +3380,7 @@
    </Row>
    <Row ss:StyleID="s99">
     <Cell ss:StyleID="s102"><Data ss:Type="String">ammo_762x51s</Data></Cell>
-    <Cell ss:StyleID="s103"><Data ss:Type="String">7.62х51мм патроны (Ната) М24</Data></Cell>
+    <Cell ss:StyleID="s103"><Data ss:Type="String">Снайперские патроны 7,62×51 мм</Data></Cell>
     <Cell><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,building,light_building</Data></Cell>
     <Cell ss:StyleID="s104"><Data ss:Type="String">ammo_762x51s</Data></Cell>
     <Cell ss:Index="6" ss:StyleID="s105"><Data ss:Type="Number">0.2</Data></Cell>
@@ -3597,93 +3548,7 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s95"><Data ss:Type="String">ammo_50cal_s</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">.50cal патроны (Ната) (баррет)</Data></Cell>
-    <Cell><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,heavy_vehicle,helicopter,building,light_building</Data></Cell>
-    <Cell ss:StyleID="s94"><Data ss:Type="String">ap28 fl200</Data></Cell>
-    <Cell ss:Index="6" ss:StyleID="s84"><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="String">0.3:0.7</Data></Cell>
-    <Cell><Data ss:Type="Number">2</Data></Cell>
-    <Cell><Data ss:Type="String">true</Data></Cell>
-    <Cell><Data ss:Type="Number">200</Data></Cell>
-    <Cell ss:StyleID="s77"/>
-    <Cell ss:StyleID="s77"/>
-    <Cell ss:StyleID="s85"><Data ss:Type="Number">40</Data></Cell>
-    <Cell ss:StyleID="s79"><Data ss:Type="Number">120</Data></Cell>
-    <Cell><Data ss:Type="Number">1</Data></Cell>
-    <Cell><Data ss:Type="Number">700</Data></Cell>
-    <Cell ss:Index="18"><Data ss:Type="String">tracer_auto_medium_green</Data></Cell>
-    <Cell ss:Index="21"><Data ss:Type="String">line</Data></Cell>
-    <Cell><Data ss:Type="String">bullet</Data></Cell>
-    <Cell ss:Index="24"><Data ss:Type="String">models\vehicles\ammo\boolet.mld</Data></Cell>
-    <Cell ss:Index="27"><Data ss:Type="String">exp_basis_bullet_earth</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_earth</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_metal_small</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
-    <Cell><Data ss:Type="String">hit_water_auto_small</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_rock_01</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/shot_target</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell><Data ss:Type="String">Ammunition/762_over</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/762_over</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/762_normal</Data></Cell>
-    <Cell><Data ss:Type="Number">1.4999999999999999E-2</Data></Cell>
-    <Cell><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="Number">5</Data></Cell>
-   </Row>
-   <Row>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s2</Data></Cell>
-    <Cell ss:StyleID="s81"><Data ss:Type="String">.50cal Баррет для Дельты</Data></Cell>
-    <Cell><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,heavy_vehicle,helicopter,building,light_building</Data></Cell>
-    <Cell ss:StyleID="s94"><Data ss:Type="String">ap28 fl200</Data></Cell>
-    <Cell ss:Index="6" ss:StyleID="s84"><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="String">0.3:0.7</Data></Cell>
-    <Cell><Data ss:Type="Number">2</Data></Cell>
-    <Cell><Data ss:Type="String">true</Data></Cell>
-    <Cell><Data ss:Type="Number">200</Data></Cell>
-    <Cell ss:StyleID="s77"/>
-    <Cell ss:StyleID="s77"/>
-    <Cell ss:StyleID="s85"><Data ss:Type="Number">40</Data></Cell>
-    <Cell ss:StyleID="s79"><Data ss:Type="Number">120</Data></Cell>
-    <Cell><Data ss:Type="Number">1</Data></Cell>
-    <Cell><Data ss:Type="Number">700</Data></Cell>
-    <Cell ss:Index="18"><Data ss:Type="String">tracer_auto_medium_green</Data></Cell>
-    <Cell ss:Index="21"><Data ss:Type="String">line</Data></Cell>
-    <Cell><Data ss:Type="String">bullet</Data></Cell>
-    <Cell ss:Index="24"><Data ss:Type="String">models\vehicles\ammo\boolet.mld</Data></Cell>
-    <Cell ss:Index="27"><Data ss:Type="String">exp_basis_bullet_earth</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_earth</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_metal_small</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
-    <Cell><Data ss:Type="String">hit_water_auto_small</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_rock_01</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/shot_target</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell><Data ss:Type="String">Ammunition/762_over</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/762_over</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/762_normal</Data></Cell>
-    <Cell><Data ss:Type="Number">1.4999999999999999E-2</Data></Cell>
-    <Cell><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="Number">5</Data></Cell>
-   </Row>
-   <Row>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">sw_ammo_127_s2</Data></Cell>
-    <Cell ss:StyleID="s81"><Data ss:Type="String">12.7x108 снайперские (ОСВ-96 игрока; W3)</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперские патроны 12,7 мм</Data></Cell>
     <Cell><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,heavy_vehicle,helicopter,building,light_building</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">ap28 fl200</Data></Cell>
     <Cell ss:Index="6" ss:StyleID="s84"><Data ss:Type="Number">0.1</Data></Cell>
@@ -4795,51 +4660,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell ss:StyleID="s95"><Data ss:Type="String">inf_mortar</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">82мм мина для миномёта 2Б14 (осколочные), W3: из Syrian Warfare</Data></Cell>
-    <Cell><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,heavy_vehicle,ground,light_building,building</Data></Cell>
-    <Cell><Data ss:Type="String">ap90 1-3:he50 1-6:fr70 0.5-1:fl50</Data></Cell>
-    <Cell><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="String">0.3:0.5</Data></Cell>
-    <Cell><Data ss:Type="Number">10</Data></Cell>
-    <Cell ss:Index="10"><Data ss:Type="Number">70</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">45</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">55</Data></Cell>
-    <Cell><Data ss:Type="Number">70</Data></Cell>
-    <Cell><Data ss:Type="Number">170</Data></Cell>
-    <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell ss:Index="18"><Data ss:Type="String">tracer_auto_small_green</Data></Cell>
-    <Cell ss:Index="21" ss:StyleID="s89"><Data ss:Type="String">high_parabola</Data></Cell>
-    <Cell><Data ss:Type="String">heavy_bullet</Data></Cell>
-    <Cell ss:Index="24"><Data ss:Type="String">models\vehicles\ammo\grenade.mld</Data></Cell>
-    <Cell><Data ss:Type="Number">8</Data></Cell>
-    <Cell><Data ss:Type="Number">0.3</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_he_earth</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_he_stone</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_he_stone</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_he_stone</Data></Cell>
-    <Cell><Data ss:Type="String">hit_water_auto_small</Data></Cell>
-    <Cell><Data ss:Type="String">blast/blast_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">blast/blast_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">blast/blast_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">blast/blast_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">blast/blast_rpg</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">6</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">6</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="Number">3</Data></Cell>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell ss:StyleID="s78"/>
-    <Cell><Data ss:Type="String">Ammunition/nurs_off</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/nurs_off</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/nurs</Data></Cell>
-    <Cell><Data ss:Type="Number">0.8</Data></Cell>
-    <Cell><Data ss:Type="Number">0.1</Data></Cell>
-    <Cell><Data ss:Type="Number">25</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell ss:StyleID="s95"><Data ss:Type="String">inf_mortar_us</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">81мм мина для миномёта M252 (осколочные), W3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">Осколочные мины для 2Б14 и M252</Data></Cell>
     <Cell><Data ss:Type="String">infantry,light_vehicle,medium_vehicle,heavy_vehicle,ground,light_building,building</Data></Cell>
     <Cell><Data ss:Type="String">ap90 1-3:he50 1-6:fr70 0.5-1:fl50</Data></Cell>
     <Cell><Data ss:Type="Number">0.1</Data></Cell>
@@ -5273,42 +5094,6 @@
     <Cell><Data ss:Type="Number">1.35</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="Number">500</Data></Cell>
-   </Row>
-   <Row>
-    <Cell><Data ss:Type="String">wto_ammo_m21</Data></Cell>
-    <Cell><Data ss:Type="String">W1. M21</Data></Cell>
-    <Cell><Data ss:Type="String">infantry,light_vehicle,building,light_building</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556</Data></Cell>
-    <Cell ss:Index="6"><Data ss:Type="Number">1</Data></Cell>
-    <Cell><Data ss:Type="String">0.3:0.5</Data></Cell>
-    <Cell><Data ss:Type="Number">1</Data></Cell>
-    <Cell ss:Index="10"><Data ss:Type="Number">150</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="Number">0</Data></Cell>
-    <Cell><Data ss:Type="Number">80</Data></Cell>
-    <Cell><Data ss:Type="Number">5</Data></Cell>
-    <Cell ss:Index="18"><Data ss:Type="String">tracer_auto_small_green</Data></Cell>
-    <Cell ss:Index="21"><Data ss:Type="String">line</Data></Cell>
-    <Cell><Data ss:Type="String">bullet</Data></Cell>
-    <Cell ss:Index="24"><Data ss:Type="String">models\vehicles\ammo\boolet.mld</Data></Cell>
-    <Cell ss:Index="27"><Data ss:Type="String">exp_basis_bullet_earth_small</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_earth_small</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_metal_small</Data></Cell>
-    <Cell><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
-    <Cell><Data ss:Type="String">hit_water_auto_small</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_rock_01</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/shot_target</Data></Cell>
-    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
-    <Cell><Data ss:Type="Number">0</Data></Cell>
-    <Cell><Data ss:Type="Number">0</Data></Cell>
-    <Cell><Data ss:Type="Number">0</Data></Cell>
-    <Cell ss:Index="43"><Data ss:Type="String">Ammunition/HE_over</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/HE_over</Data></Cell>
-    <Cell><Data ss:Type="String">Ammunition/HE_normal</Data></Cell>
-    <Cell><Data ss:Type="Number">0.04</Data></Cell>
-    <Cell><Data ss:Type="Number">1</Data></Cell>
-    <Cell><Data ss:Type="Number">1</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s74"><Data ss:Type="String">god_ammo</Data></Cell>

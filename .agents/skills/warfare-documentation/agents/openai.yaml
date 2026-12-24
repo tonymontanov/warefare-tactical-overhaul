@@ -1,0 +1,4 @@
+interface:
+  display_name: "Документация Warfare"
+  short_description: "Сверка документации с игрой, планом и проверками"
+  default_prompt: "Используй $warfare-documentation, чтобы сверить документацию с реализацией и обновить разделы, которые устарели."

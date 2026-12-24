@@ -3524,7 +3524,7 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s85"/>
     <Cell ss:StyleID="s76"><Data ss:Type="String">t55_machine_gun,t55_main_gun,t55_machine_gun_coaxial,t55_grenade_launcher_1,t55_grenade_launcher_2</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_762x54:3500</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_762x54:3500,heavy_sg:12</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">t55_tracks,t55_turret,t55_gun,t55_engine,t55_base</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">ar.tank</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>
@@ -3934,7 +3934,7 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s85"/>
     <Cell ss:StyleID="s76"><Data ss:Type="String">t55_machine_gun,t55_main_gun,t55_machine_gun_coaxial,t55_grenade_launcher_1,t55_grenade_launcher_2</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_762x54:3500</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_762x54:3500,heavy_sg:12</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">t55_tracks,t55_turret,t55_gun,t55_engine,t55_base</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">usa.tank</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>
@@ -4008,8 +4008,8 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s85"/>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">sw_t55_main_gun,sw_t55_machine_gun,t55_machine_gun_coaxial,t55_grenade_launcher_1,t55_grenade_launcher_2</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_127:300,ammo_762x54:3000</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">t55_main_gun,sw_t55_machine_gun,t55_machine_gun_coaxial,t55_grenade_launcher_1,t55_grenade_launcher_2</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_127:300,ammo_762x54:3000,heavy_sg:12</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">t55_tracks,sw_t55a_turret,sw_t55a_gun,sw_t55a_engine,sw_t55a_base</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">usa.tank</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>
@@ -4083,8 +4083,8 @@
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s75"/>
     <Cell ss:StyleID="s85"/>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">sw_t55_main_gun,sw_t55_machine_gun,t55_machine_gun_coaxial,t55_grenade_launcher_1,t55_grenade_launcher_2</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_127:300,ammo_762x54:3000</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">t55_main_gun,sw_t55_machine_gun,t55_machine_gun_coaxial,t55_grenade_launcher_1,t55_grenade_launcher_2</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">shell_100ap:5,shell_100hc:20,shell_100frag_he:18,ammo_127:300,ammo_762x54:3000,heavy_sg:12</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">t55_tracks,sw_t55mv_turret,sw_t55a_gun,sw_t55a_engine,sw_t55mv_base</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">usa.tank</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>

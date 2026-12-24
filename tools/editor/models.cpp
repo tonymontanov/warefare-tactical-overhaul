@@ -42,9 +42,9 @@ struct Models {
         for(auto id:weapons)if(sniper==(id=="wto_m21"))
             verify("models/other/"+id+".mld",Weapon(sniper).encode(id));
         verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
-        if(sniper)verify("scripts/lboxes/models/other/wto_m21.lbox",read(game/"basis/scripts/lboxes/models/other/m16lcu.lbox"));
+        if(sniper)verify("scripts/lboxes/models/other/wto_m21.lbox",read(basis/"scripts/lboxes/models/other/wto_m16_acog.lbox"));
         else {
-            verify("scripts/lboxes/models/other/wto_sdmr.lbox",read(game/"basis/scripts/lboxes/models/other/m16lcu.lbox"));
+            verify("scripts/lboxes/models/other/wto_sdmr.lbox",read(basis/"scripts/lboxes/models/other/wto_m16_acog.lbox"));
             verify("scripts/lboxes/models/other/wto_svd.lbox",read(game/"basis/scripts/lboxes/models/other/svd.lbox"));
         }
     }

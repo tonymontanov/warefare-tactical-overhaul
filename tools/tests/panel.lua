@@ -156,15 +156,7 @@ for _, id in ipairs({"us_rangers_sniper_01","us_delta_sniper_01","us_seal_team_0
     assert(selected == 2 and WTO.priceOf(id, WTO.panel.state) == 0, id)
     WTO.panelClose()
 end
--- Старые идентификаторы сохранений отсутствуют в каталоге улучшений.
-assert(not WTO.SQUADS.us_pmc_fs_01 and not WTO.SQUADS.wto_fire_support)
-for _, old in ipairs({"us_pmc_fs_01__c50__m3__twto_pmcfs_m249_m9",
-                      "wto_fire_support__c50__m3__twto_fs_mm1_m9"}) do
-    local id = string.sub(old, 1, string.find(old, "__") - 1)
-    prepare(id, 3)
-    local base, state, other = WTO.parseName(old)
-    assert(WTO.buildName(base, state, other) == id)
-end
+assert(WTO.SQUADS.us_pmc_team_01 and WTO.SQUADS.us_pmc_escort_01)
 local grenades = {{"M79","m79",100}, {"M320","m320",115}, {"ММ-1","mm1",130}}
 for id, size in pairs({us_rangers_01=6, us_pmc_team_01=4, us_pmc_escort_01=3}) do
     prepare(id, size)
@@ -373,7 +365,6 @@ for i, mission in ipairs(Missions) do
         local card = pool.reserve[j]
         local id = card.sysname
         assert(not string.find(id, "__", 1, true) and not WTO.DEFAULTS[id], id)
-        assert(not string.find(id, "_fs_") and id ~= "wto_fire_support", id)
         local family, weapon, level = WTO.vehicleVariant(id)
         if family then
             local basic = family.weapons[1]

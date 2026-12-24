@@ -16,7 +16,6 @@ param(
     [switch]$WithExe,
     [switch]$WithUserexec,
     [switch]$Easy,
-    [switch]$ArchiveVoices,
     [switch]$Pull
 )
 
@@ -67,47 +66,6 @@ function Assert-RestorePath([string]$base, [string]$relative) {
             throw "Restore path crosses a link: $current"
         }
     }
-}
-
-if ($ArchiveVoices) {
-    # ru_sso_01 is active again: the PMC profile uses the original SW clips.
-    if ($Restore -or $Pull -or $Easy -or $WithExe -or $WithUserexec) { throw 'Run -ArchiveVoices separately.' }
-    if (Get-Process warfare,warfare_editor -ErrorAction SilentlyContinue) { throw 'Close Warfare and the editor.' }
-    $map = Read-Manifest
-    $synced = Read-Synced
-    $archive = '_wto_vanilla\retired_voices'
-    Assert-RestorePath $GameDir $archive
-    foreach ($base in $ModDir,$GameDir) {
-        $table = Join-Path $base 'basis\scripts\species\voices.xml'
-        if ([IO.File]::ReadAllText($table) -match 'voices[/\\](ru_sso_02|us_pmc|us_pathfinders)[/\\]') {
-            throw "Voice set still used in $table"
-        }
-    }
-    $plan = foreach ($name in 'ru_sso_02','us_pmc','us_pathfinders') {
-        $relative = "basis\sounds\voices\$name"
-        Assert-RestorePath $GameDir $relative
-        $folder = Join-Path $GameDir $relative
-        if (!(Test-Path -LiteralPath $folder)) { continue }
-        $destination = Join-Path $GameDir "$archive\$name"
-        if (Test-Path -LiteralPath $destination) { throw "Archive already exists: $destination" }
-        foreach ($file in Get-ChildItem -LiteralPath $folder -Force) {
-            $rel = "$relative\$($file.Name)"
-            Assert-RestorePath $GameDir $rel
-            if ($file.PSIsContainer -or $file.Extension -ne '.wav' -or
-                $map[$rel] -ne 'added' -or $synced[$rel] -ne (Get-Hash $file.FullName)) {
-                throw "Unexpected or modified voice file: $rel"
-            }
-        }
-        [pscustomobject]@{ Source=$folder; Destination=$destination }
-    }
-    foreach ($item in $plan) {
-        Write-Host "Archive $($item.Source) -> $($item.Destination)"
-        if (!$DryRun) {
-            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $item.Destination) | Out-Null
-            Move-Item -LiteralPath $item.Source -Destination $item.Destination
-        }
-    }
-    return
 }
 
 if ($Restore) {
@@ -176,6 +134,29 @@ $synced = Read-Synced
 $copied = 0; $same = 0; $skipped = 0; $pulled = 0
 $changedInGame = @()
 
+# Retire only known asset families from earlier releases. Never infer ownership
+# from a filename alone. Preserve editor changes and unrecorded originals.
+$retired = @()
+if (!$Pull -and $WithExe) {
+    foreach ($rel in $map.Keys) {
+        if ($rel -notmatch '^basis\\(sounds\\voices\\[^\\]+\\[^\\]+\.wav|textures\\ui\\pictures\\tech_pic\\(UnitTypeIcon\\)?[^\\]+\.tga|(models|scripts\\lboxes\\models)\\other\\m16lcu\.(mld|lbox))$') { continue }
+        if (Test-Path -LiteralPath (Join-Path $ModDir $rel)) { continue }
+        Assert-RestorePath $GameDir $rel
+        $target = Join-Path $GameDir $rel
+        if (Test-Path -LiteralPath $target) {
+            if (!$synced.ContainsKey($rel) -or $synced[$rel] -ne (Get-Hash $target)) {
+                Write-Warning "Leaving modified or unverified asset: $rel"
+                continue
+            }
+        }
+        if ($map[$rel] -eq 'replaced') {
+            Assert-RestorePath $BackupDir $rel
+            if (!(Test-Path -LiteralPath (Join-Path $BackupDir $rel) -PathType Leaf)) { throw "Missing backup: $rel" }
+        }
+        $retired += $rel
+    }
+    if ($retired.Count) { Write-Host "Retire $($retired.Count) obsolete asset entries (restore originals if replaced)." }
+}
 # The 2008 UI has two working buttons. This launch profile changes the first
 # slot only. Hash the installed bytes so toggling the profile is reversible.
 $profile = @{}
@@ -256,6 +237,20 @@ foreach ($file in $sources) {
 
 if (-not $DryRun) {
     New-Item -ItemType Directory -Force -Path $BackupDir | Out-Null
+    foreach ($rel in $retired) {
+        $target = Join-Path $GameDir $rel
+        if ((Test-Path -LiteralPath $target) -and $synced[$rel] -ne (Get-Hash $target)) {
+            Write-Warning "Leaving modified asset: $rel"
+            continue
+        }
+        if ($map[$rel] -eq 'replaced') {
+            Copy-Item -LiteralPath (Join-Path $BackupDir $rel) -Destination $target -Force
+        } elseif (Test-Path -LiteralPath $target) {
+            Remove-Item -LiteralPath $target -Force
+        }
+        $map.Remove($rel)
+        $synced.Remove($rel)
+    }
     Write-Manifest $map
     $lines = $synced.Keys | Sort-Object | ForEach-Object { "$_`t$($synced[$_])" }
     [System.IO.File]::WriteAllLines($SyncedFile, [string[]]@($lines))

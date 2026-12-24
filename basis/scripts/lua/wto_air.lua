@@ -1,6 +1,6 @@
 -------------------------------------------------------------------------
 -- WTO air support (session "Air support", 2026-11-27). Loaded at the end of wto.lua.
--- Native part: tools\native\src\air.inc (wto.dll); research: docs\framework\research\R8_air_support.md.
+-- Native part: tools\native\src\air.inc (wto.dll); research: docs\research\R8_air_support.md.
 -- UTF-8 without BOM; Lua 5.0.2 (string.gfind, table.getn).
 --
 -- Mission triggers start an air strike with the action a_placeLogMessage and a text that begins with "wto ":

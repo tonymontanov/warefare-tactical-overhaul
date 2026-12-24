@@ -369,7 +369,7 @@ int run(const Sources& src,string mode){
     cout<<"meshes "<<assets.size()<<" incl. variants "<<known.size()<<" missing "<<join(missing)<<"\n";
     require(assets.size()==323 && missing==List{"models/other/ar_val_p.mld","models/vehicles/pl_c130.mld"},"mesh catalog");
     auto output=[&](string name,string data){
-        auto p=fs::path("docs/framework/research")/("unit_catalog"+name+".tsv");
+        auto p=fs::path("docs/research")/("unit_catalog"+name+".tsv");
         if(mode=="write")save(p,data);
         auto saved=read(p);
         // Git с core.autocrlf может развернуть TSV с CRLF.

@@ -393,7 +393,7 @@ end
 -- reinforcement screen is closed with "Cancel".
 --
 -- Upgrades are stored in the prototype name of the unit: <base>__<tag>__<tag>... (see dyn.inc).
--- The concept and the specification: docs\framework\design\upgrade_concept.md, upgrade_panel_spec.md.
+-- The concept and the specification: docs\design\upgrade_concept.md, upgrade_panel_spec.md.
 --
 -- The row buttons only choose; "wto_Apply" changes the unit and charges the difference of prices
 -- (selling an upgrade gives everything back); "wto_Close" drops a choice that was not applied.
@@ -497,7 +497,7 @@ WTO.ROLES =
 		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
 	} },
 	{ id = "sn", title = "Снайпер", plural = "Снайперы", cost = 80, weapons = {
-		{ id = "m21", title = "M21", cost = 0, desc = "Штатная винтовка. Подходит для ближних дистанций, но уступает SDM-R в точности и темпе огня." },
+		{ id = "m21", title = "M21", cost = 0, desc = "Штатная винтовка. Дальность огня от 40 до 120 м. В ближнем бою снайперу понадобится второе оружие." },
 		{ id = "m16lcu", title = "SDM-R", cost = 20, desc = "Стреляет чаще и с вдвое меньшим разбросом, чем M21, при этом не требует минимальной дистанции для выстрела." },
 		{ id = "m24", title = "M24", cost = 40, desc = "Снайперская винтовка под патрон 7,62 мм." },
 		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
@@ -1069,12 +1069,6 @@ function WTO.parseName(sysname)
 		        and listById(roleById("sn").weapons, string.sub(nextTag, string.len(squad.snipers) + 2)) ~= nil) then
 			-- the rifle of a sniper
 			state.snw[value] = string.sub(nextTag, string.len(squad.snipers) + 2)
-			skip = true
-		elseif (tag == "m3" and nextIsTarget and
-		        ((base == "us_pmc_fs_01" and string.find(nextTag, "^twto_pmcfs_")) or
-		         (base == "wto_fire_support" and string.find(nextTag, "^twto_fs_")))) then
-			-- W1. После смены комплекта старый отряд становится стрелковым.
-			-- При возврате доплаты за специалиста снимаем и его оружие.
 			skip = true
 		elseif (kind == "m" and value ~= nil and nextIsTarget) then
 			replaced[value] = true

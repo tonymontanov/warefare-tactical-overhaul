@@ -12,11 +12,12 @@ inline vector<string> paint(const Vehicle& v){
         auto key=get(b,get(b,mat+20)+20);
         auto x=v.labelAt(key+8);
         replace(x.begin(),x.end(),'\\','/');
+        if(x.rfind("w:/textures/",0)==0)x.erase(0,12);
         result.push_back(x.substr(0,x.size()-4));
     }
     return result;
 }
-inline map<string,Mat> locations(const Vehicle& v) {
+inline map<string,Mat> locations(const Vehicle& v,map<U,Mat>* bySlot=nullptr) {
     auto& b=v.src;
     map<U,Mat> matrices;
     map<string,Mat> r;
@@ -26,7 +27,11 @@ inline map<string,Mat> locations(const Vehicle& v) {
         auto world=matrices[j]=parent==0xffffffff?m:mul(m,matrices.at(parent));
         auto parts=get(b,j+80);
         if(parts==0xffffffff)continue;
-        for(U k=0;k<get(b,parts+4);k++)r[v.labelAt(get(b,parts+12+4*k)+8)]=world;
+        for(U k=0;k<get(b,parts+4);k++){
+            U slot=get(b,parts+12+4*k);
+            r[v.labelAt(slot+8)]=world;
+            if(bySlot)(*bySlot)[slot]=world;
+        }
     }
     return r;
 }
@@ -39,11 +44,15 @@ inline Point worldPoint(Mat m,V q,bool normal=false){
 struct CardCamera {
     double yaw,tilt,roll,x,y,scale,perspective;
 };
+struct GroundHit { const Part* part=nullptr; Point position{}; };
 inline void drawGround(Graphics& g,const Vehicle& v,int left,int top,int w,int h,double angle,double tilt,double margin=.94,
-                       const set<string>* visible=nullptr,const CardCamera* camera=nullptr) {
+                       const set<string>* visible=nullptr,const CardCamera* camera=nullptr,vector<GroundHit>* hits=nullptr) {
     vector<Texture> tex;
     for(auto name:paint(v))tex.emplace_back("../"+name);
-    auto world=locations(v);
+    // У Т-55 ствол пушки и пулемёт названы одинаково (turret01).
+    map<U,Mat> slots;
+    auto world=locations(v,hits?&slots:nullptr);
+    auto matrix=[&](const Part& part){return hits?slots.at(part.slot):world.at(part.name);};
     if(camera){angle=camera->yaw;tilt=camera->tilt;}
     double c=cos(angle),s=sin(angle),ct=cos(tilt),st=sin(tilt);
     double cr=camera?cos(camera->roll):1,sr=camera?sin(camera->roll):0;
@@ -61,16 +70,17 @@ inline void drawGround(Graphics& g,const Vehicle& v,int left,int top,int w,int h
     };
     double x0=1e6,x1=-x0,y0=x0,y1=-x0;
     for(auto& part:v.parts)for(auto& p:part.p){
-        auto [x,y,d]=project(worldPoint(world.at(part.name),p));
+        auto [x,y,d]=project(worldPoint(matrix(part),p));
         x0=min(x0,x);y0=min(y0,y);x1=max(x1,x);y1=max(y1,y);
     }
     int W=2*w,Ht=2*h;
+    if(hits)hits->assign(W*Ht,GroundHit{});
     vector<U> pixels(W*Ht,0);
     vector<float> depth(W*Ht,1e6);
     double scale=margin*min(W/(x1-x0),Ht/(y1-y0));
     for(auto& part:v.parts){
         if(visible && !visible->count(part.name))continue;
-        Mat m=world.at(part.name);
+        Mat m=matrix(part);
         vector<Point> screen;
         vector<double> light;
         for(auto& p:part.p){
@@ -100,6 +110,7 @@ inline void drawGround(Graphics& g,const Vehicle& v,int left,int top,int w,int h
                 U pixel=255;
                 for(auto channel:color)pixel=pixel*256+U(clamp(channel*brightness+4,0.,255.));
                 pixels[at]=pixel;depth[at]=float(z);
+                if(hits)(*hits)[at]={&part,worldPoint(m,part.p[i])*(1-f-t)+worldPoint(m,part.p[r])*f+worldPoint(m,part.p[l])*t};
             }
         }
     }

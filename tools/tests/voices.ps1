@@ -29,17 +29,17 @@ $profiles = @{}
 foreach ($profile in Get-VoiceRows $doc) { $profiles[$profile.sysname] = $profile }
 $links = 0
 $repaired = @('tank_brem88','car_landrover110','vertolet_uh1v')
-foreach ($name in 'humans','squads','cars','tanks','helicopters') {
+foreach ($name in 'humans','squads','cars','tanks','helicopters','airplanes') {
     $units = [xml]::new()
     $units.XmlResolver = $null
     $units.Load((Join-Path $root "scripts\species\$name.xml"))
     foreach ($unit in Get-VoiceRows $units) {
         $id = $unit.sysname
         $voice = [string]$unit.voices
-        # Original enemy vehicles without profiles and a silent trailer.
-        if (($id -eq 'car_scud' -and $voice -eq 'scud_voices') -or
-            ($id -eq 'tank_bremt72' -and $voice -eq 'bremt72_voices') -or
-            ($id -eq 'car_ural_trailer' -and !$voice)) { continue }
+        # Silent trailer.
+        if ($id -eq 'car_ural_trailer' -and !$voice) { continue }
+        if ($name -eq 'squads' -and $id -match '^us_(cia_team_01|pmc_team_01)(__|$)' -and
+            $profiles[$voice].ack_salute -notlike 'voices/wto_en/assault/generic/*') { throw "Wrong assault profile: $id" }
         if (!$profiles.ContainsKey($voice)) { throw "$name.xml $id references missing voice '$voice'" }
         if ($id -in $repaired -and (!$profiles[$voice].ack_salute -or !$profiles[$voice].ack_move)) {
             throw "$id requires selection and movement voices"
@@ -49,27 +49,32 @@ foreach ($name in 'humans','squads','cars','tanks','helicopters') {
 }
 if (!$links) { throw 'No unit voice references found' }
 Write-Host "Unit voice profiles OK: $links links checked."
-$pmc = $doc.SelectNodes("//*[local-name()='Row'][*[local-name()='Cell'][1]='us_pmc']")
-if ($pmc.Count -ne 1) { throw 'Expected a single us_pmc voice profile' }
-$clips = @{}
-foreach ($match in [regex]::Matches($pmc[0].OuterXml,'voices/([\w-]+)/([\w-]+)')) {
-    if ($match.Groups[1].Value -eq 'death') { continue }
-    if ($match.Groups[1].Value -ne 'ru_sso_01') { throw "Wrong PMC voice: $($match.Value)" }
-    $clips[$match.Groups[2].Value] = $true
+$expected=@{
+    us_pmc='wto_en/infantry/personal'
+    us_cia_voices='wto_en/assault/generic'
+    us_ranger_voices='wto_en/assault/generic'
+    us_infantry_ptur_voices='wto_en/atgm/generic'
 }
-if ($clips.Count -ne 62) { throw "Unexpected number of PMC clips: $($clips.Count)" }
-foreach ($id in $clips.Keys) {
-    $path = Join-Path $root "sounds\voices\ru_sso_01\$id.wav"
-    if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing PMC audio in mod: $id" }
+foreach ($key in 'saudi_guards','saudi_police','saudi_bodyguard','saudi_king','saudi_sheih','saudi_sniper') {
+    $expected[$key]=$key
+}
+foreach ($key in $expected.Keys) {
+    foreach ($action in 'ack_salute','ack_move') {
+        if ($key -eq 'saudi_sheih' -and $action -eq 'ack_move') { continue }
+        $clips=$profiles[$key][$action]
+        if (!$clips -or ($clips.Split(',').Trim() -notlike "voices/$($expected[$key])/*")) {
+            throw "Wrong $action for $key ($clips)"
+        }
+    }
 }
 $seen=@{}
 foreach ($cell in $doc.GetElementsByTagName('Data')) {
-    foreach ($match in [regex]::Matches($cell.InnerText,'voices/[\w-]+/[\w-]+')) {
+    foreach ($match in [regex]::Matches($cell.InnerText,'voices/(?:[\w-]+/)+[\w-]+')) {
         $name=$match.Value + '.wav'
         if ($seen.ContainsKey($name)) { continue }
         $seen[$name]=$true
         if (!(Test-Path -LiteralPath (Join-Path $root "sounds\$name") -PathType Leaf) -and
-            !(Test-Path -LiteralPath (Join-Path $sounds $name) -PathType Leaf)) { throw "Missing $name" }
+            ($name -like 'voices/wto_en/*' -or !(Test-Path -LiteralPath (Join-Path $sounds $name) -PathType Leaf))) { throw "Missing $name" }
     }
 }
 if (!$seen.Count) { throw 'Empty voice catalog' }

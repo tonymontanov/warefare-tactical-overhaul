@@ -12,7 +12,7 @@
 #                           of the family are given to the weapons in turn.
 # Rows generated earlier are refreshed in place to keep their table indices when the catalog below
 # is changed. The same weapon ids live in basis\scripts\lua\wto.lua (WTO.ROLES, WTO.SQUADS) - keep them
-# in step. Design: docs\framework\design\upgrade_panel_spec.md, section 2.
+# in step. Design: docs\design\upgrade_panel_spec.md, section 2.
 use strict;
 use warnings;
 
@@ -66,9 +66,9 @@ my @FAMILIES = (
 my @WEAPONS = (
     [ m240  => 'inf_minimi',        'ammo_762x51:500',              'us_infantry_01_minimi', { optic => 1 } ],
     # W3, 2026-11-26: M249 - twice the ammunition of M240
-    [ m249  => 'inf_minimi_optics', 'ammo_556:1000',                'us_mg_team_m249',       { optic => 1 } ],
+    [ m249  => 'inf_minimi_optics', 'ammo_556:1000',                'us_delta_01_minimi',       { optic => 1 } ],
     [ m24   => 'inf_m24',           'ammo_762x51s:120',             'us_rangers_01_m24'      ],
-    [ m99   => 'inf_barret',        'ammo_50cal_s2:100',            'us_rangers_sniper_m99'  ],
+    [ m99   => 'inf_barret',        'ammo_50cal_s:100',            'us_rangers_sniper_m99'  ],
     [ smaw  => 'inf_bazooka',       'inf_bazooka:6 inf_bazooka2:6', 'us_infantry_01_bazooka' ],
     [ mm1   => 'inf_hand_gl',       'inf_hand_gl:120',              'us_rangers_01_gl',       { rifle => 1 } ],
     [ rpo   => 'inf_rpo',           'inf_rpo:4',                    'us_bunker_trooper_01'   ],
@@ -82,14 +82,14 @@ my @WEAPONS = (
     [ m16lcu => 'inf_m16lcu',       'ammo_556:240',                 'us_rangers_sniper_m16lcu' ],
     # weapons of W3 (2026-11-15): RPK-74M, OSV-96, "Magnum", RPG-29; M72 LAW is carried along with the rifle
     [ rpk74m => 'inf_rpkm74',       'sw_ammo_545_rpk:360',          'us_infantry_01_minimi',   { optic => 1 } ],
-    [ osv96  => 'inf_osv96',        'sw_ammo_127_s2:100',           'us_rangers_sniper_m99'    ],
+    [ osv96  => 'inf_osv96',        'ammo_50cal_s:100',           'us_rangers_sniper_m99'    ],
     [ magnum => 'inf_magnum',       'wto_ammo_338:120',             'us_rangers_sniper_m24'    ],
     [ rpg29  => 'inf_rpg29',        'sw_inf_bazooka4:6 sw_inf_bazooka5:6', 'us_infantry_01_bazooka' ],
     [ m72    => 'inf_m72',          'wto_m72_heat:5',               'us_infantry_01_bazooka', { rifle => 1 } ],
     # W3, 2026-11-25 (user): sniper rifle Q Mini Fix with a suppressor - a shot gives the man away by 40% of the M-16
     [ qmf    => 'inf_qmf',          'wto_ammo_556_qmf:120',         'us_rangers_sniper_m16lcu', { stealth => 0.4 } ],
     # W1. Новые записи в конце списка сохраняют порядок моделей бойцов.
-    [ m21    => 'inf_m21',          'wto_ammo_m21:240',             'us_rangers_sniper_m16lcu' ],
+    [ m21    => 'inf_m21',          'ammo_762x51s:240',             'us_rangers_sniper_m16lcu' ],
     [ m60    => 'inf_m60',          'ammo_762x51:500',              'us_infantry_01_minimi' ],
     [ m79    => 'wto_inf_m79',     'inf_hand_gl:24',              'us_rangers_01_gl',       { rifle => 1 } ],
     [ m320    => 'wto_inf_m320',     'inf_hand_gl:30',              'us_rangers_01_gl',       { rifle => 1 } ],

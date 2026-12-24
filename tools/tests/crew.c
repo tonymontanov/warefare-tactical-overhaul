@@ -129,7 +129,7 @@ int main(void)
     assert(crew_percent("us_heli_crew_01",16)==100);
     assert(crew_percent("us_heli_crew_01",4)==60);
     assert(crew_percent("us_infantry_01",4)==60);
-    assert(crew_percent("wto_fire_support",4)==60);
+    assert(crew_percent("us_pmc_team_01",4)==60);
     assert(crew_percent("us_tank_crew_010",4)==60);
     assert(crew_scale(25.0f,80)==20.0f);
     assert(crew_scale(25.0f,100)==25.0f);

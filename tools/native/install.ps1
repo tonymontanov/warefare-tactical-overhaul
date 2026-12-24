@@ -2,7 +2,7 @@
 #
 # Patches lua.dll of the installed game so that luaopen_base also calls
 # luaopen_io and luaopen_loadlib (both already exported by lua.dll, just never called).
-# Details and byte-level rationale: docs\framework\research\R6_engine_notes.md, section 5.
+# Details and byte-level rationale: docs\research\R6_engine_notes.md, section 5.
 #
 #   install.ps1                 apply the patch (keeps the original in <game>\_wto_native\)
 #   install.ps1 -Restore        put the original lua.dll back

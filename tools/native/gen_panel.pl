@@ -8,7 +8,7 @@
 # at the end), so the script can be run again after the layout below is changed. The button "wto_Upgrade"
 # (next to "Manage") is not touched.
 # The widgets are driven by basis\scripts\lua\wto.lua; WTO.ROWS there must equal $ROWS here.
-# Design: docs\framework\design\upgrade_panel_spec.md, section 4.
+# Design: docs\design\upgrade_panel_spec.md, section 4.
 #
 # What the interface of the game can and cannot do (R6_engine_notes.md, 4.8):
 #   - a caption of a text_button and a colour of a text are fixed in the layout, so a text that changes

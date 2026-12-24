@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# See docs/framework/PERFORMANCE.md. No game launch or process modification.
+# See docs/research/PERFORMANCE.md. No game launch or process modification.
 [CmdletBinding(DefaultParameterSetName='Read')]
 param(
     [Parameter(Mandatory,ParameterSetName='Read',Position=0)][string]$Csv,

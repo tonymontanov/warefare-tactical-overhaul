@@ -124,6 +124,7 @@ Image briefing(const vector<Record>& records,const Bytes& terrain,bool overview)
     im.ellipse(256,547,268,559,rgb(0x8f854f));
     int bold=overview?24:34,small=overview?22:28;
     auto mark=[&](string key,string s,double l,int t,Color c){
+        if(!locations.count(key))throw runtime_error("Missing briefing zone: "+key);
         auto [x,y]=locations.at(key);
         double end=l+labels.at({bold,s,0}).length+28;
         int h=overview?39:52,r=overview?9:12;
@@ -259,10 +260,10 @@ void run(int argc,wchar_t**argv){
     readLabels(argv[1]);fs::current_path(argv[2]);
     auto terrain=load(argv[3]);
     wstring mode=argv[4];bool write=wstring(argv[5])==L"write";
-    if(mode!=L"Briefing")png(relief(terrain),"docs/framework/research/mog93_relief.png",write);
+    if(mode!=L"Briefing")png(relief(terrain),"docs/research/maps/mog93_relief.png",write);
     if(mode!=L"Relief"){
         auto records=spawn();
-        png(briefing(records,terrain,true),"docs/framework/research/mog93.png",write);
+        png(briefing(records,terrain,true),"docs/research/maps/mog93.png",write);
         tga(briefing(records,terrain,false).resize(321,321),"basis/textures/ui/pictures/BriefingMaps/mog93.tga",write);
     }
 }

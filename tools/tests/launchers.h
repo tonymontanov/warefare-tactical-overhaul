@@ -45,7 +45,9 @@ inline void checkLaunchers(const fs::path& root) {
         rifles.insert("wto_"+base+"_opt");
     }
     const set<string> balance={"inf_m60","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74",
-        "inf_m21","inf_m16lcu","inf_svdm","inf_osv96","inf_m24","inf_barret","wto_ammo_m21",
+        "inf_m21","inf_m16lcu","inf_svdm","inf_osv96","inf_m24","inf_barret","ammo_762x51s",
+        "inf_mortar","inf_mortar_us","rl_shturmb","rl_falanx","gun_d10t2c","t55_main_gun",
+        "tank_t55","sw_tank_t55_base","sw_tank_t55a","sw_tank_t55mv",
         "wto_m21","wto_sdmr","wto_svdm","wto_osv96","ammo_556","wto_ammo_m4","inf_m4lcu"};
     auto column=[&](const fs::path& file,int index){
         map<string,string> values;
@@ -61,8 +63,20 @@ inline void checkLaunchers(const fs::path& root) {
     auto period=column(species/"guns.xml",3),pause=column(species/"guns.xml",4);
     require(period.at("wto_inf_m79")=="5" && pause.at("wto_inf_m79")=="0","M79 shot interval");
     require(burst.at("inf_m21")=="1" && pause.at("inf_m21")=="0" &&
-            guns.at("inf_m21")=="wto_ammo_m21:240" &&
-            column(species/"ammunition.xml",4).at("wto_ammo_m21")=="ammo_556","M21 ammunition");
+            guns.at("inf_m21")=="ammo_762x51s:240" &&
+            guns.at("inf_m24").find("ammo_762x51s:")!=string::npos &&
+            column(species/"ammunition.xml",13).at("ammo_762x51s")=="40","M21 ammunition");
+    require(guns.at("inf_barret")=="ammo_50cal_s:100" && guns.at("inf_osv96")==guns.at("inf_barret") &&
+            guns.at("inf_mortar")=="inf_mortar:30" && guns.at("inf_mortar_us")==guns.at("inf_mortar") &&
+            guns.at("rl_shturmb")=="missile_shturmb:200" && guns.at("rl_falanx")==guns.at("rl_shturmb"),
+            "shared ammunition");
+    auto turret=column(species/"tanks.xml",38),rack=column(species/"tanks.xml",39);
+    require(mounts.at("t55_main_gun")=="gun_d10t2c" &&
+            guns.at("gun_d10t2c").find("shell_100frag_he:43")!=string::npos,"T-55 gun");
+    for(string id:{"tank_t55","sw_tank_t55_base","sw_tank_t55a","sw_tank_t55mv"})
+        require((","+turret.at(id)+",").find(",t55_main_gun,")!=string::npos &&
+                rack.at(id).find("shell_100frag_he:18")!=string::npos &&
+                rack.at(id).find("heavy_sg:12")!=string::npos,id+" ammunition");
     for(int col=2;col<=7;++col){
         auto xp=column(species/"exp_levels.xml",col);
         auto interval=[&](string id){return stod(xp.at(period.at(id)));};
@@ -98,6 +112,12 @@ inline void checkLaunchers(const fs::path& root) {
         bool carbine=list.find(" inf_m4 ")!=string::npos || list.find(" wto_inf_m4_opt ")!=string::npos ||
                      list.find(" inf_m4lcu ")!=string::npos;
         require(carbine==(stock[id].find("wto_ammo_m4:")!=string::npos),id+" M4 ammunition");
+        for(string gun:{"inf_m21","inf_barret","inf_osv96","inf_mortar","inf_mortar_us"})
+            if(list.find(" "+gun+" ")!=string::npos){
+                // В Могадишо у снайпера увеличен запас патронов.
+                const auto& rounds=guns.at(gun);
+                require((" "+stock[id]).find(" "+rounds.substr(0,rounds.find(':')+1))!=string::npos,id+" "+gun);
+            }
     }
     require(mounts.at("inf_hand_gl")=="inf_hand_gl" && guns.at("inf_hand_gl")=="inf_hand_gl:120","MM-1");
     require(men.at("us_rangers_01_gl")=="inf_hand_gl inf_m16 inf_hg inf_sg" &&
@@ -112,22 +132,14 @@ inline void checkLaunchers(const fs::path& root) {
             require(guns.at(gun)==rounds && burst.at(gun)=="1",gun+" burst");
             for(string suffix:{"","_desc","_add"})require(!names.at(gun+suffix).empty(),gun+suffix);
         }
-        auto loadout=[&](string prefix,string suffix,string aux){
-            string man=prefix+id+suffix;
-            string other=aux=="m9"?" inf_beretta9mm":aux=="mp5"?" inf_hkmp5":aux=="hk"?" inf_hk41":"";
-            // У HK41 и M16 общий запас, как у бойца с М72.
-            string reserve=aux=="m9"?" ammo_9mm:75":aux=="mp5"?" ammo_9mm:225":"";
+        for(string family:{"us_infantry","us_rangers","us_delta","uk","pmc","pmc_escort","cia"}){
+            string prefix="wto_"+family+"_",man=prefix+id;
+            string other=family=="cia"?" inf_beretta9mm":"";
+            string reserve=family=="cia"?" ammo_9mm:75":"";
             require(men.at(man)==gun+" inf_m16"+other+" inf_hg inf_sg",man+" loadout");
             require(ammo.at(man)==rounds+" ammo_556:240"+reserve+" inf_hg:6 light_sg:3",man+" ammo");
             auto slots=[&](const string& key){const auto& m=men.at(key);return 1+count(m.begin(),m.end(),' ');};
-            require(slots(man)<=5 && slots(man)==slots(prefix+"m72"+suffix),man+" mount count");
-        };
-        for(string family:{"us_infantry","us_rangers","us_delta","uk","pmc","pmc_escort","cia"}){
-            loadout("wto_"+family+"_","",family=="cia"?"m9":"");
-        }
-        for(string aux:{"m9","mp5","hk"}){
-            loadout("wto_pmcfs_","_"+aux,aux);
-            if(id=="mm1")loadout("wto_fs_","_"+aux,aux);
+            require(slots(man)<=5 && slots(man)==slots(prefix+"m72"),man+" mount count");
         }
     }
 }

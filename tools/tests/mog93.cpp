@@ -101,7 +101,6 @@ static void check_map(const Node& doc,const vector<Record>& records){
     for(auto& stem:words("us_delta_sniper_ us_rangers_sniper_ us_seal_ wto_us_delta_ wto_pmc_ wto_cia_ wto_pmc_escort_ wto_uk_ wto_us_rangers_ wto_us_infantry_")){
         gun(stem+"m21","m21");if(starts(stem,{"wto_"}))gun(stem+"m60","m60");
     }
-    for(string k:{"m21","m60"})for(string a:{"m9","mp5","hk"})gun("wto_pmcfs_"+k+"_"+a,k);
     puts("mog93: map, roster, customisation and helicopters OK");
 }
 int wmain(int argc,wchar_t**argv)try{

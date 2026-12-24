@@ -1157,7 +1157,7 @@ void preview(string name,vector<pair<string,wstring>> rows){
         drawGround(g,model,1295-int(k*(x-l)),top+250-int(k*(y-t)),w,h,angle,tilt,1.);
         g.ResetClip();top+=474;
     }
-    auto dir=fs::path("docs/framework/research/vehicles");
+    auto dir=fs::path("docs/research/vehicles");
     fs::create_directories(dir);
     sheet.write(dir/(name+".png"));
 }
@@ -1186,7 +1186,7 @@ void orthographicOH6(){
         drawGround(g,v,1564,y,558,426,-.96,.55,.951);
         top+=480;
     }
-    sheet.write(fs::path("docs/framework/research/vehicles/oh6-views.png"));
+    sheet.write(fs::path("docs/research/vehicles/oh6-views.png"));
 }
 void run(){
     Paint kiowa("vertolet_kiowa"),huey("vertolet_uh1h"),oh("");

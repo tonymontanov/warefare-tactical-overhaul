@@ -251,7 +251,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="108" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="103" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="89.25"/>
    <Column ss:StyleID="s62" ss:Width="60.75"/>
@@ -494,17 +494,6 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
-    <Cell><Data ss:Type="String">missile_falanx</Data></Cell>
-    <Cell><Data ss:Type="String">ПТУР</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Противотанковые управляемые ракеты</Data><Comment
-      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
-         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
-         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
-        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;AT-2C SWATTER</Font></ss:Data></Comment></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Предназначены для борьбы с бронетехникой и танками противника. Эффективность значительно снижается при наличии у цели динамической защиты или противокумулятивной решётки.</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell><Data ss:Type="String">missile_stinger</Data></Cell>
     <Cell><Data ss:Type="String">РЗВ</Data></Cell>
     <Cell ss:StyleID="s72"><Data ss:Type="String">Ракеты класса &quot;земля-воздух&quot;</Data><Comment
@@ -695,7 +684,7 @@
     <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_762x51s</Data></Cell>
     <Cell><Data ss:Type="String">7.62x51(С) </Data></Cell>
     <Cell><Data ss:Type="String">Снайперские патроны калибра 7.62x51 </Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для винтовок М-21 и М-24.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Позволяют вести прицельный огонь по пехоте и лёгкой технике на дистанциях от 40 до 120 м.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
@@ -709,21 +698,7 @@
     <Cell ss:StyleID="s81"><Data ss:Type="String">ammo_50cal_s</Data></Cell>
     <Cell><Data ss:Type="String">12.7мм (С)</Data></Cell>
     <Cell ss:StyleID="s83"><Data ss:Type="String">Снайперские патроны калибра 12.7 мм</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для крупнокалиберной винтовки М99.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="51">
-    <Cell ss:StyleID="s84"><Data ss:Type="String">ammo_50cal_s2</Data></Cell>
-    <Cell><Data ss:Type="String">12.7мм (С)</Data></Cell>
-    <Cell ss:StyleID="s83"><Data ss:Type="String">Снайперские патроны калибра 12.7 мм</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для крупнокалиберной винтовки М99.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="51">
-    <Cell ss:StyleID="s84"><Data ss:Type="String">sw_ammo_127_s2</Data></Cell>
-    <Cell><Data ss:Type="String">12.7мм (С)</Data></Cell>
-    <Cell ss:StyleID="s83"><Data ss:Type="String">Снайперские патроны калибра 12.7x108 мм</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для крупнокалиберной винтовки ОСВ-96.&#10;Эффективны против пехоты, небронированной и легкобронированной техники. Не применяются по близким целям.&#10;Стрельба ведётся с места.</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Снайперские патроны для крупнокалиберных винтовок.&#10;Эффективны против пехоты, небронированной и легкобронированной техники.&#10;Стрельба ведётся с места.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">
@@ -925,16 +900,9 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s82"><Data ss:Type="String">inf_mortar</Data></Cell>
-    <Cell ss:StyleID="s81"><Data ss:Type="String">82мм ОМ</Data></Cell>
-    <Cell><Data ss:Type="String">82мм осколочные мины для миномёта</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Мины для 82-мм миномёта 2Б14.&#10;Эффективны против пехоты и лёгкой техники. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места, по близким целям невозможна.</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="38.25">
-    <Cell ss:StyleID="s82"><Data ss:Type="String">inf_mortar_us</Data></Cell>
-    <Cell ss:StyleID="s81"><Data ss:Type="String">81мм ОМ</Data></Cell>
-    <Cell><Data ss:Type="String">81мм осколочные мины для миномёта</Data></Cell>
-    <Cell ss:StyleID="s70"><Data ss:Type="String">Мины для 81-мм миномёта M252.&#10;Эффективны против пехоты и лёгкой техники. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места, по близким целям невозможна.</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">ОМ</Data></Cell>
+    <Cell><Data ss:Type="String">Осколочные миномётные мины</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Навесным огнём можно накрыть пехоту за укрытием.&#10;Эффективны против пехоты и лёгкой техники. Неэффективны против тяжелобронированной техники.&#10;Стрельба ведётся с места, по близким целям невозможна.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">
@@ -985,13 +953,6 @@
     <Cell><Data ss:Type="String">Взрывчатка Си-4 с радиодетонатором</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Эффективна против пехоты, техники и зданий.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
-   </Row>
-   <Row>
-    <Cell><Data ss:Type="String">wto_ammo_m21</Data></Cell>
-    <Cell><Data ss:Type="String">7.62x51(С) </Data></Cell>
-    <Cell><Data ss:Type="String">Снайперские патроны калибра 7.62x51 </Data></Cell>
-    <Cell><Data ss:Type="String">Снайперские патроны для винтовок М-21 и М-24.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
-    <Cell><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="63.75">
     <Cell><Data ss:Type="String">wto_scud_he</Data></Cell>

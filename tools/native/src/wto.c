@@ -9,7 +9,7 @@
  * disabled and returns nil; only wto.log / wto.status keep working. The game must never crash
  * because of this DLL.
  *
- * Addresses and layouts: docs/framework/research/R6_engine_notes.md.
+ * Addresses and layouts: docs/research/R6_engine_notes.md.
  * Build: tools/native/build.ps1 (TinyCC, 32-bit).
  */
 #include <windows.h>

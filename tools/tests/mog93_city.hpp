@@ -51,13 +51,18 @@ inline void city(const vector<Record>& records){
             mask.ellipse(x-radius,y-radius,x+radius,y+radius,0);
         }
     }
+    const auto goals=words("mog120_k4 mog103_hotel mog119_cross mog104_super61 mog105_super64 mog107_stadium mog102_lz mog111_lz2");
+    string missing;
+    for(const auto& name:goals)if(!zones.count(name))missing+=" "+name;
+    if(!zones.count("mog106_convoy"))missing+=" mog106_convoy";
+    if(!missing.empty())throw runtime_error("Missing road test zones:"+missing);
     auto [x,y]=zones.at("mog106_convoy");
     vector<int> todo{int(nearbyint(y))*1024+int(nearbyint(x))};REQUIRE(surface.at(todo.front())==1);
     while(!todo.empty()){
         int i=todo.back();todo.pop_back();if(surface[i]!=1)continue;surface[i]=2;
         for(int j:{i-1,i+1,i-1024,i+1024})if(j>=0&&j<1024*1024&&abs(j%1024-i%1024)<=1&&surface[j]==1)todo.push_back(j);
     }
-    for(auto& goal:words("mog120_k4 mog103_hotel mog119_cross mog104_super61 mog105_super64 mog107_stadium mog102_lz mog111_lz2")){
+    for(const auto& goal:goals){
         auto p=zones.at(goal);bool ok=false;
         for(int j=0;j<1024*1024;++j)if(surface[j]==2&&distance(p,{j%1024,j/1024})<=18){ok=true;break;}
         if(!ok)throw runtime_error("Unreachable "+goal);

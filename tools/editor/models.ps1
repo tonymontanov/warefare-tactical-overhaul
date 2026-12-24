@@ -18,7 +18,7 @@ try {
     if ($Mode -eq 'weapon_sheets') {
         & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'weapon_sheets.cpp') -municode -lshlwapi -lbcrypt -lgdiplus -lgdi32 -o $exe
         if($LASTEXITCODE){throw 'Weapon sheet build failed'}
-        $dest = if ($Write) { 'docs/framework/research/weapons' } else { $temp }
+        $dest = if ($Write) { 'docs/research/weapons' } else { $temp }
         & $exe $Basis $GameDir $dest
         if($LASTEXITCODE){throw 'Weapon sheet render failed'}
     } elseif ($Mode -notin 'population','crew_poses') {
