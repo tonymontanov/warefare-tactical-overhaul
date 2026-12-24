@@ -378,30 +378,30 @@
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_sniper_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США: оба с винтовками SDM-R (в панели улучшений их можно сменить на M24, M99 и другие снайперские винтовки). У обоих пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Крайне уязвимы к пехоте и технике вблизи. Высокая маскировка. Могут управлять лёгкой техникой и запрашивать авиаподдержку.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps sniper pair: both with SDM-R marksman rifles (the upgrade panel can swap them for M24, M99 and other sniper rifles). Both carry MP-5 submachine guns for close combat, plus frag and smoke grenades. Extremely vulnerable to enemy infantry and vehicles in close quarters. High disguise. Can drive light vehicles and request air support.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США: оба с винтовками M21 (в панели улучшений их можно сменить на M24, M99 и другие снайперские винтовки). У обоих пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Крайне уязвимы к пехоте и технике вблизи. Высокая маскировка. Могут управлять лёгкой техникой и запрашивать авиаподдержку.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps sniper pair: both with M21 marksman rifles (the upgrade panel can swap them for M24, M99 and other sniper rifles). Both carry MP-5 submachine guns for close combat, plus frag and smoke grenades. Extremely vulnerable to enemy infantry and vehicles in close quarters. High disguise. Can drive light vehicles and request air support.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_seal_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Спецназ SEAL</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара сил специальных операций ВМС США. У обоих бойцов винтовки SDM-R (в панели улучшений их можно сменить на бесшумные Q Mini Fix и другие снайперские винтовки), пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Подготовка уровня «Дельты»: живучее снайперов, сильны в ближнем бою, могут обнаруживать и обезвреживать мины. Высокая маскировка. Могут управлять лёгкой техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара сил специальных операций ВМС США. У обоих бойцов винтовки M21 (в панели улучшений их можно сменить на бесшумные Q Mini Fix и другие снайперские винтовки), пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Подготовка уровня «Дельты»: живучее снайперов, сильны в ближнем бою, могут обнаруживать и обезвреживать мины. Высокая маскировка. Могут управлять лёгкой техникой.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Рейнджеры</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Основа экспедиционного корпуса - спецподразделения рейнджеров армии США. Их специализация - борьба с пехотой врага в любых условиях, в том числе при штурме зданий. Отделение имеет в своем составе снайпера и гранатомётчика с автоматическим 40-мм противопехотным гранатомётом. Могут вызывать воздушную поддержку.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">This is the base of expedition corps - task force of US Army rangers. Their specialty is fighting enemy infantry in all conditions, including building assaults. The unit includes a sniper and a grenadier with 40mm anti-personnel grenade machine gun. They can request air support.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Шесть рейнджеров армии США. В городе им можно доверить самую трудную работу — выбить противника из укреплённого здания и удержать его до подхода основных сил. Гренадер с M79 выбьет пехоту из укрытий, а пулемётчик с M60 прикроет подход к зданию.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Six US Army Rangers trained to storm and hold buildings. An M79 grenadier and an M60 machine gunner cover the assault.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_delta_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд «Дельта»</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд &quot;Дельта&quot; - элита спецназа. Каждый оперативник &quot;Дельты&quot; квалифицированно владеет всеми видами стрелкового оружия - в отделении есть и автоматический револьверный гранатомёт, пулемёт и винтовка 50-го калибра, радиоуправляемая взрывчатка для диверсионных мероприятий. Бойцы отряда &quot;Дельта&quot; крайне эффективны при штурме зданий. Могут обнаруживать и обезвреживать мины.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Delta force is an elite task force unit. Every specialist of Delta is qualified to handle all kinds of firearms - the unit carries revolver grenade machine gun, machine gun, 50th caliber rifle and remotely detonated explosives for sabotage actions. The fighters of Delta are extremely effective on building assault. They can detect and disarm mines.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Шесть бойцов «Дельты» особенно опасны на короткой дистанции. Они хорошо знают, как взять здание штурмом. Пока снайпер и пулемётчик прикрывают подход к зданию, гренадер может накрыть противника очередью из ММ-1.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Six Delta Force operators excel in close combat and building assaults. A sniper and a machine gunner cover the approach while a grenadier provides fire support.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_cia_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЦРУ</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Оперативники Центрального разведывательного управления: три бойца с подготовкой уровня «Дельты» для тайных операций. Малозаметны, эффективны при штурме зданий, могут обнаруживать и обезвреживать мины, водят лёгкую технику и танки. Вооружение настраивается в панели улучшений, по умолчанию — винтовки M16; стрелков можно заменить снайпером, пулемётчиком и гранатомётчиком. У каждого есть пистолет M9, осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Оперативники Центрального разведывательного управления: три бойца с подготовкой уровня «Дельты» для тайных операций. Малозаметны, эффективны при штурме зданий, могут обнаруживать и обезвреживать мины, водят лёгкую технику и танки. Вооружение настраивается в панели улучшений, по умолчанию — винтовки M16; стрелков можно заменить снайпером и пулемётчиком. У каждого есть пистолет M9, осколочные и дымовые гранаты.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mg_team_01</Data></Cell>
@@ -454,12 +454,12 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд частной военной компании: четыре бывших военных в гражданской одежде, бронежилетах и касках. Снабжаются хуже армии и заметнее армейской пехоты, зато быстрее набирают опыт. Вооружение настраивается в панели улучшений, кроме армейского есть трофейное и импортное; одного стрелка можно заменить пулемётчиком, другого — снайпером. Может водить лёгкую технику. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд частной военной компании: четыре бывших военных в гражданской одежде, бронежилетах и касках. Снабжаются хуже армии и заметнее армейской пехоты, зато быстрее набирают опыт. Вооружение настраивается в панели улучшений, кроме армейского есть трофейное и импортное; можно выделить стрелков под пулемётчика, гренадера и снайпера. Может водить лёгкую технику. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_escort_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа оперативников частной военной компании: три бывших военных для охраны людей и колонн. Небольшая и подвижная, может водить лёгкую технику. Вооружение настраивается в панели улучшений, в группе может быть пулемётчик и снайпер. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа оперативников частной военной компании: три бывших военных для охраны людей и колонн. Небольшая и подвижная, может водить лёгкую технику. Вооружение настраивается в панели улучшений, двух стрелков можно заменить специалистами. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
@@ -480,8 +480,8 @@
 <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Морпехи</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Морпехи - это костяк пехоты. Основная особенность - универсальность: если вам нужна пехота, а цели пока еще не ясны – доверьтесь морпехам. Они могут справиться как с пехотой, так и с наземной техникой противника,  в том числе с тяжелобронированной. Разумеется, не так эффективно, как специализированная пехота. Помимо автоматических винтовок, в отделении есть 1 пулемёт и 1 многоцелевой штурмовой гранатомёт (SMAW). При необходимости могут использовать ПТУР вместо гранатомёта. Могут вызывать воздушную поддержку.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Marines are backbone of infantry. Their main feature is universality: if you need infantry and the objectives are not yet clear, trust in Marines. They can handle enemy infantry as well as enemy ground vehicles, even heavily armored ones. Of course, they are not as effective as specialized infantry. Besides automatic rifles, the unit carries 1 machine gun and 1 multi-purpose assault grenade launcher (5MAW). If required, they can use ATGM instead of the grenade launcher. They can request air support.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Шесть стрелков и пулемётчик с M60. Пока противник не раскрыл своих сил, морпехи остаются надёжным выбором. Для обороны перекрёстка им пригодится второй пулемёт, а если ждёте бронетехнику, захватите гранатомёт.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Six Marine riflemen and an M60 machine gunner form a versatile infantry squad. Add another machine gun to hold a crossroads or a launcher to face armored vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_infantry_ptur_squad_01</Data></Cell>
@@ -533,7 +533,7 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_delta_sniper_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы «Дельты»</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара отряда «Дельта». Отличается высокой маскировкой. Может управлять лёгкой техникой и запрашивать авиаподдержку. Снаряжение каждого бойца настраивается на панели улучшений.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара отряда «Дельта» с винтовками M21. Отличается высокой маскировкой. Может управлять лёгкой техникой и запрашивать авиаподдержку. Снаряжение каждого бойца настраивается на панели улучшений.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Delta Force sniper pair with high concealment. Can drive light vehicles and request air support. Customize each member in the upgrades panel.</Data></Cell>
    </Row>
    <Row>

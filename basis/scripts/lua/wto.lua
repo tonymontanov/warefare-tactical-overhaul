@@ -450,15 +450,14 @@ WTO.SLOTS =
 		-- healing N/100 times faster (heal.inc: the wait before it and the healing itself); `health` as the armor
 		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, speed = 95, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. -5% к скорости отряда. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
 	} },
-	-- Assault rifles: the id of an option is the gun mount (gun_mounts.xml). All of them use the same
-	-- ammunition (ammo_556) and animations, so only the mount is replaced. The optics variants
-	-- wto_<mount>_opt come from tools\native\gen_guns.pl (@RIFLES there lists the same mounts).
+	-- W1. При замене крепления M4 движок переносит запас между ammo_556 и wto_ammo_m4.
+	-- Варианты с оптикой wto_<mount>_opt создаёт tools\native\gen_guns.pl.
 	-- `import = true`: a trophy or imported weapon, offered only to the PMC (see offered() below).
 	{ id = "rifle", tab = "weapons", title = "Основное оружие: штурмовая винтовка", rifle = true, options = {
-		{ id = "inf_m16",  title = "M16", cost = 0, desc = "Штатная винтовка. Ею вооружены все стрелки отряда." },
-		{ id = "inf_m4",   title = "M4", cost = 40, desc = "Карабин M4 для всех стрелков отряда." },
-		{ id = "inf_hk41", title = "HK", cost = 60, desc = "Автомат, которым вооружали «Дельту», для всех стрелков отряда." },
-		{ id = "inf_ak101", title = "АК-101", cost = 40, import = true, desc = "Автомат Калашникова под патрон 5,56 мм для всех стрелков отряда. По характеристикам равен M4." },
+		{ id = "inf_m16",  title = "M16", cost = 0, desc = "Штатная винтовка стрелков. Бьёт на 80 м, на 10 м дальше M4." },
+		{ id = "inf_m4",   title = "M4", cost = 40, desc = "Карабин для ближнего боя. Стреляет чаще и более длинными очередями, чем M16, но дальность ограничена 70 м." },
+		{ id = "inf_hk41", title = "HK", cost = 60, desc = "Самый высокий темп огня среди штурмовых винтовок. Быстро расходует патроны." },
+		{ id = "inf_ak101", title = "АК-101", cost = 30, import = true, desc = "Автомат Калашникова под патрон 5,56 мм для всех стрелков отряда. Точнее M4, но уступает в темпе огня." },
 	} },
 }
 
@@ -473,15 +472,15 @@ WTO.SLOTS =
 -- `imports` in WTO.SQUADS (the PMC, decision of the user, 2026-11-15); other squads keep it while they have it.
 WTO.ROLES =
 {
-	-- W1. Первый вариант выдаётся при добавлении бойца. Полные цены прежних комплектов сохранены.
+	-- W1. Первый вариант выдаётся при добавлении бойца. В стоимость бойца входит базовое оружие.
 	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 40, weapons = {
 		{ id = "m60", title = "M60", cost = 0, desc = "Штатный пулемёт. Пулемётчик стоит на 20 КО дешевле, чем с M240. Точность и темп стрельбы снижены." },
 		{ id = "m240", title = "M240", cost = 20, desc = "Единый пулемёт под патрон 7,62 мм." },
 		-- W3, 2026-11-26 (user): no longer "with optics"; its own model, a little weaker than M240, longer bursts, more ammunition
 		{ id = "m249", title = "M249", cost = 70, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше." },
-		{ id = "pkm",  title = "ПКМ", cost = 60, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
+		{ id = "pkm",  title = "ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
 		-- W3, 2026-11-15: RPK-74M, OSV-96, RPG-29 from Syrian Warfare; M72 LAW and "Magnum" - vanilla models
-		{ id = "rpk74m", title = "РПК-74М", cost = 50, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
+		{ id = "rpk74m", title = "РПК-74М", cost = 10, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
 	} },
 	-- W1. Отдельное место гренадера. Цены комплектов прежние, винтовка остаётся у бойца.
 	{ id = "gr", title = "Гренадер", plural = "Гренадеры", cost = 100, weapons = {
@@ -498,15 +497,12 @@ WTO.ROLES =
 		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
 	} },
 	{ id = "sn", title = "Снайпер", plural = "Снайперы", cost = 80, weapons = {
-		-- W3, 2026-11-26 (user): SDM-R (the former "M16 with LCU", the id stays for the fighters and the saves) is the
-		-- default rifle of every sniper; M24 now costs 40 on top of it (was the default, 0)
-		{ id = "m16lcu", title = "SDM-R", cost = 0, desc = "Используется армией США как винтовка для стрелка-марксмана отделения. Основана на платформе M16A4, оснащена более точным стволом, свободно вывешенным цевьём и улучшенной оптикой. Точность чуть хуже M24, темп стрельбы чуть выше, убойность как у M16." },
-		-- W1 / Могдадишо 93
-		{ id = "m21", title = "M21", cost = 0, desc = "Стоимость как у SDM-R. Точность, темп стрельбы и дальность как у M16, урон как у M24." },
+		{ id = "m21", title = "M21", cost = 0, desc = "Штатная винтовка. Подходит для ближних дистанций, но уступает SDM-R в точности и темпе огня." },
+		{ id = "m16lcu", title = "SDM-R", cost = 20, desc = "Стреляет чаще и с вдвое меньшим разбросом, чем M21, при этом не требует минимальной дистанции для выстрела." },
 		{ id = "m24", title = "M24", cost = 40, desc = "Снайперская винтовка под патрон 7,62 мм." },
 		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
-		{ id = "svdm", title = "СВДМ", cost = 60, import = true, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
-		{ id = "osv96", title = "ОСВ-96", cost = 100, import = true, desc = "Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм. По характеристикам равна M99." },
+		{ id = "svdm", title = "СВДМ", cost = 50, import = true, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
+		{ id = "osv96", title = "ОСВ-96", cost = 120, import = true, desc = "Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм. Стреляет чаще M99, но уступает ей в точности." },
 		{ id = "magnum", title = "«Магнум»", cost = 70, desc = "Снайперская винтовка под патрон .338 Lapua Magnum: мощнее M24 и СВДМ, слабее M99." },
 		-- W3, 2026-11-25 (user): Q Mini Fix - fighters wto_<family>_qmf, us_rangers_sniper_qmf
 		{ id = "qmf", title = "Q Mini Fix", cost = 60, desc = "Компактная снайперская винтовка под патрон 5,56 мм с глушителем: точность M24, убойность и дальность M16. Выстрел почти не выдаёт снайпера." },
@@ -523,29 +519,19 @@ WTO.OPTIC_MG =
 }
 
 -- Squads that can take support fighters: the family of their men and the limit of every role.
--- W3: `mins` - how many fighters of a role the squad keeps at least: the panel offers no fewer (decision of the user,
--- 2026-11-25). The squad gets them in a shop by WTO.DEFAULTS; a squad that has fewer (bought earlier, placed on a map,
--- brought by a trigger) is offered "fewer" until it takes more.
 WTO.SQUADS =
 {
-	-- W1. Морпехи начинают с одного пулемётчика с M60. Можно добавить второго и гранатомётчика.
 	-- Снайпера из старого сохранения можно только снять.
-	us_infantry_01 = { family = "us_infantry", caps = { mg = 2, gl = 1 }, mins = { mg = 1 } },
-	-- W1. Штатного гренадера с ММ-1 можно снять. Гранатомётчик занимает отдельное место.
-	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gr = 1, gl = 2 }, mins = { mg = 1 } },
+	us_infantry_01 = { family = "us_infantry", caps = { mg = 2, gl = 1 } },
+	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gr = 1, gl = 2 } },
 	-- W3: the PMC (decisions of the user, 2026-11-15). `imports = true`: the panel offers them the trophy and
 	-- imported weapons too (`import` in WTO.SLOTS, WTO.ROLES); the army gets only its own.
 	-- All PMC carry the M16 by default (decision of the user, 2026-11-15); other rifles are chosen in the panel.
 	-- «Отряд ЧВК» начинает с четырёх стрелков. На каждого специалиста уходит место стрелка.
 	us_pmc_team_01 = { family = "pmc",         caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
-	-- «Оперативники ЧВК» - three riflemen, up to one machine gunner and one sniper (decision of the user,
-	-- 2026-11-16); they come to a shop with both, see WTO.DEFAULTS. Since 2026-11-15 (rework of the PMC)
-	-- they are in no shop: the row stays for the saves and the crews of Humvees on the map «Нить судьбы».
 	us_pmc_escort_01 = { family = "pmc_escort", caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
 	-- «Расчёт ПТРК ЧВК»: two riflemen and a man with the ATGM "Metis"; only equipment and rifles
 	us_pmc_atgm_01 = { caps = {}, fixed = true, imports = true },
-	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
-	-- stay in the name and in the price, but cannot be changed
 	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
 	-- B-18. У этих двух отрядов есть специальность сапёра без штатных зарядов.
 	-- У отдельного us_green_berets_group они есть по таблице.
@@ -556,42 +542,21 @@ WTO.SQUADS =
 	-- W0, 2026-12-05 (user, "Hot reception"): no grenadier - a sniper and a machine gunner, up to one of each, the third
 	-- man always a rifleman (the panel keeps one rifleman anyway); a grenadier bought earlier can only be removed
 	us_cia_team_01 = { family = "cia",         caps = { mg = 1, sn = 1 } },
-	-- W0: «Пехота союзников» - five riflemen; up to one machine gunner and one grenadier (decision of the user,
-	-- 2026-11-17; was a fixed squad with a machine gunner and a sniper). The Black Hawks of «Змея» bring it with both:
-	-- uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249 (a3_region.triggers, a row of squads.xml)
 	uk_infantry    = { family = "uk",          caps = { mg = 1, gl = 1 } },
 	-- snipers: every man carries the auxiliary weapon `aux`; it is replaced for the whole squad.
 	-- The rifle of every sniper is chosen separately (decision of the user, 2026-11-12): the man becomes the
 	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99).
-	-- W3, 2026-11-26 (user): by the tables both snipers have SDM-R (us_rangers_sniper_m16lcu; were M24 and M99)
 	us_rangers_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_rangers_sniper_" },
 	us_delta_sniper_01 = { caps = {}, fixed = true, aux = "mp5", snipers = "us_delta_sniper_" },
-	-- W3: «Спецназ SEAL» (user, 2026-11-25) - the snipers without their debuffs; rifles and the auxiliary weapon as
-	-- the snipers have them, by default two SDM-R (us_seal_m16lcu; two Q Mini Fix us_seal_qmf before 2026-11-26,
-	-- decision of the user); fighters us_seal_<id>, army rifles only.
 	-- `special` (W3, user 2026-11-26): the option of the slot "special" the squad has by the tables - the SEAL clear
 	-- mines by default (specialty engineer, unit type engineer, mines seen from 4 m in squads.xml/humans.xml), so the
 	-- panel shows the demining kit as theirs: no price, no -5% speed; another option is paid against it
 	us_seal_team_01      = { caps = {}, fixed = true, aux = "mp5", snipers = "us_seal_", special = "mines" },
 }
 
--- W3: the state a squad has when it comes to a shop (decision of the user, 2026-11-16). By default squads have
--- no support fighters and no special equipment; the squads listed here come with them. Keys as in the state of
--- the panel: `special` - an option of the slot "special"; `comp` - weapon ids by role, one per fighter. The name is
--- built by WTO.buildName when a mission shop opens (WTO.applyDefaults), so the tags and the price (c<N>: the
--- price of the roles and options by the panel) always match the panel.
--- Only the reserve of a shop gets these states; a squad placed on a map keeps the men written in the .spawn
--- (give it a prototype with roles by tools\editor\spawn_squad_proto.pl). «Отряд ЧВК» us_pmc_team_01 comes plain,
--- without roles and C-4 (decision of the user, 2026-11-15); its two 4-man squads on the map «Нить судьбы» have the
--- prototype us_pmc_team_01__v95__c240__b1__ginf_c4__m3__twto_pmc_m16lcu__m4__twto_pmc_m240 (decision of the user,
--- 2026-11-16; rows of squads.xml and, for its men with C-4, humans.xml).
-WTO.DEFAULTS =
-{
-	us_pmc_escort_01 = { comp = { mg = { "m60" }, sn = { "m16lcu" } } },
-	-- W3, 2026-11-25 (user): the marines and the rangers, see `mins` in WTO.SQUADS
-	us_infantry_01   = { comp = { mg = { "m60" } } },
-	us_rangers_01    = { comp = { mg = { "m60" }, gr = { "mm1" } } },
-}
+-- W1. Новобранцы приходят в базовом составе из squads.xml. Отряды из сохранений
+-- и стартовые бойцы «Нити судьбы» сохраняют собственную комплектацию.
+WTO.DEFAULTS = {}
 
 -- Auxiliary weapons: gun mount, its ammunition and how much of it a man gets.
 WTO.AUX =
@@ -944,6 +909,27 @@ local function baseSize(base)
 	return (info and table.getn(info.members)) or 0
 end
 
+-- Штатные специалисты уже оплачены в составе отряда. Берём их места
+-- из squads.xml, чтобы тег старого комплекта заменял бойца на том же месте.
+local function stockFighters(base)
+	local info, squad = baseInfo(base), WTO.SQUADS[base]
+	if not info or not squad or squad.fixed or not squad.family then return {}, {} end
+	if not info.stock then
+		local prefix = "wto_" .. squad.family .. "_"
+		info.stock, info.included = {}, {}
+		for place, man in ipairs(info.members) do
+			if man.name and string.sub(man.name, 1, string.len(prefix)) == prefix then
+				local role, weapon = weaponById(string.sub(man.name, string.len(prefix) + 1))
+				if role then
+					info.stock[place] = { place = place, role = role.id, weapon = weapon.id }
+					info.included[role.id] = (info.included[role.id] or 0) + 1
+				end
+			end
+		end
+	end
+	return info.stock, info.included
+end
+
 -- Snipers of a squad with the field `snipers`: { [place] = weapon id } as in the tables, e.g. { "m24", "m99" }.
 local function sniperDefaults(base)
 	local defaults = {}
@@ -1050,6 +1036,8 @@ function WTO.parseName(sysname)
 	local state = { vest = "std", armor = "std", optics = "std", sight = "mech", rifle = WTO.baseRifle(base), special = baseSpecial(base), comp = emptyComp() }
 	local other = {}
 	local fighters = {}             -- { place, role id, weapon id }
+	local stock = stockFighters(base)
+	local replaced = {}
 	local squad = WTO.SQUADS[base]
 	if (squad ~= nil and squad.aux ~= nil) then state.aux = squad.aux end
 	if (squad ~= nil and squad.snipers ~= nil) then state.snw = sniperDefaults(base) end
@@ -1089,6 +1077,7 @@ function WTO.parseName(sysname)
 			-- При возврате доплаты за специалиста снимаем и его оружие.
 			skip = true
 		elseif (kind == "m" and value ~= nil and nextIsTarget) then
+			replaced[value] = true
 			local human = string.sub(nextTag, 2)
 			local role, weapon
 			if (squad ~= nil and squad.family ~= nil) then
@@ -1142,6 +1131,9 @@ function WTO.parseName(sysname)
 		if (health > 102) then state.armor = "heavy" elseif (health < 98) then state.armor = "light" end
 	end
 	-- fighters stand on the last places of the squad, the first of them on the very last one
+	for place, fighter in pairs(stock) do
+		if not replaced[place] then table.insert(fighters, fighter) end
+	end
 	table.sort(fighters, function(a, b) return a.place > b.place end)
 	for _, fighter in ipairs(fighters) do
 		-- Раньше в двух местах gl могли стоять ММ-1 и SMAW в любом порядке.
@@ -1159,10 +1151,12 @@ function WTO.priceOf(base, state)
 			price = price + optionCost(slot, optionById(slot, state[slot.id]), base)
 		end
 	end
+	local _, included = stockFighters(base)
 	for _, role in ipairs(WTO.ROLES) do
-		for _, id in ipairs(state.comp[role.id]) do
+		for k, id in ipairs(state.comp[role.id]) do
 			local _, weapon = weaponById(id)
-			price = price + role.cost + ((weapon and weapon.cost) or 0)
+			if k > (included[role.id] or 0) then price = price + role.cost end
+			price = price + ((weapon and weapon.cost) or 0)
 		end
 	end
 	local squad = WTO.SQUADS[base]
@@ -1256,10 +1250,11 @@ function WTO.buildName(base, state, other)
 			for _, weapon in ipairs(state.comp[id]) do table.insert(list, weapon) end
 		end
 		local size = baseSize(base)
+		local stock = stockFighters(base)
 		local count = table.getn(list)
 		for j = count, 1, -1 do                       -- ascending places
 			local place = size - j + 1
-			if (place >= 1) then
+			if (place >= 1 and (not stock[place] or stock[place].weapon ~= list[j])) then
 				name = name .. "__m" .. place .. "__twto_" .. squad.family .. "_" .. list[j]
 			end
 		end
@@ -1776,28 +1771,27 @@ local function panelRows(unit)
 
 	-- composition: how many fighters of every role
 	if (tab == "composition") then
+		local _, included = stockFighters(base)
 		for _, role in ipairs(WTO.ROLES) do
 			local roleId = role.id
 			local firstWeapon = role.weapons[1].id
 			local offered = squad.caps[role.id] or 0
 			-- fighters bought before the role was closed for this squad can be removed, not added
 			local cap = math.max(offered, table.getn(applied.comp[role.id]))
-			-- W3: no fewer than `mins` of the squad, unless the squad has fewer now (user, 2026-11-25)
-			local least = (squad.mins or {})[role.id] or 0
-			local floor = math.min(least, table.getn(applied.comp[role.id]))
 			local have = table.getn(state.comp[role.id])
 			local others = compCount(state) - have
 			if (cap > 0) then
-				local limits = (floor > 0) and (" (от " .. floor .. " до " .. cap .. ")") or (" (не больше " .. cap .. ")")
+				local minimum = math.min(included[role.id] or 0, table.getn(applied.comp[role.id]))
+				local limits = minimum > 0 and " (штатно " .. minimum .. ")" or " (не больше " .. cap .. ")"
 				table.insert(rows, { header = role.plural .. ((offered > 0) and limits or " (новые не выдаются)") })
-				for n = floor, cap do
+				for n = minimum, cap do
 					local count = n
 					local tooMany = (others + n > size - 1)                  -- at least one rifleman stays
 					table.insert(rows, {
 						text = (n == 0) and "нет" or tostring(n),
 						title = role.plural .. ": " .. ((n == 0) and "нет" or tostring(n)),
-						desc = role.title .. " заменяет одного стрелка отряда. Цена за каждого: " .. role.cost .. " КО. Оружие выбирается на вкладке «Оружие»."
-							.. ((least > 0) and (" В этом отряде их не меньше " .. least .. ": меньше выбрать нельзя.") or "")
+						desc = (minimum > 0 and "Штатный боец входит в цену отряда. " or "")
+							.. role.title .. " заменяет одного стрелка отряда. Цена дополнительного бойца — " .. role.cost .. " КО. Оружие выбирается на вкладке «Оружие»."
 							.. (tooMany and " В отряде должен остаться хотя бы один стрелок." or ""),
 						chosen = (n == have),
 						disabled = tooMany,

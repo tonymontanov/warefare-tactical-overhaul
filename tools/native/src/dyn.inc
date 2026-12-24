@@ -229,8 +229,8 @@ static char *dyn_grow_vector(char *vec, int extra)
     return copy + size;
 }
 
-/* W3, 0.38: does the gun of gun mount `mount` fire ammunition `ammo_name`? (its column "ammunition") */
-static int dyn_gun_fires(char *mount, const char *ammo_name)
+/* Указатель на патрон из столбца ammunition оружия. */
+static char *dyn_gun_ammo(char *mount, const char *ammo_name)
 {
     char *gun, *buf, name[96];
     int count, i;
@@ -242,7 +242,7 @@ static int dyn_gun_fires(char *mount, const char *ammo_name)
     if (count <= 0 || count > 64 || !readable(buf, count * 8)) return 0;
     for (i = 0; i < count; i++) {
         char *a = *(char **)(buf + i * 8);
-        if (readable(a, 0x20) && read_string(a + INFO_NAME, name, sizeof name) && strcmp(name, ammo_name) == 0) return 1;
+        if (readable(a, 0x20) && read_string(a + INFO_NAME, name, sizeof name) && strcmp(name, ammo_name) == 0) return a;
     }
     return 0;
 }
@@ -250,26 +250,48 @@ static int dyn_gun_fires(char *mount, const char *ammo_name)
 /* W3, 0.38: gun mount `old` of human `h` has just been replaced (its mounts vector already holds the new one):
    the ammunition the old gun fired and no gun of the human fires now is dropped from his ammunition. The tag k
    that follows the pair adds the ammunition of the new gun. Ammunition is compared by name. */
-static void dyn_drop_ammo_of(char *h, char *old)
+static void dyn_replace_ammo(char *h, char *old, char *replacement)
 {
     char *mounts = *(char **)(h + HUMAN_MOUNTS), *buf = *(char **)(h + HUMAN_AMMO), name[96];
     int mcount = (int)(*(char **)(h + HUMAN_MOUNTS + 4) - mounts) / 4;
     int count = (int)(*(char **)(h + HUMAN_AMMO + 4) - buf) / 8;
-    int i, j, kept = 0, drop = 0;
+    int i, j, kept = 0, drop = 0, source = -1, shared = 0, supplied = 0;
+    char *target = 0;
+    const char *from = 0;
     if (mcount < 0 || mcount > 64 || (mcount && !readable(mounts, mcount * 4))) return;
     if (count <= 0 || count > 64 || !readable(buf, count * 8)) return;
-    for (i = 0; i < count; i++) {                 /* anything to drop? the base object is not touched otherwise */
+    /* W1. Дальность М4 задана отдельным патроном. Переносим фактический запас
+       вместе с бонусом разгрузки даже у старых имён без тега k. */
+    if (dyn_gun_ammo(old, "ammo_556") && (target = dyn_gun_ammo(replacement, "wto_ammo_m4")) != 0)
+        from = "ammo_556";
+    else if (dyn_gun_ammo(old, "wto_ammo_m4") && (target = dyn_gun_ammo(replacement, "ammo_556")) != 0)
+        from = "wto_ammo_m4";
+    for (i = 0; i < count; i++) {
         char *a = *(char **)(buf + i * 8);
-        if (!readable(a, 0x20) || !read_string(a + INFO_NAME, name, sizeof name) || !dyn_gun_fires(old, name)) continue;
-        for (j = 0; j < mcount && !dyn_gun_fires(((char **)mounts)[j], name); j++) ;
+        if (target && a == target) supplied = 1;
+        if (!readable(a, 0x20) || !read_string(a + INFO_NAME, name, sizeof name) || !dyn_gun_ammo(old, name)) continue;
+        for (j = 0; j < mcount && !dyn_gun_ammo(((char **)mounts)[j], name); j++) ;
+        if (from && !strcmp(name, from)) { source = i; shared = j < mcount; }
         if (j == mcount) drop++;
+    }
+    if (supplied) source = -1;
+    if (source >= 0 && shared) {
+        /* Если другим оружием используется тот же калибр, оставляем его запас. */
+        int rounds = *(int *)(buf + source * 8 + 4);
+        char *room = dyn_grow_vector(h + HUMAN_AMMO, 8);
+        if (!room) return;
+        *(char **)room = target;
+        *(int *)(room + 4) = rounds;
+        count++;
     }
     if (!drop || (buf = dyn_own_vector(h + HUMAN_AMMO, 0)) == 0) return;
     for (i = 0; i < count; i++) {
         char *a = *(char **)(buf + i * 8);
         int keep = 1;
-        if (readable(a, 0x20) && read_string(a + INFO_NAME, name, sizeof name) && dyn_gun_fires(old, name)) {
-            for (j = 0; j < mcount && !dyn_gun_fires(((char **)mounts)[j], name); j++) ;
+        if (i == source && !shared) {
+            *(char **)(buf + i * 8) = target;
+        } else if (readable(a, 0x20) && read_string(a + INFO_NAME, name, sizeof name) && dyn_gun_ammo(old, name)) {
+            for (j = 0; j < mcount && !dyn_gun_ammo(((char **)mounts)[j], name); j++) ;
             keep = (j < mcount);
         }
         if (keep) {
@@ -381,7 +403,7 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
             buf = dyn_own_vector(h + HUMAN_MOUNTS, 0);
             if (buf) {
                 ((void **)buf)[i] = mount;
-                dyn_drop_ammo_of(h, m);                    /* W3, 0.38: the old gun's own ammunition goes */
+                dyn_replace_ammo(h, m, (char *)mount);
             }
             break;
         }

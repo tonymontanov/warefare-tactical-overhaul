@@ -353,7 +353,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="guns">
-  <Table ss:ExpandedColumnCount="48" ss:ExpandedRowCount="134" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="48" ss:ExpandedRowCount="135" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="121.5"/>
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="232.5"/>
@@ -4020,7 +4020,7 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s95"><Data ss:Type="String">ammo_556</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">Патроны 5.56 НАТО, патроны к М16, HK41, М4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">Патроны 5.56 НАТО, патроны к М16, HK41</Data></Cell>
     <Cell><Data ss:Type="String">infantry,light_vehicle,building,light_building</Data></Cell>
     <Cell ss:StyleID="s114"><Data ss:Type="String">ammo_556</Data></Cell>
     <Cell ss:Index="6" ss:StyleID="s115"><Data ss:Type="Number">1</Data></Cell>
@@ -5278,7 +5278,7 @@
     <Cell><Data ss:Type="String">wto_ammo_m21</Data></Cell>
     <Cell><Data ss:Type="String">W1. M21</Data></Cell>
     <Cell><Data ss:Type="String">infantry,light_vehicle,building,light_building</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556</Data></Cell>
     <Cell ss:Index="6"><Data ss:Type="Number">1</Data></Cell>
     <Cell><Data ss:Type="String">0.3:0.5</Data></Cell>
     <Cell><Data ss:Type="Number">1</Data></Cell>
@@ -5860,6 +5860,47 @@
     <Cell><Data ss:Type="Number">0.1</Data></Cell>
     <Cell><Data ss:Type="Number">0.1</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s95"><Data ss:Type="String">wto_ammo_m4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">Патроны 5.56 НАТО для карабина M4</Data></Cell>
+    <Cell><Data ss:Type="String">infantry,light_vehicle,building,light_building</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">ammo_556</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="s115"><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">0.3:0.5</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:Index="10"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="Number">70</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:Index="18"><Data ss:Type="String">tracer_auto_small_green</Data></Cell>
+    <Cell ss:Index="21"><Data ss:Type="String">line</Data></Cell>
+    <Cell><Data ss:Type="String">bullet</Data></Cell>
+    <Cell ss:Index="24"><Data ss:Type="String">models\vehicles\ammo\boolet.mld</Data></Cell>
+    <Cell ss:Index="27"><Data ss:Type="String">exp_basis_bullet_earth_small</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_earth_small</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_metal_small</Data></Cell>
+    <Cell><Data ss:Type="String">exp_basis_bullet_flesh</Data></Cell>
+    <Cell><Data ss:Type="String">hit_water_auto_small</Data></Cell>
+    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
+    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
+    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_rock_01</Data></Cell>
+    <Cell><Data ss:Type="String">bullet_hits/shot_target</Data></Cell>
+    <Cell><Data ss:Type="String">bullet_hits/bullet_hit_sand_02</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="s78"/>
+    <Cell ss:StyleID="s78"/>
+    <Cell ss:StyleID="s78"/>
+    <Cell><Data ss:Type="String">Ammunition/HE_over</Data></Cell>
+    <Cell><Data ss:Type="String">Ammunition/HE_over</Data></Cell>
+    <Cell><Data ss:Type="String">Ammunition/HE_normal</Data></Cell>
+    <Cell><Data ss:Type="Number">0.04</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

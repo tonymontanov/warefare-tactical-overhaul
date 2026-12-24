@@ -123,7 +123,38 @@ end
 local function prepare(id, size)
     local guys = {}
     for i = 1, size do table.insert(guys, member) end
+    if id == "us_rangers_01" then
+        guys[5] = {name = "wto_us_rangers_m79", mounts = {"wto_inf_m79","inf_m16"}}
+        guys[6] = {name = "wto_us_rangers_m60", mounts = {"inf_m60"}}
+    elseif id == "us_infantry_01" then
+        guys[size] = {name = "wto_us_infantry_m60", mounts = {"inf_m60"}}
+    end
     WTO.infos[id] = {members = guys, specialty = 0, cost = 180}
+end
+
+-- Выбор через интерфейс должен сразу назначать M21, в том числе в ЧВК.
+for _, id in ipairs({"us_pmc_team_01","us_pmc_escort_01"}) do
+    prepare(id, id == "us_pmc_team_01" and 4 or 3)
+    unit.sysname = id
+    openPanel()
+    setCount("Снайперы","1")
+    WTO.onClick("wto_Tab3")
+    assert(WTO.panel.rows[rowIndex("M21")].chosen)
+    assert(WTO.panel.state.comp.sn[1] == "m21" and WTO.priceOf(id, WTO.panel.state) == 80)
+    WTO.panelClose()
+end
+for _, id in ipairs({"us_rangers_sniper_01","us_delta_sniper_01","us_seal_team_01"}) do
+    local sniper = {name = WTO.SQUADS[id].snipers .. "m21", mounts = {"inf_m21","inf_hkmp5"}}
+    WTO.infos[id] = {members = {sniper, sniper}, specialty = 0, cost = 180}
+    unit.sysname = id
+    openPanel()
+    WTO.onClick("wto_Tab3")
+    local selected = 0
+    for _, row in ipairs(WTO.panel.rows) do
+        if row.text == "M21" and row.chosen then selected = selected + 1 end
+    end
+    assert(selected == 2 and WTO.priceOf(id, WTO.panel.state) == 0, id)
+    WTO.panelClose()
 end
 -- Старые идентификаторы сохранений отсутствуют в каталоге улучшений.
 assert(not WTO.SQUADS.us_pmc_fs_01 and not WTO.SQUADS.wto_fire_support)
@@ -139,18 +170,15 @@ for id, size in pairs({us_rangers_01=6, us_pmc_team_01=4, us_pmc_escort_01=3}) d
     prepare(id, size)
     local b, s, o = WTO.parseName(id)
     assert(WTO.baseRifle(id) == "inf_m16")
-    if WTO.DEFAULTS[id] then
-        for role, choices in pairs(WTO.DEFAULTS[id].comp) do s.comp[role] = choices end
-    end
+    assert(not WTO.DEFAULTS[id])
     unit.sysname = WTO.buildName(b, s, o)
     openPanel()
     local st = WTO.panel.state
     if id == "us_rangers_01" then
-        assert(st.comp.gr[1] == "mm1" and not st.comp.gl[1] and st.comp.mg[1] == "m60")
-        assert(unit.sysname == id .. "__c170__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m60")
-        setCount("Гренадеры", "нет")
+        assert(st.comp.gr[1] == "m79" and not st.comp.gl[1] and st.comp.mg[1] == "m60")
+        assert(unit.sysname == id)
         setCount("Гранатомётчики", "1")
-        assert(not st.comp.gr[1] and st.comp.gl[1] == "smaw")
+        assert(st.comp.gr[1] == "m79" and st.comp.gl[1] == "smaw")
         setCount("Гранатомётчики", "2")
         setCount("Пулемётчики", "2")
         setCount("Гренадеры", "1")
@@ -193,7 +221,7 @@ for _, pair in ipairs({{"mm1","smaw"},{"smaw","mm1"}}) do
     local name = "us_rangers_01__c270__m4__twto_us_rangers_" .. pair[1] ..
         "__m5__twto_us_rangers_" .. pair[2] .. "__m6__twto_us_rangers_m240"
     local b, st, other = WTO.parseName(name)
-    assert(WTO.buildName(b, st, other) == name)
+    assert(WTO.buildName(b, st, other) == string.gsub(name, "__c270", "__c130"))
 end
 
 -- Снятый с продажи гренадер сохраняется без возможности смены на другой вариант.
@@ -216,13 +244,14 @@ WTO.panelClose()
 -- без пулемётчика в таблице и без стартовой выдачи через DEFAULTS.
 for id, squad in pairs(WTO.SQUADS) do
     if squad.caps.mg and not squad.fixed then
-        WTO.infos[id] = {members = {member,member,member,member}, specialty = 0, cost = 200}
+        local included = id == "us_rangers_01" or id == "us_infantry_01"
+        prepare(id, id == "us_rangers_01" and 6 or 7)
         unit.sysname = id
         openPanel()
         WTO.onClick("wto_Tab2")
         for i, row in ipairs(WTO.panel.rows) do
             if row.header and string.find(row.header, "Пулемётчики") then
-                selectVisible(i + 2)
+                selectVisible(i + (included and 1 or 2))
                 break
             end
         end
@@ -235,7 +264,7 @@ for id, squad in pairs(WTO.SQUADS) do
             end
             selectVisible(index)
             local s = WTO.panel.state
-            assert(WTO.priceOf(id, s) == item[2], id)
+            assert(WTO.priceOf(id, s) == item[2] - (included and 40 or 0), id)
             local _, saved = WTO.parseName(WTO.buildName(id, s, WTO.panel.other))
             assert(saved.comp.mg[1] == string.lower(item[1]), id)
         end
@@ -261,10 +290,18 @@ function WTO.setPrototype(list, index, name)
 end
 WTO.applyDefaults()
 WTO.applyDefaults()
-assert(replacements == 3 and reserve[4].sysname == preset and reserve[5].sysname == "tank_m113_m240")
+assert(replacements == 0 and reserve[4].sysname == preset and reserve[5].sysname == "tank_m113_m240")
 for i = 1, 3 do
     local _, saved = WTO.parseName(reserve[i].sysname)
-    assert(saved.comp.mg[1] == "m60")
+    assert(saved.comp.mg[1] == (i <= 2 and "m60" or nil) and not saved.comp.mg[2])
+    assert(saved.comp.gr[1] == (i == 2 and "m79" or nil) and not saved.comp.sn[1] and not saved.comp.gl[1])
+    assert(WTO.priceOf(reserve[i].sysname, saved) == 0)
+end
+prepare("us_pmc_team_01", 4)
+for _, start in ipairs({"us_pmc_team_01__v95__c160__b1__ginf_c4__m4__twto_pmc_m79",
+                        "us_pmc_team_01__v95__c140__b1__ginf_c4__rinf_m16__tinf_ak101__m4__twto_pmc_rpk74m"}) do
+    local base, state, tags = WTO.parseName(start)
+    assert(state.special == "c4" and start == WTO.buildName(base, state, tags), start)
 end
 print("WTO panel OK")
 
@@ -297,57 +334,85 @@ openPanel()
 assert(not rowIndex("Два M134") and not rowIndex("Два M134 и НУРС"))
 WTO.panelClose()
 
-dofile("basis/scripts/lua/reserves.lua")
-local shop
-function addCar(id, n) shop[id] = (shop[id] or 0) + n end
-addHeli, addTank, addSquad = addCar, addCar, addCar
-dofile("basis/scripts/lua/spawns.lua")
-for i, mission in ipairs(Missions) do
-    shop = {}
-    Reserves[mission]()
-    assert(not shop.tank_us_leclerc, mission)
-    assert(not shop.us_pmc_fs_01 and not shop.wto_fire_support, mission)
-    assert((shop.us_rangers_sniper_01 ~= nil) == (i >= 8), mission)
-    if i <= 4 then
-        assert(shop.car_landrover110 == i)
-        for id in pairs(shop) do
-            assert(not string.find(id, "^car_hummer") and not string.find(id, "^tank_abrams")
-                and not string.find(id, "^tank_bradley"), id)
-        end
-    elseif i == 6 then
-        assert(shop.car_hummer_woodland and shop.car_hummer_m240 and not shop.car_landrover110)
-    end
-    if i == 3 or i == 4 then assert(shop.tank_us_warrior and shop.tank_us_challenger2) end
-    if i == 5 then
-        -- Состав «Пилигрима» до испытаний техники, 32a846f.
-        local expected = {
-            tank_bradley_base = 2,
-            tank_bradley_arm = 2,
-            tank_abrams_arm = 1,
-            tank_abrams_muss = 1,
-            tank_abrams_base = 3,
-            tank_m113_40mm_arm = 1,
-            tank_m113_40mm_base = 1,
-            tank_m113_arm2 = 1,
-            tank_m113_arm = 1,
-            tank_m113_missile = 1,
-            tank_m113_m240 = 2,
-            car_arv_base = 1,
-            us_rangers_01 = 3,
-            us_infantry_ptur_squad_01 = 2,
-            us_mortar_team_01 = 1,
-            us_infantry_01 = 8,
-            us_engineer = 2,
-            car_hummer_pulemet_arm2 = 1,
-            car_hummer_40mm_arm2 = 1,
-            car_hummer_ptur = 1,
-            car_hummer_m240 = 2,
-        }
-        for id, n in pairs(expected) do assert(shop[id] == n, id) end
-        for id in pairs(shop) do assert(expected[id], id) end
-    end
-    if i == 6 then
-        assert(shop.vertolet_oh6_base and shop.vertolet_uh1h and shop.vertolet_kiowa_base and shop.vertolet_apache_longbow_base)
+-- W4. Вызываем настоящий путь добавления в резерв вплоть до game.add*Reserve.
+-- В пуле уже есть ветераны. Новые карточки могут совпадать с ними по модели.
+console = {log = noop}
+dofile("basis/scripts/global_map.lua")
+local army = {
+    us_infantry_01 = 2, us_infantry_ptur_squad_01 = 1, us_infantry_pzrk_squad_01 = 1,
+    us_mortar_team_01 = 1, us_engineer = 1, car_hummer_m240 = 1, car_m817_truck = 1,
+    tank_m113_m240 = 1, tank_abrams_base = 1, tank_bradley_base = 1
+}
+local special = {us_rangers_01 = 2, us_rangers_sniper_01 = 1, car_arv_base = 1}
+local helicopters = {mission11a = 4, mission_airport = 2, missionN3 = 5, mission3c2 = 4, mission_xxx = 5}
+local artillery = {mission11a = 3, missionN3 = 1, mission_xxx = 1}
+local pool
+wto.getPool = function() return pool end
+local function append(kind)
+    return function(id)
+        table.insert(pool.reserve, {sysname = id, type = kind})
     end
 end
-print("WTO vehicle panel and reserves OK")
+game = {addTankReserve = append(0), addHeliReserve = append(1),
+        getObjectName = function(name) return name end, hideObject = noop, showObject = noop,
+        addCarReserve = append(2), addSquadReserve = append(3)}
+function WTO.setPrototype() error("Unexpected change to a reserve card") end
+assert(table.getn(Missions) == 12)
+for i, mission in ipairs(Missions) do
+    local marine = {sysname = "us_infantry_01", type = 3, callsign = "Bravo", level = 4}
+    local ranger = {sysname = "us_rangers_01", type = 3, callsign = "Charlie", level = 5}
+    local veteran = {sysname = "tank_us_challenger2", type = 0}
+    pool = {reserve = {marine, ranger}, garrison = {veteran}}
+    addMissionReserve(mission)
+    WTO.applyDefaults()
+    assert(pool.reserve[1] == marine and marine.callsign == "Bravo" and marine.level == 4)
+    assert(pool.reserve[2] == ranger and ranger.callsign == "Charlie" and ranger.level == 5)
+    assert(pool.garrison[1] == veteran and table.getn(pool.garrison) == 1)
+    local shop, air, guns = {}, 0, 0
+    for j = 3, table.getn(pool.reserve) do
+        local card = pool.reserve[j]
+        local id = card.sysname
+        assert(not string.find(id, "__", 1, true) and not WTO.DEFAULTS[id], id)
+        assert(not string.find(id, "_fs_") and id ~= "wto_fire_support", id)
+        local family, weapon, level = WTO.vehicleVariant(id)
+        if family then
+            local basic = family.weapons[1]
+            if family.id == "hummer" or family.id == "m113" then
+                assert(weapon.id == "m240" and level == 1, id)
+            else
+                assert(id == basic.variants[1], id)
+            end
+        end
+        if card.type == 1 then air = air + 1 end
+        if id == "tank_paladin" or id == "tank_crusader" or id == "tank_mlrs" then guns = guns + 1 end
+        shop[id] = (shop[id] or 0) + 1
+    end
+    assert(air == (helicopters[mission] or 0) and guns == (artillery[mission] or 0), mission)
+    if air > 0 then
+        assert(shop.vertolet_blackhawk_base == 1, mission)
+        assert(shop.vertolet_apache_base == (i ~= 11 and 1 or nil), mission)
+        assert(shop.vertolet_uh1h == (i == 6 and 1 or nil), mission)
+        assert(shop.vertolet_apache_longbow_base == (i ~= 8 and 1 or nil), mission)
+        assert(shop.vertolet_oh6_base == (i >= 9 and 1 or nil), mission)
+        assert(shop.vertolet_kiowa_base == (i >= 9 and 1 or nil), mission)
+    end
+    for id, n in pairs(special) do assert(shop[id] == (i >= 9 and n or nil), id) end
+    if i <= 4 then
+        assert(shop.car_landrover110 == (i == 3 and 2 or 1), mission)
+        assert(shop.car_dpv == (i <= 3 and 1 or nil), mission)
+        assert(shop.us_pmc_atgm_01 == 1, mission)
+        if i == 2 or i == 3 then assert(shop.us_pmc_team_01 == 2, mission) end
+        for id in pairs(shop) do
+            assert(string.find(id, "^us_pmc_") or id == "car_landrover110" or id == "car_dpv"
+                or (i >= 3 and (id == "tank_m113_m240" or id == "tank_us_warrior" or id == "tank_us_challenger2")), id)
+        end
+        if i >= 3 then assert(shop.tank_us_warrior and shop.tank_us_challenger2) end
+    else
+        for id, n in pairs(army) do assert(shop[id] == n, id) end
+        for id in pairs(shop) do
+            assert(not string.find(id, "^us_pmc_") and not string.find(id, "^tank_us_")
+                and id ~= "car_landrover110" and id ~= "car_dpv", id)
+        end
+    end
+end
+print("WTO vehicle panel and 12 campaign reserves OK")

@@ -3594,7 +3594,7 @@
             <Param>car_m817_truck</Param>
             <Param>spawammotruck</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2682">
@@ -3645,20 +3645,20 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>usa_heli1team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>heligodel1</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2012">
             <Name>a_spawnGroupToZone</Name>
             <Param>usa_heli1team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>heligodel1</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1998">
@@ -3683,7 +3683,7 @@
             <Param>us_engineer</Param>
             <Param>heligodel2</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2108">
@@ -3693,7 +3693,7 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>heligodel2</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2110">
@@ -3703,7 +3703,7 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>heligodel2</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2000">
@@ -3713,7 +3713,7 @@
             <Param>us_infantry_pzrk_squad_01</Param>
             <Param>heligodel2</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2001">
@@ -3723,7 +3723,7 @@
             <Param>us_engineer</Param>
             <Param>heligodel2</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2004">

@@ -44,10 +44,13 @@ inline void checkLaunchers(const fs::path& root) {
         rifles.insert(base);
         rifles.insert("wto_"+base+"_opt");
     }
+    const set<string> balance={"inf_m60","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74",
+        "inf_m21","inf_m16lcu","inf_svdm","inf_osv96","inf_m24","inf_barret","wto_ammo_m21",
+        "wto_m21","wto_sdmr","wto_svdm","wto_osv96","ammo_556","wto_ammo_m4","inf_m4lcu"};
     auto column=[&](const fs::path& file,int index){
         map<string,string> values;
         for(auto& [key,value]:models(file,index)) {
-            if(rifles.count(key) || key.find("_m79")!=string::npos || key.find("_m320")!=string::npos || key=="inf_hand_gl" ||
+            if(balance.count(key) || rifles.count(key) || key.find("_m79")!=string::npos || key.find("_m320")!=string::npos || key=="inf_hand_gl" ||
                key.find("_mm1")!=string::npos || key.find("_m72")!=string::npos || key=="us_rangers_01_gl")
                 require(values.emplace(key,value).second,"duplicate "+key);
         }
@@ -56,17 +59,46 @@ inline void checkLaunchers(const fs::path& root) {
     auto mounts=column(species/"gun_mounts.xml",2),points=column(species/"gun_mounts.xml",4);
     auto guns=column(species/"guns.xml",18),burst=column(species/"guns.xml",5);
     auto period=column(species/"guns.xml",3),pause=column(species/"guns.xml",4);
+    require(period.at("wto_inf_m79")=="5" && pause.at("wto_inf_m79")=="0","M79 shot interval");
+    require(burst.at("inf_m21")=="1" && pause.at("inf_m21")=="0" &&
+            guns.at("inf_m21")=="wto_ammo_m21:240" &&
+            column(species/"ammunition.xml",4).at("wto_ammo_m21")=="ammo_556","M21 ammunition");
+    for(int col=2;col<=7;++col){
+        auto xp=column(species/"exp_levels.xml",col);
+        auto interval=[&](string id){return stod(xp.at(period.at(id)));};
+        require(interval("inf_m21")>interval("inf_m16lcu") &&
+                interval("inf_svdm")<interval("inf_m24") &&
+                interval("inf_osv96")<interval("inf_barret"),"sniper intervals "+to_string(col-1));
+    }
     require(period.at("wto_inf_m320")=="4" && pause.at("wto_inf_m320")=="0","M320 shot interval");
     for(int index:{13,14}){
         auto spread=column(species/"guns.xml",index);
+        for(string id:{"inf_m4","inf_ak101","inf_hk41","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74"}){
+            string stock=rifles.count(id)?"inf_m16":"inf_m60";
+            require(stod(period.at(id))<stod(period.at(stock)) && stod(spread.at(id))<stod(spread.at(stock)),id);
+        }
         require(spread.at("wto_inf_m79")=="16" && spread.at("wto_inf_m320")=="8",
                 "M320 scattering column "+to_string(index));
     }
     auto names=column(root/"locale/guns.xml",2);
     auto men=column(species/"humans.xml",14),ammo=column(species/"humans.xml",15);
-    // Панель меняет крепление через __r...__t..., запас остаётся от M16.
-    for(const auto& rifle:rifles)
-        require((guns.at(mounts.at(rifle))+" ").rfind("ammo_556:240 ",0)==0,rifle+" grenadier ammunition");
+    // Оптика сохраняет дальность. У M4 свой тип патрона с тем же уроном.
+    auto distance=column(species/"ammunition.xml",14),damage=column(species/"ammunition.xml",4);
+    require(damage.at("wto_ammo_m4")==damage.at("ammo_556") &&
+            distance.at("ammo_556")=="80" && distance.at("wto_ammo_m4")=="70","M16 vs M4");
+    for(const auto& rifle:rifles){
+        string kind=rifle=="inf_m4" || rifle=="wto_inf_m4_opt"?"wto_ammo_m4":"ammo_556";
+        require((guns.at(mounts.at(rifle))+" ").rfind(kind+":240 ",0)==0,rifle+" ammunition");
+    }
+    require(guns.at("inf_m4lcu")=="wto_ammo_m4:240","M4 LCU");
+    map<string,string> stock;
+    for(auto& [id,rounds]:models(species/"humans.xml",15))stock[id]=rounds;
+    for(auto& [id,loadout]:models(species/"humans.xml",14)){
+        string list=" "+loadout+" ";
+        bool carbine=list.find(" inf_m4 ")!=string::npos || list.find(" wto_inf_m4_opt ")!=string::npos ||
+                     list.find(" inf_m4lcu ")!=string::npos;
+        require(carbine==(stock[id].find("wto_ammo_m4:")!=string::npos),id+" M4 ammunition");
+    }
     require(mounts.at("inf_hand_gl")=="inf_hand_gl" && guns.at("inf_hand_gl")=="inf_hand_gl:120","MM-1");
     require(men.at("us_rangers_01_gl")=="inf_hand_gl inf_m16 inf_hg inf_sg" &&
             ammo.at("us_rangers_01_gl")=="inf_hand_gl:120 ammo_556:240 light_sg:3 inf_hg:3","ranger grenadier");

@@ -85,7 +85,7 @@ assert(string.find(status, "1700 КО"))
 -- Старые сохранения из журнала 26 ноября и 3 декабря. У новой цены
 -- вычитается уплаченная сумма, даже если изменился каталог.
 kind, crew, passengers = 3, nil, nil
-local sniper = {name = "us_rangers_sniper_m16lcu", mounts = {"inf_hkmp5"}}
+local sniper = {name = "us_rangers_sniper_m21", mounts = {"inf_hkmp5"}}
 local squad = "us_rangers_sniper_01"
 WTO.infos[squad] = {members = {sniper, sniper}, specialty = 0, cost = 180}
 local function legacy(tags, first, second, aux, target)
@@ -102,8 +102,8 @@ local function legacy(tags, first, second, aux, target)
     assert(points == 500 + old - target and points + WTO.panel.cardPrice == 680 + old)
 end
 legacy("260__b2", "qmf", "qmf", nil, 340)
-legacy("230__b1__e40__u0", "magnum", "m16lcu", nil, 260)
-legacy("230__b1__e40__u0", "m16lcu", "m16lcu", "mp5", 170)
+legacy("230__b1__e40__u0", "magnum", "m16lcu", nil, 280)
+legacy("230__b1__e40__u0", "m21", "m21", "mp5", 170)
 
 -- B-18. Одинаковая специальность, но разные базовые комплекты.
 local function engineers(id, members, initial)
@@ -131,14 +131,15 @@ engineers("us_green_berets", {member("us_green_beret_ptur", "inf_atr"),
     member("us_green_beret_m60", "inf_m60")}, "none")
 engineers("us_green_berets_group", {group,group,group,group}, "c4")
 
--- Штатный рейнджер уже оплачен в резерве. Снятие и возврат гренадера
--- не меняют общую сумму КО, отдельный гранатомётчик стоит 80 КО.
+-- Раньше в теге цены была полная цена обоих штатных бойцов.
+-- Первый обмен учитывает уплаченную сумму, повторный — только доплату.
 local rangers = "us_rangers_01"
-WTO.infos[rangers] = {members = {man,man,man,man,man,man}, specialty = 0, cost = 300}
+WTO.infos[rangers] = {members = {man,man,man,man,member("wto_us_rangers_m79","wto_inf_m79"),
+    member("wto_us_rangers_m60","inf_m60")}, specialty = 0, cost = 300}
 function wto.squadInfo(n) return {cost = 300 + extra(n)} end
 local ready = rangers .. "__c170__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m60"
 name, points = ready, 500
-for _, choice in ipairs({{nil,nil,340},{nil,"smaw",420},{"m320","smaw",535},{"mm1",nil,470}}) do
+for _, choice in ipairs({{"m79",nil,300},{"m79","smaw",380},{"m320","smaw",395},{"mm1",nil,330}}) do
     WTO.panelOpen("garrison", 1)
     local comp = WTO.panel.state.comp
     comp.gr[1], comp.gl[1] = choice[1], choice[2]
@@ -147,5 +148,5 @@ for _, choice in ipairs({{nil,nil,340},{nil,"smaw",420},{"m320","smaw",535},{"mm
     local _, saved = WTO.parseName(name)
     assert(saved.comp.mg[1] == "m60" and saved.comp.gr[1] == choice[1] and saved.comp.gl[1] == choice[2])
 end
-assert(name == ready and points == 500)
+assert(name == rangers .. "__c30__m5__twto_us_rangers_mm1" and points == 640)
 print("WTO shop_price OK")

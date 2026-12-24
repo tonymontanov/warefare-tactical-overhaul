@@ -1626,7 +1626,7 @@
             <Param>car_hummer_40mm_arm2</Param>
             <Param>zone_spawncaravan4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2113">
@@ -1636,7 +1636,7 @@
             <Param>car_hummer_stinger</Param>
             <Param>zone_spawncaravan3</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2118">
@@ -1646,17 +1646,17 @@
             <Param>car_m817_gun</Param>
             <Param>zone_spawncaravan4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2119">
             <Name>a_spawnGroupToZone</Name>
             <Param>caravan_truckteam</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="576">
@@ -2511,17 +2511,17 @@
             <Param>us_mg_team_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="838">
             <Name>a_spawnGroupToZone</Name>
             <Param>chinok_team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="839">
@@ -2531,7 +2531,7 @@
             <Param>us_engineer</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1288">
@@ -2541,7 +2541,7 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2217">
@@ -2551,7 +2551,7 @@
             <Param>us_infantry_pzrk_squad_01</Param>
             <Param>zone_spawn_heli</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="844">

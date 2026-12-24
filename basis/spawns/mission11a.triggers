@@ -1434,7 +1434,7 @@
             <Param>car_hummer_truck</Param>
             <Param>zone_spawntruck</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1385">
@@ -2575,7 +2575,7 @@
             <Param>tank_m113_base</Param>
             <Param>t11</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2129">
@@ -2585,7 +2585,7 @@
             <Param>tank_mlrs</Param>
             <Param>t10</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2130">
@@ -2595,7 +2595,7 @@
             <Param>tank_mlrs</Param>
             <Param>t9</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2131">
@@ -2605,7 +2605,7 @@
             <Param>car_m978_truck</Param>
             <Param>t8</Param>
             <Param>royal_family</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2081">
@@ -4341,7 +4341,7 @@
             <Param>car_hummer_truck</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2807">
@@ -4351,7 +4351,7 @@
             <Param>us_engineer</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2808">
@@ -4361,7 +4361,7 @@
             <Param>us_engineer</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2825">
@@ -4376,7 +4376,7 @@
             <Param>car_m817_passenger</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2781">
@@ -4386,7 +4386,7 @@
             <Param>car_m817_gun</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3019">
@@ -4415,7 +4415,7 @@
             <Param>car_m817_truck</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2819">
@@ -4425,7 +4425,7 @@
             <Param>car_m978_tanker</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2822">
@@ -4458,7 +4458,7 @@
             <Param>vertolet_apache_ptur</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2841">
@@ -4468,7 +4468,7 @@
             <Param>vertolet_apache_nurs</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2845">
@@ -4478,7 +4478,7 @@
             <Param>vertolet_apache_longbow_base</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2960">
@@ -4523,7 +4523,7 @@
             <Param>vertolet_blackhawk_nurs</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2860">
@@ -4533,37 +4533,37 @@
             <Param>vertolet_blackhawk_ptur</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2861">
             <Name>a_spawnGroupToZone</Name>
             <Param>laheli1team</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2862">
             <Name>a_spawnGroupToZone</Name>
             <Param>laheli1team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2863">
             <Name>a_spawnGroupToZone</Name>
             <Param>laheli2team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2864">
@@ -4573,7 +4573,7 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2865">
@@ -4637,7 +4637,7 @@
             <Param>tank_bradley_arm</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2878">
@@ -4647,7 +4647,7 @@
             <Param>car_m817_gun</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2879">
@@ -4657,27 +4657,27 @@
             <Param>car_m978_passenger</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2894">
             <Name>a_spawnUnitToZone</Name>
             <Param>latankteam</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2895">
             <Name>a_spawnGroupToZone</Name>
             <Param>lacar1</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2896">
@@ -4687,7 +4687,7 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2897">
@@ -4697,17 +4697,17 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2898">
             <Name>a_spawnGroupToZone</Name>
             <Param>lacar2</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2899">
@@ -4717,7 +4717,7 @@
             <Param>us_engineer</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2900">
@@ -4727,7 +4727,7 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2901">
@@ -4809,7 +4809,7 @@
             <Param>tank_crusader</Param>
             <Param>spawnusa</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3728">
@@ -4834,7 +4834,7 @@
             <Param>car_m817_truck</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3121">
@@ -4844,7 +4844,7 @@
             <Param>car_m978_tanker</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3123">

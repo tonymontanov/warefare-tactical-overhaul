@@ -1404,7 +1404,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>r2t1team</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>spawnarmysquads</Param>
             <Param>civilian</Param>
             <Param>reserve</Param>
@@ -1419,7 +1419,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>r2t2team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnarmysquads</Param>
             <Param>civilian</Param>
             <Param>reserve</Param>
@@ -1444,7 +1444,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>r2t3team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnarmysquads</Param>
             <Param>civilian</Param>
             <Param>reserve</Param>
@@ -1469,7 +1469,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>r2t7team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnarmysquads</Param>
             <Param>civilian</Param>
             <Param>reserve</Param>
@@ -1869,7 +1869,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r3t1team</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>spawnarmy21</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -1903,7 +1903,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>r3t2team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnarmy22</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -1947,7 +1947,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>r3t3team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnarmy23</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -2035,7 +2035,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>r3t7team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnarmy26</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -3885,7 +3885,7 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1395">
@@ -3895,7 +3895,7 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1396">
@@ -3905,17 +3905,17 @@
             <Param>us_infantry_pzrk_squad_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1397">
             <Name>a_spawnGroupToZone</Name>
             <Param>heli1team</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1400">
@@ -3925,7 +3925,7 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1401">
@@ -3935,17 +3935,17 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1402">
             <Name>a_spawnGroupToZone</Name>
             <Param>heli2team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>helidel</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1398">

@@ -1763,7 +1763,7 @@
             <Param>car_hummer_40mm_arm2</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="708">
@@ -1773,7 +1773,7 @@
             <Param>car_hummer_m240_arm2</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="706">
@@ -1783,7 +1783,7 @@
             <Param>car_dpv</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="705">
@@ -1793,7 +1793,7 @@
             <Param>car_hummer_ptur</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="744">
@@ -1812,17 +1812,17 @@
             <Param>car_arv_gun_arm</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="697">
             <Name>a_spawnUnitToZone</Name>
             <Param>arvrein1team</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="698">
@@ -1832,17 +1832,17 @@
             <Param>car_m817_gun</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="700">
             <Name>a_spawnGroupToZone</Name>
             <Param>truck1rein1team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="701">
@@ -1852,7 +1852,7 @@
             <Param>us_infantry_ptur_squad_01</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="699">
@@ -1862,17 +1862,17 @@
             <Param>car_m817_gun</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="702">
             <Name>a_spawnGroupToZone</Name>
             <Param>truck2rein1team</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="703">
@@ -1882,7 +1882,7 @@
             <Param>us_engineer</Param>
             <Param>spawnreinforcment</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="717">

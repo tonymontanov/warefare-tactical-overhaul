@@ -1457,17 +1457,17 @@
             <Param>tank_m113_40mm_arm2</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="444">
             <Name>a_spawnGroupToZone</Name>
             <Param>usbtr2crew</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3020">
@@ -1477,7 +1477,7 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="471">
@@ -1501,17 +1501,17 @@
             <Param>car_arv_muss</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="446">
             <Name>a_spawnGroupToZone</Name>
             <Param>usbtr1crew</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01__c190__m5__twto_us_rangers_mm1__m6__twto_us_rangers_m240</Param>
+            <Param>us_rangers_01</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="470">
@@ -1535,17 +1535,17 @@
             <Param>car_m817_gun</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="876">
             <Name>a_spawnGroupToZone</Name>
             <Param>ustruck2crew</Param>
             <Param>squad</Param>
-            <Param>us_infantry_01__c60__m7__twto_us_infantry_m240</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3019">
@@ -1555,7 +1555,7 @@
             <Param>us_rangers_sniper_01</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="878">
@@ -3016,7 +3016,7 @@
             <Param>saudi_bodyguard_01</Param>
             <Param>startpoint</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1492">
@@ -3090,7 +3090,7 @@
             <Param>saudi_bodyguard_01</Param>
             <Param>startpoint</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1495">
@@ -3164,7 +3164,7 @@
             <Param>saudi_bodyguard_01</Param>
             <Param>startpoint</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1498">
@@ -3238,7 +3238,7 @@
             <Param>saudi_bodyguard_01</Param>
             <Param>startpoint</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1500">
@@ -3348,7 +3348,7 @@
             <Param>saudi_bodyguard_01</Param>
             <Param>sheihspawn5</Param>
             <Param>usa</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1503">
@@ -4748,7 +4748,7 @@
             <Param>car_arv_muss</Param>
             <Param>zone_house41</Param>
             <Param>royal_family</Param>
-            <Param>garrison</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5620">
@@ -6676,7 +6676,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>kiowa</Param>
             <Param>helicopter</Param>
-            <Param>vertolet_kiowa_base</Param>
+            <Param>vertolet_oh6_mg</Param>
             <Param>zone_house41</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
