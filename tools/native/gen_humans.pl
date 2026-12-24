@@ -96,27 +96,6 @@ my @WEAPONS = (
 );
 # The sniper rifles M24, M99, SVDM fire cartridges with a minimum distance of 40 m (decision of the user, 2026-11-14).
 
-# the fire support group: special weapons of its specialist and his auxiliary weapons
-# (id => gun mount, ammunition); the squad itself is a copy of the row of $FS_SOURCE in squads.xml.
-# Since 2026-11-14 the panel no longer offers jav, sting, m24, m99 to the group, nor jav, sting to grenadiers
-# (`legacy` in wto.lua); their rows stay here for the saves that already have such fighters.
-my @FS_WEAPONS = qw(smaw mm1 rpo jav sting m240 m249 m24 m99 pkm rpk74m rpg29 m72 m60);      # W3: rpk74m rpg29 m72
-my @FS_AUX = ( [ m9 => 'inf_beretta9mm', 'ammo_9mm:75' ], [ mp5 => 'inf_hkmp5', 'ammo_9mm:225' ], [ hk => 'inf_hk41', 'ammo_556:120' ] );
-my ($FS_SQUAD, $FS_SOURCE) = ('wto_fire_support', 'us_smaw_team_01');
-my @FS_MEMBERS = qw(us_infantry_01_m16 wto_us_infantry_rifle2 wto_fs_smaw_m9);
-
-# Specialists: <prefix><weapon>_<aux> - the template rifleman (his rifle `rifle`; `model` [from, to] replaces his
-# model) with a special weapon and an auxiliary one (@FS_AUX).
-# W3: the specialist of the PMC fire support group us_pmc_fs_01 (decision of the user, 2026-11-15): the M16
-# rifleman of the PMC in the navy cap with any weapon of the roles mg, gl, sn of wto.lua (there the specialist has
-# roles = { "mg", "gl", "sn" }); ATGM and MANPADS are left out (`legacy` in wto.lua). A new weapon of these roles
-# has to be added to his list. The squad row us_pmc_fs_01 itself is in squads.xml (W3), not made here.
-my @FS_GROUPS = (
-    { prefix => 'wto_fs_',    template => 'us_infantry_01_m16',  rifle => 'inf_m16', weapons => \@FS_WEAPONS },   # $RIFLE_MOUNT
-    { prefix => 'wto_pmcfs_', template => 'us_pmc_escort_ak101', rifle => 'inf_m16', model => [qw(us_pmc_01 us_pmc_04)],
-      weapons => [qw(m240 m249 pkm rpk74m smaw mm1 rpo rpg29 m72 m24 m99 svdm m16lcu osv96 magnum qmf m21 m60 m79 m320)] },   # W3: qmf
-);
-
 # what is replaced in the template row
 my $RIFLE_MOUNT = 'inf_m16';
 my $RIFLE_AMMO  = 'ammo_556:240';
@@ -131,7 +110,7 @@ my $eol = $text =~ /\r\n/ ? "\r\n" : "\n";
 {
     my $mounts = slurp('basis/scripts/species/gun_mounts.xml');
     my $ammunition = slurp('basis/scripts/species/ammunition.xml');
-    for my $w (@WEAPONS, @FS_AUX) {
+    for my $w (@WEAPONS) {
         my (undef, $mount, $ammo, undef, $wopt) = @$w;
         index($mounts, ">$mount</Data>") >= 0 or die "gun mount $mount is not in gun_mounts.xml\n";
         index($mounts, ">wto_${mount}_opt</Data>") >= 0 or die "gun mount wto_${mount}_opt is not in gun_mounts.xml (run gen_guns.pl first)\n"
@@ -288,41 +267,6 @@ for my $fam (@FAMILIES) {
     }
 }
 
-# 2a. the specialists (@FS_GROUPS): the fire support group of the marines (squad wto_fire_support), wto_fs_<weapon>_<aux>,
-# and since W3 (2026-11-15) the PMC group (us_pmc_fs_01), wto_pmcfs_<weapon>_<aux>. The same ids live in wto.lua
-# (WTO.SPECIAL_WEAPONS, WTO.ROLES, WTO.AUX).
-for my $g (@FS_GROUPS) {
-    my ($rifleman, $rifle) = ($g->{template}, $g->{rifle});
-    my ($s, $len) = find_row(\$text, $rifleman);
-    my $template = substr($text, $s, $len);
-    index($template, ">$rifle ") >= 0 or die "$rifleman: main gun mount is not $rifle\n";
-    if ($g->{model}) {
-        my ($from, $to) = @{ $g->{model} };
-        $template =~ s/>\Q$from\E<\/Data>/>$to<\/Data>/ or die "$rifleman: model is not $from\n";
-    }
-    my %weapon = map { $_->[0] => $_ } @WEAPONS;
-    for my $id (@{ $g->{weapons} }) {
-        my (undef, $mount, $ammo, $source, $wopt) = @{ $weapon{$id} or die "unknown weapon $id\n" };
-        my ($ss, $slen) = find_row(\$text, $source);
-        my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/ or die "$source: no animation set\n";
-        ($mount, $ammo) = ("$mount $rifle", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};   # W3: keeps his rifle
-        for my $aux (@FS_AUX) {
-            my ($aid, $amount, $aammo) = @$aux;
-            my $row = $template;
-            $row =~ s/>\Q$rifleman\E<\/Data>/>$g->{prefix}${id}_$aid<\/Data>/ or die "name of $rifleman\n";
-            $row =~ s/>\Q$rifle\E />$mount $amount / or die "mount in $rifleman\n";
-            my ($atype) = $aammo =~ /^([^:]+):/;
-            my $all = ($ammo =~ /(?:^| )\Q$atype\E:/) ? $ammo : "$ammo $aammo";     # the same ammunition is not listed twice
-            $row =~ s/>\Q$RIFLE_AMMO\E />$all / or die "ammo in $rifleman\n";
-            $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
-            $row = stealth($row, $wopt->{stealth}) if $wopt && $wopt->{stealth};              # W3
-            push @rows, $row;
-            push @rows, optic_copy($row, "$g->{prefix}${id}_$aid", $mount, "$g->{prefix}${id}o_$aid")      # W3
-                if $wopt && $wopt->{optic};
-        }
-    }
-}
-
 my (%pending, @ids);
 for my $row (@rows) {
     my ($id) = $row =~ /<Data[^>]*>([^<]+)<\/Data>/ or die "missing human id\n";
@@ -341,7 +285,8 @@ while ((my $s = index($text, '<Row', $pos)) >= 0) {
     my ($first) = $row =~ /<Data[^>]*>(.*?)<\/Data>/s;
     # W3: a name with "__" is a fixed copy of a prototype with tags made by hand (the PMC squads on the map
     # "Nit sudby", tools\editor\spawn_squad_proto.pl), not a generated row: it stays
-    if (defined $first && $first =~ /^wto_/ && index($first, '__') < 0) {
+    # Сохраняем прототипы из старых сохранений, новые варианты этих бойцов не создаём.
+    if (defined $first && $first =~ /^wto_/ && $first !~ /^wto_(?:pmc)?fs_/ && index($first, '__') < 0) {
         if (exists $pending{$first}) {
             my $new = delete $pending{$first};
             substr($text, $s, $e - $s) = $new;
@@ -402,29 +347,4 @@ for my $fam (@FAMILIES) {
     printf "squads.xml: %s - %d riflemen, %d models\n", $squad, $place, scalar @names;
 }
 
-# 5. squads.xml: the fire support group - a copy of the row of $FS_SOURCE with its own name and members
-{
-    my $at = index($squads, ">$FS_SQUAD</Data>");
-    if ($at >= 0) {                                      # the row generated earlier
-        my $s = rindex($squads, '<Row', $at);
-        my $e = index($squads, '</Row>', $at) + length('</Row>');
-        my $ws = $s;
-        $ws-- while $ws > 0 && substr($squads, $ws - 1, 1) =~ /[ \t\r\n]/;
-        substr($squads, $ws, $e - $ws) = '';
-    }
-    my ($s, $len) = find_row(\$squads, $FS_SOURCE);
-    my $row = substr($squads, $s, $len);
-    my $n = -1;
-    $row =~ s{(<Data ss:Type="String">)([^<]*)(</Data>)}{
-        my ($a, $value, $z) = ($1, $2, $3);
-        if ($n < 0) { $value = $FS_SQUAD } elsif ($n < @FS_MEMBERS) { $value = $FS_MEMBERS[$n] }
-        $n++;
-        $a . $value . $z
-    }ge;
-    my $ws = $s;
-    $ws-- while $ws > 0 && substr($squads, $ws - 1, 1) =~ /[ \t\r\n]/;
-    substr($squads, $s + $len, 0) = substr($squads, $ws, $s - $ws) . $row;
-    my $count = fix_row_count(\$squads, $SQUADS);
-    printf "squads.xml: %s added after %s; rows in the table: %d\n", $FS_SQUAD, $FS_SOURCE, $count;
-}
 spit($SQUADS, $squads);

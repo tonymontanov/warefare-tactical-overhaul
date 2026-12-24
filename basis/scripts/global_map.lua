@@ -59,6 +59,23 @@ function mapOnStart()
 	
 end
 
+-- W5. При загрузке старой карты mapOnStart может не вызываться.
+-- Метка доступной операции в линейной кампании открывает путь до неё.
+local function restoreReplayMarkers(missionName)
+	if not REPLAY_COMPLETED_MISSIONS or DEMO then return end
+	for i = 1, table.getn(Missions) do
+		if Missions[i] == missionName then
+			for j = 1, i do
+				local name = Missions[j]
+				game.hideObject(game.getObjectName(name)..OBJECT_DONE_SUFFIX)
+				game.showObject(name, true)
+			end
+			console.log("W5 replay >> ", missionName, " >> ", tostring(i))
+			return
+		end
+	end
+end
+
 function showNextMissionObjects(lastMission)
 	
 	updateMog93Marker()
@@ -76,17 +93,7 @@ function showNextMissionObjects(lastMission)
 	else
 		console.log("**********************************************************************")
 		if REPLAY_COMPLETED_MISSIONS then
-			-- W5: restore earlier missions in old campaigns without hiding later ones on replay.
-			for i = 1, table.getn(Missions) do
-				if Missions[i] == lastMission then
-					for j = 1, i do
-						local name = Missions[j]
-						game.hideObject(game.getObjectName(name)..OBJECT_DONE_SUFFIX)
-						game.showObject(name, true)
-					end
-					break
-				end
-			end
+			restoreReplayMarkers(lastMission)
 		else
 			console.log(string.upper(lastMission), " >> hiding completed mission")
 			local objName = game.getObjectName(lastMission)
@@ -142,6 +149,7 @@ function mapOnMouseLeftUp(missionName)
 		return
 	end
 	
+	restoreReplayMarkers(missionName)
 	local object_pos = game.getObjectPos(missionName, true)
 	
 	game.setCameraPos(object_pos.x, object_pos.y)
@@ -158,6 +166,7 @@ function addMissionReserve(missionName)
 		return
 	end
 
+	restoreReplayMarkers(missionName)
 	local setReserve = Reserves[missionName]
 	
 	if (isFunction(setReserve)) then
@@ -207,18 +216,18 @@ function mapOnLeaveTacticalMap(victory, currentMission)
 		victory = true
 	end
 	
-	-- Если больше миссий нет
-	if (victory and currentMission ~= MOG93_MISSION and getNextMission(currentMission) == nil) then
+	local finale = victory and currentMission == Missions[table.getn(Missions)]
+	if finale and (not REPLAY_COMPLETED_MISSIONS or DEMO) then
 		game.enterEndVideo()
-	else
-		-- Выходим на сохраненную ранее глобальную карту
-		game.returnToGlobalMap()
-		if not MOG93_ENABLED then updateMog93Marker() end
-
-		if (victory) then
-			-- Если победили, то выполним действия для продвижения по сюжету
-			mapOnStartMissionSpecific(currentMission);
-		end
+		return
 	end
 
+	game.returnToGlobalMap()
+	if not MOG93_ENABLED then updateMog93Marker() end
+	if victory then
+		if WTO and WTO.beforeCampaignSave then WTO.beforeCampaignSave(victory, currentMission) end
+		mapOnStartMissionSpecific(currentMission)
+		-- W5. После ролика игрок сможет продолжить с карты всех операций.
+		if finale then game.enterEndVideo() end
+	end
 end

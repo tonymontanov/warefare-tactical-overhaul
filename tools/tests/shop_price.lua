@@ -131,33 +131,6 @@ engineers("us_green_berets", {member("us_green_beret_ptur", "inf_atr"),
     member("us_green_beret_m60", "inf_m60")}, "none")
 engineers("us_green_berets_group", {group,group,group,group}, "c4")
 
--- Прежние сценарные комплекты имеют фиксированные полные цены в squads.xml.
-local fs = "us_pmc_fs_01"
-local old249 = fs .. "__c50__m3__twto_pmcfs_m249_m9"
-local oldSmaw = fs .. "__c20__m3__twto_pmcfs_smaw_m9"
-WTO.infos[fs] = {members = {man,man,member("wto_pmcfs_m60_m9","inf_m60")}, specialty = 0, cost = 160}
-function wto.squadInfo(n)
-    if n == old249 then return {cost = 230} end
-    if n == oldSmaw then return {cost = 200} end
-    return {cost = 160 + extra(n)}
-end
-for _, initial in ipairs({fs, old249, oldSmaw}) do
-    name, points = initial, 500
-    local total = points + wto.squadInfo(name).cost
-    WTO.panelOpen("garrison", 1)
-    WTO.panelApply()
-    assert(name == initial and points == 500)
-    for _, item in ipairs({{"m240",180},{"m249",230},{"smaw",200},{"m79",220},
-                           {"mm1",250},{"m320",235},{"m60",160}}) do
-        WTO.panel.state.spw = item[1]
-        WTO.panelApply()
-        assert(points + item[2] == total and WTO.panel.cardPrice == item[2], name)
-        local _, st = WTO.parseName(name)
-        assert(st.spw == item[1])
-    end
-    assert(name == fs)
-end
-
 -- Штатный рейнджер уже оплачен в резерве. Снятие и возврат гренадера
 -- не меняют общую сумму КО, отдельный гранатомётчик стоит 80 КО.
 local rangers = "us_rangers_01"

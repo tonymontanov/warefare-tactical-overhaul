@@ -134,8 +134,8 @@
    <Row>
     <Cell ss:StyleID="s67"><Data ss:Type="String">a3_region</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_9</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:2,armored_transport:0,combat_vehicle:0</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:2,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:2,armored_transport:0,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:2,armored_transport:0,combat_vehicle:1</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">1500</Data></Cell>
     <Cell ss:StyleID="s66"><Data ss:Type="Number">1500</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">500</Data></Cell>
@@ -145,8 +145,8 @@
    <Row>
     <Cell ss:StyleID="s67"><Data ss:Type="String">mission3a</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_6</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:1</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:1</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:1</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2500</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">2500</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">500</Data></Cell>
@@ -156,10 +156,10 @@
    <Row>
     <Cell ss:StyleID="s67"><Data ss:Type="String">region1</Data></Cell>
     <Cell ss:StyleID="s65"><Data ss:Type="String">LoadingScreen/load_1</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:2,infantry:12,tank:4,helicopter:12,light_vehicle:8,armored_transport:8,combat_vehicle:4</Data></Cell>
-    <Cell><Data ss:Type="String">artillery:2,infantry:12,tank:4,helicopter:12,light_vehicle:8,armored_transport:8,combat_vehicle:4</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="Number">50000</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="Number">50000</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:6,tank:1,helicopter:0,light_vehicle:3,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:6,tank:1,helicopter:0,light_vehicle:3,armored_transport:1,combat_vehicle:0</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="Number">2000</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="Number">500</Data></Cell>
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="String">sword05</Data></Cell>

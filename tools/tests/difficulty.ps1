@@ -6,6 +6,16 @@ $temp = Join-Path ([IO.Path]::GetTempPath()) ('wto-test-' + [guid]::NewGuid().To
 $game = Join-Path $temp 'game'
 $paths = 'basis\scripts\difficulty_modes.xml','basis\locale\strres.xml'
 try {
+    $zig = 'D:\Games\_wto_tools\zig14\ziglang\zig.exe'
+    $tcc = 'D:\Games\_wto_tools\tcc\tcc.exe'
+    if ((Test-Path $zig) -and (Test-Path $tcc)) {
+        [void][IO.Directory]::CreateDirectory($temp)
+        $obj = Join-Path $temp 'options.o'
+        & $zig c++ -target x86-freestanding-none -mcpu=i686 -std=c++17 -O2 -ffreestanding -fno-exceptions -fno-rtti -fno-stack-protector -mstackrealign -c "$PSScriptRoot\difficulty_options.cpp" -o $obj
+        if ($LASTEXITCODE) { throw 'Difficulty options build failed' }
+        & $tcc -m32 -Wall -DWTO_CPP -I "$root\tools\native\src" $obj -run "$PSScriptRoot\difficulty.c"
+        if ($LASTEXITCODE) { throw 'Difficulty options test failed' }
+    }
     $ui = Get-Content -Raw -LiteralPath (Join-Path $root 'basis\scripts\ui\DifficultySelect.txt')
     foreach ($pair in @('WtoLight wto_difficulty_light','EasyButton wto_difficulty_standard','NormalButton options_difficulty_normal')) {
         $button,$label = $pair.Split(' ')

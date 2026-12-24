@@ -54,8 +54,44 @@ end
 assert(saves == count and videos == 0)
 mapOnLeaveTacticalMap(true, Missions[1])
 checkProgress(count)
+-- Старая карта перед финалом. Открытие брифинга не перезаписывает сейв.
+local function oldMap(index)
+    mapOnStart()
+    for i = 1, index - 1 do
+        visible[marker(Missions[i]) .. OBJECT_DONE_SUFFIX] = true
+    end
+    visible[marker(Missions[index])] = true
+end
+local before = saves
+for i = 1, count do
+    oldMap(i)
+    mapOnMouseLeftUp(Missions[i])
+    checkProgress(i)
+end
+oldMap(count)
+local reserved = false
+Reserves[Missions[count]] = function() reserved = true end
+addMissionReserve(Missions[count])
+checkProgress(count)
+assert(reserved and saves == before)
+
+-- Победа в финале должна вернуть карту и записать прогресс до ролика.
+oldMap(count)
+local events = ""
+local save, video, back = game.autoSaveGlobalMap, game.enterEndVideo, game.returnToGlobalMap
+game.returnToGlobalMap = function() events = events .. "R" end
+WTO = { beforeCampaignSave = function(victory, name)
+    assert(victory and name == Missions[count])
+    events = events .. "B"
+end }
+game.autoSaveGlobalMap = function() checkProgress(count) events = events .. "S" end
+game.enterEndVideo = function() events = events .. "V" end
+mapOnLeaveTacticalMap(false, Missions[count])
+assert(events == "R")
 mapOnLeaveTacticalMap(true, Missions[count])
-assert(videos == 1)
+assert(events == "RRBSV")
+WTO = nil
+game.autoSaveGlobalMap, game.enterEndVideo, game.returnToGlobalMap = save, video, back
 
 -- Old progression hides completed swords. The next win restores them.
 REPLAY_COMPLETED_MISSIONS = false
@@ -65,7 +101,33 @@ mapOnLeaveTacticalMap(true, Missions[1])
 assert(visible[marker(Missions[1])] == false)
 assert(visible[marker(Missions[1]) .. OBJECT_DONE_SUFFIX] == true)
 assert(visible[marker(Missions[2])] == true)
+mapOnMouseLeftUp(Missions[2])
+assert(visible[marker(Missions[1])] == false)
+before = saves
+mapOnLeaveTacticalMap(true, Missions[count])
+assert(videos == 1 and saves == before)
 REPLAY_COMPLETED_MISSIONS = true
 mapOnLeaveTacticalMap(true, Missions[2])
 checkProgress(3)
+-- Проверяем реальный перенос КО в момент записи карты.
+io, loadlib = nil, nil
+loadScript("basis/scripts/lua/wto.lua")
+local points, saved
+wto = {
+    getCommandPoints = function() return points end,
+    addCommandPoints = function(delta) points = points + delta return points end
+}
+game.autoSaveGlobalMap = function() saved = points end
+for _, mission in ipairs(Missions) do
+    for _, initial in ipairs({0, 250, 1000, 1001, 114175}) do
+        points, saved = initial, nil
+        mapOnLeaveTacticalMap(false, mission)
+        assert(points == initial and not saved)
+        mapOnLeaveTacticalMap(true, mission)
+        assert(saved == math.min(initial, 1000) and saved == points)
+    end
+end
+points = 2000
+WTO.beforeCampaignSave(true, MOG93_MISSION)
+assert(points == 2000)
 print("W5 replay OK")

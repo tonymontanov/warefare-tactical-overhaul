@@ -985,7 +985,7 @@
     <Cell><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmcfs_m60_m9</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1132,7 +1132,7 @@
     <Cell><Data ss:Type="String">wto_fire_support</Data></Cell>
     <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
     <Cell><Data ss:Type="String">wto_us_infantry_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_fs_smaw_m9</Data></Cell>
+    <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1422,7 +1422,7 @@
     <Cell><Data ss:Type="String">us_pmc_fs_01__c50__m3__twto_pmcfs_m249_m9</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmcfs_m249_m9</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1438,7 +1438,7 @@
     <Cell><Data ss:Type="String">us_pmc_fs_01__c20__m3__twto_pmcfs_smaw_m9</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell><Data ss:Type="String">wto_pmcfs_smaw_m9</Data></Cell>
+    <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>

@@ -463,8 +463,8 @@
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Группа огневой поддержки ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа огневой поддержки частной военной компании: два стрелка и специалист с тяжёлым оружием — пулемётом, гранатомётом или снайперской винтовкой на выбор в панели улучшений, включая трофейные и импортные образцы. Снабжается хуже армии, зато быстрее набирает опыт. Может водить лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелки частной военной компании.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
@@ -473,8 +473,8 @@
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">wto_fire_support</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Группа огневой поддержки</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа огневой поддержки корпуса морской пехоты: два стрелка с винтовками M16 и специалист с тяжёлым оружием. По умолчанию специалист вооружён гранатомётом SMAW и пистолетом M9; в окне улучшений ему можно выдать огнемёт РПО, гранатомёт ММ-1 или пулемёт M240 либо M249, а также другое вспомогательное оружие.</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">Морпехи</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелки морской пехоты.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps fire support group: two riflemen with M16 rifles and a heavy weapon specialist. By default the specialist carries a SMAW launcher and an M9 pistol; the upgrade window can give him an RPO flamethrower, an MM-1 grenade launcher or an M240 or M249 machine gun, and another sidearm.</Data></Cell>
    </Row>
 <Row ss:StyleID="s73">

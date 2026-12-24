@@ -18,8 +18,8 @@ Reserves =
 		-- addSquad("us_rangers_01", 1) -- W3: the PMC fight here instead of the rangers and the marines (decision of the user, 2026-11-15)
 		-- addSquad("us_infantry_ptur_squad_01", 1) -- W0: only the PMC on the first missions (decision of the user, 2026-11-16)
 		-- addSquad("us_infantry_01", 3) -- W3: see the rangers above
-		addSquad("us_pmc_team_01", 2) -- W3: the PMC (decision of the user, 2026-11-15)
-		addSquad("us_pmc_fs_01", 1) -- W3: the PMC (decision of the user, 2026-11-15)
+		addSquad("us_pmc_team_01", 2)
+		addSquad("us_pmc_atgm_01", 1) -- W4
 		-- addSquad("us_mg_team_01", 1)
 		-- addSquad("us_smaw_team_01", 1)
 		addCar("car_landrover110", 2)
@@ -32,17 +32,13 @@ Reserves =
 		addTank("tank_us_challenger2",1)
 		-- addSquad("us_rangers_01", 1) -- W0: no rangers in the shop of the mission a3_region (decision of the user, 2026-11-17)
 		addSquad("us_pmc_team_01", 2) -- W3: the PMC (decision of the user, 2026-11-15)
-		addSquad("us_pmc_fs_01", 2) -- W3: the PMC (decision of the user, 2026-11-15)
 		addSquad("us_pmc_atgm_01", 1) -- W3: the PMC (decision of the user, 2026-11-15)
 		-- addSquad("us_mg_team_01", 1)
 		-- addSquad("us_smaw_team_01", 1)
-		-- addSquad("us_rangers_sniper_01", 1) -- W0: no snipers in the shop up to missionN2: the only sniper squad is Green-1 of intro (decision of the user, 2026-11-20)
 		addCar("car_landrover110", 3)
-		addTank("tank_us_leclerc", 1)
 	end,
 	mission3a = function()
 		addSquad("us_pmc_team_01", 3) -- W2: PMC until region1
-		addSquad("us_pmc_fs_01", 1)
 		addSquad("us_pmc_atgm_01", 1)
 		addTank("tank_us_warrior", 5)
 		addTank("tank_us_challenger2", 3)
@@ -50,38 +46,11 @@ Reserves =
 		addTank("tank_m113_40mm_base", 1)
 		addTank("tank_m113_arm", 2)
 		-- addSquad("us_rangers_01", 2) -- W0: the rangers come only with the Black Hawks of mission3a; in the shop from region1 on (decision of the user, 2026-11-18)
-		-- addSquad("us_rangers_sniper_01", 1) -- W0: no snipers in the shop up to missionN2: the only sniper squad is Green-1 of intro (decision of the user, 2026-11-20)
 		-- addSquad("us_mg_team_01", 1)
 		-- addSquad("us_smaw_team_01", 1)
 		addCar("car_landrover110", 4)
-		addTank("tank_us_leclerc", 1)
 	end,
 	region1 = function()
-		-- W2 TEST: all vehicle variants in the Pilgrim shop. BTR-60 and Woodland are already below.
-		addCar("car_hummer_m134", 1)
-		addCar("car_hummer_m134_arm", 1)
-		addCar("car_hummer_m134_arm2", 1)
-		addTank("tank_m113_m134", 1)
-		addTank("tank_m113_m134_arm", 1)
-		addTank("tank_m113_m134_arm2", 1)
-		addHeli("vertolet_kiowa_sdmr", 1)
-		addHeli("vertolet_kiowa_m249", 1)
-		addHeli("vertolet_huey_m61", 1)
-		addHeli("vertolet_huey_m40", 1)
-		addHeli("vertolet_oh6_base", 1)
-		addHeli("vertolet_oh6_mg", 1)
-		addHeli("vertolet_oh6_nurs", 1)
-		addCar("car_landrover110", 1)
-		addTank("tank_us_leclerc", 1)
-		addTank("tank_us_warrior", 1)
-		addTank("tank_us_challenger2", 1)
-		addHeli("vertolet_apache_longbow_base", 1)
-		addHeli("vertolet_apache_longbow_nurs", 1)
-		addHeli("vertolet_apache_longbow_ptur", 1)
-		addHeli("vertolet_apache_longbow_stinger", 1)
-		addCar("car_scud", 1)
-		-- W2 TEST end
-		addTank("tank_brem88", 2) -- W6: field service, one pair to check overlapping zones
 		addTank("tank_bradley_base", 2)
 		addTank("tank_bradley_arm", 2)
 		addTank("tank_abrams_arm", 1)
@@ -95,18 +64,18 @@ Reserves =
 		addTank("tank_m113_m240", 2)
 		addCar("car_arv_base", 1)
 		addSquad("us_rangers_01", 3)
-		-- addSquad("us_rangers_sniper_01", 2) -- W0: no snipers in the shop up to missionN2: the only sniper squad is Green-1 of intro (decision of the user, 2026-11-20)
 		addSquad("us_infantry_ptur_squad_01", 2)
 		addSquad("us_mortar_team_01", 1) -- W3: mortar team of the marines (decision of the user, 2026-11-14)
 		addSquad("us_infantry_01", 8)
 		-- addSquad("us_mg_team_01", 2)
 		-- addSquad("us_smaw_team_01", 2)
 		addSquad("us_engineer", 2)
+		addCar("car_hummer_pulemet_arm2", 1)
+		addCar("car_hummer_40mm_arm2", 1)
+		addCar("car_hummer_ptur", 1)
+		addCar("car_hummer_m240", 2)
 		-- addTank("tank_crusader", 1) -- W0: no artillery in the shop of region1 (decision of the user, 2026-11-21)
 		-- addTank("tank_mlrs", 1) -- W0: no artillery in the shop of region1 (decision of the user, 2026-11-21)
-		addCar("car_hummer_m240", 2)
-		addCar("car_hummer_woodland", 1)
-		addCar("car_btr60", 1)
 	end,
 	mission11a = function()
 		-- W0: vehicles - only the stock variant of a family (base armour, the cheapest weapon); the player upgrades it in the panel for command points; a small reserve: the player keeps his army, bonus units come to the reserve (decision of the user, 2026-11-26)
@@ -119,7 +88,6 @@ Reserves =
 		addHeli("vertolet_apache_base", 1)
 		addHeli("vertolet_blackhawk_base", 1) -- W0: was vertolet_blackhawk_nurs 2
 		addSquad("us_rangers_01", 2) -- W0: was 4
-		-- addSquad("us_rangers_sniper_01", 3) -- W0: no snipers in the shop up to missionN2: the only sniper squad is Green-1 of intro (decision of the user, 2026-11-20)
 		addSquad("us_infantry_ptur_squad_01", 2) -- W0: was 3
 		addSquad("us_infantry_01", 3) -- W0: was 7
 		-- addSquad("us_mg_team_01", 2)
@@ -244,7 +212,7 @@ Reserves =
 		addTank("tank_paladin", 1) -- W3: M109A6 Paladin where artillery can join the battle group (decision of the user, 2026-11-15)
 		addCar("car_arv_base", 1) -- W0: was car_arv_arm 2, car_arv_gun 1, car_arv_gun_muss 1
 		addSquad("us_rangers_01", 1) -- W0: was 2
-		-- addSquad("us_rangers_sniper_01",1) -- W0: no snipers in the shop, the snipers of the landing go to the reserve
+		addSquad("us_rangers_sniper_01", 1) -- W4
 		addSquad("us_infantry_ptur_squad_01", 1) -- W0: was 2
 		addSquad("us_mortar_team_01", 1) -- W3: mortar team of the marines (decision of the user, 2026-11-14)
 		addSquad("us_infantry_01", 2) -- W0: was 3

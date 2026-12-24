@@ -203,7 +203,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="63.75">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_optics_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Ручной 5.56-мм пулемёт: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше.&#10;Может использоваться морской пехотой, отрядами &quot;Дельта&quot;, &quot;Зелёными беретами&quot;, саудовскими гвардейцами, пулемётчиками отрядов и группой огневой поддержки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Ручной 5.56-мм пулемёт: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше.&#10;Может использоваться морской пехотой, отрядами &quot;Дельта&quot;, &quot;Зелёными беретами&quot;, саудовскими гвардейцами и пулемётчиками отрядов.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_optics_add</Data></Cell>
@@ -334,7 +334,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_pkm_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный единый 7,62-мм пулемёт Калашникова под патрон 7,62x54R.&#10;Может использоваться пулемётчиками отрядов и группой огневой поддержки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный единый 7,62-мм пулемёт Калашникова под патрон 7,62x54R.&#10;Может использоваться пулемётчиками отрядов.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_pkm_add</Data></Cell>
@@ -406,7 +406,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpkm74_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный ручной пулемёт Калашникова под патрон 5,45x39 мм: стреляет чаще ПКМ, но патрон слабее.&#10;Может использоваться пулемётчиками отрядов и группой огневой поддержки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный ручной пулемёт Калашникова под патрон 5,45x39 мм: стреляет чаще ПКМ, но патрон слабее.&#10;Может использоваться пулемётчиками отрядов.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpkm74_add</Data></Cell>
@@ -442,7 +442,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpg29_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">105-мм противотанковый гранатомёт с тандемной кумулятивной и термобарической гранатами.&#10;Может использоваться гранатомётчиками отрядов и группой огневой поддержки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">105-мм противотанковый гранатомёт с тандемной кумулятивной и термобарической гранатами.&#10;Может использоваться гранатомётчиками отрядов.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpg29_add</Data></Cell>
@@ -454,7 +454,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m72_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Лёгкий одноразовый 66-мм противотанковый гранатомёт. Боец несёт несколько гранатомётов и сохраняет свою винтовку.&#10;Может использоваться гранатомётчиками отрядов и группой огневой поддержки.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Лёгкий одноразовый 66-мм противотанковый гранатомёт. Боец несёт несколько гранатомётов и сохраняет свою винтовку.&#10;Может использоваться гранатомётчиками отрядов.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m72_add</Data></Cell>

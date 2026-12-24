@@ -18,6 +18,10 @@ static void *clicked;
 static int diff_path(WCHAR *path) { lstrcpyW(path,root); return 1; }
 static void wto_logf(const char *fmt,...) {}
 static int make_string(char *s,const char *t) { strcpy(s,t); return 1; }
+static int read_string(const char *s,char *out,int cap) {
+    if (strlen(s)>=(size_t)cap) return 0;
+    strcpy(out,s); return 1;
+}
 static int fix_call(unsigned a,unsigned b,void *c) { return 0; }
 #define brem_fix_call fix_call
 static char *join(char *out,const char *prefix,char *name) { return strcpy(out,name); }
@@ -28,6 +32,11 @@ static void FAST add(void *m,int d,void *w) { assert(w==&light); added++; }
 static void FAST flag(void *w,int d,int f) { assert(!f); }
 static void FAST bind_all(void *m,int d) { assert(added==1); bound++; }
 static int FAST click(void *m,int d,void *w,int a,int b) { clicked=w; return a+b; }
+/* MainOptions ABI used by the profile test. */
+static int selected;
+static int FAST count_rows(void *list) { return *(int *)list; }
+static void FAST select_row(void *combo,int d,int row) { selected=row; }
+static int FAST read_id(void *combo,int d,int row) { return row==2; }
 static void *game_addr(unsigned addr) {
     switch(addr) {
     case 1:return find;
@@ -36,10 +45,30 @@ static void *game_addr(unsigned addr) {
     case 0x10070C40u:return add;
     case 0x10070B10u:return bind_all;
     case 0x10067960u:return click;
+    case 0x10060240u:return count_rows;
+    case 0x10090CE0u:return select_row;
+    case 0x10090D90u:return read_id;
     }
     assert(0); return NULL;
 }
 #include "difficulty.inc"
+#ifdef WTO_CPP
+extern int check_options(void);
+static int test_rows;
+static void *test_combo[0xe0/4+1];
+int options_show(int slot,int rows) {
+    test_rows=rows;
+    test_combo[0xe0/4]=&test_rows;
+    diff_options_select((char *)test_combo,0,slot);
+    return selected;
+}
+int options_apply(int row) { return diff_options_read((char *)test_combo,0,row); }
+int options_factor(char choice) {
+    char result[24];
+    return diff_profile(0)==choice &&
+        !strcmp(diff_join(result,"",easy),choice=='L' ? "wto_light" : "wto_standard");
+}
+#endif
 static void select_id(const char *id) {
     DWORD n;
     HANDLE f=CreateFileW(current,GENERIC_WRITE,0,NULL,CREATE_ALWAYS,0,NULL);
@@ -75,6 +104,9 @@ int main(void) {
     assert(diff_profile(0)=='L');
     diff_click(menu,0,&standard,0,0);
     assert(clicked==&standard && !strcmp(diff_join(row,"",easy),"wto_standard"));
+#ifdef WTO_CPP
+    assert(check_options());
+#endif
     assert(DeleteFileW(setting) && DeleteFileW(current) && RemoveDirectoryW(profile) && RemoveDirectoryW(root));
     puts("difficulty OK");
     return 0;

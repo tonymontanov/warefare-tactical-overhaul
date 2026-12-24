@@ -769,7 +769,10 @@ __declspec(dllexport) int wto_open(lua_State *L)
     lua_newtable(L);
     reg(L, "log", l_log);
     reg(L, "status", l_status);
-    if (shadow_benchmark(GetCommandLineA())) reg(L, "benchmarkLoad", l_benchmark_load);
+    if (shadow_benchmark(GetCommandLineA())) {
+        reg(L, "benchmarkLoad", l_benchmark_load);
+        reg(L, "benchmarkOptions", l_benchmark_options);
+    }
     reg(L, "getPool", l_get_pool);
     reg(L, "getCommandPoints", l_get_points);
     reg(L, "debugRepo", l_debug_repo);

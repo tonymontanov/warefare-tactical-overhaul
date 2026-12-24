@@ -203,7 +203,7 @@ function WTO.runCommandFile()
 		if (rt ~= nil) then
 			local base, state, other = WTO.parseName(rt)
 			WTO.log("roundtrip " .. rt .. " => " .. WTO.buildName(base, state, other) .. " price " .. WTO.priceOf(base, state)
-				.. " spw=" .. tostring(state.spw) .. " spaux=" .. tostring(state.spaux) .. " aux=" .. tostring(state.aux) .. " sight=" .. tostring(state.sight))
+				.. " aux=" .. tostring(state.aux) .. " sight=" .. tostring(state.sight))
 		end
 		-- "rows <sysname> <tab>": the rows the panel shows for such a squad (tab: 1 equipment, 2 composition, 3 weapons)
 		local _, _, rName, rTab = string.find(line, "^rows%s+(%S+)%s+(%d)")
@@ -508,7 +508,7 @@ WTO.ROLES =
 		{ id = "svdm", title = "СВДМ", cost = 60, import = true, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
 		{ id = "osv96", title = "ОСВ-96", cost = 100, import = true, desc = "Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм. По характеристикам равна M99." },
 		{ id = "magnum", title = "«Магнум»", cost = 70, desc = "Снайперская винтовка под патрон .338 Lapua Magnum: мощнее M24 и СВДМ, слабее M99." },
-		-- W3, 2026-11-25 (user): Q Mini Fix - fighters wto_<family>_qmf, us_rangers_sniper_qmf, wto_pmcfs_qmf_<aux>
+		-- W3, 2026-11-25 (user): Q Mini Fix - fighters wto_<family>_qmf, us_rangers_sniper_qmf
 		{ id = "qmf", title = "Q Mini Fix", cost = 60, desc = "Компактная снайперская винтовка под патрон 5,56 мм с глушителем: точность M24, убойность и дальность M16. Выстрел почти не выдаёт снайпера." },
 	} },
 }
@@ -534,7 +534,7 @@ WTO.SQUADS =
 	-- W1. Штатного гренадера с ММ-1 можно снять. Гранатомётчик занимает отдельное место.
 	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gr = 1, gl = 2 }, mins = { mg = 1 } },
 	-- W3: the PMC (decisions of the user, 2026-11-15). `imports = true`: the panel offers them the trophy and
-	-- imported weapons too (`import` in WTO.SLOTS, WTO.ROLES, WTO.SPECIAL_WEAPONS); the army gets only its own.
+	-- imported weapons too (`import` in WTO.SLOTS, WTO.ROLES); the army gets only its own.
 	-- All PMC carry the M16 by default (decision of the user, 2026-11-15); other rifles are chosen in the panel.
 	-- «Отряд ЧВК» начинает с четырёх стрелков. На каждого специалиста уходит место стрелка.
 	us_pmc_team_01 = { family = "pmc",         caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
@@ -542,12 +542,6 @@ WTO.SQUADS =
 	-- 2026-11-16); they come to a shop with both, see WTO.DEFAULTS. Since 2026-11-15 (rework of the PMC)
 	-- they are in no shop: the row stays for the saves and the crews of Humvees on the map «Нить судьбы».
 	us_pmc_escort_01 = { family = "pmc_escort", caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
-	-- «Группа огневой поддержки ЧВК»: two riflemen and a specialist on place 3 with a machine gun,
-	-- a grenade launcher or a sniper rifle - any weapon of the roles `roles` of WTO.ROLES (title, description and
-	-- price - role + weapon - come from there; see specialWeapons below). The specialist is the prototype
-	-- <prefix><weapon id>_<auxiliary weapon id> of humans.xml (tools\native\gen_humans.pl).
-	us_pmc_fs_01   = { caps = {}, fixed = true, imports = true,
-	                   specialist = { place = 3, weapon = "m60", aux = "m9", prefix = "wto_pmcfs_", roles = { "mg", "gr", "gl", "sn" } } },
 	-- «Расчёт ПТРК ЧВК»: two riflemen and a man with the ATGM "Metis"; only equipment and rifles
 	us_pmc_atgm_01 = { caps = {}, fixed = true, imports = true },
 	-- unique squads: the composition is fixed (decision of the user, 2026-11-11); fighters bought earlier
@@ -566,9 +560,6 @@ WTO.SQUADS =
 	-- 2026-11-17; was a fixed squad with a machine gunner and a sniper). The Black Hawks of «Змея» bring it with both:
 	-- uk_infantry__c190__m4__twto_uk_smaw__m5__twto_uk_m249 (a3_region.triggers, a row of squads.xml)
 	uk_infantry    = { family = "uk",          caps = { mg = 1, gl = 1 } },
-	-- the fire support group: two riflemen and a specialist on place 3, who is the prototype
-	-- wto_fs_<special weapon>_<auxiliary weapon> of humans.xml (tools\native\gen_humans.pl)
-	wto_fire_support = { family = "us_infantry", caps = {}, fixed = true, specialist = { place = 3, weapon = "smaw", aux = "m9" } },
 	-- snipers: every man carries the auxiliary weapon `aux`; it is replaced for the whole squad.
 	-- The rifle of every sniper is chosen separately (decision of the user, 2026-11-12): the man becomes the
 	-- prototype <snipers><weapon id of the role "sn"> of humans.xml (us_rangers_sniper_m24, us_rangers_sniper_m99).
@@ -600,29 +591,6 @@ WTO.DEFAULTS =
 	-- W3, 2026-11-25 (user): the marines and the rangers, see `mins` in WTO.SQUADS
 	us_infantry_01   = { comp = { mg = { "m60" } } },
 	us_rangers_01    = { comp = { mg = { "m60" }, gr = { "mm1" } } },
-}
-
--- Special weapons of the specialist of the fire support group (ids as in WTO.ROLES and gen_humans.pl).
--- The prices are counted from the default, SMAW. `legacy` as in WTO.ROLES: sniper rifles, ATGM and MANPADS
--- are no longer offered to the group (decision of the user, 2026-11-14); `import` as in WTO.ROLES.
--- A squad whose specialist has `roles` (the PMC group) takes its list from WTO.ROLES instead.
-WTO.SPECIAL_WEAPONS =
-{
-	{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт. Штатное оружие группы." },
-	{ id = "m60",   title = "Пулемёт M60", cost = 0, desc = "Штатный пулемёт пехоты. Группа становится пулемётным расчётом." },
-	{ id = "m240",  title = "Пулемёт M240", cost = 0, desc = "Единый пулемёт под патрон 7,62 мм: группа становится пулемётным расчётом." },
-	{ id = "m249",  title = "Пулемёт M249", cost = 50, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее M240, зато очередь вдвое длиннее и патронов вдвое больше." },   -- W3, 2026-11-26
-	{ id = "pkm",   title = "Пулемёт ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм: группа становится пулемётным расчётом." },
-	{ id = "mm1",   title = "ММ-1", cost = 50, legacy = true, desc = "Автоматический 40-мм гранатомёт из прежнего комплекта группы." },
-	{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
-	-- W3, 2026-11-15
-	{ id = "rpk74m", title = "Пулемёт РПК-74М", cost = 30, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: группа становится пулемётным расчётом." },
-	{ id = "rpg29", title = "РПГ-29", cost = 100, import = true, desc = "Противотанковый гранатомёт со 105-мм тандемной кумулятивной и термобарической гранатами." },
-	{ id = "m72",   title = "M72 LAW", cost = 20, desc = "Пять лёгких одноразовых 66-мм гранатомётов: слабее SMAW, но специалист сохраняет винтовку M16." },
-	{ id = "m24",   title = "Снайперская винтовка M24", cost = 0, legacy = true, desc = "Снайперская винтовка под патрон 7,62 мм. Группе больше не выдаётся." },
-	{ id = "m99",   title = "Снайперская винтовка M99", cost = 100, legacy = true, desc = "Крупнокалиберная снайперская винтовка. Группе больше не выдаётся." },
-	{ id = "sting", title = "ПЗРК «Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
-	{ id = "jav",   title = "ПТРК «Джавелин»", cost = 150, legacy = true, desc = "Противотанковый ракетный комплекс. Больше не выдаётся: ПТРК есть только у расчётов ПТРК." },
 }
 
 -- Auxiliary weapons: gun mount, its ammunition and how much of it a man gets.
@@ -931,7 +899,7 @@ local function plainWeapon(id)
 	return id
 end
 
--- W3: may the panel offer `item` (an option of a slot, a weapon of a role or of a specialist) to squad `base`?
+-- W3: may the panel offer `item` (an option of a slot, a weapon of a role) to squad `base`?
 -- `legacy` - to nobody any more; `import` - only to the squads with `imports` in WTO.SQUADS (the PMC, decision of
 -- the user, 2026-11-15). What a unit already has stays visible anyway: the callers check that themselves.
 local function offered(item, base)
@@ -941,31 +909,6 @@ local function offered(item, base)
 		return (squad ~= nil and squad.imports == true)
 	end
 	return true
-end
-
--- W3: the special weapons of the specialist of `squad`: WTO.SPECIAL_WEAPONS or, for a specialist with `roles`
--- (the PMC fire support group), every weapon of these roles of WTO.ROLES with the price of the role and the
--- weapon together; `group` is the header of its rows in the panel. The list is made once.
-local function specialWeapons(squad)
-	local sp = squad.specialist
-	if (sp.roles == nil) then return WTO.SPECIAL_WEAPONS end
-	if (sp.list == nil) then
-		local list = {}
-		for _, roleId in ipairs(sp.roles) do
-			local role = roleById(roleId)
-			for _, weapon in ipairs(role.weapons) do
-				table.insert(list, { id = weapon.id, title = weapon.title, desc = weapon.desc, cost = role.cost + (weapon.cost or 0),
-				                     legacy = weapon.legacy, import = weapon.import, group = "Специальное оружие: " .. role.title })
-			end
-		end
-		sp.list = list
-	end
-	return sp.list
-end
-
--- W3: the prefix of the prototypes of the specialist: wto_fs_ (the marines' group) unless the squad sets its own
-local function specialistPrefix(squad)
-	return squad.specialist.prefix or "wto_fs_"
 end
 
 -- What the engine knows about squad `base`, remembered: its men, their gun mounts, its specialty.
@@ -1108,10 +1051,6 @@ function WTO.parseName(sysname)
 	local other = {}
 	local fighters = {}             -- { place, role id, weapon id }
 	local squad = WTO.SQUADS[base]
-	if (squad ~= nil and squad.specialist ~= nil) then
-		state.spw = squad.specialist.weapon
-		state.spaux = squad.specialist.aux
-	end
 	if (squad ~= nil and squad.aux ~= nil) then state.aux = squad.aux end
 	if (squad ~= nil and squad.snipers ~= nil) then state.snw = sniperDefaults(base) end
 	local skip = false
@@ -1143,30 +1082,22 @@ function WTO.parseName(sysname)
 			-- the rifle of a sniper
 			state.snw[value] = string.sub(nextTag, string.len(squad.snipers) + 2)
 			skip = true
+		elseif (tag == "m3" and nextIsTarget and
+		        ((base == "us_pmc_fs_01" and string.find(nextTag, "^twto_pmcfs_")) or
+		         (base == "wto_fire_support" and string.find(nextTag, "^twto_fs_")))) then
+			-- W1. После смены комплекта старый отряд становится стрелковым.
+			-- При возврате доплаты за специалиста снимаем и его оружие.
+			skip = true
 		elseif (kind == "m" and value ~= nil and nextIsTarget) then
 			local human = string.sub(nextTag, 2)
 			local role, weapon
-			local spWeapon, spAux
-			if (squad ~= nil and squad.specialist ~= nil and value == squad.specialist.place) then
-				local prefix = specialistPrefix(squad)                    -- W3: the PMC group has its own
-				local s, e, w, a
-				if (string.sub(human, 1, string.len(prefix)) == prefix) then
-					s, e, w, a = string.find(string.sub(human, string.len(prefix) + 1), "^(.+)_([^_]+)$")
-				end
-				if (w ~= nil) then w = plainWeapon(w) end                -- W3: with optics "<id>o"
-				if (w ~= nil and listById(specialWeapons(squad), w) ~= nil and listById(WTO.AUX, a) ~= nil) then spWeapon, spAux = w, a end
-			end
-			if (spWeapon ~= nil) then
-				state.spw, state.spaux = spWeapon, spAux
-			elseif (squad ~= nil and squad.family ~= nil) then
+			if (squad ~= nil and squad.family ~= nil) then
 				local prefix = "wto_" .. squad.family .. "_"
 				if (string.sub(human, 1, string.len(prefix)) == prefix) then
 					role, weapon = weaponById(plainWeapon(string.sub(human, string.len(prefix) + 1)))   -- W3: "<id>o"
 				end
 			end
-			if (spWeapon ~= nil) then
-				-- the specialist of the fire support group, taken above
-			elseif (role ~= nil) then
+			if (role ~= nil) then
 				table.insert(fighters, { place = value, role = role.id, weapon = weapon.id })
 			else
 				table.insert(other, tag)
@@ -1235,12 +1166,6 @@ function WTO.priceOf(base, state)
 		end
 	end
 	local squad = WTO.SQUADS[base]
-	if (squad ~= nil and squad.specialist ~= nil and state.spw ~= nil) then
-		local sp = squad.specialist
-		local list = specialWeapons(squad)                                -- W3: the PMC group takes WTO.ROLES
-		price = price + math.max(0, listById(list, state.spw).cost - listById(list, sp.weapon).cost)
-		price = price + math.max(0, listById(WTO.AUX, state.spaux).cost - listById(WTO.AUX, sp.aux).cost)
-	end
 	if (squad ~= nil and squad.aux ~= nil and state.aux ~= nil) then
 		price = price + math.max(0, listById(WTO.AUX, state.aux).cost - listById(WTO.AUX, squad.aux).cost)
 	end
@@ -1319,14 +1244,6 @@ function WTO.buildName(base, state, other)
 			if (defaults[place] ~= nil and state.snw[place] ~= nil and state.snw[place] ~= defaults[place]) then
 				name = name .. "__m" .. place .. "__t" .. squad.snipers .. state.snw[place]
 			end
-		end
-	end
-	-- the specialist of the fire support group
-	if (squad ~= nil and squad.specialist ~= nil and state.spw ~= nil) then
-		local sp = squad.specialist
-		local spw = state.spw
-		if (spw ~= sp.weapon or state.spaux ~= sp.aux) then
-			name = name .. "__m" .. sp.place .. "__t" .. specialistPrefix(squad) .. spw .. "_" .. state.spaux
 		end
 	end
 	if (squad ~= nil and squad.family ~= nil) then
@@ -1815,44 +1732,6 @@ local function panelRows(unit)
 
 	local squad = WTO.SQUADS[base]
 
-	-- weapons of the fire support group and of the snipers
-	if (tab == "weapons" and squad ~= nil and squad.specialist ~= nil) then
-		local header = nil
-		local function grenadier(id)
-			local role = weaponById(id)
-			return squad.specialist.roles ~= nil and role ~= nil and role.id == "gr"
-		end
-		for _, weapon in ipairs(specialWeapons(squad)) do
-			local id = weapon.id
-			if (offered(weapon, base) or applied.spw == id) then
-				local group = weapon.group or "Специальное оружие специалиста"     -- W3: the PMC group, by role
-				if (group ~= header) then table.insert(rows, { header = group }) header = group end
-				table.insert(rows, {
-					text = weapon.title, title = "Специальное оружие: " .. weapon.title, desc = weapon.desc,
-					chosen = (state.spw == id),
-					select = function(st)
-						if grenadier(id) then st.spaux = "m9" end
-						st.spw = id
-					end,
-				})
-			end
-		end
-		-- У гренадера уже есть винтовка. Из прежнего комплекта можно вернуться к M9.
-		local fixedAux = grenadier(state.spw)
-		if not fixedAux or state.spaux ~= "m9" then
-			table.insert(rows, { header = "Вспомогательное оружие специалиста" })
-			for _, weapon in ipairs(WTO.AUX) do
-				local id = weapon.id
-				if not fixedAux or id == "m9" or id == state.spaux then
-					table.insert(rows, {
-						text = weapon.title, title = "Вспомогательное оружие: " .. weapon.title, desc = weapon.desc,
-						chosen = (state.spaux == id),
-						select = function(st) st.spaux = id end,
-					})
-				end
-			end
-		end
-	end
 	if (tab == "weapons" and squad ~= nil and squad.snipers ~= nil and state.snw ~= nil) then
 		local defaults = sniperDefaults(base)
 		local count = 0
@@ -2398,6 +2277,23 @@ function WTO.after.addMissionReserve(missionName)
 	if (WTO.USE_KITS) then WTO.offerKits() end
 	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "shop opened: " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("shop opened: " .. tostring(missionName)) end
+end
+
+-- W4. После возврата с тактической карты награда уже в пуле.
+-- Ограничиваем перенос до автосохранения, базовые КО следующего магазина идут отдельно.
+WTO.CARRY_LIMIT = 1000
+function WTO.beforeCampaignSave(victory, missionName)
+	if not (victory and Missions and wto and wto.getCommandPoints and wto.addCommandPoints) then return end
+	for _, name in ipairs(Missions) do
+		if name == missionName then
+			local points = wto.getCommandPoints()
+			if points and points > WTO.CARRY_LIMIT then
+				local banked = wto.addCommandPoints(WTO.CARRY_LIMIT - points)
+				WTO.log("balance carry " .. name .. " pool=" .. points .. " saved=" .. tostring(banked))
+			end
+			return
+		end
+	end
 end
 
 function WTO.after.mapOnLeaveTacticalMap(victory, missionName)
