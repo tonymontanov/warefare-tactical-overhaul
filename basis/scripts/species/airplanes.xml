@@ -564,7 +564,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">p_a10_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_a10_base.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
@@ -600,7 +600,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">p_a10_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_a10_bombs.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
@@ -634,7 +634,7 @@
     <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_awacs_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_awacs.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02,korpus.exhaustsmoke03,korpus.exhaustsmoke04</Data></Cell>
@@ -670,7 +670,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">p_b52_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_b52.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02,korpus.exhaustsmoke03,korpus.exhaustsmoke04,korpus.exhaustsmoke05,korpus.exhaustsmoke06,korpus.exhaustsmoke07,korpus.exhaustsmoke08</Data></Cell>
@@ -704,7 +704,7 @@
     <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_c130_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_c130.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>
@@ -737,7 +737,7 @@
     <Cell ss:Index="22" ss:StyleID="s69"><Data ss:Type="String">p_f117_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_f117_base.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
@@ -773,7 +773,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">p_f117_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_f117_ptur.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">korpus.exhaustsmoke01,korpus.exhaustsmoke02</Data></Cell>
@@ -920,7 +920,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">p_predator_base</Data></Cell>
     <Cell><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="String">models/vehicles/pl_predator.mld</Data></Cell>
-    <Cell><Data ss:Type="String">t72_voices</Data></Cell>
+    <Cell><Data ss:Type="String">wto_air_voices</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">yes</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">burn_tank_medium</Data></Cell>
     <Cell ss:Index="35"><Data ss:Type="String">7:he70 5:fr110</Data></Cell>

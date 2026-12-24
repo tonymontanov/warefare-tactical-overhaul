@@ -1,0 +1,4 @@
+interface:
+  display_name: "Warfare — описания отрядов и техники"
+  short_description: "Живые тексты карточек в стиле оригинальной игры"
+  default_prompt: "Используй $warfare-unit-descriptions, чтобы переписать описание отряда в духе оригинальной Warfare и сверить его с игровыми данными."

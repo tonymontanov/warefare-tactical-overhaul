@@ -197,135 +197,137 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж танка из трёх человек.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пока под ногами броня, этим троим по плечу целое отделение. Стоит танку загореться, и выясняется, что до своих ещё далеко, а бежать в танковом шлеме чертовски неудобно.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Два водителя лёгкой бронетехники.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">На здешних дорогах водителю бронетранспортёра достаётся работа и механика, и проводника. Особенно ценятся те, кто однажды уже сумел вывезти десант из-под огня вместе с машиной.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_artillery_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Артиллеристы</Data></Cell>
+    <Cell><Data ss:Type="String">Артиллеристы привыкли узнавать о результатах своей работы по радио. Если им довелось увидеть противника собственными глазами, пора бросать орудие.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж вертолёта из двух пилотов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Ещё минуту назад с этой высоты они выбирали, куда заходить на цель. Теперь обоих лётчиков занимает один вопрос — где сядет вертолёт, который прилетит за ними?</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_vehicle_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
+    <Cell><Data ss:Type="String">Местные шофёры знают все объезды и заправки на сотни миль вокруг. При случае им доверяют и армейский транспорт.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пехотное отделение из двенадцати бойцов. В его составе семь стрелков, два пулемётчика, два гранатомётчика и снайпер.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В здешних частях всё ещё верят, что войну выигрывает пехота. И пока мы считаем, во сколько обойдётся лишний час в воздухе, целое отделение успевает занять дома по обе стороны улицы и пристрелять перекрёсток.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Талибы</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа из двенадцати бойцов. Помимо стрелков в ней есть два пулемётчика, гранатомётчик и снайпер.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Ещё вчера эти люди добирались до фронта на попутных грузовиках. Сегодня попробуйте выбить их из занятого квартала. У талибов хватает и людей, и терпения, чтобы за каждый следующий дом пришлось платить заново.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mercenary_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Наёмники</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд из семи наёмников.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Хороших солдат здесь нанимают за валюту. Дорого, зато такой отряд можно прямо с аэродрома отправить в бой. Узнать, на чьей стороне сегодня воюют эти господа, обычно удаётся по направлению огня.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_commando_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Коммандос</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа коммандос из семи бойцов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Немногие в местной армии проходили такую подготовку. Коммандос поручают дела, для которых обычному пехотному командиру понадобились бы рота солдат и письменный приказ за подписью начальника штаба.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_light_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Лёгкое отделение из восьми стрелков, двух гранатомётчиков и двух снайперов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Налегке это отделение ходит лишь по местным меркам. Пулемёты оставили в казарме, зато снайперов взяли сразу двух. Пока разыщете одного, второй успеет основательно испортить вам день.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_medium_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пехотное отделение из двенадцати бойцов. Шесть стрелков, по два пулемётчика, гранатомётчика и снайпера.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В штабе полагают, что отделению надо придать понемногу от каждого рода войск. До собственной авиации дело ещё не дошло, а вот пулемётчики, снайперы и гранатомётчики у пехоты уже свои.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_heavy_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Усиленное отделение из двенадцати бойцов. Шесть стрелков, по два пулемётчика, гранатомётчика и снайпера.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Когда командованию велено удержать квартал любой ценой, сюда отправляют усиленную пехоту. У такого гарнизона найдётся чем встретить и передовой дозор, и бронетехнику, которую тот позовёт на помощь.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_pk</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Три пулемётчика и два стрелка.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Содержать сразу три пулемёта в одном расчёте — верный способ разорить полкового снабженца. Пехота, которой предстоит пересекать простреливаемую улицу, охотно поручилась бы за каждую потраченную копейку.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_rpg_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковая группа из четырёх гранатомётчиков и двух стрелков.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Один гранатомётчик в отделении — дань уставу. Четверо в одной группе — уже результат знакомства местной пехоты с американской бронетехникой. На промах первого стрелка особенно не рассчитывайте.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_rpg_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковая группа из четырёх гранатомётчиков и двух стрелков.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">За подбитый танк полевой командир сулит щедрую награду. Гранатомётчики предпочитают делить её на всю группу. В противном случае после боя трудно установить, чья именно граната угодила в цель.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_merc_ptur_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковый расчёт наёмников. В группе один оператор и два стрелка.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Найти исправный ракетный комплекс на местном рынке оказалось проще, чем человека, способного с ним управиться. За услуги такого специалиста платят в долларах и в придачу дают ему личную охрану.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mortar_team_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Миномётный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Миномётчик и два стрелка.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">У миномётчиков своя география города. Там, где танкист видит глухую стену, командир расчёта примечает уютный дворик, откуда можно обстрелять полквартала.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pzrk_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Расчёт противовоздушной обороны из двух операторов и четырёх стрелков.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Ветераны горной войны до сих пор вспоминают, как дорого обходился им каждый налёт. С тех пор зенитные ракеты у талибов в особой цене, а стрелков, которым доверяют пуск, охраняет едва ли не половина отделения.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_merc_pzrk_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противовоздушный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Расчёт противовоздушной обороны наёмников. В группе один оператор и два стрелка.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В ведомости на жалованье этот расчёт проходит по статье расходов на противовоздушную оборону. Если наёмникам удастся сбить хоть один «Апач», заказчик вправе считать сделку исключительно удачной.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_small_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Небольшая группа из трёх стрелков.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Троих солдат охотно оставляют присматривать за мостом, складом или развилкой дорог. С крупным отрядом им тягаться трудно, зато поднять тревогу они, как правило, успевают.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_sniper_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская группа из снайпера и двух стрелков.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Армейскому снайперу придали двух автоматчиков. Теперь он может спокойно выбирать цель, пока товарищи выясняют, кто это так настойчиво ломится в дверь этажом ниже.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pk</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пулемётчик и два стрелка.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Для обороны узкой улочки талибам хватает одного пулемёта. Двое помощников носят ленты и следят, чтобы стрелка не застали врасплох.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_coucil</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Шейх</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Шейх, член саудовского совета.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В совете у шейха один голос. За стенами зала заседаний за этим голосом стоят родня, деньги и немало вооружённых людей.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s66">
     <Cell ss:StyleID="s70"><Data ss:Type="String">saudi_coucil_02</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Шейх</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Шейх, член саудовского совета.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Член саудовского совета. Пока в столице стреляют, вовремя доставить шейха к месту переговоров бывает труднее, чем добиться его согласия.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_sniper</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара из снайпера и стрелка.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Местный стрелок с напарником могут целый день просидеть в пустом доме, дожидаясь единственного выстрела. К вечеру даже самые отчаянные солдаты начинают перебегать улицу пригнувшись.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_black_said</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">&quot;Чёрный Саид&quot;</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Чёрный Саид действует в одиночку. На карте отмечен отдельным персонажем.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">О Чёрном Саиде в здешних краях рассказывают столько небылиц, что впору усомниться в самом его существовании. Разведка, впрочем, держит на него отдельное досье.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_sheih</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Король</Data></Cell>
-    <Cell><Data ss:Type="String">Король Саудовской Аравии, VIP-персона №1</Data></Cell>
+    <Cell><Data ss:Type="String">Король Саудовской Аравии. По протоколу его выезд сопровождает целый кортеж. Сегодня служба охраны с радостью обменяла бы весь этот блеск на одну свободную дорогу к аэродрому.</Data></Cell>
     <Cell><Data ss:Type="String">The King of Saudi Arabia - VIP #1</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
@@ -378,13 +380,13 @@
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_sniper_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара Корпуса морской пехоты США: оба с винтовками M21 (в панели улучшений их можно сменить на M24, M99 и другие снайперские винтовки). У обоих пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Крайне уязвимы к пехоте и технике вблизи. Высокая маскировка. Могут управлять лёгкой техникой и запрашивать авиаподдержку.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">У морской пехоты принято работать парами. Пока один стрелок наблюдает за улицей в прицел, напарник успевает разглядеть, что происходит в окнах. Хорошая пара порой избавляет роту от необходимости штурмовать целый дом.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps sniper pair: both with M21 marksman rifles (the upgrade panel can swap them for M24, M99 and other sniper rifles). Both carry MP-5 submachine guns for close combat, plus frag and smoke grenades. Extremely vulnerable to enemy infantry and vehicles in close quarters. High disguise. Can drive light vehicles and request air support.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_seal_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Спецназ SEAL</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара сил специальных операций ВМС США. У обоих бойцов винтовки M21 (в панели улучшений их можно сменить на бесшумные Q Mini Fix и другие снайперские винтовки), пистолеты-пулемёты MP-5 для ближнего боя, осколочные и дымовые гранаты. Подготовка уровня «Дельты»: живучее снайперов, сильны в ближнем бою, могут обнаруживать и обезвреживать мины. Высокая маскировка. Могут управлять лёгкой техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Морскому спецназу редко удаётся выбрать место высадки, зато времени на выбор позиции эти двое не жалеют. Командир десанта может ещё только разворачивать карту, а снайперы SEAL уже присматривают за дорогой к берегу.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_rangers_01</Data></Cell>
@@ -401,18 +403,18 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_cia_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЦРУ</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Оперативники Центрального разведывательного управления: три бойца с подготовкой уровня «Дельты» для тайных операций. Малозаметны, эффективны при штурме зданий, могут обнаруживать и обезвреживать мины, водят лёгкую технику и танки. Вооружение настраивается в панели улучшений, по умолчанию — винтовки M16; стрелков можно заменить снайпером и пулемётчиком. У каждого есть пистолет M9, осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Официально Вашингтон об их пребывании в стране ничего не знает. Весьма досадное обстоятельство, если троице оперативников понадобится выручка. Впрочем, в Управление берут людей, которые и сами умеют устраивать неприятности.</Data></Cell>
    </Row>
       <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mg_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Пулемётная команда</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пулемётная команда морской пехоты из четырёх бойцов: двое с M249 и двое с M240. Специализируется на подавлении пехоты и лёгкой техники. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В Корпусе морской пехоты считают, что пулемётного огня много не бывает. Четверо приверженцев этой теории могут надолго закрыть дорогу неприятельской пехоте. Позаботьтесь только, чтобы машина с патронами не отстала.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine machine gun team — four fighters: two with M249 and two with M240. Specialized in suppressing infantry and light vehicles. Can drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_green_berets</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Зелёные береты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд сил специального назначения США «Зелёные береты»: четыре бойца с ПТУР «Джавелин», револьверным АГС ММ-1, снайперской винтовкой М-99 и пулемётом М249. У всех, кроме пулемётчика, есть винтовка М16. Максимальные навыки спецназа. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">«Зелёные береты» привыкли работать вдали от своих частей. За каждой встреченной в тылу колонной авиацию не вызовешь, поэтому для особенно дорогих машин у группы припасён «Джавелин».</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Special Forces Green Berets — four operators: Javelin ATGM, MM-1 grenade launcher, M99 sniper rifle and M249. All except the machine gunner also carry M16. Maximum special forces skills. Can drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
@@ -430,7 +432,7 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">uk_infantry</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Пехота союзников</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Войска НАТО, приданные экспедиционному корпусу в качестве союзной пехоты. Отделение из пяти стрелков с винтовками М-16; в панели улучшений одного стрелка можно заменить пулемётчиком, другого — гранатомётчиком. У всех есть осколочные и дымовые гранаты. Универсальное пехотное отделение для поддержки основных сил.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Британцев придали экспедиционному корпусу в порядке союзнической помощи. С американцами они расходятся во взглядах на чай, футбол и произношение большей части английских слов. В бою обе стороны понимают друг друга с полуслова.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">NATO troops attached to the expeditionary force as allied infantry. A squad of five riflemen with M-16s; in the upgrade panel one rifleman can be replaced with a machine gunner and another with a grenadier. All carry an M9 pistol, frag and smoke grenades. A versatile infantry squad for supporting the main force.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
@@ -442,39 +444,39 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_smaw_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Гранатомётчики / РПО</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отделение гранатомётчиков корпуса морской пехоты — три бойца с многоцелевыми штурмовыми гранатомётами SMAW и карабинами M4 в качестве дополнительного оружия. Предназначены для поражения бронетехники, укреплений и живой силы в укрытиях. У каждого есть осколочные и дымовые гранаты. Могут управлять лёгкой наземной техникой и запрашивать авиаподдержку.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Морские пехотинцы прозвали свой штурмовой гранатомёт карманной артиллерией. Нести такую «карманную» ношу приходится на плече, зато у первой же занятой противником постройки желающих помочь расчёту хоть отбавляй.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can drive light ground vehicles and request air support.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_mortar_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Миномётный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Миномётный расчёт корпуса морской пехоты: миномётчик с 81-мм миномётом M252 и пистолетом M9 и два стрелка с винтовками M16. Миномёт ведёт навесной огонь осколочными минами по пехоте и лёгкой технике, по близким целям стрелять не может. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Старый спор пехоты с артиллерией о том, сколько времени положено ждать огневой поддержки, морпехи решили по-своему. Свой 81-мм миномёт они носят с собой. Дайте расчёту время развернуться и укажите цель за укрытием.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps grenadier team — three fighters with multipurpose SMAW assault rocket launchers and M4 carbines as secondary weapons. Effective against armored vehicles, fortifications and infantry in cover. Each carries frag and smoke grenades. Can drive light ground vehicles and request air support.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_team_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Отряд частной военной компании: четыре бывших военных в гражданской одежде, бронежилетах и касках. Снабжаются хуже армии и заметнее армейской пехоты, зато быстрее набирают опыт. Вооружение настраивается в панели улучшений, кроме армейского есть трофейное и импортное; можно выделить стрелков под пулемётчика, гренадера и снайпера. Может водить лёгкую технику. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">По бумагам частная компания обеспечивает безопасность заказчика. Что именно угрожает его безопасности, обычно выясняется уже на месте. Поэтому бывшие военные берут с собой всё, к чему привыкли за годы службы, и без особых предрассудков пользуются трофеями.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_escort_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Оперативники ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Группа оперативников частной военной компании: три бывших военных для охраны людей и колонн. Небольшая и подвижная, может водить лёгкую технику. Вооружение настраивается в панели улучшений, двух стрелков можно заменить специалистами. У каждого есть осколочные и дымовые гранаты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Клиенту обещали доставить его в целости и точно в срок. За выполнение обоих пунктов отвечают трое оперативников. До начала стрельбы старший сидит рядом с водителем и лично выбирает дорогу.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_fs_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Отряд ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелки частной военной компании.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В контракте предусмотрительно оговорена доплата за работу под огнём. Этим ребятам она полагается чаще других — именно они остаются прикрывать колонну, когда заказчик уже мчится к ближайшему блокпосту.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_pmc_atgm_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Расчёт ПТРК ЧВК</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Противотанковый расчёт частной военной компании: два стрелка и оператор трофейного ПТРК «Метис». Из-за ограниченного боезапаса и долгой подготовки выстрела лучше вести огонь из укрытия. Снабжается хуже армии, зато быстрее набирает опыт. Может водить лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Собственной бронетехникой фирма пока не обзавелась. Зато раздобыла трофейный «Метис» и наняла человека, умеющего с ним обращаться. Берегите ракеты — выписать со склада новую партию на частную компанию будет непросто.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">wto_fire_support</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Морпехи</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелки морской пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Когда передовая рота просит огоньку, к ней командируют этих морпехов. Места в машине они занимают немного, а за лишнюю пару рук в разгар боя командир отделения скажет спасибо.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Marine Corps fire support group: two riflemen with M16 rifles and a heavy weapon specialist. By default the specialist carries a SMAW launcher and an M9 pistol; the upgrade window can give him an RPO flamethrower, an MM-1 grenade launcher or an M240 or M249 machine gun, and another sidearm.</Data></Cell>
    </Row>
 <Row ss:StyleID="s73">
@@ -504,12 +506,12 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_bunker_team</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Противобункерная команда</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Штурмовой отряд для зачистки укреплений и зданий. Три бойца с дробовиками «Страйкер», реактивными пехотными огнемётами РПО, зарядами С-4, осколочными и дымовыми гранатами. Высокая живучесть и рукопашные навыки, умеренная скорость. Могут управлять лёгкой техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">При виде укреплённого дома пехотный командир обычно интересуется, скоро ли подойдут танки. У этой команды другой вопрос — где ближайший вход? В тесных комнатах и коридорах её дробовики особенно убедительны.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Assault team for clearing fortifications and buildings. Three troopers with Striker shotguns, RPO rocket launchers, C4 charges, frag and smoke grenades. High survivability and melee skill, moderate speed. Can drive light vehicles.</Data></Cell>
    </Row>   <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">us_delta_01_engineer</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Сапёры</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Полевые инженеры, сапёрный взвод. Главная сила - в обнаружении и обезвреживании вражеских минных заграждений, а также в установке собственных. Несут не только противопехотные и противотанковые мины, но и несколько зарядов Си-4 с радиодетонатором. Могут управлять лёгкой наземной техникой.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Первым к незнакомой двери в «Дельте» подходит сапёр. От его решения зависит, войдёт ли группа тихо или вместе с дверью. По дороге к объекту он заодно проверит, что неприятель оставил под ногами.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Field engineers make a sapper unit. It is the main force spotting and disarming enemy minefields, and also placing their own. Besides anti-personnel and anti-tank mines, they carry a number of C4 charges with remote detonator. They can drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
@@ -533,38 +535,38 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_delta_sniper_01</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Снайперы «Дельты»</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Снайперская пара отряда «Дельта» с винтовками M21. Отличается высокой маскировкой. Может управлять лёгкой техникой и запрашивать авиаподдержку. Снаряжение каждого бойца настраивается на панели улучшений.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В штурмовой группе «Дельты» знают цену лишней секунде. Именно столько иной раз выигрывают для товарищей эти двое, заметив стрелка в дальнем окне. Сами снайперы предпочитают оставаться незамеченными до конца операции.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Delta Force sniper pair with high concealment. Can drive light vehicles and request air support. Customize each member in the upgrades panel.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mog93_delta</Data></Cell>
     <Cell><Data ss:Type="String">Отряд «Дельта»</Data></Cell>
-    <Cell><Data ss:Type="String">Шесть бойцов с тяжёлыми разгрузками и M4 с оптическими прицелами. Удерживают гостиницу до прибытия колонны.</Data></Cell>
+    <Cell><Data ss:Type="String">В гостинице «Дельта» управилась со своей частью дела быстро. Теперь отряду предстоит самая долгая часть операции — ждать, пока колонна найдёт дорогу по улицам Могадишо.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mog93_rangers</Data></Cell>
     <Cell><Data ss:Type="String">Рейнджеры</Data></Cell>
-    <Cell><Data ss:Type="String">Пять стрелков и пулемётчик. Обеспечивают подход к гостинице.</Data></Cell>
+    <Cell><Data ss:Type="String">Рейнджерам досталась улица перед гостиницей. По плану им предстояло всего несколько минут прикрывать посадку в машины. С каждой минутой всё отчётливее слышно, как город приходит в движение.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mog93_blackburn</Data></Cell>
     <Cell><Data ss:Type="String">Рядовой Блэкберн</Data></Cell>
-    <Cell><Data ss:Type="String">Ранен при высадке. Безоружен. Ему нужна эвакуация на базу.</Data></Cell>
+    <Cell><Data ss:Type="String">Рядовой Тодд Блэкберн сорвался при высадке. Сам до базы он не доберётся. Для первой машины, которой удастся пробиться из города, уже есть пассажир.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mog93_mg</Data></Cell>
     <Cell><Data ss:Type="String">Пулемётчики рейнджеров</Data></Cell>
-    <Cell><Data ss:Type="String">Два пулемётчика с M240 и M60 остались в городе без транспорта.</Data></Cell>
+    <Cell><Data ss:Type="String">За грохотом очередей эти двое поздно заметили, что транспорт ушёл. До своих придётся добираться пешком, с тяжёлыми пулемётами на плечах.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mog93_gordon</Data></Cell>
     <Cell><Data ss:Type="String">Снайпер «Дельты» — Гордон</Data></Cell>
-    <Cell><Data ss:Type="String">Гэри Гордон. Вызвался прикрыть экипаж «Супер 6-4».</Data></Cell>
+    <Cell><Data ss:Type="String">С борта вертолёта Гэри Гордону хорошо видно, как мало времени осталось у экипажа «Супер 6-4». Снайпер «Дельты» просит разрешения высадиться у обломков.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">mog93_shughart</Data></Cell>
     <Cell><Data ss:Type="String">Снайпер «Дельты» — Шугарт</Data></Cell>
-    <Cell><Data ss:Type="String">Рэндалл Шугарт. Вместе с Гордоном вызвался помочь экипажу второго вертолёта.</Data></Cell>
+    <Cell><Data ss:Type="String">Рэндалл Шугарт знает, что забрать их с Гордоном сразу не смогут. И всё же спускается к сбитому вертолёту. Теперь у уцелевших лётчиков есть прикрытие.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

@@ -32,7 +32,7 @@ bool reflected(const Bytes& b){
     require(abs(det)>.1,"singular binding");
     return det<0;
 }
-void pose(Skin& s,const Bytes& clip){
+void pose(Skin& s,const Bytes& clip,map<string,Mat>* joints=nullptr){
     map<string,Mat> tracks;
     U start=get(clip,get(clip,60)+24);
     for(U i=0;i<get(clip,start+4);i++){
@@ -46,6 +46,7 @@ void pose(Skin& s,const Bytes& clip){
         auto name=label(b,i);
         auto m=tracks.count(name)?tracks.at(name):get<Mat>(b,i+16);
         world[i]=parent==0xffffffff?m:mul(m,world.at(parent));
+        if(joints)(*joints)[name]=world[i];
     }
     require(world.size()>=18,"pose hierarchy");
     auto tr=entries<Mat>(b,"LBOM");

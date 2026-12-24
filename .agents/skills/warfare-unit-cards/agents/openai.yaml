@@ -1,0 +1,4 @@
+interface:
+  display_name: "Warfare — миниатюры отрядов и техники"
+  short_description: "Боевые позы, портреты техники и проверка TGA"
+  default_prompt: "Используй $warfare-unit-cards, чтобы сделать миниатюру отряда в боевой стойке и проверить её в размере карточки."

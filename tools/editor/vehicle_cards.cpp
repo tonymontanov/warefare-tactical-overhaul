@@ -21,7 +21,7 @@ void writeLayer(fs::path p,const Layer& pixels){
     if(writeCards)save(p,tga);
     require(read(p)==tga,"card mismatch "+p.string());
 }
-void card(string name,string model,fs::path out){
+void card(string name,string model,fs::path out,bool portraitOnly=false){
     bool air=name.find("vertolet_")==0;
     // Калибровка по внешнему контуру и колёсам оригинальных M240 каждого уровня.
     // Woodland использует базовое шасси. Камера не зависит от высоты крыши.
@@ -30,7 +30,7 @@ void card(string name,string model,fs::path out){
     const CardCamera arm2{.643903,.323964,.00809467,80.0438,48.3764,17.8484,.213274};
     const CardCamera rover{.704955,.458759,-.0334621,79.0312,47.3929,17.0793,.200889};
     const CardCamera* camera=nullptr;
-    if(name.find("car_hummer_")==0)
+    if(!portraitOnly && name.find("car_hummer_")==0)
         camera=name=="car_hummer_m134_arm2"?&arm2:name=="car_hummer_m134_arm"?&arm:&base;
     if(name=="car_landrover110")camera=&rover;
     auto rel=fs::path("models/vehicles")/(model+".mld");
@@ -60,7 +60,9 @@ void card(string name,string model,fs::path out){
         auto a=U(sum/40000);
         if(a)portrait[i]=(a<<24)|0xffe6ad;
     }
+    require(count_if(raw.begin(),raw.end(),[](U p){return (p>>24)>128;})>500,"empty portrait "+name);
     writeLayer(out/"tech_pic"/(name+".tga"),portrait);
+    if(portraitOnly)return;
     auto overlay=[&](string key,const Layer& mask){
         Layer pixels{};
         int count=0;
@@ -166,9 +168,23 @@ void preview(const fs::path& out){
 }
 int run(int argc,char** argv){
     if(argc==2 && string(argv[1])=="preview"){preview("basis/textures/ui/pictures");return 0;}
-    require(argc==2 && (string(argv[1])=="write" || string(argv[1])=="verify"),"vehicle_cards write|verify");
+    bool cars=argc==3 && string(argv[2])=="cars";
+    require((argc==2 || cars) && (string(argv[1])=="write" || string(argv[1])=="verify"),"vehicle_cards write|verify [cars]");
     writeCards=string(argv[1])=="write";
     fs::path out="basis/textures/ui/pictures";
+    // Магазин ищет карточку по sysname. В бою у этих машин остаются общие
+    // схемы повреждений car_bus и car_civilian из столбца tech_pic.
+    if(cars || !writeCards){
+        for(string id:{"ambulancecar","baggage","baggagetrolley","bus_01","bus_02","bus_03",
+                      "concretemixer","crane","fiat","firetanker","honda","mazda","mitsubishi",
+                      "nissan","plymouth","police_01","police_02","renault","streetsweeper",
+                      "tractor","tractor02","tractor03","trap","truck_01","truck_02","truck_03","willis"})
+            card("car_"+id,"car_"+id,out,true);
+        card("car_hummer_h2","car_hummer_sedan",out,true);
+        card("car_toyota_shahid","car_toyota_detpak",out,true);
+        card("car_ural_shahid","car_ural_demopack",out,true);
+        if(cars){cout<<"Car portraits OK"<<endl;return 0;}
+    }
     for(string suffix:{"","_arm","_arm2"})for(string id:{"tank_m113_m134","car_hummer_m134"})
         card(id+suffix,id+suffix,out);
     for(string id:{"car_landrover110","car_btr60","car_hummer_woodland"})card(id,id,out);

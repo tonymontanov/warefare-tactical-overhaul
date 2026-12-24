@@ -297,7 +297,7 @@
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr70</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">БТР-70</Data></Cell>
-    <Cell ss:StyleID="s74"><Data ss:Type="String">Старый колёсный БТР, в целом повторяющий компоновку своего предшественника БТР-60ПБ. Вооружён спаренными пулемётами калибра 14,5 мм и 7,62 мм.</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">Поначалу два бензиновых двигателя в одной машине казались хорошей страховкой от поломок. Что по этому поводу думают механики БТР-70, лучше не спрашивать. Впрочем, старый бронетранспортёр всё ещё способен крепко потрепать лёгкую колонну.</Data></Cell>
    </Row>
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr80_base</Data></Cell>
@@ -392,12 +392,12 @@
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_m817_tanker</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">M49A2 топливозаправщик</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">Стандартный пятитонный грузовик. Данная модель предназначена для перевозки топлива в цистерне и является мобильной заправочной станцией.</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Самый желанный гость в танковой части после долгого марша. Стоит этой пятитонке задержаться в дороге, и вся грозная бронетанковая колонна превращается в выставку достижений американской промышленности.</Data></Cell>
    </Row>
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_m817_truck</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">M813 машина снабжения</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">Стандартный пятитонный грузовик. Данная модель доставляет на передний край не солдат, а боеприпасы для них и для техники.</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Расход снарядов в бою всегда оказывается больше расчётного. Разницу между штабной арифметикой и действительностью приходится покрывать водителям этих пятитонок, порой под огнём.</Data></Cell>
    </Row>
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_m978_passenger</Data></Cell>
@@ -472,37 +472,37 @@
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s81"><Data ss:Type="String">car_ambulancecar</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Скорая помощь</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Скорая помощь</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Дежурная машина городской больницы. Прежде водители жаловались, что им не уступают дорогу. Теперь куда труднее найти улицу, по которой ещё можно проехать.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_bus_01</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Рейсовый автобус. В мирное время в этот час он уже вёз бы первую смену на работу.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_bus_02</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Городской автобус. После первых обстрелов движение по маршруту прекратилось, а машину так и не вернули в парк.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_bus_03</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автобус</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Пассажирский автобус. Одного такого хватило бы, чтобы вывезти из опасного квартала жителей целого дома.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_c75</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">C75</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">C75</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Пусковая установка комплекса С-75. Когда-то одно упоминание об этих ракетах портило настроение лётчикам высотных разведчиков. Теперь куда труднее найти исправную станцию наведения.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_concretemixer</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Бетономешалка</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Бетономешалка</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Строители покинули площадку в такой спешке, что барабан с остатками бетона, пожалуй, придётся менять целиком.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_crane</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Кран</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Кран</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Автокран. После боёв у его машиниста будет куда больше работы, чем до войны.</Data></Cell>
    </Row>
       <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_dpv</Data></Cell>
@@ -512,202 +512,202 @@
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_fiat</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Небольшой «Фиат». В старом городе, где встречные машины разъезжаются по очереди, габариты ценят больше мощности мотора.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_firetanker</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Пожарная машина</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Пожарная машина</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Пожарная автоцистерна. Когда в водопроводе падает давление, на весь квартал остаётся ровно столько воды, сколько привезли с собой пожарные.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_honda</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Японская легковушка. Таких здесь тысячи, и нужные запчасти найдутся в любой мастерской у дороги.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_hummer_h2</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Гражданский родственник армейского «Хамви». За цену одного такого красавца местный командир мог бы посадить на пикапы весь свой отряд.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_landrover110</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">«Ленд Ровер» 110</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Лёгкая машина для разведки и перевозки четырёх бойцов. На турели установлен крупнокалиберный пулемёт M2. Бак вмещает 120 единиц топлива. Для ремонта в машине есть 600 единиц запчастей.</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Британцы возят своих разведчиков на «Ленд Роверах» так давно, что в некоторых частях водители моложе машин. Четверым бойцам здесь вполне удобно, а крупнокалиберный «Браунинг» помогает закончить неожиданную встречу с неприятельским дозором.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_m198</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">М198</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">М198</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Буксируемая 155-мм гаубица. За возможность отправлять тяжёлые снаряды на многие мили приходится расплачиваться привязанностью к тягачу.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_mazda</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Легковая «Мазда». Городская пыль за день придаёт ей тот же песочный оттенок, ради которого армейские машины специально перекрашивают.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_minivan</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Микроавтобус</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Микроавтобус</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Семейный микроавтобус. В здешних краях на таких возят и многочисленную родню, и весь товар небольшой лавки.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_mitsubishi</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Гражданский «Мицубиси». На здешних дорогах машины этой марки встречаются едва ли реже армейских джипов.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_nissan</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Обычный «Ниссан» из тех, что целыми партиями сходят с паромов в местном порту.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_patriot</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">Patriot Launcher</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">Patriot Launcher</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Пусковая установка «Пэтриот». Четыре дорогие ракеты и ни малейшей возможности самостоятельно уехать с позиции. Так что за судьбой тягача зенитчики следят с особым вниманием.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_plymouth</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Большой американский автомобиль. При местных ценах на бензин его аппетит мало беспокоил владельца.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_police_01</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Патрульная машина городской полиции. Ещё недавно её экипаж имел дело главным образом с нарушителями скорости.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_police_02</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Полицейский автомобиль. С началом беспорядков патрули несут службу у въездов в город вместе с армейскими постами.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_renault</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Французская легковушка. Сервисная книжка обещает долгие годы службы при условии езды по хорошим дорогам.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_scud</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">«СКАД»</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">«СКАД»</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">В донесениях разведки этот ракетный комплекс проходит под коротким именем «Скад». За одной-единственной ракетой на длинном шасси порой охотится целая эскадрилья. После пуска найти машину — слабое утешение для тех, кому предназначался её груз.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_streetsweeper</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Подметальная машина городского хозяйства. До войны её водителю приходилось иметь дело главным образом с песком, который за ночь наносило из пустыни.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="13.5" ss:StyleID="s80">
     <Cell ss:StyleID="s86"><Data ss:Type="String">car_willis</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Старый «Виллис». Спартанские удобства и завидная живучесть обеспечили этому джипу долгую гражданскую службу.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_tractor</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Колёсный трактор. Прежде его редко видели на шоссе дальше ближайшей фермы.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_tractor02</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Сельский трактор. В посёлке его охотно одалживали, когда очередной грузовик садился в песок.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_tractor03</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Трактор</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Хозяйский трактор. Машина тихоходная, зато способна протащить прицеп там, где кончается дорога.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_trap</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Трап</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Трап</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Передвижной пассажирский трап. В местном аэропорту его подавали и к чартерным рейсам, и к самолётам высоких гостей.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_truck_01</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Грузовик</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Грузовик</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Развозной грузовик. Обычно к рассвету такие машины уже выстраиваются в очередь у ворот рынка.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_truck_02</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Гражданский грузовик. С началом боёв за рейс в соседний город шофёры запрашивают месячное жалованье.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_truck_03</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовик</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Грузовая машина из местного автопарка. Её водитель знает каждую яму на дороге между складами и портом.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_baggage</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Аэродромный тягач. В обычный день он успевал накрутить по перрону больше миль, чем городской таксист.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_baggagetrolley</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">Автомобиль</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Багажная тележка. Целый поезд таких тележек тянется от самолёта к терминалу после каждого рейса.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_toyota_detpak</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">С виду обычная «Такома», но в кузове взрывчатка. Если хозяин оставил пикап посреди дороги и ушёл пешком, пусть первыми его осмотрят сапёры.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_toyota_shahid</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
-    <Cell ss:StyleID="s84"><Data ss:Type="String">«Такома»</Data></Cell>
+    <Cell ss:StyleID="s84"><Data ss:Type="String">Самое неприятное в этой «Такоме» — её сходство с сотней других пикапов на дороге. Водитель везёт взрывчатку и останавливаться по требованию патруля не собирается.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_ural_shahid</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">«Урал»</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Урал-375Д</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Для водителя этого «Урала» обратный рейс не предусмотрен. Гружённая взрывчаткой машина особенно опасна для колонны на тесной городской улице.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_ural_trailer</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">Прицеп</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Прицеп</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Армейский прицеп к «Уралу». Позволяет сэкономить на втором грузовике, о чём водитель обычно жалеет уже на первом крутом повороте.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_ural_demopack</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">«Урал»</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">Урал-375Д</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Под тентом этого грузовика спрятан заряд взрывчатки. Брошенный на обочине «Урал» заслуживает самого пристального внимания инженерной службы.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_hummer_gun</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">«Хамви» M998</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">«Хамви» M998</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Армейский вездеход с крупнокалиберным «Браунингом». За возможность первым открыть огонь по любой цели вокруг машины стрелок платит тем, что сам виден издалека.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_hummer_medical</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">«Хамви» медицинский</Data></Cell>
-    <Cell ss:StyleID="s85"><Data ss:Type="String">«Хамви» M1035 медицинский</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Санитарный «Хамви» M1035. По комфорту езды по бездорожью он мало отличается от строевых собратьев, но раненые обычно рады и такому транспорту.</Data></Cell>
    </Row>
    <Row ss:StyleID="s80">
     <Cell ss:StyleID="s83"><Data ss:Type="String">car_m978_pricepnoy</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">HEMTT M983 PL</Data></Cell>
-    <Cell ss:StyleID="s82"><Data ss:Type="String">HEMTT M983 PL</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">Тяжёлый армейский тягач M983. Пока ракетчики говорят о дальности и точности своих комплексов, водителю приходится думать, выдержит ли следующий мост весь этот состав.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s87"><Data ss:Type="String">hawker800</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">Самолет</Data></Cell>
-    <Cell ss:StyleID="s88"><Data ss:Type="String">Самолет</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">Деловой самолёт «Хокер-800». Когда регулярные рейсы отменены, у состоятельных пассажиров всё ещё остаётся шанс покинуть страну.</Data></Cell>
    </Row>
   <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_track</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» транспорт</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Полноприводный пикап Toyota Hilux — неприхотливая машина, которую на Ближнем Востоке используют все, от крестьян до армейских частей. Наши водители ценят его за проходимость и неприметность. Без вооружения, в кузове до 8 человек.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">На таком «Хайлаксе» утром привозят на базар фрукты, а к вечеру он уже везёт восемь бойцов. Водители ценят японский пикап за то, что дорога для него желательна, но совершенно необязательна.</Data></Cell>
    </Row>
   <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_gun</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (КП)</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="String">Пикап Toyota Hilux с крупнокалиберным пулемётом 12,7 мм в кузове. Быстрая и дешёвая машина огневой поддержки: хорошо поражает пехоту и легкобронированную технику, но сама почти не защищена. Десанта не берёт.</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">Для превращения «Хайлакса» в боевую машину местной мастерской достаточно нескольких часов. После установки крупнокалиберного пулемёта пикап становится опасен даже для лёгкой брони. Защита самого стрелка по-прежнему сводится к расторопности водителя.</Data></Cell>
    </Row>
   <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_40mm</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (АГ)</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="String">Пикап Toyota Hilux с автоматическим 40-мм гранатомётом в кузове. Засыпает гранатами пехоту, в том числе в укрытиях; сам почти не защищён. Десанта не берёт.</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">Когда в кузове «Хайлакса» затарахтит автоматический гранатомёт, прятаться за низкой оградой уже поздно. Плохо приходится и тем, кто сидит в кузове, если противник успеет ответить.</Data></Cell>
    </Row>
   <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">sw_car_toyota_guntruck</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хайлакс» (РСЗО)</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Пикап Toyota Hilux с реактивной системой залпового огня Type 63 в кузове: 24 107-мм реактивных снаряда. Накрывает площадь с большого расстояния, но сама машина уязвима — держите её позади. Десанта не берёт.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">С виду и не скажешь, что у полевого командира появилась собственная реактивная артиллерия. После первого залпа китайской установки «Тип 63» сомнений обычно не остаётся. К этому времени водителю «Хайлакса» пора быть на пути к следующей позиции.</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_btr60</Data></Cell>
@@ -717,22 +717,22 @@
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_woodland</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» Woodland</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Высокий кузов в лесном камуфляже вмещает шесть десантников. Машина несёт 600 единиц снабжения, пулемёт M240 и дымовые гранатомёты. Дополнительная броня не устанавливается.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">На фоне песков лесной камуфляж этой машины вызывает у ветеранов понятные вопросы к интендантам. Зато под высокой крышей нашлось место для шестерых десантников и порядочного запаса снабжения. При высадке их прикроют пулемётчик и дымовая завеса.</Data></Cell>
    </Row>
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">«Хамви» (M134)</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до трёх бойцов.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Дать водителю несколько секунд на разворот — вот ради чего на лёгкий «Хамви» водрузили шестиствольный пулемёт. За эти секунды M134 успевает израсходовать столько патронов, сколько обычный пулемётчик бережёт на целый бой.</Data></Cell>
    </Row>
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134_arm</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.1 (M134)</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до трёх бойцов.</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">Экипажи «Хамви» с M134 быстро выяснили, что даже самая длинная очередь не гарантирует тишины в ответ. Первая доработка машины добавила брони и несколько поубавила прыти.</Data></Cell>
    </Row>
    <Row ss:StyleID="s67">
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134_arm2</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.2 (M134)</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">Пулемёт M134 стреляет вдвое быстрее M240, но с увеличенным разбросом. Дымовые гранатомёты прикрывают высадку до трёх бойцов.</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">После второго усиления защиты «Хамви» заметно потяжелел. Командиры охотно ставят его во главе колонны, где особенно ценят возможность в первое же мгновение боя обрушить на противника шквал огня.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

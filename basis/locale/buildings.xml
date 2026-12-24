@@ -119,7 +119,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="4" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="1223" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="290.25"/>
@@ -150,6 +150,1225 @@
     <Cell><Data ss:Type="String">ar_policestation_central</Data></Cell>
     <Cell><Data ss:Type="String">Полицейское управление</Data></Cell>
    </Row>
+   <Row><Cell><Data ss:Type="String">abrams_base</Data></Cell><Cell><Data ss:Type="String">Танк «Абрамс»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_bighouse</Data></Cell><Cell><Data ss:Type="String">Аэровокзал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_bighouse_stupenki</Data></Cell><Cell><Data ss:Type="String">Ступени аэровокзала</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_hangar</Data></Cell><Cell><Data ss:Type="String">Авиационный ангар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_hangar_close</Data></Cell><Cell><Data ss:Type="String">Авиационный ангар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_radar_01</Data></Cell><Cell><Data ss:Type="String">Аэродромный радар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_radar_02</Data></Cell><Cell><Data ss:Type="String">Аэродромный радар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_radar_03</Data></Cell><Cell><Data ss:Type="String">Аэродромный радар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_tube</Data></Cell><Cell><Data ss:Type="String">Труба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">airport_visor</Data></Cell><Cell><Data ss:Type="String">Навес</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">apache_base</Data></Cell><Cell><Data ss:Type="String">Ударный вертолёт «Апач»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">aquabike_01</Data></Cell><Cell><Data ss:Type="String">Гидроцикл</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">aquabike_02</Data></Cell><Cell><Data ss:Type="String">Гидроцикл</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">aquabike_03</Data></Cell><Cell><Data ss:Type="String">Гидроцикл</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_01</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_02</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_03</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_04</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_05</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_06</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_07</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_administration_center_08</Data></Cell><Cell><Data ss:Type="String">Административный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_autoservice_01</Data></Cell><Cell><Data ss:Type="String">Автомастерская</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_autoservice_01_estakada</Data></Cell><Cell><Data ss:Type="String">Эстакада</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_awning_01</Data></Cell><Cell><Data ss:Type="String">Тент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_awning_02</Data></Cell><Cell><Data ss:Type="String">Тент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_awning_03</Data></Cell><Cell><Data ss:Type="String">Тент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_awning_04</Data></Cell><Cell><Data ss:Type="String">Тент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_awning_05</Data></Cell><Cell><Data ss:Type="String">Тент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_central</Data></Cell><Cell><Data ss:Type="String">Банк</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_house_01</Data></Cell><Cell><Data ss:Type="String">Банк</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_house_02</Data></Cell><Cell><Data ss:Type="String">Банк</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_house_1</Data></Cell><Cell><Data ss:Type="String">Банк</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_krulco_1</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_krulco_2</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bank_vozduh</Data></Cell><Cell><Data ss:Type="String">Вентиляция банка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_basket_01</Data></Cell><Cell><Data ss:Type="String">Корзина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bigpost</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bigsphere</Data></Cell><Cell><Data ss:Type="String">Сфера</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_burger_house_01</Data></Cell><Cell><Data ss:Type="String">Закусочная</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_burger_house_01_ukazately</Data></Cell><Cell><Data ss:Type="String">Указатель</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_burger_house_01_vuveska</Data></Cell><Cell><Data ss:Type="String">Вывеска</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bus_station_01_a</Data></Cell><Cell><Data ss:Type="String">Автостанция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_bus_station_01_b</Data></Cell><Cell><Data ss:Type="String">Автостанция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_01</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_02</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_03</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_04</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_05_base</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_05_house</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_05_object_01</Data></Cell><Cell><Data ss:Type="String">Обстановка кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_05_object_02</Data></Cell><Cell><Data ss:Type="String">Обстановка кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_05_object_03</Data></Cell><Cell><Data ss:Type="String">Обстановка кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_base</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_box_01</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_box_02</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_domna</Data></Cell><Cell><Data ss:Type="String">Печь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_house</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_main</Data></Cell><Cell><Data ss:Type="String">Кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_object_01</Data></Cell><Cell><Data ss:Type="String">Обстановка кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_object_02</Data></Cell><Cell><Data ss:Type="String">Обстановка кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_veranda</Data></Cell><Cell><Data ss:Type="String">Веранда кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_wood</Data></Cell><Cell><Data ss:Type="String">Дрова</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_zab_a</Data></Cell><Cell><Data ss:Type="String">Ограда кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_zab_b</Data></Cell><Cell><Data ss:Type="String">Ограда кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cafe_06_zab_c</Data></Cell><Cell><Data ss:Type="String">Ограда кафе</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_canyon_01</Data></Cell><Cell><Data ss:Type="String">Скалы</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_canyon_02</Data></Cell><Cell><Data ss:Type="String">Скалы</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_canyon_03</Data></Cell><Cell><Data ss:Type="String">Скалы</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_canyon_04</Data></Cell><Cell><Data ss:Type="String">Скалы</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_canyon_05</Data></Cell><Cell><Data ss:Type="String">Скалы</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cargo</Data></Cell><Cell><Data ss:Type="String">Груз</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cart_wheel</Data></Cell><Cell><Data ss:Type="String">Колесо телеги</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_enter</Data></Cell><Cell><Data ss:Type="String">Въезд в крепость</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_doors</Data></Cell><Cell><Data ss:Type="String">Ворота крепости</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_floor_1</Data></Cell><Cell><Data ss:Type="String">Мощение крепости</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_floor_2</Data></Cell><Cell><Data ss:Type="String">Мощение крепости</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_floor_3</Data></Cell><Cell><Data ss:Type="String">Мощение крепости</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_palace</Data></Cell><Cell><Data ss:Type="String">Дворец</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_smotrovaya</Data></Cell><Cell><Data ss:Type="String">Смотровая площадка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena</Data></Cell><Cell><Data ss:Type="String">Крепостная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena2</Data></Cell><Cell><Data ss:Type="String">Крепостная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena_back</Data></Cell><Cell><Data ss:Type="String">Крепостная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena_back_angle</Data></Cell><Cell><Data ss:Type="String">Крепостная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena_back_stupeni</Data></Cell><Cell><Data ss:Type="String">Ступени</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena_tower_01</Data></Cell><Cell><Data ss:Type="String">Крепостная башня</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena_tower_02</Data></Cell><Cell><Data ss:Type="String">Крепостная башня</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_castle_stena_tower_03</Data></Cell><Cell><Data ss:Type="String">Крепостная башня</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cattleshed_01</Data></Cell><Cell><Data ss:Type="String">Загон для скота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cattleshed_02</Data></Cell><Cell><Data ss:Type="String">Загон для скота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_05</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_06</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_chenini_house_07</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_01</Data></Cell><Cell><Data ss:Type="String">Кинотеатр</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_arka</Data></Cell><Cell><Data ss:Type="String">Арка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_fundament</Data></Cell><Cell><Data ss:Type="String">Фундамент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_steklo_back</Data></Cell><Cell><Data ss:Type="String">Остекление</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_steklo_front</Data></Cell><Cell><Data ss:Type="String">Остекление</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_steklo_in_front</Data></Cell><Cell><Data ss:Type="String">Остекление</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_steklo_in_left</Data></Cell><Cell><Data ss:Type="String">Остекление</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_cinema_steklo_left</Data></Cell><Cell><Data ss:Type="String">Остекление</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_civil_building_01</Data></Cell><Cell><Data ss:Type="String">Городское здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_civil_building_02</Data></Cell><Cell><Data ss:Type="String">Городское здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_elevator_01</Data></Cell><Cell><Data ss:Type="String">Подъёмник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_fence_01</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_fence_02</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_fence_03</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_fence_04</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_01</Data></Cell><Cell><Data ss:Type="String">Пожарная часть</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_01_garage</Data></Cell><Cell><Data ss:Type="String">Гараж пожарной части</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_01_tower</Data></Cell><Cell><Data ss:Type="String">Пожарная каланча</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_brus_01</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_brus_02</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_brus_03</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_brus01_01</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_brus02_02</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_brus03_03</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_garaj</Data></Cell><Cell><Data ss:Type="String">Гараж пожарной части</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_kalan4a</Data></Cell><Cell><Data ss:Type="String">Пожарная каланча</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_kanat</Data></Cell><Cell><Data ss:Type="String">Канат</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_shit</Data></Cell><Cell><Data ss:Type="String">Пожарный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_shit02</Data></Cell><Cell><Data ss:Type="String">Пожарный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_shlang</Data></Cell><Cell><Data ss:Type="String">Пожарный рукав</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_stena</Data></Cell><Cell><Data ss:Type="String">Стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_stena2</Data></Cell><Cell><Data ss:Type="String">Стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firestation_tube</Data></Cell><Cell><Data ss:Type="String">Спусковой шест</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firewood_01</Data></Cell><Cell><Data ss:Type="String">Дрова</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_firewood_02</Data></Cell><Cell><Data ss:Type="String">Дрова</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_01</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_02</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_03</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_04</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_05</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_06</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_07</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_08</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_08_01</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_08_02</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_09</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_09_01</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_09_02</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_10</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_11</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_12</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_flowerbed_13</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_handcart_01</Data></Cell><Cell><Data ss:Type="String">Тележка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_handcart_02</Data></Cell><Cell><Data ss:Type="String">Тележка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital</Data></Cell><Cell><Data ss:Type="String">Больничный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital_01</Data></Cell><Cell><Data ss:Type="String">Больничный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital_01_zabor</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital_02</Data></Cell><Cell><Data ss:Type="String">Больничный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital_central</Data></Cell><Cell><Data ss:Type="String">Центральная больница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital_house_01</Data></Cell><Cell><Data ss:Type="String">Больничный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hospital_house_02</Data></Cell><Cell><Data ss:Type="String">Больничный корпус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hotel_01</Data></Cell><Cell><Data ss:Type="String">Гостиница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hotel_01_kassa</Data></Cell><Cell><Data ss:Type="String">Стойка регистрации</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_hotel_01_sign</Data></Cell><Cell><Data ss:Type="String">Вывеска</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03_1</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03_2</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03_3</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03_yashik01</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03_yashik02</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_03_yashik03</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04_podyezd01</Data></Cell><Cell><Data ss:Type="String">Вход</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_04_podyezd02</Data></Cell><Cell><Data ss:Type="String">Вход</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_05</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_05_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_05_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_05_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_05_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_06</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_06_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_06_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_06_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_06_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07_kolonny</Data></Cell><Cell><Data ss:Type="String">Колоннада</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_07_krylco</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_08</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_08_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_08_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_08_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_08_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_09</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_09_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_09_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_09_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_09_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_10</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_10_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_10_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_10_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_10_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_11</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_11_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_11_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_11_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_11_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_12</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_12_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_12_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_12_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_12_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_13</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_13_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_13_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_13_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_13_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_14</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_14_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_14_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_14_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_15</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_15_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_15_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_15_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_15_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_16</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_16_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_16_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_16_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_16_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_16_stair</Data></Cell><Cell><Data ss:Type="String">Лестница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_17</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_17_01</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_17_02</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_17_03</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_17_04</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_17_stair</Data></Cell><Cell><Data ss:Type="String">Лестница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_18</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_19</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_20</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_21</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_22</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_23</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_24</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_25</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_26</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_city_27</Data></Cell><Cell><Data ss:Type="String">Жилой дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_01_arka</Data></Cell><Cell><Data ss:Type="String">Арка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_01_floor_02</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_01_floor_03</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_01_fundament</Data></Cell><Cell><Data ss:Type="String">Фундамент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_01_steklo_front</Data></Cell><Cell><Data ss:Type="String">Остекление</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_floor_02</Data></Cell><Cell><Data ss:Type="String">Перекрытие</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_floor_03</Data></Cell><Cell><Data ss:Type="String">Перекрытие</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_floor_04</Data></Cell><Cell><Data ss:Type="String">Перекрытие</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_floor_05</Data></Cell><Cell><Data ss:Type="String">Перекрытие</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_fundament</Data></Cell><Cell><Data ss:Type="String">Фундамент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_wall_01</Data></Cell><Cell><Data ss:Type="String">Стеклянный фасад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_glass_wall_02</Data></Cell><Cell><Data ss:Type="String">Стеклянный фасад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_hotel_01</Data></Cell><Cell><Data ss:Type="String">Гостиница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_house_sky_01</Data></Cell><Cell><Data ss:Type="String">Высотное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_01</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_010</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_011</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_012</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_013</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_014</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_015</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_02</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_03</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_04</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_05</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_06</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_08</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_marketplace_09</Data></Cell><Cell><Data ss:Type="String">Рынок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mayak</Data></Cell><Cell><Data ss:Type="String">Маяк</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01</Data></Cell><Cell><Data ss:Type="String">Мечеть</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01_podyezd_01</Data></Cell><Cell><Data ss:Type="String">Вход</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01_podyezd_02</Data></Cell><Cell><Data ss:Type="String">Вход</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01_side</Data></Cell><Cell><Data ss:Type="String">Мечеть</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01_tower_01</Data></Cell><Cell><Data ss:Type="String">Минарет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01_tower_02</Data></Cell><Cell><Data ss:Type="String">Минарет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_01_wall</Data></Cell><Cell><Data ss:Type="String">Ограда мечети</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_02_main</Data></Cell><Cell><Data ss:Type="String">Мечеть</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_02_side</Data></Cell><Cell><Data ss:Type="String">Мечеть</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_02_tower</Data></Cell><Cell><Data ss:Type="String">Минарет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_02_wall</Data></Cell><Cell><Data ss:Type="String">Ограда мечети</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_03</Data></Cell><Cell><Data ss:Type="String">Мечеть</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_mechet_03_tower</Data></Cell><Cell><Data ss:Type="String">Минарет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_medical_center</Data></Cell><Cell><Data ss:Type="String">Медицинский центр</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_museum</Data></Cell><Cell><Data ss:Type="String">Музей</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_01</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_02</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_03</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_04</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_05</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_06</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_07</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_oldbuilding_08</Data></Cell><Cell><Data ss:Type="String">Старый дом</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_plate_empty_01</Data></Cell><Cell><Data ss:Type="String">Посуда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_plate_empty_02</Data></Cell><Cell><Data ss:Type="String">Посуда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_plates_01</Data></Cell><Cell><Data ss:Type="String">Посуда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_plates_02</Data></Cell><Cell><Data ss:Type="String">Посуда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_plates_03</Data></Cell><Cell><Data ss:Type="String">Посуда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_01</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_02</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_02_a</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_02_b</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_02_c</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_03</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_house_01</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_policestation_house_02</Data></Cell><Cell><Data ss:Type="String">Полицейский участок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_pool_01</Data></Cell><Cell><Data ss:Type="String">Бассейн</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_pool_01_shezlong_01</Data></Cell><Cell><Data ss:Type="String">Шезлонг</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_pot_01</Data></Cell><Cell><Data ss:Type="String">Горшок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_pot_02</Data></Cell><Cell><Data ss:Type="String">Горшок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_prison_01</Data></Cell><Cell><Data ss:Type="String">Тюрьма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_prison_01_gates</Data></Cell><Cell><Data ss:Type="String">Тюремные ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_propaganda_center_01</Data></Cell><Cell><Data ss:Type="String">Центр пропаганды</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_propaganda_office_01</Data></Cell><Cell><Data ss:Type="String">Центр пропаганды</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_propaganda_office_01_shit</Data></Cell><Cell><Data ss:Type="String">Агитационный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_propaganda_office_01_stolb</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station</Data></Cell><Cell><Data ss:Type="String">Вокзал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_fundament</Data></Cell><Cell><Data ss:Type="String">Фундамент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_fundament_lesenka</Data></Cell><Cell><Data ss:Type="String">Фундамент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_lavka</Data></Cell><Cell><Data ss:Type="String">Скамья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_luk</Data></Cell><Cell><Data ss:Type="String">Люк</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_peron</Data></Cell><Cell><Data ss:Type="String">Перрон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_peron_krusha</Data></Cell><Cell><Data ss:Type="String">Навес над перроном</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_peron_most</Data></Cell><Cell><Data ss:Type="String">Пешеходный мост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_railroad_station_trash</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_raycenter_01</Data></Cell><Cell><Data ss:Type="String">Районная администрация</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_raycenter_02</Data></Cell><Cell><Data ss:Type="String">Районная администрация</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_raycenter_02_krylco_01</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_raycenter_02_krylco_02</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_recruting_center_01</Data></Cell><Cell><Data ss:Type="String">Вербовочный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_cross</Data></Cell><Cell><Data ss:Type="String">Нефтеперерабатывающий завод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_dobyvalka</Data></Cell><Cell><Data ss:Type="String">Нефтяная качалка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_filler</Data></Cell><Cell><Data ss:Type="String">Наливная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_heater</Data></Cell><Cell><Data ss:Type="String">Нагревательная печь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_silos</Data></Cell><Cell><Data ss:Type="String">Резервуар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_silos_01</Data></Cell><Cell><Data ss:Type="String">Резервуар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_terminal_01</Data></Cell><Cell><Data ss:Type="String">Нефтяной терминал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_tower</Data></Cell><Cell><Data ss:Type="String">Ректификационная колонна</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_zavod_left</Data></Cell><Cell><Data ss:Type="String">Нефтеперерабатывающий завод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_zavod_main</Data></Cell><Cell><Data ss:Type="String">Нефтеперерабатывающий завод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_zavod_right</Data></Cell><Cell><Data ss:Type="String">Нефтеперерабатывающий завод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_zavod_side</Data></Cell><Cell><Data ss:Type="String">Нефтеперерабатывающий завод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_refinery_zavod_silos</Data></Cell><Cell><Data ss:Type="String">Резервуар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01</Data></Cell><Cell><Data ss:Type="String">Школа</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01_blackboard</Data></Cell><Cell><Data ss:Type="String">Классная доска</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01_desk_01</Data></Cell><Cell><Data ss:Type="String">Парта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01_desk_02</Data></Cell><Cell><Data ss:Type="String">Парта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01_stool_01</Data></Cell><Cell><Data ss:Type="String">Табурет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01_stool_02</Data></Cell><Cell><Data ss:Type="String">Табурет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_school_01_zabor</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shaft_01</Data></Cell><Cell><Data ss:Type="String">Шахта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shaft_02</Data></Cell><Cell><Data ss:Type="String">Шахта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shariat_judge_01</Data></Cell><Cell><Data ss:Type="String">Шариатский суд</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shariat_judge_01_place</Data></Cell><Cell><Data ss:Type="String">Шариатский суд</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shed</Data></Cell><Cell><Data ss:Type="String">Сарай</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_base</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_door</Data></Cell><Cell><Data ss:Type="String">Дверь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_glass</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_glass_cut</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_glass_side</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_glass_side_cut</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_krylco</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_prilavok_01</Data></Cell><Cell><Data ss:Type="String">Прилавок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_prilavok_02</Data></Cell><Cell><Data ss:Type="String">Прилавок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_stair</Data></Cell><Cell><Data ss:Type="String">Лестница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_support</Data></Cell><Cell><Data ss:Type="String">Опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_01_support_small</Data></Cell><Cell><Data ss:Type="String">Опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_02</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_03</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_base</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_door</Data></Cell><Cell><Data ss:Type="String">Дверь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_glass_cut</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_glass_door</Data></Cell><Cell><Data ss:Type="String">Стеклянная дверь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_glass_full</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_krylco</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_krylco_main</Data></Cell><Cell><Data ss:Type="String">Крыльцо</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_polka_01</Data></Cell><Cell><Data ss:Type="String">Полка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_polka_02</Data></Cell><Cell><Data ss:Type="String">Полка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_polka_03</Data></Cell><Cell><Data ss:Type="String">Полка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_stair</Data></Cell><Cell><Data ss:Type="String">Лестница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_support</Data></Cell><Cell><Data ss:Type="String">Опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_04_wall</Data></Cell><Cell><Data ss:Type="String">Стена магазина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_05</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_05_01</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_05_02</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_05_03</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_05_04</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_06</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_shop_07</Data></Cell><Cell><Data ss:Type="String">Магазин</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_art_cars</Data></Cell><Cell><Data ss:Type="String">Памятник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_art_circle</Data></Cell><Cell><Data ss:Type="String">Памятник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_art_clockpost</Data></Cell><Cell><Data ss:Type="String">Памятник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_art_crescent</Data></Cell><Cell><Data ss:Type="String">Памятник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_art_flag</Data></Cell><Cell><Data ss:Type="String">Памятник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_art_globe</Data></Cell><Cell><Data ss:Type="String">Памятник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_statue_base_02</Data></Cell><Cell><Data ss:Type="String">Постамент</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket</Data></Cell><Cell><Data ss:Type="String">Супермаркет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket_balki</Data></Cell><Cell><Data ss:Type="String">Балки</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket_bottom</Data></Cell><Cell><Data ss:Type="String">Супермаркет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket_door</Data></Cell><Cell><Data ss:Type="String">Дверь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket_glass_4m</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket_glass_5m</Data></Cell><Cell><Data ss:Type="String">Витрина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_supermarket_main</Data></Cell><Cell><Data ss:Type="String">Супермаркет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_tent_01</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_tent_02</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_tent_03</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_traffic_signs_01</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_traffic_signs_02</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_traffic_signs_03</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_traffic_signs_04</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_traffic_signs_05</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_traffic_signs_06</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_tv_tower</Data></Cell><Cell><Data ss:Type="String">Телебашня</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_vase_01</Data></Cell><Cell><Data ss:Type="String">Ваза</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_vase_02</Data></Cell><Cell><Data ss:Type="String">Ваза</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_vase_03</Data></Cell><Cell><Data ss:Type="String">Ваза</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_vase_04</Data></Cell><Cell><Data ss:Type="String">Ваза</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ar_vorota_01</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">arv_base</Data></Cell><Cell><Data ss:Type="String">Бронетранспортёр «Страйкер»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">babacopra</Data></Cell><Cell><Data ss:Type="String">Сваебойная машина</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_01</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_02</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_03</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_04</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_05</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_06</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_07</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_08</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_09</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bench_10</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">biotyalet</Data></Cell><Cell><Data ss:Type="String">Биотуалет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">blackhawk_nurs</Data></Cell><Cell><Data ss:Type="String">Вертолёт «Блэк Хок»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bmp1_base</Data></Cell><Cell><Data ss:Type="String">БМП-1</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bochka_blue</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bochka1_blue</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bochka_green</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bochka1_green</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bochka_red</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bochka1_red</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">body_cloth_01</Data></Cell><Cell><Data ss:Type="String">Накрытое тело</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">body_cloth_02</Data></Cell><Cell><Data ss:Type="String">Накрытое тело</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">body_cloth_03</Data></Cell><Cell><Data ss:Type="String">Накрытое тело</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">body_cloth_04</Data></Cell><Cell><Data ss:Type="String">Накрытое тело</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">bradley_base</Data></Cell><Cell><Data ss:Type="String">БМП «Брэдли»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">btr70</Data></Cell><Cell><Data ss:Type="String">БТР-70</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">buss_stop_01</Data></Cell><Cell><Data ss:Type="String">Автобусная остановка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">buss_stop_02</Data></Cell><Cell><Data ss:Type="String">Автобусная остановка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">buss_stop_03</Data></Cell><Cell><Data ss:Type="String">Автобусная остановка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">buss_stop_sign</Data></Cell><Cell><Data ss:Type="String">Знак остановки</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">car_fiat_old</Data></Cell><Cell><Data ss:Type="String">Старый автомобиль</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">car_mazda_old</Data></Cell><Cell><Data ss:Type="String">Старый автомобиль</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">car_minivan_old</Data></Cell><Cell><Data ss:Type="String">Старый микроавтобус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">car_plymouth_old_01</Data></Cell><Cell><Data ss:Type="String">Старый автомобиль</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">car_plymouth_old_02</Data></Cell><Cell><Data ss:Type="String">Старый автомобиль</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">catamaran_01</Data></Cell><Cell><Data ss:Type="String">Катамаран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">catamaran_02</Data></Cell><Cell><Data ss:Type="String">Катамаран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">catamaran_03</Data></Cell><Cell><Data ss:Type="String">Катамаран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">chinook</Data></Cell><Cell><Data ss:Type="String">Вертолёт «Чинук»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_barrel_bk_01</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_barrel_cr_01</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_barrel_cr_02</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_barrel_old_01</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_barrel_red_01</Data></Cell><Cell><Data ss:Type="String">Бочка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_barrier</Data></Cell><Cell><Data ss:Type="String">Шлагбаум</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_bench</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_bench01</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_bench02</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_bench03</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_bet_block</Data></Cell><Cell><Data ss:Type="String">Бетонный блок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_01</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_02</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_03</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_04</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_05</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_06</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_07</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_08</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_09</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_10</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_11</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_12</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_13</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_14</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_billboards_15</Data></Cell><Cell><Data ss:Type="String">Рекламный щит</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_chair_01</Data></Cell><Cell><Data ss:Type="String">Стул</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_chipper</Data></Cell><Cell><Data ss:Type="String">Отбойник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_cistern_balloon</Data></Cell><Cell><Data ss:Type="String">Цистерна</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_cistern_pimp</Data></Cell><Cell><Data ss:Type="String">Цистерна</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_cistern_pipe01</Data></Cell><Cell><Data ss:Type="String">Трубопровод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_cistern_pipe02</Data></Cell><Cell><Data ss:Type="String">Трубопровод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_cistern_pipe03</Data></Cell><Cell><Data ss:Type="String">Трубопровод</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_crossing</Data></Cell><Cell><Data ss:Type="String">Переезд</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_crotch</Data></Cell><Cell><Data ss:Type="String">Железнодорожная стрелка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_flowerbed_01</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_flowerbed_02</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_flowerbed_03</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_flowerbed_04</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_flowerbed_05</Data></Cell><Cell><Data ss:Type="String">Клумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_fountain01</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_fountain02</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_fountain03</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_high_voltage</Data></Cell><Cell><Data ss:Type="String">Опора ЛЭП</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_oil_derrick</Data></Cell><Cell><Data ss:Type="String">Нефтяная вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_oil_pump</Data></Cell><Cell><Data ss:Type="String">Нефтяная качалка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_oilcan_01</Data></Cell><Cell><Data ss:Type="String">Канистра</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_pole_01</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_pole_02</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_01</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_02</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_03</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_04</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_05</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_06</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_07</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_08</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_09</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_publicity_posts_10</Data></Cell><Cell><Data ss:Type="String">Афишная тумба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_radar</Data></Cell><Cell><Data ss:Type="String">Радар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_electricpost_01</Data></Cell><Cell><Data ss:Type="String">Железнодорожный столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_electricpost_02</Data></Cell><Cell><Data ss:Type="String">Железнодорожный столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_lights_01</Data></Cell><Cell><Data ss:Type="String">Сигнальные огни</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_lights_02</Data></Cell><Cell><Data ss:Type="String">Сигнальные огни</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_lights_03</Data></Cell><Cell><Data ss:Type="String">Сигнальные огни</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_post_01</Data></Cell><Cell><Data ss:Type="String">Железнодорожный столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_post_02</Data></Cell><Cell><Data ss:Type="String">Железнодорожный столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_post_03</Data></Cell><Cell><Data ss:Type="String">Железнодорожный столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_sign_01</Data></Cell><Cell><Data ss:Type="String">Железнодорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_sign_02</Data></Cell><Cell><Data ss:Type="String">Железнодорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_railway_towerlights_01</Data></Cell><Cell><Data ss:Type="String">Сигнальные огни</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_refuse_bin01</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_refuse_bin02</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_refuse_container01</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_refuse_container02</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_rels</Data></Cell><Cell><Data ss:Type="String">Железнодорожный путь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_rels_turn</Data></Cell><Cell><Data ss:Type="String">Железнодорожный путь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_barrier_01</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_frame_01</Data></Cell><Cell><Data ss:Type="String">Дорожная опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_frame_02</Data></Cell><Cell><Data ss:Type="String">Дорожная опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_frame_03</Data></Cell><Cell><Data ss:Type="String">Дорожная опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_frame_04</Data></Cell><Cell><Data ss:Type="String">Дорожная опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_frame_05</Data></Cell><Cell><Data ss:Type="String">Дорожная опора</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_hedge_01</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_hedge_02</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_hedge_03</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_01</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_02</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_03</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_04</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_05</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_06</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_07</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_08</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_09</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_10</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_11</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_12</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_13</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_14</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_15</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_16</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_17</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_18</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_19</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_20</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_21</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_22</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_23</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_24</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_25</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_26</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_27</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_28</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_29</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_30</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_road_signs_31</Data></Cell><Cell><Data ss:Type="String">Дорожный знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_sandbox_01</Data></Cell><Cell><Data ss:Type="String">Песочница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_sandbox_02</Data></Cell><Cell><Data ss:Type="String">Песочница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_slide</Data></Cell><Cell><Data ss:Type="String">Горка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_column01</Data></Cell><Cell><Data ss:Type="String">Колонна</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_column02</Data></Cell><Cell><Data ss:Type="String">Колонна</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_lamp01</Data></Cell><Cell><Data ss:Type="String">Уличный фонарь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_lamp02</Data></Cell><Cell><Data ss:Type="String">Уличный фонарь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_lamp03</Data></Cell><Cell><Data ss:Type="String">Уличный фонарь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_lamp04</Data></Cell><Cell><Data ss:Type="String">Уличный фонарь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_street_lamp05</Data></Cell><Cell><Data ss:Type="String">Уличный фонарь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_swing_01</Data></Cell><Cell><Data ss:Type="String">Качели</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_swing_02</Data></Cell><Cell><Data ss:Type="String">Качели</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_telephone_box01</Data></Cell><Cell><Data ss:Type="String">Телефонная будка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights01</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights02</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights03</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights04</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights04_01</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights05</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights05_01</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights06</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_traffic_lights06_01</Data></Cell><Cell><Data ss:Type="String">Светофор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_transformator</Data></Cell><Cell><Data ss:Type="String">Трансформатор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_transformator_01</Data></Cell><Cell><Data ss:Type="String">Трансформатор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_transformator_02</Data></Cell><Cell><Data ss:Type="String">Трансформатор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_tree_bed01</Data></Cell><Cell><Data ss:Type="String">Приствольная решётка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_tree_bed02</Data></Cell><Cell><Data ss:Type="String">Приствольная решётка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_water_tower_01</Data></Cell><Cell><Data ss:Type="String">Водонапорная башня</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">com_windmill</Data></Cell><Cell><Data ss:Type="String">Ветряная мельница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">container_red</Data></Cell><Cell><Data ss:Type="String">Грузовой контейнер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">container_red_door</Data></Cell><Cell><Data ss:Type="String">Дверь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">container_yellow</Data></Cell><Cell><Data ss:Type="String">Грузовой контейнер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">corner45_meshok</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">corner90_meshok</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">crusader</Data></Cell><Cell><Data ss:Type="String">САУ «Крусейдер»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_02_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_02_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_03</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_03_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_03_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_04</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_04_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_04_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_05_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_beton_set_05_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_der_set_01_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_der_set_01_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_der_set_02_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_der_set_02_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_glin_set_01_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_glin_set_01_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_spec_set_01_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_spec_set_01_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_spec_set_03_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_spec_set_03_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_stone_set_close</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dor_stone_set_open</Data></Cell><Cell><Data ss:Type="String">Калитка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dot</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dot_osnov</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dustbin_01</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dustbin_02</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dustbin_03</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">dustbin_04</Data></Cell><Cell><Data ss:Type="String">Мусорный бак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">electrictrain</Data></Cell><Cell><Data ss:Type="String">Электропоезд</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">electrictrain02</Data></Cell><Cell><Data ss:Type="String">Электропоезд</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">excavator</Data></Cell><Cell><Data ss:Type="String">Экскаватор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">fountain_01</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">fountain_02</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">fountain_03</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">fountain_04</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">fountain_05</Data></Cell><Cell><Data ss:Type="String">Фонтан</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_01_carwash</Data></Cell><Cell><Data ss:Type="String">Автомойка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_01_kassa</Data></Cell><Cell><Data ss:Type="String">Касса АЗС</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_01_main</Data></Cell><Cell><Data ss:Type="String">Автозаправочная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_01_sign</Data></Cell><Cell><Data ss:Type="String">Щит АЗС</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_coca</Data></Cell><Cell><Data ss:Type="String">Автомат с напитками</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_kanistra_01</Data></Cell><Cell><Data ss:Type="String">Канистра</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_kanistra_02</Data></Cell><Cell><Data ss:Type="String">Канистра</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_kanistra_03</Data></Cell><Cell><Data ss:Type="String">Канистра</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_kass</Data></Cell><Cell><Data ss:Type="String">Касса АЗС</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_kolonka</Data></Cell><Cell><Data ss:Type="String">Заправочная колонка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_shit</Data></Cell><Cell><Data ss:Type="String">Щит АЗС</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">gasstation_toylet</Data></Cell><Cell><Data ss:Type="String">Туалет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">hummer_gun</Data></Cell><Cell><Data ss:Type="String">«Хамви»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_01</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_02</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_04</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_05</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_06</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_07</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_08</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_09</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_10</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_11</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_12</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_13</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_14</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_15</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_16</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kamen_17</Data></Cell><Cell><Data ss:Type="String">Камень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kiowa_nurs</Data></Cell><Cell><Data ss:Type="String">Вертолёт «Кайова»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran</Data></Cell><Cell><Data ss:Type="String">Кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_01</Data></Cell><Cell><Data ss:Type="String">Кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_car_01</Data></Cell><Cell><Data ss:Type="String">Автокран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_port</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_port_01</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_port_02</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_port_03</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_port_04</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">kran_port_railroad</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blindage_blindage_01</Data></Cell><Cell><Data ss:Type="String">Блиндаж</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blindage_object_01</Data></Cell><Cell><Data ss:Type="String">Блиндаж</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blindage_object_02</Data></Cell><Cell><Data ss:Type="String">Блиндаж</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blindage_object_03</Data></Cell><Cell><Data ss:Type="String">Блиндаж</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blindage_sant_01</Data></Cell><Cell><Data ss:Type="String">Блиндаж</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_barrier</Data></Cell><Cell><Data ss:Type="String">Заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_barrierstone</Data></Cell><Cell><Data ss:Type="String">Заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_blockstone</Data></Cell><Cell><Data ss:Type="String">Заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_house</Data></Cell><Cell><Data ss:Type="String">Блокпост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_object_01</Data></Cell><Cell><Data ss:Type="String">Блокпост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_object_02</Data></Cell><Cell><Data ss:Type="String">Блокпост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_object_03</Data></Cell><Cell><Data ss:Type="String">Блокпост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_sant</Data></Cell><Cell><Data ss:Type="String">Блокпост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_blockpost_trash</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_okop_okop_01</Data></Cell><Cell><Data ss:Type="String">Окоп</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_okop_okop_02</Data></Cell><Cell><Data ss:Type="String">Окоп</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_okop_okop_03</Data></Cell><Cell><Data ss:Type="String">Окоп</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_okop_sant_01</Data></Cell><Cell><Data ss:Type="String">Окоп</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_okop_sant_02</Data></Cell><Cell><Data ss:Type="String">Окоп</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_okop_sant_03</Data></Cell><Cell><Data ss:Type="String">Окоп</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_radar_station_antena</Data></Cell><Cell><Data ss:Type="String">Антенна РЛС</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_radar_station_house_01</Data></Cell><Cell><Data ss:Type="String">Радиолокационная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_radar_station_house_02</Data></Cell><Cell><Data ss:Type="String">Радиолокационная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_radar_station_zabor</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_01</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_02</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_03</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_04</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_05</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_06</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_07</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_08</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_09</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_10</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_11</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_12</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_13</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_14</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_15</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_16</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp_17</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_01</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_02</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_03</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_04</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_05</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_07</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_camp2_08</Data></Cell><Cell><Data ss:Type="String">Полевой лагерь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_commandcenter</Data></Cell><Cell><Data ss:Type="String">Командный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_commandcenter_01</Data></Cell><Cell><Data ss:Type="String">Командный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_commandcenter_02</Data></Cell><Cell><Data ss:Type="String">Командный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_commandcenter_04</Data></Cell><Cell><Data ss:Type="String">Командный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_commandcenter_07</Data></Cell><Cell><Data ss:Type="String">Командный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_commandcenterstage0</Data></Cell><Cell><Data ss:Type="String">Командный пункт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_01</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_osnov_01</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_osnov_01_obj_01</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_osnov_01_obj_02</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_osnov_01_obj_03</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_osnov_01_obj_04</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_dot_osnov_01_obj_05</Data></Cell><Cell><Data ss:Type="String">Долговременная огневая точка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_hellpad</Data></Cell><Cell><Data ss:Type="String">Вертолётная площадка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_hellpad_01</Data></Cell><Cell><Data ss:Type="String">Вертолётная площадка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_medicalcenter</Data></Cell><Cell><Data ss:Type="String">Полевой госпиталь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_medicalcenter_01</Data></Cell><Cell><Data ss:Type="String">Полевой госпиталь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_medicalcenter_02</Data></Cell><Cell><Data ss:Type="String">Полевой госпиталь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_medicalcenter_04</Data></Cell><Cell><Data ss:Type="String">Полевой госпиталь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_medicalcenterstage0</Data></Cell><Cell><Data ss:Type="String">Полевой госпиталь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_rln</Data></Cell><Cell><Data ss:Type="String">Радиолокационная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_rls</Data></Cell><Cell><Data ss:Type="String">Радиолокационная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_rls2</Data></Cell><Cell><Data ss:Type="String">Радиолокационная станция</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_01</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_01</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_03</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_04</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_05</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_06</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_07</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_08</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_02_obj_09</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_01</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_03</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_04</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_05</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_06</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_07</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_08</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_09</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_10</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_11</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_12</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_13</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_14</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_obj_15</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_01</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_03</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_04</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_05</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_06</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_07</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_08</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_09</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_10</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_01_obj_11</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj__02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_01</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_02</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_03</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_04</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_05</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_06</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_07</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_08</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_09</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_10</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_11</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_warhouse_osnov_02_obj_12</Data></Cell><Cell><Data ss:Type="String">Склад</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_watchtower_01</Data></Cell><Cell><Data ss:Type="String">Сторожевая вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_watchtower_01_obj_01</Data></Cell><Cell><Data ss:Type="String">Сторожевая вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_watchtower_01_obj_02</Data></Cell><Cell><Data ss:Type="String">Сторожевая вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_watchtower_01_obj_03</Data></Cell><Cell><Data ss:Type="String">Сторожевая вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">loc_us_watchtower_01_obj_04</Data></Cell><Cell><Data ss:Type="String">Сторожевая вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">m113_arm</Data></Cell><Cell><Data ss:Type="String">Бронетранспортёр M113</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">m817_passenger</Data></Cell><Cell><Data ss:Type="String">Армейский грузовик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">mil_garage_01</Data></Cell><Cell><Data ss:Type="String">Гараж</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">paperstall_01</Data></Cell><Cell><Data ss:Type="String">Газетный киоск</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">paperstall_02</Data></Cell><Cell><Data ss:Type="String">Газетный киоск</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">paperstall_03</Data></Cell><Cell><Data ss:Type="String">Газетный киоск</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">pl_c130</Data></Cell><Cell><Data ss:Type="String">Транспортный самолёт</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">pl_hawker800</Data></Cell><Cell><Data ss:Type="String">«Хокер-800»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">pl_boing747</Data></Cell><Cell><Data ss:Type="String">«Боинг-747»</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_01</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_02</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_03</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_04</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_05</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_06</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_07</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_08</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_09</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_10</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_11</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_12</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_13</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_14</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_15</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_16</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_17</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_18</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_19</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_20</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_21</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_22</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_23</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_24</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_25</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_26</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_27</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_28</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">plaza_29</Data></Cell><Cell><Data ss:Type="String">Площадь</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_border_pier</Data></Cell><Cell><Data ss:Type="String">Причал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_bridge</Data></Cell><Cell><Data ss:Type="String">Мост</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_cargo_pier</Data></Cell><Cell><Data ss:Type="String">Грузовой причал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_cargo_pier_edge</Data></Cell><Cell><Data ss:Type="String">Грузовой причал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_container_crane</Data></Cell><Cell><Data ss:Type="String">Контейнерный кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_crane</Data></Cell><Cell><Data ss:Type="String">Портовый кран</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_drown_ship_01</Data></Cell><Cell><Data ss:Type="String">Затонувшее судно</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_drown_ship_02</Data></Cell><Cell><Data ss:Type="String">Затонувшее судно</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_liner</Data></Cell><Cell><Data ss:Type="String">Пассажирский лайнер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_pier_01</Data></Cell><Cell><Data ss:Type="String">Причал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_pier_02</Data></Cell><Cell><Data ss:Type="String">Причал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_yacht</Data></Cell><Cell><Data ss:Type="String">Яхта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">port_yacht_pier</Data></Cell><Cell><Data ss:Type="String">Причал</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_bort_1</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_bort_2</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_bort_3</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_bort_4</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_bort_5</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_bort_6</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_danger_1</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_danger_2</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_granica_front</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_granica_left</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_granica_rigth</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_konus_1</Data></Cell><Cell><Data ss:Type="String">Дорожный конус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_konus_2</Data></Cell><Cell><Data ss:Type="String">Дорожный конус</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_stolb</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_trinoga</Data></Cell><Cell><Data ss:Type="String">Дорожное заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_vnimanie_1</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_vnimanie_2</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_znak_1</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_znak_2</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_znak_3</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">road_stop_znak_4</Data></Cell><Cell><Data ss:Type="String">Предупреждающий знак</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_01</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_02</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_03</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_04</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_05</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_06</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">roof_device_07</Data></Cell><Cell><Data ss:Type="String">Оборудование на крыше</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ruins_01</Data></Cell><Cell><Data ss:Type="String">Развалины</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">sack_dark_01</Data></Cell><Cell><Data ss:Type="String">Мешок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">sack_pale_01</Data></Cell><Cell><Data ss:Type="String">Мешок</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">scooter</Data></Cell><Cell><Data ss:Type="String">Скутер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">skameika</Data></Cell><Cell><Data ss:Type="String">Скамейка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">sortir</Data></Cell><Cell><Data ss:Type="String">Туалет</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stapel_02</Data></Cell><Cell><Data ss:Type="String">Стапель</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stol</Data></Cell><Cell><Data ss:Type="String">Стол</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stolb_beton_set_02</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stolb_beton_set_03</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stolb_beton_set_04</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stolb_stone_set01</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_barak</Data></Cell><Cell><Data ss:Type="String">Бытовка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_betonomeshalka</Data></Cell><Cell><Data ss:Type="String">Бетономешалка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_betonomeshalka_01</Data></Cell><Cell><Data ss:Type="String">Бетономешалка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_bochki</Data></Cell><Cell><Data ss:Type="String">Бочки</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_lesa</Data></Cell><Cell><Data ss:Type="String">Строительные леса</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_lesa_01</Data></Cell><Cell><Data ss:Type="String">Строительные леса</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_lesa_02.mld</Data></Cell><Cell><Data ss:Type="String">Строительные леса</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_lesa_03.mld</Data></Cell><Cell><Data ss:Type="String">Строительные леса</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_lesa_04.mld</Data></Cell><Cell><Data ss:Type="String">Строительные леса</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_lestnicy</Data></Cell><Cell><Data ss:Type="String">Лестница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka_01</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka_02</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka_03</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka_04</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka_05</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_nedostroyka_06</Data></Cell><Cell><Data ss:Type="String">Недостроенное здание</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_plita_01</Data></Cell><Cell><Data ss:Type="String">Бетонная плита</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_plita_02</Data></Cell><Cell><Data ss:Type="String">Бетонная плита</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_plita_03</Data></Cell><Cell><Data ss:Type="String">Бетонная плита</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_plita_04</Data></Cell><Cell><Data ss:Type="String">Бетонная плита</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_podpiralka</Data></Cell><Cell><Data ss:Type="String">Подпорка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_tachka</Data></Cell><Cell><Data ss:Type="String">Тачка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_trash_01</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_trash_02</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_trash_armatura_01</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_trash_armatura_02</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_trash_wood_01</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_trash_wood_02</Data></Cell><Cell><Data ss:Type="String">Мусор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_truba_01</Data></Cell><Cell><Data ss:Type="String">Труба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_truba_02</Data></Cell><Cell><Data ss:Type="String">Труба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_truba_03</Data></Cell><Cell><Data ss:Type="String">Труба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_truba_04</Data></Cell><Cell><Data ss:Type="String">Труба</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_zabor</Data></Cell><Cell><Data ss:Type="String">Ограда</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">stroyka_zabor_stolb</Data></Cell><Cell><Data ss:Type="String">Столб</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">styl</Data></Cell><Cell><Data ss:Type="String">Стул</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tomb_01</Data></Cell><Cell><Data ss:Type="String">Могила</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tomb_02</Data></Cell><Cell><Data ss:Type="String">Могила</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tomb_03</Data></Cell><Cell><Data ss:Type="String">Могила</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">t72_base</Data></Cell><Cell><Data ss:Type="String">Танк Т-72</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush01a</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush01b</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush01c</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush02a</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush02b</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush02c</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush03a</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush03b</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush03c</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush03d</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush04a</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush04b</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush04c</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush05a</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush05b</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush05c</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush06</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush07</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush07_2</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush08</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush08_2</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush09</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush09_2</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush10</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush10_2</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush11</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush12</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_bush13</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_cypress_01</Data></Cell><Cell><Data ss:Type="String">Кипарис</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_cypress_02</Data></Cell><Cell><Data ss:Type="String">Кипарис</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_cypress_03</Data></Cell><Cell><Data ss:Type="String">Кипарис</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_01</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_02</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_03</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_04</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_05</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_06</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_07</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_08</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytree_09</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytreesmall_01</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytreesmall_02</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytreesmall_03</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytreesmall_04</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_drytreesmall_05</Data></Cell><Cell><Data ss:Type="String">Сухое дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_01</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_01_01</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_01_02</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_01_03</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_01_04</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_02</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_02_01</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_02_02</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_02_03</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_kust_02_04</Data></Cell><Cell><Data ss:Type="String">Кустарник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_leafstree_01</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_leafstree_02</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_leafstree_03</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_leafstree_04</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_leafstree_05</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm01_01</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm01_02</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm01_03</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm02_01</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm02_02</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm02_03</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm03_01</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm03_02</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm03_03</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm04_01</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm04_02</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm04_03</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm05_01</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm05_02</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_palm05_03</Data></Cell><Cell><Data ss:Type="String">Пальма</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree01a</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree01b</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree02a</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree02b</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree03a</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree04a</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree04b</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree04c</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree05</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree06</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree07</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree08</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tr_tree09</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tractor</Data></Cell><Cell><Data ss:Type="String">Трактор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tractor02</Data></Cell><Cell><Data ss:Type="String">Трактор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tractor03</Data></Cell><Cell><Data ss:Type="String">Трактор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainplatform01</Data></Cell><Cell><Data ss:Type="String">Железнодорожная платформа</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainplatform02</Data></Cell><Cell><Data ss:Type="String">Железнодорожная платформа</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon02</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon03</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon04</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon04e</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon05</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon05e</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon06</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon06e</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">trainwaggon07</Data></Cell><Cell><Data ss:Type="String">Вагон</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">tree0</Data></Cell><Cell><Data ss:Type="String">Дерево</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_bet_barrier_01</Data></Cell><Cell><Data ss:Type="String">Заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_bet_wall</Data></Cell><Cell><Data ss:Type="String">Стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_condition_01</Data></Cell><Cell><Data ss:Type="String">Кондиционер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_crate_01</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_crate_02</Data></Cell><Cell><Data ss:Type="String">Ящик</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_flag_01</Data></Cell><Cell><Data ss:Type="String">Флаг США</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_ladder_01</Data></Cell><Cell><Data ss:Type="String">Лестница</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_barrier</Data></Cell><Cell><Data ss:Type="String">Заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_container_01</Data></Cell><Cell><Data ss:Type="String">Грузовой контейнер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_container_02</Data></Cell><Cell><Data ss:Type="String">Грузовой контейнер</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_entrance_02</Data></Cell><Cell><Data ss:Type="String">Въезд на базу</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_hangar_02</Data></Cell><Cell><Data ss:Type="String">Ангар</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_tent_01</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_tent_02</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_tent_03</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_tent_04</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_mil_tent_05</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_parantenn_01</Data></Cell><Cell><Data ss:Type="String">Спутниковая антенна</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_penthouse</Data></Cell><Cell><Data ss:Type="String">Навес</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_pm_barrier</Data></Cell><Cell><Data ss:Type="String">Заграждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_pm_wall_01</Data></Cell><Cell><Data ss:Type="String">Стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_tent_brown_01</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_tent_green_01</Data></Cell><Cell><Data ss:Type="String">Палатка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_brusya</Data></Cell><Cell><Data ss:Type="String">Брусья</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_dorozhka</Data></Cell><Cell><Data ss:Type="String">Полоса препятствий</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_target_01</Data></Cell><Cell><Data ss:Type="String">Мишень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_target_02</Data></Cell><Cell><Data ss:Type="String">Мишень</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_turnik</Data></Cell><Cell><Data ss:Type="String">Турник</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_vyshka</Data></Cell><Cell><Data ss:Type="String">Вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_training_camp_01_wall</Data></Cell><Cell><Data ss:Type="String">Стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">us_watchtower_03</Data></Cell><Cell><Data ss:Type="String">Сторожевая вышка</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_02_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_02_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_03_01</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_03_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_03_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_04</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_04_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_04_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_05_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_beton_set_05_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_der_set_01_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_der_set_01_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_der_set_02_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_der_set_02_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_glin_set_01_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_glin_set_01_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_spec_set_01_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_spec_set_01_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_spec_set_03_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_spec_set_03_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_stone_set_01_close</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">vor_stone_set_01_open</Data></Cell><Cell><Data ss:Type="String">Ворота</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">yacht01</Data></Cell><Cell><Data ss:Type="String">Яхта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">yacht02</Data></Cell><Cell><Data ss:Type="String">Яхта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">yacht03</Data></Cell><Cell><Data ss:Type="String">Яхта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">yacht04</Data></Cell><Cell><Data ss:Type="String">Яхта</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_01_01</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_01_02</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_01_03</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_01_04</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_01_05</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_02_01</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_02_02</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_02_03</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_02_04</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_02_05</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_02_06</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_03_01</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_03_02</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_03_03</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_03_04</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_03_05</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_01</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_02</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_03</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_04</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_05</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_06</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_07</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_08</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_09</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_10</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_11</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_12</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_13</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_14</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_04_15</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_05_01</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_05_02</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_05_03</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_05_04</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_beton_set_05_05</Data></Cell><Cell><Data ss:Type="String">Бетонный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_01_01</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_01_02</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_01_03</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_01_04</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_01_05</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_02_01</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_02_02</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_02_03</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_02_04</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_der_set_02_05</Data></Cell><Cell><Data ss:Type="String">Деревянный забор</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set01_01</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set01_02</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set01_03</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set01_04</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set01_05</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set02_01</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set02_02</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set02_03</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set02_04</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_dorogr_set02_05</Data></Cell><Cell><Data ss:Type="String">Дорожное ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set01_01</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set01_02</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set01_03</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set01_04</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set01_05</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set03_01</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set03_02</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set03_03</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set03_04</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_glin_set03_05</Data></Cell><Cell><Data ss:Type="String">Глинобитная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_meshok_01</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_meshok_02</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_meshok_03</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_meshok_04</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_meshok_05</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_meshok_end</Data></Cell><Cell><Data ss:Type="String">Бруствер из мешков с песком</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_01</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_02</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_03</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_04</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_05</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_high_01</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_provoloka_high_02</Data></Cell><Cell><Data ss:Type="String">Колючая проволока</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set01_01</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set01_02</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set01_03</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set01_04</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set01_05</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set03_01</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set03_02</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set03_03</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set03_04</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_spec_set03_05</Data></Cell><Cell><Data ss:Type="String">Ограждение</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_stone_set01_01</Data></Cell><Cell><Data ss:Type="String">Каменная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_stone_set01_02</Data></Cell><Cell><Data ss:Type="String">Каменная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_stone_set01_03</Data></Cell><Cell><Data ss:Type="String">Каменная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_stone_set01_04</Data></Cell><Cell><Data ss:Type="String">Каменная стена</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">zab_stone_set01_05</Data></Cell><Cell><Data ss:Type="String">Каменная стена</Data></Cell></Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>

@@ -954,7 +954,7 @@
     <Cell><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
@@ -986,7 +986,7 @@
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
@@ -1002,7 +1002,7 @@
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_metis</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_infantry_ptur_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
     <Cell><Data ss:Type="String">pmc_at</Data></Cell>
@@ -1117,7 +1117,7 @@
     <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
     <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
     <Cell><Data ss:Type="String">us_smaw_grenadier</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_ptur_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1133,7 +1133,7 @@
     <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
     <Cell><Data ss:Type="String">wto_us_infantry_rifle2</Data></Cell>
     <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">wto_fire_team_en</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1149,7 +1149,7 @@
     <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
     <Cell><Data ss:Type="String">us_mortar_01</Data></Cell>
     <Cell><Data ss:Type="String">wto_us_infantry_rifle2</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">wto_fire_team_en</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1166,7 +1166,7 @@
     <Cell><Data ss:Type="String">us_mg_team_m60_01</Data></Cell>
     <Cell><Data ss:Type="String">us_mg_team_m60_02</Data></Cell>
     <Cell><Data ss:Type="String">us_mg_team_m60_02</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_infantry_voices</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">wto_us_mgteam</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1407,7 +1407,7 @@
     <Cell><Data ss:Type="String">us_pmc_02__v95__ginf_c4</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_m16lcu__v95__ginf_c4</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_m240__v95__ginf_c4</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
@@ -1423,7 +1423,7 @@
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
@@ -1439,7 +1439,7 @@
     <Cell><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
@@ -1827,7 +1827,7 @@
     <Cell><Data ss:Type="String">mog93_mg</Data></Cell>
     <Cell><Data ss:Type="String">wto_us_rangers_m240</Data></Cell>
     <Cell><Data ss:Type="String">wto_us_rangers_m60</Data></Cell>
-    <Cell ss:Index="14"><Data ss:Type="String">us_ranger_voices</Data></Cell>
+    <Cell ss:Index="14"><Data ss:Type="String">wto_us_mgteam</Data></Cell>
     <Cell><Data ss:Type="String">none</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">commando</Data></Cell>
@@ -1869,7 +1869,7 @@
     <Cell><Data ss:Type="String">us_pmc_02__v95__ginf_c4</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_03__v95__ginf_c4</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_m79__v95__ginf_c4</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
@@ -1886,7 +1886,7 @@
     <Cell><Data ss:Type="String">us_pmc_02__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
     <Cell><Data ss:Type="String">us_pmc_03__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
     <Cell><Data ss:Type="String">wto_pmc_rpk74m__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_ranger_voices</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">pmc</Data></Cell>
