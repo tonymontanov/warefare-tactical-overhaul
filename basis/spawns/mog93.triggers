@@ -1,15 +1,15 @@
 <Root>
-    <Variable name="landed" type="int" default="0" />
-    <Variable name="hold" type="int" default="0" />
-    <Variable name="convoy" type="int" default="0" />
-    <Variable name="evac" type="int" default="0" />
-    <Variable name="cross" type="int" default="0" />
-    <Variable name="loaded" type="int" default="0" />
-    <Variable name="boarded" type="int" default="0" />
-    <Variable name="departed" type="int" default="0" />
+    <Variable name="aboard_assault" type="int" default="0" />
     <Variable name="aboard_detained1" type="int" default="0" />
     <Variable name="aboard_detained2" type="int" default="0" />
-    <Variable name="aboard_assault" type="int" default="0" />
+    <Variable name="boarded" type="int" default="0" />
+    <Variable name="convoy" type="int" default="0" />
+    <Variable name="cross" type="int" default="0" />
+    <Variable name="departed" type="int" default="0" />
+    <Variable name="evac" type="int" default="0" />
+    <Variable name="hold" type="int" default="0" />
+    <Variable name="landed" type="int" default="0" />
+    <Variable name="loaded" type="int" default="0" />
     <Trigger any="0" active="1" cutsceneActive="1" guid="100">
         <Name>mog93_irene</Name>
         <ExecNumber>1</ExecNumber>
