@@ -2509,20 +2509,6 @@
             <Name>c_triggerTimeOut</Name>
             <Param>31</Param>
         </Condition>
-        <Action guid="1176">
-            <Name>a_showText</Name>
-            <Param>reinforcement</Param>
-        </Action>
-        <Action guid="1178">
-            <Name>a_switchZoneState</Name>
-            <Param>activate</Param>
-            <Param>spawn_start</Param>
-        </Action>
-        <Action guid="1177">
-            <Name>a_callReinforcement</Name>
-            <Param>a3r_reinf2</Param>
-            <Param>spawn_start</Param>
-        </Action>
         <Action guid="772">
             <Name>a_switchTriggerState</Name>
             <Param>activate</Param>

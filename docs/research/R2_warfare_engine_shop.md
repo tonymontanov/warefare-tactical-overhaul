@@ -154,7 +154,8 @@ scripts/ui/GlobalShopUnitManage.txt | ... | Squads | Technics | GlobalBriefYes |
 Замечания:
 
 - `triggers.lua` использует `game.move`, `game.addTimerTrigger`, `game.addEnemyInZoneTrigger`, а `console\utils.lua` — `game.startVtuning`. Этих имён в таблице релизной `game.dll` **нет** (остатки демо-версии; вызов даст ошибку Lua).
-- Сигнатуры известны только там, где есть примеры в скриптах: `game.addXReserve(sysname)`, `game.spawnTank/Car/Heli/Squad(sysname, x, y, z, angle, side)` → id, `game.getZoneRandomPoint(zone)` → x,y,z, `game.squadEnter(squad, container)`, `game.showObject(name, bool)`, `game.getObjectPos(name, true)` → `{x,y}`. Сигнатуры `enableAmmo`/`getAvailableAmmo` **[не проверено]**.
+- Сигнатуры известны только там, где есть примеры в скриптах: `game.addXReserve(sysname)`, `game.spawnTank/Car/Heli/Squad(sysname, x, y, z, angle, side)` → id, `game.getZoneRandomPoint(zone)` → x,y,z, `game.squadEnter(squad, container)`, `game.showObject(name, bool)`, `game.getObjectPos(name, true)` → `{x,y}`. Сигнатура `enableAmmo` не проверена.
+- 25 декабря 2026 года в «Кладе» проверено, что `game.getAvailableAmmo(id)` для ID отряда из `game.spawnSquad` возвращает массив строк с типами боеприпасов. Для трёх M4 с оптикой и одной SDM-R получены `ammo_556`, `inf_hg` и `light_sg`. Количества в этом списке нет.
 
 ### 2.4. Ответы на вопросы задания
 
@@ -384,7 +385,7 @@ end
 2. Точная формула заработка/потери КО в бою (`cost_of_dead`, `command_points`).
 3. Используется ли экран `StatisicAwardsMenu` в игре.
 4. Переживают ли глобальные переменные Lua переход «глобальная карта ↔ бой» в рамках одного запуска.
-5. Вызывается ли `onGameStarted` при загрузке сейва; сигнатуры `game.enableAmmo`, `game.getAvailableAmmo`, `game.getZoneInfo`, `game.createUnitGroup`.
+5. Вызывается ли `onGameStarted` при загрузке сейва; сигнатуры `game.enableAmmo`, `game.getZoneInfo`, `game.createUnitGroup`.
 6. Реальная причина падений при большом числе позиций резерва и фактический потолок.
 7. Отрисуются ли без побочных эффектов дополнительные статичные виджеты, добавленные в `GlobalShop.txt`.
 8. Сопоставление лимита именно с `unit_set` (а не `unit_class`) — определено по совпадению значений, не по коду.

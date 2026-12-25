@@ -292,7 +292,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="51" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="52" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="138"/>
@@ -634,6 +634,12 @@
          html:Size="8" html:Color="#000000">Sergej Zagursky:</Font></B><Font
         html:Face="Tahoma" html:Size="8" html:Color="#000000">&#10;противокумулятивную сетку можно заменить на решетчатые экраны</Font></ss:Data></Comment></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">От былой лёгкости бронетранспортёра после второй доработки мало что осталось. Зато все одиннадцать мест за бронёй сохранены, а огня шестиствольного пулемёта вполне хватает, чтобы прикрыть выход целого отделения.</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_warrior_ptur</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Десерт Уорриор» (сауд., ПТУР)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Раньше при виде танка командир «Уорриора» искал укрытие. Теперь у него есть шесть ракет TOW и все семь мест для десанта. Саудовский экипаж по-прежнему уступает в скорости, точности и темпе стрельбы на 15%.</Data></Cell>
     <Cell ss:StyleID="s69"/>
    </Row>
   </Table>

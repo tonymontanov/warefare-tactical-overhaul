@@ -180,7 +180,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="138" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="139" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="102"/>
    <Column ss:Width="183.75"/>
@@ -1549,6 +1549,16 @@
     <Cell ss:StyleID="s79"><Data ss:Type="String">5.6</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="String">5.2</Data></Cell>
     <Cell ss:StyleID="s73"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">wto_m4</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.425-2.85</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.275-2.625</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">1.125-2.325</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.975-1.95</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">0.75-1.5</Data></Cell>
+    <Cell ss:StyleID="s71"/>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

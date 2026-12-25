@@ -1139,16 +1139,6 @@
             <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="5020">
-            <Name>a_spawnGroupToZone</Name>
-            <Param>supp32</Param>
-            <Param>squad</Param>
-            <Param>us_pmc_atgm_01</Param>
-            <Param>zone_spawnsupp3</Param>
-            <Param>royal_family</Param>
-            <Param>reserve</Param>
-            <Param>prm=?</Param>
-        </Action>
         <Action guid="1450">
             <Name>a_spawnGroupToZone</Name>
             <Param>supp4</Param>
@@ -1188,11 +1178,6 @@
             <Param>supp31</Param>
             <Param>def3</Param>
         </Action>
-        <Action guid="5021">
-            <Name>a_moveGroupToZone</Name>
-            <Param>supp32</Param>
-            <Param>def3</Param>
-        </Action>
         <Action guid="1406">
             <Name>a_moveUnitToZone</Name>
             <Param>us_ammos</Param>
@@ -1206,11 +1191,6 @@
         <Action guid="2253">
             <Name>a_changeGroupBehavior</Name>
             <Param>supp31</Param>
-            <Param>aggressive</Param>
-        </Action>
-        <Action guid="5022">
-            <Name>a_changeGroupBehavior</Name>
-            <Param>supp32</Param>
             <Param>aggressive</Param>
         </Action>
         <Action guid="2013">
@@ -1281,16 +1261,6 @@
             <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
-        <Action guid="5023">
-            <Name>a_spawnGroupToZone</Name>
-            <Param>supp32</Param>
-            <Param>squad</Param>
-            <Param>us_pmc_atgm_01</Param>
-            <Param>zone_spawnsupp3</Param>
-            <Param>usa</Param>
-            <Param>reserve</Param>
-            <Param>prm=?</Param>
-        </Action>
         <Action guid="2349">
             <Name>a_spawnGroupToZone</Name>
             <Param>supp4</Param>
@@ -1314,11 +1284,6 @@
         <Action guid="2357">
             <Name>a_moveGroupToZone</Name>
             <Param>supp31</Param>
-            <Param>def3</Param>
-        </Action>
-        <Action guid="5024">
-            <Name>a_moveGroupToZone</Name>
-            <Param>supp32</Param>
             <Param>def3</Param>
         </Action>
         <Action guid="2709">
@@ -1366,10 +1331,6 @@
             <Name>a_stopGroup</Name>
             <Param>supp31</Param>
         </Action>
-        <Action guid="5025">
-            <Name>a_stopGroup</Name>
-            <Param>supp32</Param>
-        </Action>
         <Action guid="806">
             <Name>a_stopGroup</Name>
             <Param>supp4</Param>
@@ -1383,11 +1344,6 @@
             <Name>a_changeGroupTeam</Name>
             <Param>usa</Param>
             <Param>supp31</Param>
-        </Action>
-        <Action guid="5026">
-            <Name>a_changeGroupTeam</Name>
-            <Param>usa</Param>
-            <Param>supp32</Param>
         </Action>
         <Action guid="696">
             <Name>a_changeGroupTeam</Name>
@@ -1417,10 +1373,6 @@
             <Name>a_stopGroup</Name>
             <Param>supp31</Param>
         </Action>
-        <Action guid="5027">
-            <Name>a_stopGroup</Name>
-            <Param>supp32</Param>
-        </Action>
         <Action guid="2033">
             <Name>a_stopGroup</Name>
             <Param>supp4</Param>
@@ -1434,11 +1386,6 @@
             <Name>a_changeGroupTeam</Name>
             <Param>usa</Param>
             <Param>supp31</Param>
-        </Action>
-        <Action guid="5028">
-            <Name>a_changeGroupTeam</Name>
-            <Param>usa</Param>
-            <Param>supp32</Param>
         </Action>
         <Action guid="2035">
             <Name>a_changeGroupTeam</Name>
@@ -1530,11 +1477,6 @@
             <Param>activate</Param>
             <Param>2895</Param>
         </Action>
-        <Action guid="5310">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5300</Param>
-        </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="2874">
         <Name>start_caravans</Name>
@@ -1544,60 +1486,6 @@
             <Param>2647</Param>
             <Param>deactive</Param>
         </Condition>
-        <Action guid="5311">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5300</Param>
-        </Action>
-        <Action guid="5312">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5301</Param>
-        </Action>
-        <Action guid="5313">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5302</Param>
-        </Action>
-        <Action guid="5314">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5303</Param>
-        </Action>
-        <Action guid="5315">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5304</Param>
-        </Action>
-        <Action guid="5316">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5305</Param>
-        </Action>
-        <Action guid="5317">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5306</Param>
-        </Action>
-        <Action guid="5318">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5307</Param>
-        </Action>
-        <Action guid="5319">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5308</Param>
-        </Action>
-        <Action guid="5320">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5309</Param>
-        </Action>
-        <Action guid="5321">
-            <Name>a_hideZoneIcon</Name>
-            <Param>caravan_patrol6</Param>
-        </Action>
         <Action guid="2579">
             <Name>a_showMessage</Name>
             <Param>mission_camp_miss8</Param>
@@ -3872,331 +3760,6 @@
             <Name>a_moveGroupToBuilding</Name>
             <Param>attackgroup11</Param>
             <Param>house02</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5300">
-        <Name>wto_parcel_open</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5322">
-            <Name>c_teamInZone</Name>
-            <Param>zone_a</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5323">
-            <Name>a_showZoneIcon</Name>
-            <Param>ui\pictures\trigger_pic\escort_stop</Param>
-            <Param>caravan_patrol6</Param>
-            <Param>wto_parcel</Param>
-        </Action>
-        <Action guid="5324">
-            <Name>a_showMessage</Name>
-            <Param>wto_parcel_offer</Param>
-        </Action>
-        <Action guid="5325">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5301</Param>
-        </Action>
-        <Action guid="5326">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5302</Param>
-        </Action>
-        <Action guid="5327">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5303</Param>
-        </Action>
-        <Action guid="5328">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5304</Param>
-        </Action>
-        <Action guid="5329">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5305</Param>
-        </Action>
-        <Action guid="5330">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5306</Param>
-        </Action>
-        <Action guid="5331">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5307</Param>
-        </Action>
-        <Action guid="5332">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5308</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5301">
-        <Name>wto_parcel_supp1</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5333">
-            <Name>c_groupTeam</Name>
-            <Param>supp1</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5334">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp1</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5335">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5302">
-        <Name>wto_parcel_supp1b</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5336">
-            <Name>c_groupTeam</Name>
-            <Param>supp1b</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5337">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp1b</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5338">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5303">
-        <Name>wto_parcel_supp2</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5339">
-            <Name>c_groupTeam</Name>
-            <Param>supp2</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5340">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp2</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5341">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5304">
-        <Name>wto_parcel_supp2b</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5342">
-            <Name>c_groupTeam</Name>
-            <Param>supp2b</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5343">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp2b</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5344">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5305">
-        <Name>wto_parcel_supp3</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5345">
-            <Name>c_groupTeam</Name>
-            <Param>supp3</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5346">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp3</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5347">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5306">
-        <Name>wto_parcel_supp31</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5348">
-            <Name>c_groupTeam</Name>
-            <Param>supp31</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5349">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp31</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5350">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5307">
-        <Name>wto_parcel_supp32</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5351">
-            <Name>c_groupTeam</Name>
-            <Param>supp32</Param>
-            <Param>usa</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Condition guid="5352">
-            <Name>c_groupInZone</Name>
-            <Param>caravan_patrol6</Param>
-            <Param>supp32</Param>
-            <Param>normal</Param>
-        </Condition>
-        <Action guid="5353">
-            <Name>a_switchTriggerState</Name>
-            <Param>activate</Param>
-            <Param>5309</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5308">
-        <Name>wto_parcel_timeout</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5354">
-            <Name>c_triggerTimeOut</Name>
-            <Param>90</Param>
-        </Condition>
-        <Action guid="5355">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5301</Param>
-        </Action>
-        <Action guid="5356">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5302</Param>
-        </Action>
-        <Action guid="5357">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5303</Param>
-        </Action>
-        <Action guid="5358">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5304</Param>
-        </Action>
-        <Action guid="5359">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5305</Param>
-        </Action>
-        <Action guid="5360">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5306</Param>
-        </Action>
-        <Action guid="5361">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5307</Param>
-        </Action>
-        <Action guid="5362">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5309</Param>
-        </Action>
-        <Action guid="5363">
-            <Name>a_hideZoneIcon</Name>
-            <Param>caravan_patrol6</Param>
-        </Action>
-    </Trigger>
-    <Trigger any="0" active="0" cutsceneActive="0" guid="5309">
-        <Name>wto_parcel_reward</Name>
-        <ExecNumber>1</ExecNumber>
-        <Condition guid="5364">
-            <Name>c_triggerTimeOut</Name>
-            <Param>0</Param>
-        </Condition>
-        <Action guid="5365">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5301</Param>
-        </Action>
-        <Action guid="5366">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5302</Param>
-        </Action>
-        <Action guid="5367">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5303</Param>
-        </Action>
-        <Action guid="5368">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5304</Param>
-        </Action>
-        <Action guid="5369">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5305</Param>
-        </Action>
-        <Action guid="5370">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5306</Param>
-        </Action>
-        <Action guid="5371">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5307</Param>
-        </Action>
-        <Action guid="5372">
-            <Name>a_switchTriggerState</Name>
-            <Param>deactivate</Param>
-            <Param>5308</Param>
-        </Action>
-        <Action guid="5373">
-            <Name>a_hideZoneIcon</Name>
-            <Param>caravan_patrol6</Param>
-        </Action>
-        <Action guid="5374">
-            <Name>a_spawnUnitToZone</Name>
-            <Param>wto_parcel_med101</Param>
-            <Param>car</Param>
-            <Param>car_hummer_medical</Param>
-            <Param>caravan_patrol5</Param>
-            <Param>usa</Param>
-            <Param>reserve</Param>
-            <Param>prm=?</Param>
-        </Action>
-        <Action guid="5375">
-            <Name>a_showMessage</Name>
-            <Param>wto_parcel_done</Param>
         </Action>
     </Trigger>
 </Root>

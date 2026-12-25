@@ -1,7 +1,93 @@
 #include "mog93_flow.hpp"
 using namespace mog;
 
+static void checkCamp() {
+    auto doc = xml("basis/spawns/mission_camp.triggers");
+    map<int,set<Strings>> orders;
+    for (auto& t : doc.children) if (t.name == "Trigger") {
+        int id = stoi(t.attr("guid"));
+        REQUIRE(!starts(t.child("Name"), {"wto_parcel"}));
+        for (auto& a : t.children) if (a.name == "Action" || a.name == "Condition") {
+            auto c = a.cmd();
+            for (auto& p : c) REQUIRE(p != "supp32" && !starts(p, {"wto_parcel"}));
+            if (c[0] == "a_switchTriggerState") REQUIRE(stoi(c.at(2)) < 5300 || stoi(c.at(2)) > 5309);
+            if (a.name == "Action") orders[id].insert(c);
+        }
+    }
+    // В обеих версиях наземной колонны остаются две группы ЧВК и машина снабжения.
+    for (int id : {2439, 2909}) {
+        auto& branch = orders.at(id);
+        string team = id == 2439 ? "royal_family" : "usa";
+        REQUIRE(branch.count({"a_spawnGroupToZone","supp3","squad","us_pmc_team_01","zone_spawnsupp34",team,"reserve","prm=?"}));
+        REQUIRE(branch.count({"a_spawnGroupToZone","supp31","squad","us_pmc_team_01","zone_spawnsupp3",team,"reserve","prm=?"}));
+        REQUIRE(branch.count({"a_spawnUnitToZone","us_ammos","car","car_m817_truck","zone_spawnsupp3",team,"reserve","prm=?"}));
+        REQUIRE(branch.count({"a_moveUnitToZone","us_ammos","zone_esc1"}));
+        for (auto& c : branch) if (c[0] == "a_spawnGroupToZone") REQUIRE(c.at(3) != "us_pmc_atgm_01");
+    }
+    REQUIRE(orders.at(2371).count({"a_spawnGroupToZone","supp1b","squad","us_pmc_atgm_01","zone_spawn_heli","royal_family","reserve","prm=?"}));
+    REQUIRE(orders.at(2371).count({"a_enterGroupToTech","supp1b","heli1"}));
+    REQUIRE(orders.at(2891).count({"a_changeGroupTeam","usa","supp1b"}));
+    for (auto table : {"locale/strres","locale/messages"})
+        for (auto& row : rows(table)) REQUIRE(!starts(row[1], {"wto_parcel"}));
+    puts("Camp: ground reinforcements, helicopter ATGM and parcel removal OK");
+}
+
+static void checkSnake() {
+    auto start = byid("scripts/species/spawns").at("a3_region");
+    auto waves = byid("scripts/species/reinforcements");
+    // Проверяем unit_class_counts и unit_class_counts_easy.
+    for (int col : {2,3}) {
+        REQUIRE(start.at(col+1) == "artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:2,armored_transport:1,combat_vehicle:0");
+        REQUIRE(waves.at("a3r_reinf1").at(col) == "artillery:0,infantry:4,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:1");
+    }
+    auto doc = xml("basis/spawns/a3_region.triggers");
+    Mission mission(doc);
+    int calls = 0, notices = 0;
+    for (auto& [id,t] : mission.triggers) for (auto& a : t->children) if (a.name == "Action") {
+        auto c = a.cmd();
+        if (c[0] == "a_callReinforcement") ++calls;
+        if (c == Strings({"a_showText","reinforcement"})) ++notices;
+    }
+    REQUIRE(calls == 1 && notices == 1);
+    mission.on.insert(1604);
+    mission.fire(1604, {"5"});
+    REQUIRE(mission.has({"a_showText","reinforcement"}));
+    REQUIRE(mission.has({"a_callReinforcement","a3r_reinf1","spawn_start"}));
+    REQUIRE(mission.on.count(2035) && mission.on.count(1452));
+    // После второй колонны по-прежнему вылетают оба «Апача».
+    mission.on.insert(1484);
+    mission.fire(1484, {"31"});
+    mission.fire(1927, {"30"});
+    REQUIRE(mission.has({"a_attackZone","usheli1","atk1"}) && mission.has({"a_attackZone","usheli2","atk2"}));
+    puts("Snake: deployment, single reinforcement wave and helicopter attack OK");
+}
+
+static void checkOasis() {
+    auto start = byid("scripts/species/spawns").at("mission3a");
+    auto waves = byid("scripts/species/reinforcements");
+    for (int col : {2,3}) {
+        REQUIRE(start.at(col+1) == "artillery:0,infantry:4,tank:0,helicopter:0,light_vehicle:1,armored_transport:1,combat_vehicle:0");
+        REQUIRE(waves.at("mission3a_police").at(col) == "artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0");
+        REQUIRE(waves.at("mission3a_school").at(col) == "artillery:0,infantry:2,tank:1,helicopter:0,light_vehicle:0,armored_transport:1,combat_vehicle:0");
+        REQUIRE(waves.at("mission3a_judge").at(col) == "artillery:0,infantry:3,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:1");
+    }
+    auto doc = xml("basis/spawns/mission3a.triggers");
+    map<string,string> zones = {{"mission3a_police","spawn_zone_policestation"},
+                               {"mission3a_school","spawn_zone_school"}, {"mission3a_judge","spawn_zone_judge"}};
+    for (auto& t : doc.children) for (auto& a : t.children)
+        if (a.name == "Action" && a.child("Name") == "a_callReinforcement") {
+            auto c = a.cmd();
+            REQUIRE(t.attr("active") == "0" && zones.at(c.at(1)) == c.at(2));
+            zones.erase(c[1]);
+        }
+    REQUIRE(zones.empty());
+    puts("Oasis: deployment and three reinforcement zones OK");
+}
+
 int main() try {
+    checkCamp();
+    checkSnake();
+    checkOasis();
     auto doc = xml("basis/spawns/intro.triggers");
     auto bytes = load("basis/spawns/intro.spawn");
     map<string, Record> zones;

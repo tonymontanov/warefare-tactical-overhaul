@@ -144,7 +144,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="items">
-  <Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="154" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="156" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="150.75"/>
    <Column ss:StyleID="s63" ss:Width="116.25"/>
@@ -1237,6 +1237,20 @@
     <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
     <Cell ss:StyleID="s80"><Data ss:Type="String" x:Ticked="1">-;5.45;&gt;5.45,ЗР</Data></Cell>
     <Cell ss:StyleID="s72"><Data ss:Type="String">5.45;7.62;&gt;7.62,ЗР</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_us_warrior</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_us_warrior_ptur</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">23;30;&gt;30,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;25;&gt;25,РПГ</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">12.7;23;&gt;23,РПГ</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">14.5;23;&gt;23,РПГ</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

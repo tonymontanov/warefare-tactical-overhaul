@@ -67,7 +67,7 @@ foreach ($texture in $textures.Keys) {
         [Text.Encoding]::ASCII.GetString($b,84,4) -cne 'DXT1') { throw "Invalid DDS: $texture" }
 }
 $cards = @{
-    tanks = 'tank_us_challenger2','tank_us_leclerc','tank_us_warrior'
+    tanks = 'tank_us_challenger2','tank_us_leclerc','tank_us_warrior','tank_us_warrior_ptur'
     cars = 'hawker800','car_ural_trailer'
     squads = 'us_delta_sniper_01','saudi_coucil',
         'ar_black_said',
@@ -103,7 +103,7 @@ foreach ($kind in $cards.Keys) {
             [string]::IsNullOrWhiteSpace($names[0].Cell[1].InnerText)) { throw "Missing or duplicate unit / name: $id" }
         Test-Card "tech_pic\$id"
         if ($kind -eq 'tanks') {
-            $extra = if ($id -eq 'tank_us_warrior') { 'gruz' } else { 'bash' }
+            $extra = if ($id -in 'tank_us_warrior','tank_us_warrior_ptur') { 'gruz' } else { 'bash' }
             foreach ($part in 'engine','ekipazh','gun','shassi',$extra) {
                 foreach ($state in '','_black','_red') { Test-Card "ots\${id}_$part$state" }
             }

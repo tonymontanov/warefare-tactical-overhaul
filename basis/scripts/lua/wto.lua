@@ -444,7 +444,7 @@ WTO.SLOTS =
 	-- (tools\native\gen_guns.pl: the same rifle with 20% less scattering of bullets).
 	{ id = "sight", tab = "equipment", title = "Прицельные приспособления", sight = true, options = {
 		{ id = "mech",  title = "Механические", cost = 0, desc = "Штатный механический прицел винтовок." },
-		{ id = "optic", title = "Оптика", cost = 40, speed = 95, desc = "Разброс штурмовых винтовок уменьшается на 20%. Скорость отряда снижается на 5%." },
+		{ id = "optic", title = "Оптика", cost = 40, speed = 95, desc = "Разброс штурмовых винтовок уменьшается на 3 единицы. Скорость отряда снижается на 5%." },
 	} },
 	-- Special equipment: one slot, the options exclude each other (`spec` is the specialty of the squad:
 	-- 0 none, 1 engineer, 2 may call air support). A C-4 charge works through the gun mount inf_c4 of
@@ -462,14 +462,14 @@ WTO.SLOTS =
 		-- healing N/100 times faster (heal.inc: the wait before it and the healing itself); `health` as the armor
 		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, speed = 95, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. -5% к скорости отряда. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
 	} },
-	-- W1. При замене крепления M4 движок переносит запас между ammo_556 и wto_ammo_m4.
+	-- W1. Все штурмовые винтовки с оптикой и без неё используют общий запас ammo_556.
 	-- Варианты с оптикой wto_<mount>_opt создаёт tools\native\gen_guns.pl.
 	-- `import = true`: a trophy or imported weapon, offered only to the PMC (see offered() below).
 	{ id = "rifle", tab = "weapons", title = "Основное оружие: штурмовая винтовка", rifle = true, options = {
-		{ id = "inf_m16",  title = "M16", cost = 0, desc = weaponCard("С этой винтовкой в караул заступают спокойно. Пока карабин M4 ещё молчит, стрелок с M16 уже достаёт до дальнего края улицы.",
-			"5,56 мм", "до 80", "16", "0,075", "1–4", "13") },
-		{ id = "inf_m4",   title = "M4", cost = 40, desc = weaponCard("В дверном проёме цель мелькает на миг. За этот миг карабин успеет выпустить лишнюю пулю, но на длинной улице уступит M16.",
-			"5,56 мм", "до 70", "15", "0,06", "2–5", "12") },
+		{ id = "inf_m16",  title = "M16", cost = 0, desc = weaponCard("Оборону держать до рассвета, а патроны подвезут только утром. M16 бьёт кучнее M4 и бережёт запас за счёт коротких очередей.",
+			"5,56 мм", "до 80", "14", "0,075", "1–3", "11") .. "\nПауза у новичка 2–4 с" },
+		{ id = "inf_m4",   title = "M4", cost = 40, desc = weaponCard("Пока напарник пересекает двор, держите окна под огнём. M4 даёт более длинные очереди с короткими паузами. Разброс и расход патронов выше, чем у M16.",
+			"5,56 мм", "до 80", "16", "0,06", "2–5", "13") .. "\nПауза у новичка 1,5–3 с" },
 		{ id = "inf_hk41", title = "HK", cost = 60, desc = weaponCard("Стрелок с HK первым просит патронов. Причину легко услышать, когда весь отряд открывает огонь.",
 			"5,56 мм", "до 80", "14", "0,05", "3–6", "11") },
 		{ id = "inf_ak101", title = "АК-101", cost = 30, import = true, desc = weaponCard("Калашников, которому подходит патрон от M16. Из четырёх штурмовых винтовок эта кладёт пули кучнее всех.",
@@ -757,6 +757,11 @@ WTO.VEHICLE_FAMILIES =
 		"Динамическая защита лба и крыши, борта башни прочнее, танк быстрее; вооружение как у T-55А." },
 	  weapons = {
 		{ id = "gun", title = "100-мм пушка", desc = "Танковая пушка Д-10Т2С и пулемёты.", variants = { "sw_tank_t55_base", "sw_tank_t55a", "sw_tank_t55mv" } },
+	} },
+	-- W2. Союзная машина сохраняет саудовский экипаж при смене вооружения.
+	{ id = "us_warrior", levels = {}, weapons = {
+		{ id = "gun",  title = "25-мм пушка", desc = "Автоматическая пушка и спаренный пулемёт. Семь мест для десанта.", variants = { "tank_us_warrior" } },
+		{ id = "ptur", title = "Пушка и ПТУР TOW", desc = "К пушке и пулемёту добавляется пусковая установка с шестью ракетами TOW. Все семь мест для десанта сохранены.", variants = { "tank_us_warrior_ptur" } },
 	} },
 	{ id = "warrior", levels = {}, weapons = {
 		{ id = "gun",  title = "25-мм пушка", desc = "Автоматическая пушка и спаренный пулемёт. Берёт до 7 человек.", variants = { "tank_warrior" } },

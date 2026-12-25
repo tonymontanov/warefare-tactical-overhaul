@@ -1349,7 +1349,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">ar_guardian_01</Data></Cell>
     <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2130,7 +2130,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">ar_investigation_01</Data></Cell>
     <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2157,7 +2157,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">ar_investigation_02</Data></Cell>
     <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2184,7 +2184,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">ar_investigation_03</Data></Cell>
     <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2211,7 +2211,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">ar_sapper_01</Data></Cell>
     <Cell><Data ss:Type="String">inf_m4 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2852,7 +2852,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
     <Cell><Data ss:Type="String">inf_atr inf_m4</Data></Cell>
-    <Cell><Data ss:Type="String">inf_atr:4 wto_ammo_m4:120</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4 ammo_556:120</Data></Cell>
     <Cell><Data ss:Type="Number">30</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -2879,7 +2879,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
     <Cell><Data ss:Type="String">inf_stinger inf_m4</Data></Cell>
-    <Cell><Data ss:Type="String">inf_aam:4 wto_ammo_m4:120</Data></Cell>
+    <Cell><Data ss:Type="String">inf_aam:4 ammo_556:120</Data></Cell>
     <Cell><Data ss:Type="Number">30</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -5180,7 +5180,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_cia_op_01</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_beretta9mm inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:240 ammo_9mm:75 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 ammo_9mm:75 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11849,7 +11849,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_01</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11877,7 +11877,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_02</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11905,7 +11905,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_03</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11933,7 +11933,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_04</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11961,7 +11961,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_01</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11989,7 +11989,7 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_02</Data></Cell>
     <Cell><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_m4:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
     <Cell><Data ss:Type="Number">15</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>

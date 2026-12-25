@@ -318,6 +318,18 @@ chooseVehicle(1, "vertolet_uh1h", "Гранатомёт M40", "vertolet_huey_m40
 chooseVehicle(1, "vertolet_oh6_base", "Два M134", "vertolet_oh6_mg")
 chooseVehicle(1, "vertolet_oh6_base", "Два M134 и НУРС", "vertolet_oh6_nurs")
 chooseVehicle(1, "vertolet_apache_longbow_base", "Мульти", "vertolet_apache_longbow_nurs")
+local warrior, tow = "tank_us_warrior", "tank_us_warrior_ptur"
+WTO.vinfos[warrior], WTO.vinfos[tow] = {cost=1250,capacity=7}, {cost=1500,capacity=7}
+chooseVehicle(0, warrior, "Пушка и ПТУР TOW", tow)
+chooseVehicle(0, tow, "25-мм пушка", warrior)
+chooseVehicle(0, "tank_warrior", "Пушка и ПТУР TOW", "tank_warrior_ptur")
+local family = WTO.vehicleVariant(warrior)
+assert(table.getn(family.weapons) == 2 and family ~= WTO.vehicleVariant("tank_warrior"))
+local _, standard = WTO.parseVehicleName(warrior, 0)
+local _, armed = WTO.parseVehicleName(tow, 0)
+assert(WTO.vehiclePrice(warrior, armed) - WTO.vehiclePrice(warrior, standard) == 250)
+assert(WTO.vehiclePrice(tow, standard) - WTO.vehiclePrice(tow, armed) == -250)
+unit.type = 1
 assert(WTO.vehicleVariant("car_hummer_woodland") == nil)
 unit.sysname, unit.passengers = "vertolet_oh6_base", {{sysname = stock, type = 3}}
 WTO.vinfos.vertolet_oh6_mg.capacity = 0

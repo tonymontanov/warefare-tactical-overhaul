@@ -444,7 +444,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="74" ss:ExpandedRowCount="71" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="74" ss:ExpandedRowCount="72" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="138"/>
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="31.5"/>
@@ -4718,6 +4718,84 @@
     <Cell ss:Index="48" ss:StyleID="s73"/>
     <Cell ss:StyleID="s73"/>
     <Cell ss:StyleID="s73"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">tank_us_warrior_ptur</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="Number">24</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="Number">0.65</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">12.5</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;75</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="Number">0.47</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="Number">6.9443333333333328</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+    <Cell ss:StyleID="s71"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">140</Data></Cell>
+    <Cell ss:StyleID="s97"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s97"><Data ss:Type="Number">190</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">directed</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="Number">154</Data></Cell>
+    <Cell ss:StyleID="s102"><Data ss:Type="Number">772</Data></Cell>
+    <Cell ss:StyleID="s102"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="Number">150</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">1500</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="Number">2000</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">medium_vehicle,heavy_vehicle</Data></Cell>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s93"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">warrior_gun,warrior_machine_gun_coaxial,warrior_ptur,warrior_grenade_launcher_1,warrior_grenade_launcher_2</Data></Cell>
+    <Cell ss:StyleID="s98"><Data ss:Type="String">shell_25hei:600,shell_25du:300,missile_tow:6,ammo_762x51:2200,heavy_sg:8</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">warrior_tracks,warrior_cargo,warrior_gun,warrior_engine,warrior_base,warrior_turret</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">ar.bmp</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="String">heavy_vehicle</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">combat_vehicle</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">tank</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">saudi_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">models/vehicles/tank_warrior_ptur.mld</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">warrior_voices</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">bmp</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">dust_tank_medium</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02,korpus.st_wheel03,korpus.st_wheel04,korpus.st_wheel05,korpus.st_wheel06,korpus.st_wheel07,korpus.st_wheel08,korpus.st_wheel09,korpus.st_wheel10,korpus.st_wheel11,korpus.st_wheel12,korpus.st_wheel13,korpus.st_wheel14,korpus.st_wheel15,korpus.st_wheel16</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">animations/vehicles/tank_warrior_open.mld</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">animations/vehicles/tank_warrior_close.mld</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">blast/destroy_sound/3</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">spots/rpg_blast_spot_earth_1</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="Number">390</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">2-5:he400</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">heavy</Data></Cell>
+    <Cell ss:Index="70"><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">burn_tank_medium</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

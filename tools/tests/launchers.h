@@ -48,7 +48,7 @@ inline void checkLaunchers(const fs::path& root) {
         "inf_m21","inf_m16lcu","inf_svdm","inf_osv96","inf_m24","inf_barret","ammo_762x51s",
         "inf_mortar","inf_mortar_us","rl_shturmb","rl_falanx","gun_d10t2c","t55_main_gun",
         "tank_t55","sw_tank_t55_base","sw_tank_t55a","sw_tank_t55mv",
-        "wto_m21","wto_sdmr","wto_svdm","wto_osv96","ammo_556","wto_ammo_m4","inf_m4lcu"};
+        "wto_m21","wto_sdmr","wto_svdm","wto_osv96","ammo_556","wto_ammo_m4","inf_m4lcu","wto_m4"};
     auto column=[&](const fs::path& file,int index){
         map<string,string> values;
         for(auto& [key,value]:models(file,index)) {
@@ -77,17 +77,32 @@ inline void checkLaunchers(const fs::path& root) {
         require((","+turret.at(id)+",").find(",t55_main_gun,")!=string::npos &&
                 rack.at(id).find("shell_100frag_he:18")!=string::npos &&
                 rack.at(id).find("heavy_sg:12")!=string::npos,id+" ammunition");
+    // У АК-101 остаётся прежняя пауза inf_m4. Только у M4 она сокращена на четверть.
+    const string standard[]={"2-4","1.9-3.8","1.7-3.5","1.5-3.1","1.3-2.6","1-2"};
+    const string carbine[]={"1.5-3","1.425-2.85","1.275-2.625","1.125-2.325","0.975-1.95","0.75-1.5"};
     for(int col=2;col<=7;++col){
         auto xp=column(species/"exp_levels.xml",col);
+        require(xp.at("inf_m16")==standard[col-2] && xp.at("inf_m4")==standard[col-2] &&
+                xp.at("wto_m4")==carbine[col-2],"rifle pauses "+to_string(col-1));
         auto interval=[&](string id){return stod(xp.at(period.at(id)));};
         require(interval("inf_m21")>interval("inf_m16lcu") &&
                 interval("inf_svdm")<interval("inf_m24") &&
                 interval("inf_osv96")<interval("inf_barret"),"sniper intervals "+to_string(col-1));
     }
     require(period.at("wto_inf_m320")=="4" && pause.at("wto_inf_m320")=="0","M320 shot interval");
+    for(string id:{"inf_m16","wto_inf_m16_opt"})
+        require(period.at(id)=="0.075" && burst.at(id)=="1-3" && pause.at(id)=="inf_m16",id+" burst");
+    for(string id:{"inf_m4","wto_inf_m4_opt"})
+        require(period.at(id)=="0.06" && burst.at(id)=="2-5" && pause.at(id)=="wto_m4",id+" burst");
+    for(string id:{"inf_ak101","wto_inf_ak101_opt","inf_m4lcu"})
+        require(pause.at(id)=="inf_m4",id+" original pause");
     for(int index:{13,14}){
         auto spread=column(species/"guns.xml",index);
-        for(string id:{"inf_m4","inf_ak101","inf_hk41","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74"}){
+        require(spread.at("inf_m16")=="14" && spread.at("wto_inf_m16_opt")=="11" &&
+                spread.at("inf_m4")=="16" && spread.at("wto_inf_m4_opt")=="13" &&
+                spread.at("inf_hk41")=="14" && stod(period.at("inf_hk41"))<stod(period.at("inf_m16")),
+                "rifle scattering column "+to_string(index));
+        for(string id:{"inf_ak101","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74"}){
             string stock=rifles.count(id)?"inf_m16":"inf_m60";
             require(stod(period.at(id))<stod(period.at(stock)) && stod(spread.at(id))<stod(spread.at(stock)),id);
         }
@@ -96,22 +111,24 @@ inline void checkLaunchers(const fs::path& root) {
     }
     auto names=column(root/"locale/guns.xml",2);
     auto men=column(species/"humans.xml",14),ammo=column(species/"humans.xml",15);
-    // Оптика сохраняет дальность. У M4 свой тип патрона с тем же уроном.
-    auto distance=column(species/"ammunition.xml",14),damage=column(species/"ammunition.xml",4);
-    require(damage.at("wto_ammo_m4")==damage.at("ammo_556") &&
-            distance.at("ammo_556")=="80" && distance.at("wto_ammo_m4")=="70","M16 vs M4");
-    for(const auto& rifle:rifles){
-        string kind=rifle=="inf_m4" || rifle=="wto_inf_m4_opt"?"wto_ammo_m4":"ammo_556";
-        require((guns.at(mounts.at(rifle))+" ").rfind(kind+":240 ",0)==0,rifle+" ammunition");
-    }
-    require(guns.at("inf_m4lcu")=="wto_ammo_m4:240","M4 LCU");
+    // У стрелков с M4 и снайпера с SDM-R общий боезапас. Старый ID оставлен для сохранений.
+    auto distance=column(species/"ammunition.xml",14);
+    require(distance.at("ammo_556")=="80" && distance.count("wto_ammo_m4"),"5.56 mm ammunition");
+    for(const auto& rifle:rifles)
+        require((guns.at(mounts.at(rifle))+" ").rfind("ammo_556:240 ",0)==0,rifle+" ammunition");
+    require(guns.at("inf_m4lcu")=="ammo_556:240" &&
+            guns.at(mounts.at("inf_m16lcu")).find("ammo_556:240 ")==0,"M4 LCU and SDM-R");
+    for(auto& [id,rounds]:models(species/"guns.xml",18))
+        require(rounds.find("wto_ammo_m4:")==string::npos,id+" legacy M4 ammunition");
     map<string,string> stock;
     for(auto& [id,rounds]:models(species/"humans.xml",15))stock[id]=rounds;
     for(auto& [id,loadout]:models(species/"humans.xml",14)){
         string list=" "+loadout+" ";
         bool carbine=list.find(" inf_m4 ")!=string::npos || list.find(" wto_inf_m4_opt ")!=string::npos ||
                      list.find(" inf_m4lcu ")!=string::npos;
-        require(carbine==(stock[id].find("wto_ammo_m4:")!=string::npos),id+" M4 ammunition");
+        require(stock[id].find("wto_ammo_m4:")==string::npos,id+" legacy M4 stock");
+        if(carbine || list.find(" inf_m16lcu ")!=string::npos)
+            require((" "+stock[id]).find(" ammo_556:")!=string::npos,id+" shared ammunition");
         for(string gun:{"inf_m21","inf_barret","inf_osv96","inf_mortar","inf_mortar_us"})
             if(list.find(" "+gun+" ")!=string::npos){
                 // В Могадишо у снайпера увеличен запас патронов.
