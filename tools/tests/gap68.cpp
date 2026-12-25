@@ -3,6 +3,7 @@
 #include "action_peak.cpp"
 #include "release_peak.cpp"
 #include "event_timing.cpp"
+#include "pickup_balance.cpp"
 
 namespace {
 using Hook=unsigned (__attribute__((fastcall)) *)(void *,unsigned,void *);
@@ -132,6 +133,7 @@ bool check_trigger()
 
 extern "C" int check_gap68(unsigned char *site)
 {
+    if (!pickup_test::check()) return 0;
     Gap68 state{};
     unsigned char patch[GAP68_SIZE];
     const unsigned offsets[]={0,0x23,0x51};

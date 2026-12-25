@@ -405,6 +405,18 @@ WTO.DESC_LINES = 17                                                   -- lines o
 WTO.DESC_WIDTH = 240                                                  -- their width in pixels
 WTO.ROWS = 10                                                         -- rows of the panel, as in tools\native\gen_panel.pl
 
+-- W1. Интервал в guns.xml дан между выстрелами, включая выстрелы внутри
+-- очереди. При зависимости от опыта приводим оба края шкалы exp_levels.xml.
+local function weaponCard(text, ammo, range, spread, period, burst, optic, stock, elite)
+	local stats = "\n\nБоеприпас " .. ammo .. "\nДальность " .. range .. " м"
+		.. "\nРазброс " .. spread .. (optic and (" (с оптикой " .. optic .. ")") or "")
+		.. "\nИнтервал " .. period .. " с" .. (elite and " у новичка" or (burst and " в очереди" or ""))
+	if elite then stats = stats .. "\nУ элиты " .. elite .. " с" end
+	if burst then stats = stats .. "\nОчередь " .. burst end
+	if stock then stats = stats .. "\nБоезапас " .. stock end
+	return text .. stats
+end
+
 -- Slots with a fixed list of options. A slot holds exactly one option; the option a squad has without
 -- upgrades is its default and is free, the others cost the difference to it (never below zero).
 -- Fields of an option: health, speed, ammo, vision - percent of the base value (100 if absent);
@@ -454,10 +466,14 @@ WTO.SLOTS =
 	-- Варианты с оптикой wto_<mount>_opt создаёт tools\native\gen_guns.pl.
 	-- `import = true`: a trophy or imported weapon, offered only to the PMC (see offered() below).
 	{ id = "rifle", tab = "weapons", title = "Основное оружие: штурмовая винтовка", rifle = true, options = {
-		{ id = "inf_m16",  title = "M16", cost = 0, desc = "Штатная винтовка стрелков. Бьёт на 80 м, на 10 м дальше M4." },
-		{ id = "inf_m4",   title = "M4", cost = 40, desc = "Карабин для ближнего боя. Стреляет чаще и более длинными очередями, чем M16, но дальность ограничена 70 м." },
-		{ id = "inf_hk41", title = "HK", cost = 60, desc = "Самый высокий темп огня среди штурмовых винтовок. Быстро расходует патроны." },
-		{ id = "inf_ak101", title = "АК-101", cost = 30, import = true, desc = "Автомат Калашникова под патрон 5,56 мм для всех стрелков отряда. Точнее M4, но уступает в темпе огня." },
+		{ id = "inf_m16",  title = "M16", cost = 0, desc = weaponCard("С этой винтовкой в караул заступают спокойно. Пока карабин M4 ещё молчит, стрелок с M16 уже достаёт до дальнего края улицы.",
+			"5,56 мм", "до 80", "16", "0,075", "1–4", "13") },
+		{ id = "inf_m4",   title = "M4", cost = 40, desc = weaponCard("В дверном проёме цель мелькает на миг. За этот миг карабин успеет выпустить лишнюю пулю, но на длинной улице уступит M16.",
+			"5,56 мм", "до 70", "15", "0,06", "2–5", "12") },
+		{ id = "inf_hk41", title = "HK", cost = 60, desc = weaponCard("Стрелок с HK первым просит патронов. Причину легко услышать, когда весь отряд открывает огонь.",
+			"5,56 мм", "до 80", "14", "0,05", "3–6", "11") },
+		{ id = "inf_ak101", title = "АК-101", cost = 30, import = true, desc = weaponCard("Калашников, которому подходит патрон от M16. Из четырёх штурмовых винтовок эта кладёт пули кучнее всех.",
+			"5,56 мм", "до 80", "13", "0,07", "2–4", "10") },
 	} },
 }
 
@@ -474,38 +490,60 @@ WTO.ROLES =
 {
 	-- W1. Первый вариант выдаётся при добавлении бойца. В стоимость бойца входит базовое оружие.
 	{ id = "mg", title = "Пулемётчик", plural = "Пулемётчики", cost = 40, weapons = {
-		{ id = "m60", title = "M60", cost = 0, desc = "Штатный пулемёт. Пулемётчик стоит на 20 КО дешевле, чем с M240. Точность и темп стрельбы снижены." },
-		{ id = "m240", title = "M240", cost = 20, desc = "Единый пулемёт под патрон 7,62 мм." },
+		{ id = "m60", title = "M60", cost = 0, desc = weaponCard("Этому пулемёту самое место у ворот. Весь проезд под огнём, а попасть в одну бойницу с таким разбросом труднее.",
+			"7,62×51 мм", "до 100", "22", "0,1", "4–7", nil, "500") },
+		{ id = "m240", title = "M240", cost = 20, desc = weaponCard("Пулемётчик видит, как в дальнем окне мелькнула каска. У M240 хватит и дальности, и кучности, чтобы заставить её исчезнуть.",
+			"7,62×51 мм", "до 100", "16", "0,07", "5–10", nil, "500") },
 		-- W3, 2026-11-26 (user): no longer "with optics"; its own model, a little weaker than M240, longer bursts, more ammunition
-		{ id = "m249", title = "M249", cost = 70, desc = "Ручной пулемёт под патрон 5,56 мм: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше." },
-		{ id = "pkm",  title = "ПКМ", cost = 40, import = true, desc = "Единый пулемёт Калашникова под патрон 7,62x54 мм." },
+		{ id = "m249", title = "M249", cost = 70, desc = weaponCard("Пока отделение перебегает улицу, M249 держит окна под огнём. На такие очереди и уходит вся тысяча патронов.",
+			"5,56 мм", "до 80", "18", "0,07", "10–20", nil, "1000") },
+		{ id = "pkm",  title = "ПКМ", cost = 40, import = true, desc = weaponCard("С дальнего конца площади ПКМ бьёт кучнее других пулемётов. После длинной очереди у противника есть несколько секунд на перебежку.",
+			"7,62×54R", "до 100", "14", "0,078", "7–12", nil, "500") },
 		-- W3, 2026-11-15: RPK-74M, OSV-96, RPG-29 from Syrian Warfare; M72 LAW and "Magnum" - vanilla models
-		{ id = "rpk74m", title = "РПК-74М", cost = 10, import = true, desc = "Ручной пулемёт Калашникова под патрон 5,45 мм: стреляет чаще ПКМ, но патрон слабее." },
+		{ id = "rpk74m", title = "РПК-74М", cost = 10, import = true, desc = weaponCard("С АК-101 они родня, но патронов у соседа не одолжишь. А при таком темпе огня магазин пустеет быстро.",
+			"5,45 мм", "до 100", "16", "0,065", "6–10", nil, "360") },
 	} },
 	-- W1. Отдельное место гренадера. Цены комплектов прежние, винтовка остаётся у бойца.
 	{ id = "gr", title = "Гренадер", plural = "Гренадеры", cost = 100, weapons = {
-		{ id = "m79", title = "M79", cost = 0, desc = "Однозарядный 40-мм гранатомёт и винтовка отряда. Боезапас бойца — 24 гранаты." },
-		{ id = "mm1", title = "ММ-1", cost = 30, desc = "Автоматический 40-мм гранатомёт против пехоты и винтовка отряда." },
-		{ id = "m320", title = "M320", cost = 15, desc = "Однозарядный 40-мм гранатомёт и винтовка отряда. Боезапас бойца — 30 гранат. Интервал между выстрелами — 4 секунды. Разброс вдвое меньше, чем у M79." },
+		{ id = "m79", title = "M79", cost = 0, desc = weaponCard("Один хлопок, одна граната. Если за пять секунд перезарядки кто-то успеет подойти вплотную, у гренадера есть винтовка.",
+			"граната 40 мм", "20–80", "16", "5", nil, nil, "24") },
+		{ id = "mm1", title = "ММ-1", cost = 30, desc = weaponCard("Сразу несколько разрывов вдоль одной баррикады. После очереди наступает затишье на 4–6 секунд. У гренадера есть и винтовка.",
+			"граната 40 мм", "20–80", "16", "0,8", "3–5", nil, "120") },
+		{ id = "m320", title = "M320", cost = 15, desc = weaponCard("Узкое крыльцо у входа во двор — работа для M320. Разброс вдвое меньше, чем у M79. Винтовка остаётся у бойца.",
+			"граната 40 мм", "20–80", "8", "4", nil, nil, "30") },
 	} },
 	{ id = "gl", title = "Гранатомётчик", plural = "Гранатомётчики", cost = 80, weapons = {
-		{ id = "smaw",  title = "SMAW", cost = 0, desc = "Многоцелевой реактивный гранатомёт." },
-		{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = "Пехотный огнемёт с реактивным зарядом. Действует по пехоте и зданиям." },
-		{ id = "rpg29", title = "РПГ-29", cost = 100, import = true, desc = "Противотанковый гранатомёт со 105-мм тандемной кумулятивной и термобарической гранатами: пробиваемость почти вдвое выше, чем у SMAW." },
-		{ id = "m72",   title = "M72 LAW", cost = 20, desc = "Пять лёгких одноразовых 66-мм гранатомётов: слабее SMAW и бьют ближе, но боец сохраняет свою винтовку." },
-		{ id = "jav",   title = "«Джавелин»", cost = 150, legacy = true, desc = "Противотанковый ракетный комплекс. Больше не выдаётся: ПТРК есть только у расчётов ПТРК." },
-		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = "Переносной зенитный ракетный комплекс. Больше не выдаётся: ПЗРК есть только у расчётов ПЗРК." },
+		{ id = "smaw",  title = "SMAW", cost = 0, desc = weaponCard("Вчера из-за угла показался бронетранспортёр, сегодня там засела пехота. Для обоих случаев у стрелка есть подходящий заряд.",
+			"83 мм, КГ и ОФГ", "10–70", "8", "7–10", nil, nil, "6 + 6", "4–6") },
+		{ id = "rpo",   title = "РПО-А «Шмель»", cost = 60, import = true, desc = weaponCard("Когда противник занял дом, «Шмель» избавит от спора о том, с какой двери начинать штурм. Всего четыре выстрела.",
+			"термобарический", "10–100", "8", "7", nil, nil, "4") },
+		{ id = "rpg29", title = "РПГ-29", cost = 100, import = true, desc = weaponCard("«Вампир» особенно опасен для тяжёлой брони. Тандемная граната пробивает почти вдвое больше, чем заряд SMAW.",
+			"105 мм, КГ и ТБГ", "10–70", "8", "7–10", nil, nil, "6 + 6", "4–6") },
+		{ id = "m72",   title = "M72 LAW", cost = 20, desc = weaponCard("После выстрела трубу можно бросить. Останутся ещё четыре, а когда кончатся и они, боец продолжит бой с винтовкой.",
+			"66 мм, кумулятивный", "10–60", "8", "7–10", nil, nil, "5", "4–6") },
+		{ id = "jav",   title = "«Джавелин»", cost = 150, legacy = true, desc = weaponCard("Танкисты ещё ищут расчёт у дальних домов, а ракета уже нашла танк. Новые комплексы выдают отдельным расчётам.",
+			"ПТУР", "20–170", "1", "15", nil, nil, nil, "10") },
+		{ id = "sting", title = "«Стингер»", cost = 120, legacy = true, desc = weaponCard("Если над крышами раздался шум винтов, стрелок уже смотрит вверх. Для новых отрядов нужен отдельный расчёт ПЗРК.",
+			"зенитная ракета", "10–200", "1", "15", nil, nil, nil, "10") },
 	} },
 	{ id = "sn", title = "Снайпер", plural = "Снайперы", cost = 80, weapons = {
-		{ id = "m21", title = "M21", cost = 0, desc = "Штатная винтовка. Дальность огня от 40 до 120 м. В ближнем бою снайперу понадобится второе оружие." },
-		{ id = "m16lcu", title = "SDM-R", cost = 20, desc = "Стреляет чаще и с вдвое меньшим разбросом, чем M21, при этом не требует минимальной дистанции для выстрела." },
-		{ id = "m24", title = "M24", cost = 40, desc = "Снайперская винтовка под патрон 7,62 мм." },
-		{ id = "m99", title = "M99", cost = 100, desc = "Крупнокалиберная снайперская винтовка." },
-		{ id = "svdm", title = "СВДМ", cost = 50, import = true, desc = "Снайперская винтовка Драгунова под патрон 7,62x54 мм." },
-		{ id = "osv96", title = "ОСВ-96", cost = 120, import = true, desc = "Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм. Стреляет чаще M99, но уступает ей в точности." },
-		{ id = "magnum", title = "«Магнум»", cost = 70, desc = "Снайперская винтовка под патрон .338 Lapua Magnum: мощнее M24 и СВДМ, слабее M99." },
+		{ id = "m21", title = "M21", cost = 0, desc = weaponCard("С крыши хорошо видна вся улица. За дверью на лестницу лучше приглядит напарник. Вблизи M21 огня не ведёт.",
+			"7,62×51 мм", "40–120", "0,3", "7,5", nil, nil, "240", "5,8") },
+		{ id = "m16lcu", title = "SDM-R", cost = 20, desc = weaponCard("С этой винтовкой снайпер идёт рядом со стрелками. SDM-R достаёт до тех же целей, что M16, и годится даже в тесном переулке.",
+			"5,56 мм", "до 80", "0,15", "6,8", nil, nil, "240", "5,1") },
+		{ id = "m24", title = "M24", cost = 40, desc = weaponCard("В узкой щели между мешками с песком мелькнула голова. На такой случай у M24 втрое меньший разброс, чем у M21.",
+			"7,62×51 мм", "40–120", "0,1", "8", nil, nil, "120", "6") },
+		{ id = "m99", title = "M99", cost = 100, desc = weaponCard("Один патрон в стволе, второй в подсумке. Когда на счету каждый выстрел, мощная пуля M99 стоит долгой перезарядки.",
+			"12,7 мм", "40–120", "0,1", "8", nil, nil, "100", "6") },
+		{ id = "svdm", title = "СВДМ", cost = 50, import = true, desc = weaponCard("Первый противник уже пересёк площадь, за ним бежит второй. С самозарядной СВДМ снайпер раньше успеет выстрелить снова.",
+			"7,62×54R", "40–120", "0,3", "6,5", nil, nil, "120", "4,9") },
+		{ id = "osv96", title = "ОСВ-96", cost = 120, import = true, desc = weaponCard("После первого выстрела цель спешит в укрытие. ОСВ-96 даёт меньше времени на бегство, чем столь же мощная M99.",
+			"12,7 мм", "40–120", "0,18", "6,9", nil, nil, "100", "5,2") },
+		{ id = "magnum", title = "«Магнум»", cost = 70, desc = weaponCard("Разница с M24 чувствуется по ту сторону прицела. При той же кучности пуля «Магнума» бьёт сильнее.",
+			".338 Lapua Magnum", "40–120", "0,1", "8", nil, nil, "120", "6") },
 		-- W3, 2026-11-25 (user): Q Mini Fix - fighters wto_<family>_qmf, us_rangers_sniper_qmf
-		{ id = "qmf", title = "Q Mini Fix", cost = 60, desc = "Компактная снайперская винтовка под патрон 5,56 мм с глушителем: точность M24, убойность и дальность M16. Выстрел почти не выдаёт снайпера." },
+		{ id = "qmf", title = "Q Mini Fix", cost = 60, desc = weaponCard("Из какого окна стреляли? У бойца с Q Mini Fix есть шанс оставить этот вопрос без ответа. Глушитель снижает заметность выстрела, но дальность невелика.",
+			"5,56 мм", "40–80", "0,1", "8", nil, nil, "120", "6") },
 	} },
 }
 
@@ -561,9 +599,12 @@ WTO.DEFAULTS = {}
 -- Auxiliary weapons: gun mount, its ammunition and how much of it a man gets.
 WTO.AUX =
 {
-	{ id = "m9",  title = "Пистолет M9", cost = 0, mount = "inf_beretta9mm", ammo = "ammo_9mm", count = 75, desc = "Пистолет «Беретта» калибра 9 мм." },
-	{ id = "mp5", title = "Пистолет-пулемёт MP5K", cost = 30, mount = "inf_hkmp5", ammo = "ammo_9mm", count = 225, desc = "Пистолет-пулемёт калибра 9 мм." },
-	{ id = "hk",  title = "Автомат HK", cost = 50, mount = "inf_hk41", ammo = "ammo_556", count = 120, desc = "Автомат под патрон 5,56 мм как второе оружие." },
+	{ id = "m9",  title = "Пистолет M9", cost = 0, mount = "inf_beretta9mm", ammo = "ammo_9mm", count = 75, desc = weaponCard("Короткий разговор на лестнице. Если первого выстрела не хватило, до второго пройдёт целых пять секунд.",
+			"9 мм", "до 80", "15", "5", nil, nil, "75") },
+	{ id = "mp5", title = "Пистолет-пулемёт MP5K", cost = 30, mount = "inf_hkmp5", ammo = "ammo_9mm", count = 225, desc = weaponCard("На крыше работает винтовка, на лестнице выручает MP5K. Короткая очередь быстро заполняет дверной проём свинцом.",
+			"9 мм", "до 80", "24", "0,03", "3–6", nil, "225") },
+	{ id = "hk",  title = "Автомат HK", cost = 50, mount = "inf_hk41", ammo = "ammo_556", count = 120, desc = weaponCard("Если враг подобрался к снайперу, ему придётся иметь дело со штурмовой винтовкой. Стреляет кучнее MP5K, но патронов меньше.",
+			"5,56 мм", "до 80", "14", "0,05", "3–6", nil, "120") },
 }
 
 -------------------------------------------------------------------------
@@ -1530,7 +1571,11 @@ local function wrapText(text, width)
 		elseif (b >= 224) then len, code = 3, math.mod(b, 16)
 		elseif (b >= 192) then len, code = 2, math.mod(b, 32) end
 		for k = 1, len - 1 do code = code * 64 + math.mod(string.byte(text, i + k) or 128, 64) end
-		if (code == 32) then
+		if (code == 10) then
+			flush()
+			table.insert(lines, line)
+			line, lineW = "", 0
+		elseif (code == 32) then
 			flush()
 		else
 			word = word .. string.sub(text, i, i + len - 1)
@@ -1547,7 +1592,7 @@ end
 local function showLines(name, count, text, width)
 	local lines = wrapText(text or "", width)
 	for k = 1, count do
-		local has = (lines[k] ~= nil)
+		local has = (lines[k] ~= nil and lines[k] ~= "")
 		wto.uiShow(name .. k, has)
 		if (has) then wto.uiText(name .. k, lines[k]) end
 	end
@@ -1739,7 +1784,7 @@ local function panelRows(unit)
 						table.insert(rows, {
 							text = weapon.title,
 							title = group .. ": " .. weapon.title,
-							desc = (weapon.desc or "") .. ((id == defaults[place]) and " Винтовка этого снайпера по умолчанию." or ""),
+							desc = (weapon.desc or "") .. ((id == defaults[place]) and "\nШтатная винтовка." or ""),
 							chosen = (state.snw[place] == id),
 							select = function(st) st.snw[where] = id end,
 						})
@@ -1753,7 +1798,7 @@ local function panelRows(unit)
 		for _, weapon in ipairs(WTO.AUX) do
 			local id = weapon.id
 			table.insert(rows, {
-				text = weapon.title, title = "Вспомогательное оружие: " .. weapon.title, desc = weapon.desc .. " Выдаётся каждому бойцу отряда.",
+				text = weapon.title, title = "Вспомогательное оружие: " .. weapon.title, desc = weapon.desc .. "\nВыдаётся обоим бойцам.",
 				chosen = (state.aux == id),
 				select = function(st) st.aux = id end,
 			})
@@ -1821,7 +1866,7 @@ local function panelRows(unit)
 						table.insert(rows, {
 							text = weapon.title,
 							title = group .. ": " .. weapon.title,
-							desc = (weapon.desc or "") .. (staffed and "" or " Отряд не укомплектован этим бойцом: добавьте его на вкладке «Комплектация»."),
+							desc = (weapon.desc or "") .. (staffed and "" or "\nДобавьте бойца на вкладке «Комплектация»."),
 							chosen = (staffed and state.comp[role.id][k] == id),
 							disabled = not(staffed),
 							note = (not(staffed)) and "нет бойца" or nil,

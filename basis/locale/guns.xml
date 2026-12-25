@@ -179,7 +179,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="25.5">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_bazooka_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Переносной многоцелевой штурмовой гранатомёт.&#10;Может использоваться морской пехотой и ПТ расчётами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Для бронетранспортёра у стрелка одна граната, для пехоты за укрытием другая.&#10;Для морпехов и расчётов ПТУР.&#10;83 мм, КГ и ОФГ / 10–70 м / разброс 8&#10;Интервал у новичка 7–10 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_bazooka_add</Data></Cell>
@@ -191,7 +191,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Стандартный 7.62-мм пулемёт.&#10;Может использоваться морской пехотой, отрядами &quot;Дельта&quot; и саудовскими гвардейцами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пулемётчик держит дальний конец улицы. Карабины туда ещё не достают.&#10;Для морпехов, «Дельты» и гвардии.&#10;7,62×51 мм / до 100 м / разброс 16&#10;Интервал 0,07 с, очередь 5–10.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_add</Data></Cell>
@@ -203,7 +203,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="63.75">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_optics_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Ручной 5.56-мм пулемёт: чуть слабее и менее точен, чем M240, зато очередь вдвое длиннее и патронов вдвое больше.&#10;Может использоваться морской пехотой, отрядами &quot;Дельта&quot;, &quot;Зелёными беретами&quot;, саудовскими гвардейцами и пулемётчиками отрядов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">За одну очередь отделение успеет перебежать улицу. Патроны уходят сотнями.&#10;Для пулемётчиков.&#10;5,56 мм / до 80 м / разброс 18&#10;Интервал 0,07 с, очередь 10–20.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_minimi_optics_add</Data></Cell>
@@ -215,7 +215,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_atr_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Переносной противотанковый ракетный комплекс с самонаводящимися ракетами.&#10;Может использоваться морской пехотой и ПТ расчётами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Ракета уже ищет танк, пока танкисты ищут расчёт.&#10;Для морпехов и расчётов ПТУР.&#10;ПТУР / 20–170 м / разброс 1&#10;Интервал у новичка 15 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_atr_add</Data></Cell>
@@ -227,7 +227,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_igla_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Переносной зенитно-ракетный комплекс &quot;Игла&quot; с самонаводящимися ракетами.&#10;Может использоваться противовоздушными расчётами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Стоит вертолёту показаться над крышами, как за ним потянется дымный след.&#10;Для расчётов ПЗРК.&#10;зенитная ракета / 10–200 м / разброс 1&#10;Интервал у новичка 15 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_igla_add</Data></Cell>
@@ -239,7 +239,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_stinger_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Переносной зенитно-ракетный комплекс &quot;Стингер&quot; с самонаводящимися ракетами.&#10;Может использоваться противовоздушными расчётами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Звук винтов для расчёта служит командой посмотреть в небо.&#10;Для расчётов ПЗРК.&#10;зенитная ракета / 10–200 м / разброс 1&#10;Интервал у новичка 15 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_stinger_add</Data></Cell>
@@ -251,7 +251,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_barret_desc</Data></Cell>
-    <Cell ss:StyleID="s67"><Data ss:Type="String">Однозарядная снайперская винтовка .50 калибра.&#10;Может использоваться снайперами, отрядом рейнджеров, &quot;Дельтой&quot; и саудовскими гвардейцами.</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">Один патрон в стволе. Зато какой! До следующего выстрела придётся подождать.&#10;Для снайперов, рейнджеров, «Дельты» и гвардии.&#10;12,7 мм / 40–120 м / разброс 0,1&#10;Интервал у новичка 8 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_barret_add</Data></Cell>
@@ -263,7 +263,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_hand_gl_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Автоматический 40-мм гранатомёт револьверного типа.&#10;Использует те же осколочные гранаты, что M79 и M320.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пока стрелок с M79 перезаряжает оружие, ММ-1 успевает накрыть целую баррикаду.&#10;Осколочная граната 40 мм / 20–80 м / разброс 16&#10;Интервал 0,8 с, очередь 3–5.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_hand_gl_add</Data></Cell>
@@ -275,7 +275,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_val_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Бесшумный автомат специального назначения.&#10;Высокая точность и низкая заметность выстрела при умеренной дальности.&#10;Используется группой зелёных беретов для разведки и диверсий.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Короткая очередь с тихого фланга выдаёт стрелка куда меньше обычной.&#10;Для «Зелёных беретов».&#10;9 мм, бронебойный / до 65 м / разброс 8&#10;Интервал 0,07 с, очередь 1–4.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_val_add</Data></Cell>
@@ -287,7 +287,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s68"><Data ss:Type="String">inf_m24_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Стандартная 7.62-мм снайперская винтовка.&#10;Может использоваться снайперами, отрядом рейнджеров, &quot;Дельтой&quot; и саудовскими гвардейцами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Патрон тот же, что у M21, а разброс втрое меньше.&#10;Для снайперов, рейнджеров, «Дельты» и гвардии.&#10;7,62×51 мм / 40–120 м / разброс 0,1&#10;Интервал у новичка 8 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s68"><Data ss:Type="String">inf_m24_add</Data></Cell>
@@ -299,7 +299,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="25.5">
     <Cell ss:StyleID="s69"><Data ss:Type="String">inf_rpg7_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Ручной противотанковый гранатомёт.&#10;Может использоваться морской пехотой и ПТ расчётами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Две гранаты на выбор. Важнее всего вовремя заметить, кто выходит из-за угла.&#10;Для морпехов и расчётов ПТУР.&#10;КГ от 10 м, ОГ от 20 м / до 70 м / разброс 8&#10;Интервал у новичка 7–10 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s69"><Data ss:Type="String">inf_rpg7_add</Data></Cell>
@@ -311,7 +311,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_shotgun_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Короткоствольное штурмовое оружие ближнего боя.&#10;Эффективно против пехоты и целей в зданиях.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пара хлопков за дверью, и в коридоре становится заметно тише.&#10;12 калибр / до 120 м / разброс 8&#10;Интервал 0,16 с, очередь 1–2.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_shotgun_add</Data></Cell>
@@ -322,7 +322,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_striker_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Револьверный дробовик ближнего боя.&#10;Эффективен против пехоты и целей в зданиях.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">У этого дробовика есть барабан. Два выстрела из дверного проёма легко принять за один.&#10;12 калибр / до 120 м / разброс 8&#10;Интервал 0,16 с, очередь 1–2.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_striker_add</Data></Cell>
@@ -334,7 +334,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_pkm_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный единый 7,62-мм пулемёт Калашникова под патрон 7,62x54R.&#10;Может использоваться пулемётчиками отрядов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">На другом конце площади ПКМ кладёт пули кучнее остальных пулемётов.&#10;Для пулемётчиков.&#10;7,62×54R / до 100 м / разброс 14&#10;Интервал 0,078 с, очередь 7–12.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_pkm_add</Data></Cell>
@@ -346,7 +346,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svdm_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированная самозарядная снайперская винтовка Драгунова под патрон 7,62x54R.&#10;Может использоваться снайперами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пока M24 готовят к повторному выстрелу, СВДМ уже стреляет снова.&#10;Для снайперов.&#10;7,62×54R / 40–120 м / разброс 0,3&#10;Интервал у новичка 6,5 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svdm_add</Data></Cell>
@@ -358,7 +358,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_metis_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Переносной противотанковый ракетный комплекс.&#10;Используется противотанковыми расчётами противника.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Танк за углом расчёт услышит раньше, чем увидит. Вплотную ракета уже не поможет.&#10;Для расчётов ПТУР.&#10;ПТУР / 20–170 м / разброс 2&#10;Интервал у новичка 15 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_metis_add</Data></Cell>
@@ -370,7 +370,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">82-мм миномёт. Ведёт навесной огонь осколочными минами, по близким целям стрелять не может.&#10;Используется миномётными расчётами противника.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Мина перелетит через стену. Лишь бы до неё набралось семьдесят метров.&#10;Для миномётчиков.&#10;82 мм, осколочная мина / 70–170 м / разброс 30&#10;Интервал у новичка 5,5–7,5 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_add</Data></Cell>
@@ -382,7 +382,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_us_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">81-мм основной миномёт армии США. Ведёт навесной огонь осколочными минами, по близким целям стрелять не может.&#10;Используется миномётным расчётом морской пехоты.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Чем ближе противник, тем чаще расчёт оглядывается на своё прикрытие.&#10;Для миномётчиков.&#10;81 мм, осколочная мина / 70–170 м / разброс 30&#10;Интервал у новичка 5,5–7,5 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_mortar_us_add</Data></Cell>
@@ -394,7 +394,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpo_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Реактивный пехотный огнемёт с термобарическим зарядом.&#10;Эффективен против пехоты в зданиях и укрытиях.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Четыре выстрела на весь квартал. Поберегите их для занятых домов.&#10;термобарический / 10–100 м / разброс 8&#10;Интервал 7 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpo_add</Data></Cell>
@@ -406,7 +406,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpkm74_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Модернизированный ручной пулемёт Калашникова под патрон 5,45x39 мм: стреляет чаще ПКМ, но патрон слабее.&#10;Может использоваться пулемётчиками отрядов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">РПК стреляет быстрее ПКМ. В запасе всего 360 патронов.&#10;Для пулемётчиков.&#10;5,45 мм / до 100 м / разброс 16&#10;Интервал 0,065 с, очередь 6–10.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpkm74_add</Data></Cell>
@@ -418,7 +418,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_osv96_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Крупнокалиберная снайперская винтовка под патрон 12,7x108 мм.&#10;Может использоваться снайперами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Бьёт с силой M99 и быстрее готова ко второму выстрелу. Плата за темп — разброс.&#10;Для снайперов.&#10;12,7 мм / 40–120 м / разброс 0,18&#10;Интервал у новичка 6,9 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_osv96_add</Data></Cell>
@@ -430,7 +430,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_magnum_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Магазинная снайперская винтовка под патрон .338 Lapua Magnum: мощнее M24, слабее M99.&#10;Может использоваться снайперами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Кучность как у M24, но по ту сторону прицела разницу заметят.&#10;Для снайперов.&#10;.338 Lapua Magnum / 40–120 м / разброс 0,1&#10;Интервал у новичка 8 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_magnum_add</Data></Cell>
@@ -442,7 +442,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpg29_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">105-мм противотанковый гранатомёт с тандемной кумулятивной и термобарической гранатами.&#10;Может использоваться гранатомётчиками отрядов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Прозвище «Вампир» особенно не любят танкисты. За пехоту в укрытии отвечает второй тип гранаты.&#10;Для гранатомётчиков.&#10;105 мм, КГ и ТБГ / 10–70 м / разброс 8&#10;Интервал у новичка 7–10 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_rpg29_add</Data></Cell>
@@ -454,7 +454,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m72_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Лёгкий одноразовый 66-мм противотанковый гранатомёт. Боец несёт несколько гранатомётов и сохраняет свою винтовку.&#10;Может использоваться гранатомётчиками отрядов.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">После выстрела трубу можно бросить. Винтовка остаётся при бойце.&#10;Для гранатомётчиков.&#10;66 мм, кумулятивный / 10–60 м / разброс 8&#10;Интервал у новичка 7–10 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m72_add</Data></Cell>
@@ -466,7 +466,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_qmf_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Компактная магазинная снайперская винтовка под патрон 5,56 мм с глушителем: точность M24, убойность и дальность M16. Выстрел почти не выдаёт стрелка.&#10;Может использоваться снайперами.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Глушитель даёт шанс сохранить в тайне окно, из которого ведётся огонь.&#10;Для снайперов.&#10;5,56 мм / 40–80 м / разброс 0,1&#10;Интервал у новичка 8 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_qmf_add</Data></Cell>
@@ -478,7 +478,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m16lcu_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Используется армией США как винтовка для стрелка-марксмана отделения. Основана на платформе M16A4, оснащена более точным стволом, свободно вывешенным цевьём и улучшенной оптикой.&#10;Винтовкой вооружают снайперов и стрелков SEAL.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Стрелок с SDM-R держится рядом с отделением и не теряет цель даже вблизи.&#10;Для снайперов и SEAL.&#10;5,56 мм / до 80 м / разброс 0,15&#10;Интервал у новичка 6,8 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_m16lcu_add</Data></Cell>
@@ -490,7 +490,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">inf_m21_desc</Data></Cell>
-    <Cell><Data ss:Type="String">Снайперская винтовка под патрон 7,62×51 мм. Позволяет открыть огонь со 120 м, пока цель ещё вне досягаемости SDM-R. Ближе 40 м стрелку придётся сменить оружие.</Data></Cell>
+    <Cell><Data ss:Type="String">С крыши хорошо видна вся улица. За дверью на лестницу лучше приглядит напарник.&#10;Для снайперов.&#10;7,62×51 мм / 40–120 м / разброс 0,3&#10;Интервал у новичка 7,5 с.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">inf_m21_add</Data></Cell>
@@ -502,7 +502,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">inf_m60_desc</Data></Cell>
-    <Cell><Data ss:Type="String">Дешевле M240, с большим разбросом и меньшим темпом стрельбы.</Data></Cell>
+    <Cell><Data ss:Type="String">Широкие ворота этот пулемёт перекроет без труда. С узкой бойницей будет сложнее.&#10;7,62×51 мм / до 100 м / разброс 22&#10;Интервал 0,1 с, очередь 4–7.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">inf_m60_add</Data></Cell>
@@ -514,7 +514,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">wto_inf_m79_desc</Data></Cell>
-    <Cell><Data ss:Type="String">Однозарядный 40-мм гранатомёт. Боезапас бойца — 24 гранаты.</Data></Cell>
+    <Cell><Data ss:Type="String">Один хлопок, одна граната. До следующей попытки целых пять секунд.&#10;Осколочная граната 40 мм / 20–80 м / разброс 16&#10;Интервал 5 с.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">wto_inf_m79_add</Data></Cell>
@@ -526,7 +526,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">wto_inf_m320_desc</Data></Cell>
-    <Cell><Data ss:Type="String">Однозарядный 40-мм гранатомёт. Боезапас бойца — 30 гранат.&#10;Интервал между выстрелами — 4 секунды. Разброс вдвое меньше, чем у M79.</Data></Cell>
+    <Cell><Data ss:Type="String">Для узкого крыльца у входа во двор пригодится вдвое меньший разброс, чем у M79.&#10;Осколочная граната 40 мм / 20–80 м / разброс 8&#10;Интервал 4 с.</Data></Cell>
    </Row>
    <Row>
     <Cell><Data ss:Type="String">wto_inf_m320_add</Data></Cell>
@@ -538,7 +538,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svd_desc</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Самозарядная снайперская винтовка Драгунова.&#10;Использует стандартные патроны калибра 7,62x54 мм.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Самозарядная винтовка Драгунова достаёт дальше автомата, а вблизи годится и у дверей.&#10;7,62×54 мм / до 100 м / разброс 0,5&#10;Интервал у новичка 8 с.</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svd_add</Data></Cell>

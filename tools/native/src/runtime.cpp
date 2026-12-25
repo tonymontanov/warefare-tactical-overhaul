@@ -4,3 +4,4 @@
 #include "gap68.cpp"
 #include "dyn_names.cpp"
 #include "difficulty_options.h"
+#include "pickup_balance.cpp"

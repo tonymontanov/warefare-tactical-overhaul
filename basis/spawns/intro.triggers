@@ -13,6 +13,26 @@
             <Param>king</Param>
             <Param>invert</Param>
         </Condition>
+        <Action guid="5400">
+            <Name>a_changeGroupAiType</Name>
+            <Param>script</Param>
+            <Param>wto_aa_100</Param>
+        </Action>
+        <Action guid="5401">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>wto_aa_100</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5402">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>anti_air</Param>
+        </Action>
+        <Action guid="5403">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>anti_air</Param>
+            <Param>normal</Param>
+        </Action>
         <Action guid="4556">
             <Name>a_explosion</Name>
             <Param>inf_at_mine_script</Param>
@@ -668,7 +688,7 @@
         <Action guid="4689">
             <Name>a_changeUnitBehavior</Name>
             <Param>btr</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
     </Trigger>
     <Trigger any="0" active="0" cutsceneActive="0" guid="4420">
@@ -974,6 +994,16 @@
             <Param>escort</Param>
             <Param>convoy</Param>
         </Action>
+        <Action guid="5434">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5404</Param>
+        </Action>
+        <Action guid="5435">
+            <Name>a_switchTriggerState</Name>
+            <Param>activate</Param>
+            <Param>5415</Param>
+        </Action>
         <Action guid="3501">
             <Name>a_waitTime</Name>
             <Param>1</Param>
@@ -1074,6 +1104,76 @@
             <Param>terrorists</Param>
             <Param>prm=?</Param>
             <Param>prm=?</Param>
+        </Action>
+        <Action guid="5440">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>tank_1</Param>
+        </Action>
+        <Action guid="5441">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>tank_1</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5442">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>tank_2</Param>
+        </Action>
+        <Action guid="5443">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>tank_2</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5444">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>tank_3</Param>
+        </Action>
+        <Action guid="5445">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>tank_3</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5446">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>r_bmp_1</Param>
+        </Action>
+        <Action guid="5447">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_1</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5448">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>r_bmp_2</Param>
+        </Action>
+        <Action guid="5449">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_2</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5450">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>r_bmp_3</Param>
+        </Action>
+        <Action guid="5451">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>r_bmp_3</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5452">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>rbtr</Param>
+        </Action>
+        <Action guid="5453">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>rbtr</Param>
+            <Param>normal</Param>
         </Action>
         <Action guid="3139">
             <Name>a_spawnUnitToZone</Name>
@@ -1303,7 +1403,7 @@
         <Action guid="3909">
             <Name>a_changeUnitBehavior</Name>
             <Param>r_bmp_1</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
         <Action guid="4545">
             <Name>a_waitTime</Name>
@@ -1358,7 +1458,7 @@
         <Action guid="3942">
             <Name>a_changeUnitBehavior</Name>
             <Param>r_bmp_2</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
         <Action guid="4017">
             <Name>a_waitTime</Name>
@@ -1425,7 +1525,7 @@
         <Action guid="3944">
             <Name>a_changeUnitBehavior</Name>
             <Param>r_bmp_3</Param>
-            <Param>aggressive</Param>
+            <Param>normal</Param>
         </Action>
         <Action guid="4532">
             <Name>a_waitTime</Name>
@@ -2817,6 +2917,186 @@
             <Name>a_moveUnitToZone</Name>
             <Param>bad_newser</Param>
             <Param>dialog_with_infantry</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="1" active="0" cutsceneActive="0" guid="5404">
+        <Name>wto_aa_parking</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5405">
+            <Name>c_unitInZone</Name>
+            <Param>lastatkzone</Param>
+            <Param>escape_car</Param>
+            <Param>normal</Param>
+        </Condition>
+        <Condition guid="5406">
+            <Name>c_triggerTimeOut</Name>
+            <Param>620</Param>
+        </Condition>
+        <Action guid="5407">
+            <Name>a_changeGroupAiType</Name>
+            <Param>script</Param>
+            <Param>wto_aa_100</Param>
+        </Action>
+        <Action guid="5408">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>wto_aa_100</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5409">
+            <Name>a_changeUnitAiType</Name>
+            <Param>script</Param>
+            <Param>anti_air</Param>
+        </Action>
+        <Action guid="5410">
+            <Name>a_changeUnitBehavior</Name>
+            <Param>anti_air</Param>
+            <Param>normal</Param>
+        </Action>
+        <Action guid="5439">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wto_bmp3_105</Param>
+            <Param>wto_parking_105</Param>
+        </Action>
+        <Action guid="5411">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wto_tunguska_101</Param>
+            <Param>art1</Param>
+        </Action>
+        <Action guid="5412">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wto_tunguska_102</Param>
+            <Param>wto_parking_104</Param>
+        </Action>
+        <Action guid="5413">
+            <Name>a_moveUnitToZone</Name>
+            <Param>wto_tunguska_103</Param>
+            <Param>start_game</Param>
+        </Action>
+        <Action guid="5414">
+            <Name>a_moveUnitToZone</Name>
+            <Param>anti_air</Param>
+            <Param>art2</Param>
+        </Action>
+    </Trigger>
+    <Trigger any="0" active="0" cutsceneActive="0" guid="5415">
+        <Name>wto_infantry_waves</Name>
+        <ExecNumber>1</ExecNumber>
+        <Condition guid="5416">
+            <Name>c_triggerTimeOut</Name>
+            <Param>15</Param>
+        </Condition>
+        <Action guid="5417">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>wto_foot_101</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5418">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>wto_foot_101</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5419">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>wto_foot_101</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5420">
+            <Name>a_changeGroupAiType</Name>
+            <Param>mobile</Param>
+            <Param>wto_foot_101</Param>
+        </Action>
+        <Action guid="5421">
+            <Name>a_moveGroupToZone</Name>
+            <Param>wto_foot_101</Param>
+            <Param>attack_zone_02</Param>
+        </Action>
+        <Action guid="5422">
+            <Name>a_waitTime</Name>
+            <Param>45</Param>
+        </Action>
+        <Action guid="5423">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>wto_foot_102</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>heli_spawn</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5424">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>wto_foot_102</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_small_01</Param>
+            <Param>heli_spawn</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5425">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>wto_foot_102</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5426">
+            <Name>a_changeGroupAiType</Name>
+            <Param>mobile</Param>
+            <Param>wto_foot_102</Param>
+        </Action>
+        <Action guid="5427">
+            <Name>a_moveGroupToZone</Name>
+            <Param>wto_foot_102</Param>
+            <Param>escort_03</Param>
+        </Action>
+        <Action guid="5428">
+            <Name>a_waitTime</Name>
+            <Param>35</Param>
+        </Action>
+        <Action guid="5429">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>wto_foot_103</Param>
+            <Param>squad</Param>
+            <Param>ar_infantry_pk</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5430">
+            <Name>a_spawnGroupToZone</Name>
+            <Param>wto_foot_103</Param>
+            <Param>squad</Param>
+            <Param>ar_sniper_squad_01</Param>
+            <Param>enemy_spawns</Param>
+            <Param>terrorists</Param>
+            <Param>none</Param>
+            <Param>prm=?</Param>
+        </Action>
+        <Action guid="5431">
+            <Name>a_changeGroupBehavior</Name>
+            <Param>wto_foot_103</Param>
+            <Param>aggressive</Param>
+        </Action>
+        <Action guid="5432">
+            <Name>a_changeGroupAiType</Name>
+            <Param>mobile</Param>
+            <Param>wto_foot_103</Param>
+        </Action>
+        <Action guid="5433">
+            <Name>a_moveGroupToZone</Name>
+            <Param>wto_foot_103</Param>
+            <Param>escort_07</Param>
         </Action>
     </Trigger>
 </Root>
