@@ -1,0 +1,345 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <!-- W1. У M9 есть отдельный клип стрельбы стоя. С колена и лёжа берём позы из animations.xml. -->
+ <Worksheet ss:Name="Лист1">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="41">
+   <Row>
+    <Cell><Data ss:Type="String">sysname</Data></Cell>
+    <Cell><Data ss:Type="String">stand</Data></Cell>
+    <Cell><Data ss:Type="String">sit</Data></Cell>
+    <Cell><Data ss:Type="String">lie</Data></Cell>
+    <Cell><Data ss:Type="String">priority</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">move</Data></Cell>
+    <Cell><Data ss:Type="String">civil_st_walk</Data></Cell>
+    <Cell><Data ss:Type="String">civil_sit_walk</Data></Cell>
+    <Cell><Data ss:Type="String">lay_walk_m16</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">движение шагом</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">run</Data></Cell>
+    <Cell><Data ss:Type="String">civil_st_run</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">бег</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shoot</Data></Cell>
+    <Cell><Data ss:Type="String">st_shoot_9mm</Data></Cell>
+    <Cell><Data ss:Type="String">sit_shoot_m16</Data></Cell>
+    <Cell><Data ss:Type="String">lay_shoot_m16</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="String">изготовка-стрельба</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">recoil</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="String">отдача</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">throw_grenade</Data></Cell>
+    <Cell><Data ss:Type="String">st_throw_grenade_m16</Data></Cell>
+    <Cell><Data ss:Type="String">sit_throw_grenade_m16</Data></Cell>
+    <Cell><Data ss:Type="String">lay_throw_grenade_m16</Data></Cell>
+    <Cell><Data ss:Type="Number">7</Data></Cell>
+    <Cell><Data ss:Type="String">бросание гранаты</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">change_weapon</Data></Cell>
+    <Cell><Data ss:Type="String">st_change_weapon</Data></Cell>
+    <Cell><Data ss:Type="String">sit_change_weapon</Data></Cell>
+    <Cell><Data ss:Type="String">lay_change_weapon</Data></Cell>
+    <Cell><Data ss:Type="Number">7</Data></Cell>
+    <Cell><Data ss:Type="String">смена оружия</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">hand_attack</Data></Cell>
+    <Cell><Data ss:Type="String">w_nt_st_hand_attack</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="String">рукопашка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">hurt</Data></Cell>
+    <Cell><Data ss:Type="String">w_nt_st_hurt01</Data></Cell>
+    <Cell><Data ss:Type="String">w_nt_sit_hurt01</Data></Cell>
+    <Cell><Data ss:Type="String">w_nt_lay_hurt01;w_nt_lay_hurt02</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">ранение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">switch_to_stand</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">civil_sit_stand_fear</Data></Cell>
+    <Cell><Data ss:Type="String">lay_stand_m16</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="String">переход в стоячее положение</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">switch_to_sit</Data></Cell>
+    <Cell><Data ss:Type="String">civil_run_sit_fear</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">civil_lay_sit</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="String">переход в сидячее положение</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">switch_to_lie</Data></Cell>
+    <Cell><Data ss:Type="String">civil_lay_fear</Data></Cell>
+    <Cell><Data ss:Type="String">civil_lay_fear</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="String">переход в лежачее положение</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">climb_high_wall</Data></Cell>
+    <Cell><Data ss:Type="String">st_high_wall_m16</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">перелезание через высокую стену/забор</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">climb_low_wall</Data></Cell>
+    <Cell><Data ss:Type="String">st_low_wall_m16</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">перелезание через низкую стену/забор</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">climb_ladder</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">подъем/спуск по приставным лестницам</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">break_door</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">выбивание двери</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">break_window</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">выбивание окна</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">climb_through_window</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">влезание в дом через окно</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">die</Data></Cell>
+    <Cell><Data ss:Type="String">st_dead01_m16;st_dead02_m16;st_dead03_m16</Data></Cell>
+    <Cell><Data ss:Type="String">sit_dead01_m16;sit_dead02_m16;sit_dead03_m16</Data></Cell>
+    <Cell><Data ss:Type="String">lay_dead01_m16;lay_dead02_m16;lay_dead03_m16</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">смерть</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">die_with_mg</Data></Cell>
+    <Cell><Data ss:Type="String">st_dead_pulem_01;st_dead_pulem_02</Data></Cell>
+    <Cell><Data ss:Type="String">st_dead_pulem_01;st_dead_pulem_02</Data></Cell>
+    <Cell><Data ss:Type="String">st_dead_pulem_01;st_dead_pulem_02</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">смерть за пулеметом</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">take_mg</Data></Cell>
+    <Cell><Data ss:Type="String">st_get_pulem</Data></Cell>
+    <Cell><Data ss:Type="String">st_get_pulem</Data></Cell>
+    <Cell><Data ss:Type="String">st_get_pulem</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">вылезание за пулемет</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">drop_mg</Data></Cell>
+    <Cell><Data ss:Type="String">st_getout_pulem</Data></Cell>
+    <Cell><Data ss:Type="String">st_getout_pulem</Data></Cell>
+    <Cell><Data ss:Type="String">st_getout_pulem</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">спускание в люк из-за пулемета</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">shoot_mg</Data></Cell>
+    <Cell><Data ss:Type="String">st_shoot_pulem</Data></Cell>
+    <Cell><Data ss:Type="String">st_shoot_pulem</Data></Cell>
+    <Cell><Data ss:Type="String">st_shoot_pulem</Data></Cell>
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">стрельба из танкового пулемета</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">dead_flying_forward</Data></Cell>
+    <Cell><Data ss:Type="String">fly_direct01_part_01;fly_direct02_part_01</Data></Cell>
+    <Cell><Data ss:Type="String">fly_direct01_part_01;fly_direct02_part_01</Data></Cell>
+    <Cell><Data ss:Type="String">fly_direct01_part_02</Data></Cell>
+    <Cell><Data ss:Type="Number">9</Data></Cell>
+    <Cell><Data ss:Type="String">смерть при взрывах</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">dead_flying_back</Data></Cell>
+    <Cell><Data ss:Type="String">fly_back01_part_01;fly_back02_part_01</Data></Cell>
+    <Cell><Data ss:Type="String">fly_back01_part_01;fly_back02_part_01</Data></Cell>
+    <Cell><Data ss:Type="String">fly_back01_part_02</Data></Cell>
+    <Cell><Data ss:Type="Number">9</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">get_out_of_vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">выпрыгивание из техники</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">lazy</Data></Cell>
+    <Cell><Data ss:Type="String">st_stay_calm_m16</Data></Cell>
+    <Cell><Data ss:Type="String">civil_sit_fear_stay</Data></Cell>
+    <Cell><Data ss:Type="String">civil_lay_fear_stay</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">&quot;lazy&quot;</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">stay</Data></Cell>
+    <Cell><Data ss:Type="String">st_stay_calm_m16</Data></Cell>
+    <Cell><Data ss:Type="String">civil_sit_fear_stay</Data></Cell>
+    <Cell><Data ss:Type="String">civil_lay_fear_stay</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">просто стоять</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">gestures</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">система жестов</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">reload</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">перезарядка</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">special1</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">99</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">special2</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">99</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">special3</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">99</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">special4</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">99</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">special5</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">99</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">lift_down_by_rope</Data></Cell>
+    <Cell><Data ss:Type="String">lift_down_by_rope</Data></Cell>
+    <Cell ss:Index="5"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">спуск по веревки из вертолета</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">walk_bow</Data></Cell>
+    <Cell><Data ss:Type="String">walk_bow</Data></Cell>
+    <Cell ss:Index="5"><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">поворот артиллерии</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">heal</Data></Cell>
+    <Cell><Data ss:Type="String">st_treatment; st_treatment_02</Data></Cell>
+    <Cell><Data ss:Type="String">sit_treatment_01;sit_treatment_02;sit_treatment_03</Data></Cell>
+    <Cell><Data ss:Type="String">lay_treatment_01;lay_treatment_02;lay_treatment_03</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">лечение</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">repair</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">st_repair; st_repair_02</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">ремонт</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">mining</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">st_undermining</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">минирование</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">demining</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="String">st_undermining</Data></Cell>
+    <Cell><Data ss:Type="String">wrong_animation</Data></Cell>
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">разминирование</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>

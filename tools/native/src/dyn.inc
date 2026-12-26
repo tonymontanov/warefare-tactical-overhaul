@@ -372,6 +372,14 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
         char *room;
         int count, have = 0;
         if (n <= 0 || !us || !us[1]) break;
+        /* W1. Тег отряда с MP5A2 передаётся и специалистам без оружия под 9 мм. */
+        if (!strcmp(us + 1, "ammo_9mm")) {
+            buf = *(char **)(h + HUMAN_MOUNTS);
+            count = (int)(*(char **)(h + HUMAN_MOUNTS + 4) - buf) / 4;
+            if (count <= 0 || count > 64 || !readable(buf, count * 4)) break;
+            for (i = 0; i < count; i++) if (dyn_gun_ammo(((char **)buf)[i], us + 1)) break;
+            if (i == count) break;
+        }
         ammo = dyn_lookup(repo, "scripts/species/ammunition.txt", us + 1);
         if (!readable(ammo, 0x20) || !dyn_is_named(ammo, us + 1)) { wto_logf("dyn: ammunition %s not found", us + 1); break; }
         buf = *(char **)(h + HUMAN_AMMO);

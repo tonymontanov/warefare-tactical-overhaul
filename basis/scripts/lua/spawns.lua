@@ -16,11 +16,12 @@ Missions =
 
 -- W5. —амосто€тельна€ операци€ занимает прибрежную метку sword16.
 MOG93_MISSION = "mog93"
+-- W4. ћетка sword15 раньше принадлежала скрытой mission_port.
+BENG12_MISSION = "beng12"
 
 HiddenMissions = 
 {
 	[1] = "missionN",
 	[2] = "mission3b",
-	[3] = "mission_port",
-	[4] = "mission_castle"
+	[3] = "mission_castle"
 }

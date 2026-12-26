@@ -490,7 +490,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="651" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="256" ss:ExpandedRowCount="669" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:Width="184.5"/>
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="820.5"/>
@@ -3530,6 +3530,78 @@
    <Row>
     <Cell><Data ss:Type="String">mog93_flag_eversmann_add</Data></Cell>
     <Cell><Data ss:Type="String">Рейнджеры</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_c1</Data></Cell>
+    <Cell><Data ss:Type="String">Главные ворота</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_c1_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Прорвитесь к резиденции и найдите охрану.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_c1_add</Data></Cell>
+    <Cell><Data ss:Type="String">Дипломатическая миссия</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_turn</Data></Cell>
+    <Cell><Data ss:Type="String">Северный поворот</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_turn_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Сверните с восточного кольца к главному входу.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_turn_add</Data></Cell>
+    <Cell><Data ss:Type="String">Маршрут патруля</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_meet</Data></Cell>
+    <Cell><Data ss:Type="String">Резиденция</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_meet_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Высадите экипаж и прикажите бойцам занять отмеченный дом.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_meet_add</Data></Cell>
+    <Cell><Data ss:Type="String">Поиск охраны</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_home</Data></Cell>
+    <Cell><Data ss:Type="String">База ЦРУ</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_home_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Возвращайтесь с охраной. Защитите сотрудников в зданиях.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_home_add</Data></Cell>
+    <Cell><Data ss:Type="String">Оборона</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_end</Data></Cell>
+    <Cell><Data ss:Type="String">Ворота базы</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_end_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Освободите проезд и дождитесь головной машины.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_end_add</Data></Cell>
+    <Cell><Data ss:Type="String">Колонна</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_garden</Data></Cell>
+    <Cell><Data ss:Type="String">Отразить атаку на резиденцию посла</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_garden_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Прикройте поисковую группу. Боевики наступают из центра через южные ворота.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_flag_garden_add</Data></Cell>
+    <Cell><Data ss:Type="String">Оборона резиденции</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

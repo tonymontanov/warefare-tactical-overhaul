@@ -258,6 +258,23 @@ inline void checkPmcTeam(const fs::path& species) {
     require(seen==set<string>{"us_pmc_01","us_pmc_02","us_pmc_03","us_pmc_04","us_pmc_05","us_pmc_06"},"PMC skins");
     cout<<"PMC FAST: "<<total<<" loadouts, 4 distinct skins per team, 6 overall\n";
 }
+// У ближней модели рабочего ar_civil_03_man_01 начало координат смещено
+// на 1,43 м. В окне здания это разрывает руки, хотя первый кадр клипа исправен.
+inline void checkStaffSkin(const fs::path& path) {
+    auto b=read(path);
+    auto pos=find(b,"POST")+16;
+    auto n=get(b,pos-4);
+    require(n>0 && n<=(b.size()-pos)/12,path.string());
+    float low=10,high=-10;
+    for(size_t i=0;i<n;++i) {
+        float z=get<float>(b,pos+12*i+8);
+        require(isfinite(z),path.string());
+        low=min(low,z);
+        high=max(high,z);
+    }
+    require(abs(low)<.05f && high>1.65f && high<1.95f,path.string()+" staff origin");
+    require(get(b,find(b,"LBOM")+12)==20,path.string()+" staff skeleton");
+}
 inline void check(fs::path root,fs::path game) {
     auto species=root/"scripts/species";
     checkPmcTeam(species);
@@ -291,8 +308,35 @@ inline void check(fs::path root,fs::path game) {
         auto box=read(fs::exists(root/rel)?root/rel:game/"basis"/rel);
         require(box.find("sight01")!=string::npos,id+" sight01");
     }
-    for(auto& [key,id]:models(species/"humans.xml",13))
+    map<string,string> staff={{"wto_beng12_staff_01","ar_bodyguard_01"},
+        {"wto_beng12_staff_02","ar_bodyguard_02"},{"wto_beng12_staff_03","ar_bodyguard_02"}};
+    const map<int,string> loadout={{14,"inf_beretta9mm"},{15,"ammo_9mm:120"},
+        {21,"scripts/species/animations_beng12_staff.txt"}};
+    for(auto& [col,expectedValue]:loadout) {
+        set<string> linked;
+        for(auto& [key,value]:models(species/"humans.xml",col)) if(staff.count(key)) {
+            require(value==expectedValue && linked.insert(key).second,key+" staff loadout");
+        }
+        require(linked.size()==staff.size(),"incomplete staff loadout");
+    }
+    for(auto& [col,clip]:map<int,string>{{2,"st_shoot_9mm"},{3,"sit_shoot_m16"},{4,"lay_shoot_m16"}}) {
+        auto anim=models(species/"animations_beng12_staff.xml",col);
+        require(find(anim.begin(),anim.end(),make_pair(string("shoot"),clip))!=anim.end(),"staff shoot "+clip);
+        auto path=fs::path("animations/new/anim")/(clip+".mld");
+        expect(read(fs::exists(root/path)?root/path:game/"basis"/path),0,"MLMS");
+    }
+    for(auto& [key,id]:models(species/"humans.xml",13)) {
+        if(staff.count(key)) {
+            require(id==staff.at(key),key+" staff mesh");
+            auto dir=fs::path("animations/new/skin");
+            checkStaffSkin(root/dir/(id+".mld"));
+            checkStaffSkin(game/"basis"/dir/(id+"_lod1.mld"));
+            staff.erase(key);
+            continue;
+        }
         if(!key.rfind("us_",0)||!key.rfind("sw_",0)||!key.rfind("wto_",0)) skins.insert(id);
+    }
+    require(staff.empty(),"missing staff profile");
     for(auto& [key,n]:groups) for(int i=1;i<=n;++i) wanted.insert(numbered(key,i));
     for(int i=1;i<=6;++i) wanted.insert(numbered("us_pmc",i));
     require(skins==wanted,"humans.xml mesh list");

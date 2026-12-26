@@ -181,7 +181,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="220" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="241" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="133.5"/>
    <Column ss:AutoFitWidth="0" ss:Width="527.25"/>
@@ -1419,6 +1419,111 @@
    <Row>
     <Cell><Data ss:Type="String">mog93_hotel_hold$</Data></Cell>
     <Cell><Data ss:Type="String">Держите Эверсмана и Блэкберна у гостиницы. Защитите «Дельту», задержанных, их грузовик и «Хамви» до прибытия колонны.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_call$</Data></Cell>
+    <Cell><Data ss:Type="String">21:42. Дипмиссия под огнём. Посадите бойцов в машины как экипаж. Следуйте по зелёным стрелкам до главных ворот.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_road$</Data></Cell>
+    <Cell><Data ss:Type="String">Патруль прошёл восточное кольцо. Путь до ворот отмечен зелёными стрелками. О центре сведений нет.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_center$</Data></Cell>
+    <Cell><Data ss:Type="String">В домах центрального квартала засели наёмники. Район можно обойти.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_contact$</Data></Cell>
+    <Cell><Data ss:Type="String">Охрана с вами. Пока двое ищут посла, прикройте их со стороны сада.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_retreat$</Data></Cell>
+    <Cell><Data ss:Type="String">Атака отбита. Посла найти не удалось. Заберите охрану и возвращайтесь на базу ЦРУ.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_departure$</Data></Cell>
+    <Cell><Data ss:Type="String">Вернуться знакомой дорогой или свернуть у мастерских? Выбор за вами.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_home_all$</Data></Cell>
+    <Cell><Data ss:Type="String">Свои у ворот! Встречайте снайперов «Дельты».</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_ready$</Data></Cell>
+    <Cell><Data ss:Type="String">Снайперы под вашим командованием. Удержите штаб у флага США. Боезапас бойцов на базе пополняют со склада.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_d_lost$</Data></Cell>
+    <Cell><Data ss:Type="String">Снайперы погибли у ворот. Удержите базу оставшимися силами.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_night1$</Data></Cell>
+    <Cell><Data ss:Type="String">Несколько групп идут через теплицы. Подпустите их к ограде и прикройте восточную стену!</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_night2$</Data></Cell>
+    <Cell><Data ss:Type="String">Снова идут через теплицы. С севера тоже движется пехота. Не оставляйте штаб без прикрытия.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_mortar$</Data></Cell>
+    <Cell><Data ss:Type="String">Миномёты замолчали. Расчёты отходят. Оставайтесь у штаба, пехота ещё наступает.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_night3$</Data></Cell>
+    <Cell><Data ss:Type="String">Миномёты бьют по двору! Под прикрытием обстрела боевики штурмуют базу с двух сторон. Укройтесь в зданиях.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_passing_near$</Data></Cell>
+    <Cell><Data ss:Type="String">Фургон с мирными жителями. Пропустите его.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_column$</Data></Cell>
+    <Cell><Data ss:Type="String">По дороге с востока идёт колонна. Не открывайте огонь до опознания.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_identified$</Data></Cell>
+    <Cell><Data ss:Type="String">За нами прибыла ливийская колонна. Освободите въезд.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_win$</Data></Cell>
+    <Cell><Data ss:Type="String">06:16. Головной пикап у ворот. Эвакуация началась.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_lost$</Data></Cell>
+    <Cell><Data ss:Type="String">Удержать штаб и вывезти людей не удалось. Операция сорвана.</Data></Cell>
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_hold$</Data></Cell>
+    <Cell><Data ss:Type="String">Отразить атаку на резиденцию посла. Прикройте поисковую группу. Боевики идут из центра через южные ворота.</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_again$</Data></Cell>
+    <Cell><Data ss:Type="String">Из центра выдвинулась ещё одна группа. Удерживайте проход к резиденции со стороны сада.</Data></Cell>
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_bypass$</Data></Cell>
+    <Cell><Data ss:Type="String">Восточное кольцо перекрыто. Охрана предлагает развернуться и проехать через мастерские.</Data></Cell>
     <Cell><Data ss:Type="Number">12</Data></Cell>
    </Row>
   </Table>

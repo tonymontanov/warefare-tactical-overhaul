@@ -107,6 +107,8 @@ function WTO.onTriggerCommand(text)
 	local w = words(text)
 	if (w[2] == "strike") then
 		AIR.strike(w[3], w[4], options(w, 5))
+	elseif (w[2] == "beng12") then -- W4
+		WTO.log("beng12 " .. tostring(w[3]))
 	else
 		log("unknown trigger command: " .. tostring(text))
 	end

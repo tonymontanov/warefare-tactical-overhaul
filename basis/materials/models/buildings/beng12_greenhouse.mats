@@ -1,0 +1,10 @@
+wto_beng12_greenhouse	simple/tex_only
+Texture = buildings/beng12_greenfilm
+.
+#wto_beng12_greenhouse
+{
+	material_type = "none"
+	cursor_transparent = "0"
+	physics_transparent = "0"
+	logic_transparent = "0"
+}

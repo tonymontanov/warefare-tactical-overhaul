@@ -99,7 +99,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="buildings">
-  <Table ss:ExpandedColumnCount="22" ss:ExpandedRowCount="1285" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="22" ss:ExpandedRowCount="1286" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="179.25"/>
    <Column ss:Width="189"/>
@@ -16544,6 +16544,16 @@
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell ss:Index="19" ss:StyleID="s77"/>
     <Cell ss:StyleID="s69"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">beng12_greenhouse</Data></Cell>
+    <Cell><Data ss:Type="String">street_accessories</Data></Cell>
+    <Cell><Data ss:Type="String">models/buildings/beng12_greenhouse.mld</Data></Cell>
+    <Cell><Data ss:Type="Number">500</Data></Cell>
+    <Cell ss:Index="12"><Data ss:Type="String">no</Data></Cell>
+    <Cell><Data ss:Type="String">normal</Data></Cell>
+    <Cell><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:Index="20" ss:StyleID="s69"><Data ss:Type="String">building</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
