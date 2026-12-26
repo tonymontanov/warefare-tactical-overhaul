@@ -25,15 +25,19 @@ try {
     }
     & (Join-Path $PSScriptRoot 'native\test-engine.ps1')
     & (Join-Path $PSScriptRoot 'editor\models.ps1') -Mode all -GameDir $GameDir
-    $intro = Join-Path $env:TEMP ('wto-intro-'+[guid]::NewGuid().ToString('N')+'.exe')
-    try {
-        & $zig c++ -std=c++17 -O1 -Wno-unqualified-std-cast-call tools/tests/intro.cpp -lxmllite -lshlwapi -o $intro
-        if ($LASTEXITCODE) { throw 'Intro test build failed' }
-        & $intro
-        if ($LASTEXITCODE) { throw 'Intro test failed' }
-    } finally {
-        if (Test-Path -LiteralPath $intro) { Remove-Item -LiteralPath $intro }
+    foreach ($test in 'intro','pmc_loadout') {
+        $exe = Join-Path $env:TEMP ("wto-$test-"+[guid]::NewGuid().ToString('N')+'.exe')
+        try {
+            & $zig c++ -std=c++17 -O1 -Wno-unqualified-std-cast-call "tools/tests/$test.cpp" -lxmllite -lshlwapi -o $exe
+            if ($LASTEXITCODE) { throw "$test build failed" }
+            & $exe
+            if ($LASTEXITCODE) { throw "$test failed" }
+        } finally {
+            if (Test-Path -LiteralPath $exe) { Remove-Item -LiteralPath $exe }
+        }
     }
+    & (Join-Path $PSScriptRoot 'editor\beng12.ps1') -Base (Join-Path $GameDir 'basis')
+    & (Join-Path $PSScriptRoot 'tests\beng12.ps1')
     & (Join-Path $PSScriptRoot 'editor\mog93.ps1') -Mode Test
     & (Join-Path $PSScriptRoot 'editor\mog93.ps1') -Mode Build -Base (Join-Path $GameDir 'basis')
     & (Join-Path $PSScriptRoot 'editor\map-art.ps1') -Mode All

@@ -69,7 +69,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="12" ss:ExpandedRowCount="24" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="12" ss:ExpandedRowCount="25" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="112.5"/>
    <Column ss:Width="108"/>
@@ -253,7 +253,6 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s71"><Data ss:Type="String">mission_port</Data></Cell>
-    <Cell ss:Index="9"><Data ss:Type="String">sword15</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="s71"><Data ss:Type="String">mission_urban_coast</Data></Cell>
@@ -278,6 +277,17 @@
     <Cell><Data ss:Type="Number">0</Data></Cell>
     <Cell><Data ss:Type="Number">0</Data></Cell>
     <Cell><Data ss:Type="String">sword16</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12</Data></Cell>
+    <Cell><Data ss:Type="String">LoadingScreen/load_3</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:0,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="String">artillery:0,infantry:0,tank:0,helicopter:0,light_vehicle:0,armored_transport:0,combat_vehicle:0</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="Number">0</Data></Cell>
+    <Cell><Data ss:Type="String">sword15</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

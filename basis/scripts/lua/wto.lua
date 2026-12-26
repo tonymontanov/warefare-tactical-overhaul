@@ -474,6 +474,8 @@ WTO.SLOTS =
 			"5,56 мм", "до 80", "14", "0,05", "3–6", "11") },
 		{ id = "inf_ak101", title = "АК-101", cost = 30, import = true, desc = weaponCard("Калашников, которому подходит патрон от M16. Из четырёх штурмовых винтовок эта кладёт пули кучнее всех.",
 			"5,56 мм", "до 80", "13", "0,07", "2–4", "10") },
+		{ id = "inf_mp5a2", title = "MP5A2", cost = 0, squad = "us_pmc_team_01", desc = weaponCard("В тесных переулках MP5A2 успевает выпустить очередь, пока противник перебегает от двери к двери. На открытом месте сказывается разброс. Оптический прицел не ставится.",
+			"9 мм", "до 80", "19", "0,04", "3–6", nil, "225") },
 	} },
 }
 
@@ -915,6 +917,7 @@ end
 -- the user, 2026-11-15). What a unit already has stays visible anyway: the callers check that themselves.
 local function offered(item, base)
 	if (item.legacy) then return false end
+	if (item.squad) then return item.squad == base end
 	if (item.import) then
 		local squad = WTO.SQUADS[base]
 		return (squad ~= nil and squad.imports == true)
@@ -1004,7 +1007,8 @@ local function baseSpecial(base)
 end
 
 -- is the slot applicable to squad `base`?
-local function slotApplies(slot, base)
+local function slotApplies(slot, base, state)
+	if (slot.sight and state and state.rifle == "inf_mp5a2") then return false end
 	if (slot.rifle or slot.sight) then return WTO.baseRifle(base) ~= nil end
 	if (slot.special) then return WTO.baseSpecialty(base) ~= 3 end        -- not for crews
 	return true
@@ -1101,6 +1105,8 @@ function WTO.parseName(sysname)
 		        and auxByMount(string.sub(nextTag, 2)) ~= nil) then
 			state.aux = auxByMount(string.sub(nextTag, 2)).id
 			skip = true
+		elseif (kind == "k" and state.rifle == "inf_mp5a2" and string.find(rest, "^%d+_ammo_9mm$")) then
+			-- Запас MP5A2 зависит от разгрузки и пересчитывается при смене оружия.
 		elseif (kind == "k" and squad ~= nil and squad.aux ~= nil) then
 			-- ammunition of the auxiliary weapon, derived
 		elseif (kind == "r" and nextIsTarget and string.sub(nextTag, 2) == "wto_" .. rest .. "_opt" and opticMountKnown(rest)) then
@@ -1187,7 +1193,7 @@ end
 function WTO.priceOf(base, state)
 	local price = 0
 	for _, slot in ipairs(WTO.SLOTS) do
-		if (slotApplies(slot, base)) then
+		if (slotApplies(slot, base, state)) then
 			price = price + optionCost(slot, optionById(slot, state[slot.id]), base)
 		end
 	end
@@ -1224,7 +1230,7 @@ function WTO.buildName(base, state, other)
 	local health, speed, ammo, vision = 100, 100, 100, 100
 	local own = baseSpecial(base)
 	for _, slot in ipairs(WTO.SLOTS) do
-		if (slotApplies(slot, base)) then
+		if (slotApplies(slot, base, state)) then
 			local option = optionById(slot, state[slot.id])
 			-- the special equipment the squad has by the tables is in its numbers already: C-4 of the engineers
 			-- (green berets, sappers), the demining kit of the SEAL (`special` of WTO.SQUADS, W3). Without this
@@ -1260,8 +1266,12 @@ function WTO.buildName(base, state, other)
 	local default = WTO.baseRifle(base)
 	if (default ~= nil and state.rifle ~= nil) then
 		local target = state.rifle
-		if (state.sight == "optic" and isRifle(target)) then target = "wto_" .. target .. "_opt" end
+		if (state.sight == "optic" and target ~= "inf_mp5a2" and isRifle(target)) then target = "wto_" .. target .. "_opt" end
 		if (target ~= default) then name = name .. "__r" .. default .. "__t" .. target end
+		if (target == "inf_mp5a2") then
+			-- Тег a меняет штатный патрон до замены, поэтому учитываем разгрузку и в k.
+			name = name .. "__k" .. math.floor(225 * ammo / 100) .. "_ammo_9mm"
+		end
 	end
 	-- support fighters: machine gunners first, on the last places of the squad
 	local squad = WTO.SQUADS[base]
@@ -1746,7 +1756,7 @@ local function panelRows(unit)
 
 	-- slots with a fixed list of options
 	for _, slot in ipairs(WTO.SLOTS) do
-		if (slot.tab == tab and slotApplies(slot, base)) then
+		if (slot.tab == tab and slotApplies(slot, base, state)) then
 			local slotId = slot.id          -- own copies for the closures: Lua 5.0 shares loop variables
 			local chosen = optionById(slot, state[slot.id])
 			table.insert(rows, { header = slot.title })
@@ -1762,7 +1772,10 @@ local function panelRows(unit)
 						title = slot.title .. ": " .. option.title,
 						desc = option.desc,
 						chosen = (option == chosen),
-						select = function(st) st[slotId] = id end,
+						select = function(st)
+							st[slotId] = id
+							if (id == "inf_mp5a2") then st.sight = "mech" end
+						end,
 					})
 				end
 			end
@@ -2309,6 +2322,7 @@ function WTO.applyDefaults()
 end
 
 function WTO.after.addMissionReserve(missionName)
+	if isDisabledSideMission and isDisabledSideMission(missionName) then return end
 	WTO.runCommandFile()
 	local ok, err = pcall(WTO.applyDefaults)                               -- W3: default states of squads
 	if not(ok) then WTO.log("error in applyDefaults: " .. tostring(err)) end
@@ -2345,6 +2359,7 @@ function WTO.after.mapOnLeaveTacticalMap(victory, missionName)
 end
 
 function WTO.before.mapOnOkButton(missionName)
+	if isDisabledSideMission and isDisabledSideMission(missionName) then return end
 	WTO.panel.open = false
 	if (WTO.loadNative() and wto.uiWheel ~= nil) then wto.uiWheel(false) end
 	WTO.applyKits()

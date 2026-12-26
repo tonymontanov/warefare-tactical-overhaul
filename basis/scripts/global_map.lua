@@ -16,23 +16,35 @@ dofile(SCRIPTS_PATH.."tools.lua")
 --*****************************************************************************
 -- W5. Сохраняем уровень и старые сохранения на время доработки.
 MOG93_ENABLED = false
+-- W4. Метка скрыта, сама карта доступна для прямого запуска по ID.
+BENG12_ENABLED = false
 
-local function updateMog93Marker()
-	local marker = game.getObjectName(MOG93_MISSION)
+local function updateMarker(name, enabled)
+	local marker = game.getObjectName(name)
 	game.hideObject(marker..OBJECT_DONE_SUFFIX)
-	if MOG93_ENABLED then
-		game.showObject(MOG93_MISSION, true)
+	if enabled then
+		game.showObject(name, true)
 	else
 		game.hideObject(marker)
 	end
 end
 
+local function hideDisabledMissions()
+	if not MOG93_ENABLED then updateMarker(MOG93_MISSION, false) end
+	if not BENG12_ENABLED then updateMarker(BENG12_MISSION, false) end
+end
+
+function isDisabledSideMission(name)
+	if type(name) ~= "string" then return false end
+	local id = string.lower(name)
+	return (not MOG93_ENABLED and id == MOG93_MISSION)
+		or (not BENG12_ENABLED and id == BENG12_MISSION)
+end
+
 local function blockedMission(name)
-	if not MOG93_ENABLED and type(name) == "string" and string.lower(name) == MOG93_MISSION then
-		updateMog93Marker()
-		return true
-	end
-	return false
+	-- Старая карта может восстановить видимые метки без вызова mapOnStart.
+	hideDisabledMissions()
+	return isDisabledSideMission(name)
 end
 
 function mapOnStart()
@@ -53,6 +65,7 @@ function mapOnStart()
 	end
 	
 	hide(MOG93_MISSION, true)
+	hide(BENG12_MISSION, true)
 	for index, hiddenMissionName in pairs(HiddenMissions) do
 		hide(hiddenMissionName, true)
 	end
@@ -65,6 +78,7 @@ local function restoreReplayMarkers(missionName)
 	if not REPLAY_COMPLETED_MISSIONS or DEMO then return end
 	for i = 1, table.getn(Missions) do
 		if Missions[i] == missionName then
+			if BENG12_ENABLED then updateMarker(BENG12_MISSION, true) end
 			for j = 1, i do
 				local name = Missions[j]
 				game.hideObject(game.getObjectName(name)..OBJECT_DONE_SUFFIX)
@@ -78,8 +92,9 @@ end
 
 function showNextMissionObjects(lastMission)
 	
-	updateMog93Marker()
-	if lastMission == MOG93_MISSION then
+	updateMarker(MOG93_MISSION, MOG93_ENABLED)
+	updateMarker(BENG12_MISSION, BENG12_ENABLED)
+	if lastMission == MOG93_MISSION or lastMission == BENG12_MISSION then
 		return
 	end
 
@@ -123,6 +138,7 @@ end
 function mapOnStartMissionSpecific(lastMission)
 	-- Покажем следующие объекты для продвижения по сюжету
 	if ((DEMO == true) and (DEMO_MISSIONS ~= nil)) then
+		hideDisabledMissions()
 		for index, id in pairs(DEMO_MISSIONS) do
 			game.showObject(Missions[id], true)
 		end
@@ -223,7 +239,7 @@ function mapOnLeaveTacticalMap(victory, currentMission)
 	end
 
 	game.returnToGlobalMap()
-	if not MOG93_ENABLED then updateMog93Marker() end
+	if not victory then hideDisabledMissions() end
 	if victory then
 		if WTO and WTO.beforeCampaignSave then WTO.beforeCampaignSave(victory, currentMission) end
 		mapOnStartMissionSpecific(currentMission)

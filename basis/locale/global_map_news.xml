@@ -55,7 +55,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="items">
-  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="105" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="106" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:Width="761.25"/>
    <Column ss:Width="34.5"/>
@@ -575,6 +575,11 @@
     <Cell><Data ss:Type="String">Резерв пополнен. При подготовке к следующей операции за командные очки можно выкупить отряд «Дельта» и снайперов «Дельты».</Data></Cell>
     <Cell><Data ss:Type="String">normal</Data></Cell>
     <Cell><Data ss:Type="String">mog93</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Бенгази, 12 сентября 2012 года. Во время нападений на дипмиссию и базу погибли посол Кристофер Стивенс, Шон Смит, Тайрон Вудс и Глен Доэрти. Судьбы бойцов в игре могут отличаться от исторических.</Data></Cell>
+    <Cell><Data ss:Type="String">critical</Data></Cell>
+    <Cell><Data ss:Type="String">beng12</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

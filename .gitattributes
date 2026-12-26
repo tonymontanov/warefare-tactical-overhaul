@@ -7,6 +7,7 @@ basis/scripts/lboxes/models/vehicles/car_hummer_m134*.lbox -text whitespace=-bla
 basis/scripts/lboxes/models/vehicles/car_hummer_woodland.lbox -text whitespace=-blank-at-eol
 basis/scripts/lboxes/models/vehicles/car_landrover110.lbox -text whitespace=-blank-at-eol
 basis/scripts/lboxes/models/vehicles/tank_m113_m134*.lbox -text whitespace=-blank-at-eol
+basis/scripts/lboxes/models/buildings/beng12_greenhouse.lbox -text whitespace=-blank-at-eol
 
 # Генераторы сверяют материалы побайтно, включая окончания строк донора.
 basis/materials/models/vehicles/car_btr60*.mats -text whitespace=cr-at-eol
@@ -15,3 +16,8 @@ basis/materials/models/vehicles/wto_kiowa_*.mats -text whitespace=cr-at-eol
 basis/materials/models/vehicles/wto_uh1h_*.mats -text whitespace=cr-at-eol
 basis/materials/models/vehicles/wto_oh6_*.mats -text whitespace=cr-at-eol
 basis/materials/models/vehicles/ammo/wto_scud.mats -text whitespace=cr-at-eol
+basis/materials/models/buildings/beng12_greenhouse.mats -text whitespace=cr-at-eol
+
+# Генераторы Бенгази записывают эти файлы с LF и сверяют результат с репозиторием.
+tools/editor/beng12_houses.inc text eol=lf
+basis/spawns/beng12.triggers text eol=lf

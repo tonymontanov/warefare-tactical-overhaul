@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="239" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="263" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -2103,6 +2103,174 @@
    <Row ss:AutoFitHeight="0">
     <Cell ss:StyleID="s114"/>
     <Cell ss:StyleID="s114"/>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_road$1</Data></Cell>
+    <Cell><Data ss:Type="String">Через мастерские на западе короче. Кто знает, открыта ли там дорога?</Data></Cell>
+    <Cell><Data ss:Type="String">Первый</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_road$2</Data></Cell>
+    <Cell><Data ss:Type="String">От мастерских ничего не слышно. Патруль только что прошёл восточное кольцо. Отметил вам весь путь до ворот.</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_road$3</Data></Cell>
+    <Cell><Data ss:Type="String">Идём по кольцу. У главных ворот видели гантрак. В центр не суёмся, оттуда ни слова.</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_center$1</Data></Cell>
+    <Cell><Data ss:Type="String">В окнах люди с автоматами. Снаряжение у всех одинаковое. Слышишь, на каком языке они говорят?</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_center$2</Data></Cell>
+    <Cell><Data ss:Type="String">Иностранные наёмники. У них здесь целый опорный пункт.</Data></Cell>
+    <Cell><Data ss:Type="String">Первый</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_center$3</Data></Cell>
+    <Cell><Data ss:Type="String">Посол в другом квартале. Обойдём этих по краю, пока они не перекрыли улицу.</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_contact$1</Data></Cell>
+    <Cell><Data ss:Type="String">Свои! Из какого дома шёл вызов?</Data></Cell>
+    <Cell><Data ss:Type="String">Первый</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_contact$2</Data></Cell>
+    <Cell><Data ss:Type="String">Из резиденции. Через окно вытащили Шона Смита. Он уже не дышал.</Data></Cell>
+    <Cell><Data ss:Type="String">Охрана</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_contact$3</Data></Cell>
+    <Cell><Data ss:Type="String">А посол?</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_contact$4</Data></Cell>
+    <Cell><Data ss:Type="String">Двое ещё ищут его в дыму. Из центра идут боевики, уже у южных ворот. Прикройте нас со стороны сада!</Data></Cell>
+    <Cell><Data ss:Type="String">Охрана</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_retreat$1</Data></Cell>
+    <Cell><Data ss:Type="String">У ворот тихо. Мы ещё раз прошли все комнаты. Посла так и не нашли.</Data></Cell>
+    <Cell><Data ss:Type="String">Охрана</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_retreat$2</Data></Cell>
+    <Cell><Data ss:Type="String">База просит помощи. Все по машинам! Забираем охрану и возвращаемся.</Data></Cell>
+    <Cell><Data ss:Type="String">Первый</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_departure$1</Data></Cell>
+    <Cell><Data ss:Type="String">Вернёмся тем же путём. Мы только что там проехали.</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_departure$2</Data></Cell>
+    <Cell><Data ss:Type="String">На той дороге нас уже видели. Я бы свернул у мастерских.</Data></Cell>
+    <Cell><Data ss:Type="String">Охрана</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_departure$3</Data></Cell>
+    <Cell><Data ss:Type="String">А за мастерскими кто? Там полквартала без света.</Data></Cell>
+    <Cell><Data ss:Type="String">Первый</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_departure$4</Data></Cell>
+    <Cell><Data ss:Type="String">Решай на ходу. Только держи вторую машину в зеркале.</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_home_all$1</Data></Cell>
+    <Cell><Data ss:Type="String">Двое у ворот с винтовками! Держу на прицеле.</Data></Cell>
+    <Cell><Data ss:Type="String">Дозор</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_home_all$2</Data></Cell>
+    <Cell><Data ss:Type="String">Отставить! Это наши. Снайперы «Дельты» из Триполи. Впустите их и занимайте позиции.</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_passing_near$1</Data></Cell>
+    <Cell><Data ss:Type="String">Фургон идёт вдоль стены. Сбавляет скорость.</Data></Cell>
+    <Cell><Data ss:Type="String">Дозор</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_passing_near$2</Data></Cell>
+    <Cell><Data ss:Type="String">Вижу семью в кузове. Пропустите, дайте им уехать.</Data></Cell>
+    <Cell><Data ss:Type="String">Первый</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng124.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_identified$1</Data></Cell>
+    <Cell><Data ss:Type="String">По дороге пикапы с пулемётами. Головной поворачивает к воротам.</Data></Cell>
+    <Cell><Data ss:Type="String">Дозор</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_identified$2</Data></Cell>
+    <Cell><Data ss:Type="String">Подтверждаю позывной. Это ливийцы, они приехали за нами! Освободите въезд.</Data></Cell>
+    <Cell><Data ss:Type="String">Связной</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_bypass$1</Data></Cell>
+    <Cell><Data ss:Type="String">Стой! Впереди поперёк дороги пикап с пулемётом. На крышах гранатомётчики.</Data></Cell>
+    <Cell><Data ss:Type="String">Второй</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng125.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">beng12_bypass$2</Data></Cell>
+    <Cell><Data ss:Type="String">Кольцо перекрыли. Пока есть место, разворачиваемся. Предлагаю ехать через мастерские.</Data></Cell>
+    <Cell><Data ss:Type="String">Охрана</Data></Cell>
+    <Cell><Data ss:Type="String">radio\beng126.wav</Data></Cell>
+    <Cell><Data ss:Type="String">4_20</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
