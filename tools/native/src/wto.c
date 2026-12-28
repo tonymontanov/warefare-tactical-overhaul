@@ -311,7 +311,8 @@ static int valid_sysname(const char *s)
     return n > 0 && n < 250;
 }
 
-/* wto.setPrototype(list, index, sysname) -> true, or nil and a reason.
+/* wto.setPrototype(list, index, sysname [, sub]) -> true, or nil and a reason.
+   sub = -1 for crew, 1..n for passengers, 0 for the unit itself.
    Replaces the prototype name of an existing unit record; everything else in the record stays.
    The caller must make sure that `sysname` is a real prototype of the same unit type. */
 static int l_set_prototype(lua_State *L)
@@ -319,6 +320,7 @@ static int l_set_prototype(lua_State *L)
     const char *list_name = lua_tostring(L, 1);
     int index = (int)lua_tonumber(L, 2);
     const char *sysname = lua_tostring(L, 3);
+    int sub = lua_gettop(L) >= 4 ? (int)lua_tonumber(L, 4) : 0;
     char *slot, *unit, old[256];
     HMODULE stl;
     str_assign_fn assign;
@@ -327,6 +329,16 @@ static int l_set_prototype(lua_State *L)
     slot = find_slot(find_list(L, list_name), index, 0);
     if (!slot) { lua_pushnil(L); lua_pushstring(L, "no such unit"); return 2; }
     unit = *(char **)slot;
+    if (sub) {
+        if (!readable(unit, UNIT_SIZE) || *(int *)(unit + UNIT_TYPE) == 3 || sub < -1) {
+            lua_pushnil(L); lua_pushstring(L, "not a vehicle"); return 2;
+        }
+        slot = sub == -1 ? unit + UNIT_CREW : find_slot(unit + UNIT_PASSENGERS, sub, 0);
+        unit = slot ? *(char **)slot : NULL;
+        if (!readable(unit, UNIT_SIZE) || *(int *)(unit + UNIT_TYPE) != 3) {
+            lua_pushnil(L); lua_pushstring(L, "no such occupant"); return 2;
+        }
+    }
     if (!readable(unit, UNIT_SIZE) || !read_string(unit, old, sizeof old) || !valid_sysname(old)) {
         lua_pushnil(L); lua_pushstring(L, "unit record is not readable"); return 2;
     }
@@ -380,6 +392,47 @@ static int l_add_points(lua_State *L)
 /* wto.debugAddUnit(list, sysname, type) -> true or nil. Test helper: creates a unit record in
    any list through the engine (virtual slot 21 of UnitPoolFacet), like game.addXReserve does. */
 typedef void (__attribute__((fastcall)) *pool_add_fn)(void *self, int unused, int list, void *name, int type);
+
+#ifdef WTO_CPP
+/* UnitPoolFacet::add calls these two routines in logic.dll for shared_ptr<Unit>. */
+typedef void (__attribute__((fastcall)) *unit_push_fn)(void *, int, void *);
+typedef void (__attribute__((fastcall)) *unit_drop_fn)(void *);
+static void trophy_add(void *pool, char *name, int type)
+{
+    ((pool_add_fn)(*(void ***)pool)[21])(pool, 0, 0, name, type);
+}
+static void trophy_push(void *list, void *ref)
+{
+    ((unit_push_fn)logic_addr(0x10065810u))(list, 0, ref);
+}
+static void trophy_drop(void *ref)
+{
+    ((unit_drop_fn)logic_addr(0x1016E6F0u))(ref);
+}
+extern int unload_trophy(void *, void *, void *, int, int (*)(const void *, unsigned),
+                         void (*)(void *, char *, int), void (*)(void *, void *), void (*)(void *),
+                         int (*)(const char *, char *, int), int);
+static int transfer_trophy(lua_State *L, int from_home)
+{
+    static const unsigned char push[] = {0x8B,0x41,4,0x3B,0x41,8,0x74,0x2B};
+    static const unsigned char drop[] = {0x56,0x8B,0x71,4,0x85,0xF6,0x74,0x2B};
+    int index = (int)lua_tonumber(L, 1), result;
+    char *pool = get_pool(L), *stock = find_list(L, "reserve"), *home = find_list(L, "garrison");
+    if (!pool || !stock || !home || lists_owner(L) != *(char **)(pool + POOL_DATA) ||
+        (*(void ***)pool)[21] != logic_addr(0x100667C0u) ||
+        memcmp(logic_addr(0x10065810u), push, sizeof push) ||
+        memcmp(logic_addr(0x1016E6F0u), drop, sizeof drop)) {
+        lua_pushnil(L); lua_pushstring(L,"unsupported unit pool"); return 2;
+    }
+    result = unload_trophy(pool, stock, home, index, readable, trophy_add, trophy_push, trophy_drop,
+                            !from_home && lua_gettop(L) >= 2 && lua_toboolean(L, 2) ? read_string : NULL, from_home);
+    wto_logf("unloadTrophy: %s[%d] result=%d", from_home ? "garrison" : "reserve", index, result);
+    if (result < 0) { lua_pushnil(L); lua_pushnumber(L,result); return 2; }
+    lua_pushnumber(L,result); return 1;
+}
+static int l_unload_trophy(lua_State *L) { return transfer_trophy(L, 0); }
+static int l_recover_trophy(lua_State *L) { return transfer_trophy(L, 1); }
+#endif
 
 static int l_debug_add_unit(lua_State *L)
 {
@@ -784,6 +837,10 @@ __declspec(dllexport) int wto_open(lua_State *L)
     reg(L, "removeUnit", l_remove_unit);
     reg(L, "addCommandPoints", l_add_points);
     reg(L, "debugAddUnit", l_debug_add_unit);
+#ifdef WTO_CPP
+    reg(L, "unloadTrophy", l_unload_trophy);
+    reg(L, "recoverTrophy", l_recover_trophy);
+#endif
     reg(L, "squadInfo", l_squad_info);
     reg(L, "vehicleInfo", l_vehicle_info);
     reg(L, "debugUnitSet", l_debug_unit_set);

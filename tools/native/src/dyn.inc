@@ -481,6 +481,7 @@ static void *dyn_make_squad(void *repo, void *table, const char *full, void *ext
             *(int *)(copy + SQUAD_SPECIALTY) = tags[i][1] - '0';
             continue;
         }
+        if (!strcmp(tags[i], "ou1") || !strcmp(tags[i], "own")) continue;
         if (strlen(pass) + strlen(tags[i]) + 3 >= sizeof pass) return 0;
         strcat(pass, "__");
         strcat(pass, tags[i]);
@@ -958,6 +959,15 @@ static int l_squad_info(lua_State *L)
     lua_newtable(L);
     lua_pushstring(L, "cost"); lua_pushnumber(L, *(int *)(squad + SQUAD_COST)); lua_settable(L, -3);
     lua_pushstring(L, "specialty"); lua_pushnumber(L, *(int *)(squad + SQUAD_SPECIALTY)); lua_settable(L, -3);
+    /* Each squad has its own six XP thresholds, including the two PMC curves. */
+    {
+        int *xp = *(int **)(squad + 0x20);
+        if (readable(xp, 24) && *(int **)(squad + 0x24) == xp + 6 && !xp[0]) {
+            lua_pushstring(L, "thresholds"); lua_newtable(L);
+            for (i = 0; i < 6; ++i) { lua_pushnumber(L, xp[i]); lua_rawseti(L, -2, i + 1); }
+            lua_settable(L, -3);
+        }
+    }
     lua_pushstring(L, "members");
     lua_newtable(L);
     for (k = 0; k < count; k++) {
@@ -971,6 +981,24 @@ static int l_squad_info(lua_State *L)
         human = dyn_lookup(repo, "scripts/species/humans.txt", name);
         if (readable(human, HUMAN_SIZE) && dyn_is_named(human, name)) {
             /* the member table is below "mounts" and the mounts table */
+            int *hp = *(int **)(human + HUMAN_HEALTH);
+            char *ammo = *(char **)(human + HUMAN_AMMO);
+            if (readable(hp, 24) && *(int **)(human + HUMAN_HEALTH + 4) == hp + 6) {
+                lua_pushstring(L, "health"); lua_newtable(L);
+                for (i = 0; i < 6; ++i) { lua_pushnumber(L, hp[i]); lua_rawseti(L, -2, i + 1); }
+                lua_settable(L, -5);
+            }
+            n = (int)(*(char **)(human + HUMAN_AMMO + 4) - ammo) / 8;
+            if (n > 0 && n <= 64 && readable(ammo, n * 8)) {
+                lua_pushstring(L, "ammunition"); lua_newtable(L);
+                for (i = 0; i < n; ++i) {
+                    char *a = *(char **)(ammo + i * 8), id[96];
+                    if (readable(a, 0x20) && read_string(a + INFO_NAME, id, sizeof id)) {
+                        lua_pushstring(L, id); lua_pushnumber(L, *(int *)(ammo + i * 8 + 4)); lua_settable(L, -3);
+                    }
+                }
+                lua_settable(L, -5);
+            }
             lua_pushstring(L, "mine_radius"); lua_pushnumber(L, *(float *)(human + HUMAN_MINE_RADIUS)); lua_settable(L, -5);
             lua_pushstring(L, "unit_type"); lua_pushnumber(L, *(int *)(human + HUMAN_UNIT_TYPE)); lua_settable(L, -5);
             mounts = *(char **)(human + HUMAN_MOUNTS);

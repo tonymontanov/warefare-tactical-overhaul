@@ -5,3 +5,4 @@
 #include "dyn_names.cpp"
 #include "difficulty_options.h"
 #include "pickup_balance.cpp"
+#include "trophy.cpp"

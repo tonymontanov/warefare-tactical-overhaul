@@ -2,7 +2,7 @@
 -- Use the real shop panel with a single simulated unit and no native writes.
 io, loadlib = nil, nil
 local stock = "us_pmc_team_01"
-local upgraded = stock .. "__v90__a110__c30"
+local upgraded = stock .. "__v90__a110__c30__ou1"
 local unit = { sysname = stock, callsign = "Alpha", type = 3 }
 local points, writes, title = 100, 0, ""
 local function noop() end
@@ -105,7 +105,7 @@ local function selectVisible(index)
     end
     error("unreachable panel row " .. index)
 end
-unit.type = 3
+unit.type, unit.exp = 3, 2000
 local function rowIndex(label)
     for i, row in ipairs(WTO.panel.rows) do
         if row.text == label and not row.disabled then return i end
@@ -133,6 +133,29 @@ local function prepare(id, size)
 end
 
 -- Выбор через интерфейс должен сразу назначать M21, в том числе в ЧВК.
+prepare(stock, 4)
+WTO.infos[stock].thresholds = {0,33,133,400,800,1333}
+for i, xp in ipairs(WTO.infos[stock].thresholds) do
+    assert(WTO.upgradeLimit(stock, xp) == i)
+    if i > 1 then assert(WTO.upgradeLimit(stock, xp-1) == i-1) end
+end
+unit.sysname, unit.exp = stock, 0
+WTO.panel.tab = 1
+openPanel()
+selectVisible(rowIndex("Тяжёлая разгрузка"))
+assert(not rowIndex("Средства наблюдения") and not rowIndex("Оптические прицелы"))
+selectVisible(rowIndex("Тяжёлая броня"))
+assert(WTO.panel.state.vest == "std" and WTO.panel.state.armor == "heavy")
+unit.exp = 33
+WTO.panelRender()
+selectVisible(rowIndex("Средства наблюдения"))
+selectVisible(rowIndex("Оптические прицелы"))
+assert(WTO.panel.state.optics == "std" and WTO.panel.state.sight == "optic")
+assert(WTO.upgradeUsed(stock, WTO.panel.state) == 2)
+selectVisible(rowIndex("Вернуть штатную"))
+assert(WTO.upgradeUsed(stock, WTO.panel.state) == 0)
+WTO.panelClose()
+unit.exp = 2000
 for _, id in ipairs({"us_pmc_team_01","us_pmc_escort_01"}) do
     prepare(id, id == "us_pmc_team_01" and 4 or 3)
     unit.sysname = id
@@ -154,6 +177,20 @@ for _, id in ipairs({"us_rangers_sniper_01","us_delta_sniper_01","us_seal_team_0
         if row.text == "M21" and row.chosen then selected = selected + 1 end
     end
     assert(selected == 2 and WTO.priceOf(id, WTO.panel.state) == 0, id)
+    assert(not rowIndex("Автомат HK"))
+    selectVisible(rowIndex("Пистолет-пулемёт MP5A2"))
+    assert(string.find(WTO.buildName(id, WTO.panel.state), "__rinf_hkmp5__tinf_mp5a2", 1, true))
+    selectVisible(rowIndex("Пистолет-пулемёт MP5K"))
+    unit.exp = 0
+    WTO.onClick("wto_Tab1")
+    selectVisible(rowIndex("Тяжёлая броня"))
+    WTO.onClick("wto_Tab3")
+    assert(not rowIndex("M24"))
+    WTO.onClick("wto_Tab1")
+    selectVisible(rowIndex("Вернуть штатную"))
+    WTO.onClick("wto_Tab3")
+    assert(rowIndex("M24"))
+    unit.exp = 2000
     WTO.panelClose()
 end
 assert(WTO.SQUADS.us_pmc_team_01 and WTO.SQUADS.us_pmc_escort_01)
@@ -291,9 +328,10 @@ for i = 1, 3 do
 end
 prepare("us_pmc_team_01", 4)
 for _, start in ipairs({"us_pmc_team_01__v95__c160__b1__ginf_c4__m4__twto_pmc_m79",
-                        "us_pmc_team_01__v95__c140__b1__ginf_c4__rinf_m16__tinf_ak101__m4__twto_pmc_rpk74m"}) do
+                        "us_pmc_team_01__v95__c130__b1__ginf_c4__rinf_m16__tinf_ak101__m4__twto_pmc_m60"}) do
     local base, state, tags = WTO.parseName(start)
     assert(state.special == "c4" and start == WTO.buildName(base, state, tags), start)
+    assert(WTO.upgradeUsed(base, state) == (state.rifle == "inf_m16" and 2 or 3))
 end
 print("WTO panel OK")
 

@@ -2322,7 +2322,7 @@
             <Param>car_btr80_arm</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="702">
@@ -2337,7 +2337,7 @@
             <Param>car_ural</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2466">
@@ -2410,7 +2410,7 @@
             <Param>vertolet_mi8_base</Param>
             <Param>zone_spawnheli</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="812">
@@ -2420,7 +2420,7 @@
             <Param>vertolet_mi8_base</Param>
             <Param>zone_spawnheli</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="813">
@@ -4901,7 +4901,7 @@
             <Param>car_btr70</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2535">
@@ -4911,7 +4911,7 @@
             <Param>car_btr80_arm</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2536">
@@ -5077,7 +5077,7 @@
             <Param>car_toyota_gun</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2593">
@@ -5087,7 +5087,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2606">
@@ -5258,7 +5258,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy3</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2645">
@@ -5297,7 +5297,7 @@
             <Param>car_btr80_base</Param>
             <Param>spawnenemy3</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2646">
@@ -5336,7 +5336,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy3</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2647">
@@ -5463,7 +5463,7 @@
             <Param>car_m817_gun</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="2674">
@@ -5507,7 +5507,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="2681">
@@ -6157,7 +6157,7 @@
             <Param>car_toyota_gun</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3073">
@@ -6167,7 +6167,7 @@
             <Param>car_brdm</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3075">
@@ -6195,7 +6195,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnenemy3</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3092">
@@ -6229,7 +6229,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy3</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3093">
@@ -6263,7 +6263,7 @@
             <Param>car_btr80_base</Param>
             <Param>spawnenemy3</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3099">
@@ -6291,7 +6291,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnenemy5</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3106">
@@ -6325,7 +6325,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy5</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3107">
@@ -7547,7 +7547,7 @@
             <Param>vertolet_mi8_base</Param>
             <Param>zone_spawnheli</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5607">
@@ -7614,7 +7614,7 @@
             <Param>vertolet_mi8_base</Param>
             <Param>zone_spawnheli</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5720">
@@ -7654,7 +7654,7 @@
             <Param>vertolet_mi8_base</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5725">
@@ -7694,7 +7694,7 @@
             <Param>vertolet_mi8_base</Param>
             <Param>zone_spawnheli</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5730">
@@ -7878,7 +7878,7 @@
             <Param>car_btr80_arm</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5762">
@@ -7908,7 +7908,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5766">
@@ -7938,7 +7938,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnenemy5</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5770">
@@ -7982,7 +7982,7 @@
             <Param>car_btr70</Param>
             <Param>zone_spawnenemy</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5778">
@@ -8012,7 +8012,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5782">
@@ -8042,7 +8042,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy5</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5786">
@@ -8302,7 +8302,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5833">
@@ -8322,7 +8322,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>zone_house2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5836">
@@ -8356,7 +8356,7 @@
             <Param>tank_t72_base</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5843">
@@ -8376,7 +8376,7 @@
             <Param>tank_t72_base</Param>
             <Param>zone_house2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5846">
@@ -8400,7 +8400,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5850">
@@ -8420,7 +8420,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>zone_house2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5853">
@@ -8444,7 +8444,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5857">
@@ -8464,7 +8464,7 @@
             <Param>car_btr70</Param>
             <Param>zone_house2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5860">
@@ -8488,7 +8488,7 @@
             <Param>car_btr70</Param>
             <Param>spawnenemy4</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5864">
@@ -8508,7 +8508,7 @@
             <Param>car_btr70</Param>
             <Param>zone_house2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5867">

@@ -10,6 +10,31 @@ struct Fighter {
 int main() try {
     auto squads = byid("scripts/species/squads");
     auto humans = byid("scripts/species/humans");
+    int barrett = 0;
+    for (const auto& [id, row] : humans) {
+        if (id.rfind("us_delta_01_barret", 0) != 0) continue;
+        REQUIRE(row.at(14).find("inf_barret inf_mp5a2 ") == 0);
+        REQUIRE(row.at(15).find("ammo_9mm:225") != string::npos);
+        REQUIRE(row.at(15).find("ammo_556") == string::npos);
+        ++barrett;
+    }
+    REQUIRE(barrett == 3);
+    auto levels = byid("scripts/species/exp_levels");
+    for (int col = 2; col <= 7; ++col) {
+        // В игре у стрелка health_us даёт 100 на каждом уровне.
+        REQUIRE(stod(levels.at("wto_health_pmc").at(col)) == 85);
+        REQUIRE(stod(levels.at("wto_health_metis").at(col))*100 == stod(levels.at("health_spec_squad").at(col))*85);
+    }
+    for (auto& [id, man] : humans) {
+        if (id.rfind("us_pmc_",0) && id.rfind("wto_pmc_",0)) continue;
+        const bool metis = id == "us_pmc_metis";
+        const bool quiet = man[14].find("inf_qmf") != string::npos;
+        REQUIRE(man[2] == (metis ? "wto_health_metis" : "wto_health_pmc"));
+        REQUIRE(man[27] == "120" && man[28] == (metis ? "69" : "57.5"));
+        REQUIRE(man[29] == (metis ? "103.5" : "80.5"));
+        REQUIRE(man[30] == (metis ? "287.5" : quiet ? "80.5" : "115"));
+    }
+    REQUIRE(humans.at("us_pmc_metis").at(15) == "inf_atr:4 ammo_556:102");
     auto mounts = byid("scripts/species/gun_mounts");
     REQUIRE(mounts.at("inf_mp5a2").at(2) == "inf_mp5a2");
     auto check = [&](string name, int cost, string tags, initializer_list<Fighter> team) {
@@ -33,21 +58,30 @@ int main() try {
     const string mp5 = "__rinf_m16__tinf_mp5a2__k225_ammo_9mm";
     const string m4 = "__rinf_m16__twto_inf_m4_opt";
     const string grenades = " inf_hg:6 light_sg:3";
-    const string nine = "ammo_9mm:225" + grenades;
-    const string rifle = "ammo_556:240" + grenades;
-    const string heavy = "ammo_556:264" + grenades;
+    const string nine = "ammo_9mm:191" + grenades;
+    const string rifle = "ammo_556:204" + grenades;
+    const string heavy = "ammo_556:224" + grenades;
+    for (string prefix : {"wto_pmc_", "wto_pmc_escort_"}) {
+        REQUIRE(humans.at(prefix+"m21").at(15) == "ammo_762x51s:204"+grenades);
+        REQUIRE(humans.at(prefix+"m60").at(15) == "ammo_762x51:425"+grenades);
+        REQUIRE(humans.at(prefix+"rpk74m").at(15) == "sw_ammo_545_rpk:306"+grenades);
+        REQUIRE(humans.at(prefix+"m72").at(15) == "wto_m72_heat:5 "+rifle);
+    }
+    auto& start = squads.at("us_pmc_team_01__v95__c130__b1__ginf_c4__rinf_m16__tinf_ak101__m4__twto_pmc_m60");
+    REQUIRE(start[23]=="310" && start[5]=="wto_pmc_m60__v95__ginf_c4__rinf_m16__tinf_ak101");
+    REQUIRE(humans.at(start[5]).at(15)=="ammo_762x51:425"+grenades+" inf_c4:1");
     check(pmc + mp5, 180, mp5, {
         {"us_pmc_02", "inf_mp5a2", nine}, {"us_pmc_01", "inf_mp5a2", nine},
         {"us_pmc_03", "inf_mp5a2", nine}, {"us_pmc_04", "inf_mp5a2", nine}});
     check(pmc + "__h121__v81__c300__b0__x200" + m4 + "__m4__twto_pmc_m249",
           480, "__h121__v81__x200" + m4, {
         {"us_pmc_02", "wto_inf_m4_opt", rifle}, {"us_pmc_01", "wto_inf_m4_opt", rifle},
-        {"us_pmc_03", "wto_inf_m4_opt", rifle}, {"wto_pmc_m249", "inf_minimi_optics", "ammo_556:1000" + grenades}});
+        {"us_pmc_03", "wto_inf_m4_opt", rifle}, {"wto_pmc_m249", "inf_minimi_optics", "ammo_556:850" + grenades}});
     check(pmc + "__v86__a110__c325" + m4 + "__m3__twto_pmc_m16lcu__m4__twto_pmc_m320",
           505, "__v86__a110" + m4, {
         {"us_pmc_02", "wto_inf_m4_opt", heavy}, {"us_pmc_01", "wto_inf_m4_opt", heavy},
-        {"wto_pmc_m16lcu", "inf_m16lcu", heavy}, {"wto_pmc_m320", "wto_inf_m320 wto_inf_m4_opt", "inf_hand_gl:33 " + rifle}});
-    const Fighter delta{"us_delta_sniper_m16lcu", "inf_m16lcu inf_hkmp5", rifle + " ammo_9mm:225"};
+        {"wto_pmc_m16lcu", "inf_m16lcu", heavy}, {"wto_pmc_m320", "wto_inf_m320 wto_inf_m4_opt", "inf_hand_gl:28 " + rifle}});
+    const Fighter delta{"us_delta_sniper_m16lcu", "inf_m16lcu inf_hkmp5", "ammo_556:240" + grenades + " ammo_9mm:225"};
     check("us_delta_sniper_01__c40__m1__tus_delta_sniper_m16lcu__m2__tus_delta_sniper_m16lcu",
           340, "", {delta, delta});
     cout << "PMC and Delta loadouts OK\n";

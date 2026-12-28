@@ -180,7 +180,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="139" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="141" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="102"/>
    <Column ss:Width="183.75"/>
@@ -1559,6 +1559,24 @@
     <Cell ss:StyleID="s79"><Data ss:Type="String">0.975-1.95</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="String">0.75-1.5</Data></Cell>
     <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">wto_health_pmc</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s63">
+    <Cell><Data ss:Type="String">wto_health_metis</Data></Cell>
+    <Cell><Data ss:Type="Number">42.5</Data></Cell>
+    <Cell><Data ss:Type="Number">51</Data></Cell>
+    <Cell><Data ss:Type="Number">59.5</Data></Cell>
+    <Cell><Data ss:Type="Number">68</Data></Cell>
+    <Cell><Data ss:Type="Number">76.5</Data></Cell>
+    <Cell><Data ss:Type="Number">85</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

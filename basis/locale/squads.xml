@@ -333,19 +333,19 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж танков и бронетехники, рассчитанной на ведение огня из тяжёлого артиллерийского вооружения. Состоит их трёх человек: командира, механика-водителя и стрелка.  При необходимости экипаж может использовать автомобили и лёгкую технику. Личное вооружение - пистолеты-пулемёты HK MP-5.</Data></Cell>
-    <Cell><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles. Its personal firearms are HK MP-5 sub-machine guns.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В королевских бронетанковых частях на каждую машину приходится трое — командир, механик-водитель и наводчик. Если придётся выбираться из боя на автомобиле, за руль сядет механик.</Data></Cell>
+    <Cell><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж автомобилей и лёгкой бронетехники. Обучены управлению разными типами техники, не несущей тяжёлого вооружения. В состав экипажа входят два человека: водитель и стрелок. Личное вооружение - пистолеты-пулемёты HK MP-5.</Data></Cell>
-    <Cell><Data ss:Type="String">Crew of trucks and light armored vehicles. It is trained to drive various types of vehicles that does not carry heavy weapons. The crew consists of two men: driver and gunner. Their personal firearms are HK MP-5 sub-machine guns.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">На узких улицах Эр-Рияда водитель часто видит только ближайший поворот. За тем, что творится у него за спиной, следит стрелок. Экипаж управляет автомобилями и лёгкой бронетехникой.</Data></Cell>
+    <Cell><Data ss:Type="String">Crew of trucks and light armored vehicles. It is trained to drive various types of vehicles that does not carry heavy weapons. The crew consists of two men: driver and gunner.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пилоты авиации Саудовской Аравии, обученные управлению любыми типами современных ударных и транспортных вертолётов. Могут также управлять при необходимости лёгкой наземной техникой. Личное вооружение - пистолеты-пулемёты HK MP-5.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">У лётчиков королевских ВВС на двоих одна карта и два маршрута — к цели и к запасной площадке. Пара пилотов управляет ударными и транспортными вертолётами, а на земле может пересесть на лёгкую технику.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">saudi_bodyguard_01</Data></Cell>
@@ -488,20 +488,20 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Водители</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж автомобилей и лёгкой бронетехники. Обучены управлению разными типами техники, не несущей тяжёлого вооружения. В состав экипажа входят два человека: водитель и стрелок. Личное стрелковое вооружение - карабин М4А1.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of trucks and light armored vehicles. It is trained to drive various types of vehicles that does not carry heavy weapons. The crew consists of two men: driver and gunner. Their personal firearms are M4A1 rifles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Водитель следит за дорогой, стрелок — за окнами вдоль неё. Вдвоём они управятся и с грузовиком снабжения, и с лёгкой бронемашиной.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of trucks and light armored vehicles. It is trained to drive various types of vehicles that does not carry heavy weapons. The crew consists of two men: driver and gunner.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Экипаж танков и бронетехники, рассчитанной на ведение огня из тяжёлого артиллерийского вооружения. Состоит их трех человек: командира, механика-водителя и стрелка.  При необходимости экипаж может использовать автомобили и лёгкую технику. Личное вооружение - карабины М4А1.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles. Its personal firearms are M4A1 rifles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Командир выбирает цель, наводчик ловит её в прицел, а механик-водитель уже присмотрел укрытие для отхода. Если танк потерян, вся тройка может пересесть на лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_heli_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пилоты</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пилоты авиации США, обученные управлению любыми типами современных ударных и транспортных вертолётов. Могут также управлять при необходимости лёгкой наземной техникой. Личное вооружение - карабины М4А1.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">US Air Force pilots are trained to control all kinds of modern attack and transport helicopters. If needed, they can also drive light ground vehicles. Their personal weapons are M4A1 rifles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Оба пилота обучены летать на ударных и транспортных вертолётах. После вынужденной посадки им пригодится ещё один навык — умение водить лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">US Air Force pilots are trained to control all kinds of modern attack and transport helicopters. If needed, they can also drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_delta_sniper_01</Data></Cell>

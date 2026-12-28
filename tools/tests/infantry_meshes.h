@@ -339,11 +339,12 @@ inline void check(fs::path root,fs::path game) {
     require(staff.empty(),"missing staff profile");
     for(auto& [key,n]:groups) for(int i=1;i<=n;++i) wanted.insert(numbered(key,i));
     for(int i=1;i<=6;++i) wanted.insert(numbered("us_pmc",i));
+    wanted.insert("wt_snip_01");
     require(skins==wanted,"humans.xml mesh list");
     for(auto& id:skins) {
         auto dir=root/"animations/new/skin";
         validate(root,game,dir/(id+".mld"),true);
-        if(id=="us_pmc_04" || id=="us_pmc_05") validate(root,game,dir/(id+"_lod1.mld"),true);
+        if(id=="us_pmc_04" || id=="us_pmc_05" || id=="wt_snip_01") validate(root,game,dir/(id+"_lod1.mld"),true);
     }
 }
 }

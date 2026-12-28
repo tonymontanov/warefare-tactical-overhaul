@@ -25,10 +25,14 @@ try {
     }
     & (Join-Path $PSScriptRoot 'native\test-engine.ps1')
     & (Join-Path $PSScriptRoot 'editor\models.ps1') -Mode all -GameDir $GameDir
-    foreach ($test in 'intro','pmc_loadout') {
+    foreach ($test in 'intro','pmc_loadout','trophy') {
         $exe = Join-Path $env:TEMP ("wto-$test-"+[guid]::NewGuid().ToString('N')+'.exe')
         try {
-            & $zig c++ -std=c++17 -O1 -Wno-unqualified-std-cast-call "tools/tests/$test.cpp" -lxmllite -lshlwapi -o $exe
+            if ($test -eq 'trophy') {
+                & $zig c++ -std=c++17 -target x86-windows-gnu -O1 -fno-exceptions -fno-rtti tools/tests/trophy.cpp -o $exe
+            } else {
+                & $zig c++ -std=c++17 -O1 -Wno-unqualified-std-cast-call "tools/tests/$test.cpp" -lxmllite -lshlwapi -o $exe
+            }
             if ($LASTEXITCODE) { throw "$test build failed" }
             & $exe
             if ($LASTEXITCODE) { throw "$test failed" }

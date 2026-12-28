@@ -709,7 +709,7 @@
             <Param>car_toyota_stinger</Param>
             <Param>heli_spawn</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3617">
@@ -719,7 +719,7 @@
             <Param>car_toyota_stinger</Param>
             <Param>heli_spawn</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3626">
@@ -1042,7 +1042,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>none</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3133">
@@ -1052,7 +1052,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3134">
@@ -1062,7 +1062,7 @@
             <Param>tank_t55</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3136">
@@ -1072,7 +1072,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3137">
@@ -1082,7 +1082,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3138">
@@ -1092,7 +1092,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="3717">
@@ -1102,7 +1102,7 @@
             <Param>car_btr70</Param>
             <Param>enemy_spawns</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5440">
@@ -2109,7 +2109,7 @@
             <Param>vertolet_mi24_base</Param>
             <Param>heli_spawn</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5304">
@@ -2119,7 +2119,7 @@
             <Param>vertolet_mi24_base</Param>
             <Param>heli_spawn</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5307">

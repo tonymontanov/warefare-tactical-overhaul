@@ -182,7 +182,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="humans">
-  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="412" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="84" ss:ExpandedRowCount="413" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s63" ss:Width="124.5"/>
    <Column ss:StyleID="s64" ss:Width="90.75"/>
@@ -2602,8 +2602,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_barret inf_hk41 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_556:120</Data></Cell>
+    <Cell><Data ss:Type="String">inf_barret inf_mp5a2 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -3074,7 +3074,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3087,7 +3087,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3100,9 +3100,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3116,7 +3116,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3129,7 +3129,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3142,9 +3142,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3158,7 +3158,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3171,7 +3171,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3184,9 +3184,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3200,7 +3200,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3213,7 +3213,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3226,9 +3226,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3242,7 +3242,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3255,7 +3255,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3268,9 +3268,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3284,7 +3284,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3297,7 +3297,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3310,9 +3310,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3326,7 +3326,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_escort_ak101</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -3339,7 +3339,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3352,9 +3352,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3368,7 +3368,7 @@
    </Row>
    <Row>
     <Cell><Data ss:Type="String">us_pmc_metis</Data></Cell>
-    <Cell ss:StyleID="s80"><Data ss:Type="String">health_spec_squad</Data></Cell>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">wto_health_metis</Data></Cell>
     <Cell><Data ss:Type="String">0.1</Data></Cell>
     <Cell><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3380,15 +3380,15 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell><Data ss:Type="String">inf_metis inf_m16</Data></Cell>
-    <Cell><Data ss:Type="String">inf_atr:4 ammo_556:120</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4 ammo_556:102</Data></Cell>
     <Cell><Data ss:Type="Number">30</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_metis.txt</Data></Cell>
     <Cell ss:Index="25"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">70</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">250</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">69</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">103.5</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">287.5</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
@@ -3406,7 +3406,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3448,7 +3448,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_barret inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3484,7 +3484,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_svdm inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">sw_ammo_762x54s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3526,7 +3526,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3568,7 +3568,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_osv96 inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3604,7 +3604,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_magnum inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -3646,7 +3646,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -4580,7 +4580,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01__v95__ginf_c4</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -4593,7 +4593,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4606,9 +4606,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4622,7 +4622,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02__v95__ginf_c4</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -4635,7 +4635,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4648,9 +4648,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4664,7 +4664,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m16lcu__v95__ginf_c4</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -4677,7 +4677,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4690,9 +4690,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4706,7 +4706,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m240__v95__ginf_c4</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -4719,7 +4719,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4732,9 +4732,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4843,8 +4843,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_barret inf_hk41 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_556:120 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="String">inf_barret inf_mp5a2 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -5039,8 +5039,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_barret inf_hk41 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_556:120</Data></Cell>
+    <Cell><Data ss:Type="String">inf_barret inf_mp5a2 inf_hg inf_sg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -8201,7 +8201,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m240</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8214,7 +8214,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8227,9 +8227,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8243,7 +8243,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m240o</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8256,7 +8256,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8269,9 +8269,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8285,7 +8285,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m249</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8298,7 +8298,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8311,9 +8311,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8327,7 +8327,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m249o</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8340,7 +8340,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8353,9 +8353,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8369,7 +8369,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m24</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8382,7 +8382,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8395,9 +8395,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8411,7 +8411,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m99</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8424,7 +8424,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8437,9 +8437,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8453,7 +8453,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_smaw</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8479,9 +8479,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8495,7 +8495,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_mm1</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8508,7 +8508,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:102 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8521,9 +8521,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8537,7 +8537,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_rpo</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8563,9 +8563,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8579,7 +8579,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_jav</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8605,9 +8605,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8621,7 +8621,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_sting</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8647,9 +8647,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8663,7 +8663,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_pkm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8676,7 +8676,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8689,9 +8689,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8705,7 +8705,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_pkmo</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8718,7 +8718,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8731,9 +8731,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8747,7 +8747,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_svdm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8760,7 +8760,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8773,9 +8773,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8789,7 +8789,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m16lcu</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8802,7 +8802,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8815,9 +8815,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8831,7 +8831,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_rpk74m</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8844,7 +8844,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8857,9 +8857,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8873,7 +8873,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_rpk74mo</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8886,7 +8886,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8899,9 +8899,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8915,7 +8915,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_osv96</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8928,7 +8928,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8941,9 +8941,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8957,7 +8957,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_magnum</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -8970,7 +8970,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8983,9 +8983,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8999,7 +8999,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_rpg29</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9025,9 +9025,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9041,7 +9041,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m72</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9054,7 +9054,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9067,9 +9067,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9083,7 +9083,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_qmf</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9096,7 +9096,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9109,9 +9109,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">76</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9125,7 +9125,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_rifle2</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9138,7 +9138,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9151,9 +9151,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9167,7 +9167,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_rifle3</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9180,7 +9180,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9193,9 +9193,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9209,7 +9209,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m240</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9222,7 +9222,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9235,9 +9235,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9251,7 +9251,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m240o</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9264,7 +9264,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9277,9 +9277,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9293,7 +9293,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m249</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9306,7 +9306,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9319,9 +9319,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9335,7 +9335,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m249o</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9348,7 +9348,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9361,9 +9361,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9377,7 +9377,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m24</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9390,7 +9390,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9403,9 +9403,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9419,7 +9419,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m99</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9432,7 +9432,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9445,9 +9445,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9461,7 +9461,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_smaw</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9487,9 +9487,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9503,7 +9503,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_mm1</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9516,7 +9516,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:102 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9529,9 +9529,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9545,7 +9545,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_rpo</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9571,9 +9571,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9587,7 +9587,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_jav</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9613,9 +9613,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9629,7 +9629,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_sting</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9655,9 +9655,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9671,7 +9671,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_pkm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9684,7 +9684,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9697,9 +9697,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9713,7 +9713,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_pkmo</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9726,7 +9726,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9739,9 +9739,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9755,7 +9755,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_svdm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9768,7 +9768,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9781,9 +9781,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9797,7 +9797,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m16lcu</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9810,7 +9810,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9823,9 +9823,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9839,7 +9839,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_rpk74m</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9852,7 +9852,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9865,9 +9865,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9881,7 +9881,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_rpk74mo</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9894,7 +9894,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9907,9 +9907,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9923,7 +9923,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_osv96</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9936,7 +9936,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9949,9 +9949,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9965,7 +9965,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_magnum</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -9978,7 +9978,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9991,9 +9991,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10007,7 +10007,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_rpg29</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -10033,9 +10033,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10049,7 +10049,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m72</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -10062,7 +10062,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10075,9 +10075,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10091,7 +10091,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_qmf</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -10104,7 +10104,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:102 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10117,9 +10117,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">76</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10970,7 +10970,7 @@
     <Cell ss:StyleID="s94"><Data ss:Type="String">1.0</Data></Cell>
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
-    <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -11531,7 +11531,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m21</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -11544,7 +11544,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11557,9 +11557,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11573,7 +11573,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m60</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -11586,7 +11586,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11599,9 +11599,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11615,7 +11615,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m21</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -11628,7 +11628,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11641,9 +11641,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11657,7 +11657,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m60</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -11670,7 +11670,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11683,9 +11683,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11765,7 +11765,7 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="String">us_seal_01</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">wt_snip_01</Data></Cell>
     <Cell><Data ss:Type="String">inf_m21 inf_hkmp5 inf_hg inf_sg</Data></Cell>
     <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -12332,7 +12332,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m79</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12345,7 +12345,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12358,9 +12358,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12374,7 +12374,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m320</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12387,7 +12387,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:26 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12400,9 +12400,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12416,7 +12416,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m79</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12429,7 +12429,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12442,9 +12442,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12458,7 +12458,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_escort_m320</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12471,7 +12471,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:26 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12484,9 +12484,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12639,7 +12639,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_03__v95__ginf_c4</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12652,7 +12652,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12665,9 +12665,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12681,7 +12681,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m79__v95__ginf_c4</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12694,7 +12694,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12707,9 +12707,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12723,7 +12723,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_rpk74m__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12736,7 +12736,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12749,9 +12749,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12765,7 +12765,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12778,7 +12778,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12791,9 +12791,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12807,7 +12807,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12820,7 +12820,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12833,9 +12833,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12849,7 +12849,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_03__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12862,7 +12862,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12875,9 +12875,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12891,7 +12891,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02__h121__v81__x200__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12904,7 +12904,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12917,9 +12917,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12933,7 +12933,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01__h121__v81__x200__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12946,7 +12946,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12959,9 +12959,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12975,7 +12975,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_03__h121__v81__x200__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -12988,7 +12988,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13001,9 +13001,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13017,7 +13017,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m249__h121__v81__x200__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13030,7 +13030,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13043,9 +13043,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13059,7 +13059,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02__v86__a110__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13072,7 +13072,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13085,9 +13085,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13101,7 +13101,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01__v86__a110__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13114,7 +13114,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13127,9 +13127,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13143,7 +13143,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m16lcu__v86__a110__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13156,7 +13156,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:264 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13169,9 +13169,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13185,7 +13185,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m320__v86__a110__rinf_m16__twto_inf_m4_opt</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13198,7 +13198,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:33 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:28 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13211,9 +13211,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13227,7 +13227,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_02__rinf_m16__tinf_mp5a2__k225_ammo_9mm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13240,7 +13240,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13253,9 +13253,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13269,7 +13269,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_01__rinf_m16__tinf_mp5a2__k225_ammo_9mm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13282,7 +13282,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13295,9 +13295,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13311,7 +13311,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_03__rinf_m16__tinf_mp5a2__k225_ammo_9mm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13324,7 +13324,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13337,9 +13337,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13353,7 +13353,7 @@
    </Row>
    <Row ss:StyleID="s84">
     <Cell ss:StyleID="s63"><Data ss:Type="String">us_pmc_04__rinf_m16__tinf_mp5a2__k225_ammo_9mm</Data></Cell>
-    <Cell ss:StyleID="s64"><Data ss:Type="String">health_us</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
@@ -13366,7 +13366,7 @@
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:225 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13379,9 +13379,9 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13472,7 +13472,49 @@
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:Index="34"><Data ss:Type="String">us_ranger_voices</Data></Cell>
    </Row>
-   </Table>
+    <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s63"><Data ss:Type="String">wto_pmc_m60__v95__ginf_c4__rinf_m16__tinf_ak101</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_health_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">velocity_us</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">0.6</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.7</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">1.0</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
+    <Cell ss:StyleID="s65"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="s92"><Data ss:Type="String">us_pmc</Data></Cell>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+    <Cell ss:StyleID="Default"/>
+   </Row>
+  </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>
     <Header x:Data="&amp;Я"/>

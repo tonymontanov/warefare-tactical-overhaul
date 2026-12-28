@@ -39,8 +39,8 @@ for _, a in ipairs(slots[1].options) do
     for _, b in ipairs(slots[2].options) do
         for _, c in ipairs(slots[3].options) do
             local cost = 10 * (a.pct + b.pct + c.pct)
-            local old = vehicle .. oldTags(a.id, b.id, c.id)
-            if cost > 0 then old = old .. "__c" .. cost end
+            local old = WTO.buildVehicleName(vehicle, {variant=vehicle, utype=0, fire=a.id, recon=b.id, surv=c.id})
+            assert(not WTO.migrateVehicle(old, 0), old)
             for i = 1, 2 do
                 local base, state, other = WTO.parseVehicleName(old, 0)
                 assert(state.fire == a.id and state.recon == b.id and state.surv == c.id, old)
@@ -52,6 +52,34 @@ for _, a in ipairs(slots[1].options) do
         end
     end
 end
+-- Все старые комплекты до введения штрафов и примеры после их введения.
+for _, a in ipairs({"none","sight","rammer"}) do
+    for _, b in ipairs({"none","optics","camo"}) do
+        for _, c in ipairs({"none","vent","turbo","liner"}) do
+            local cost = (a == "none" and 0 or 100) + (b == "none" and 0 or 100)
+                + (c == "none" and 0 or c == "vent" and 150 or 100)
+            local old = vehicle .. oldTags(a,b,c)
+            if cost > 0 then old = old .. "__c" .. cost end
+            local new, refund = WTO.migrateVehicle(old, 0)
+            local conflict = a == "sight" and b == "optics" or a == "rammer" and c == "vent"
+                or b == "camo" and (c == "turbo" or c == "liner")
+            assert((new ~= nil) == conflict and refund == (conflict and 100 or 0), old)
+            local base, state, other = WTO.parseVehicleName(new or old, 0)
+            assert(table.getn(other) == 0 and WTO.vehiclePrice(base, state) + refund == 1000 + cost, old)
+            assert(not WTO.migrateVehicle(new or old, 0))
+        end
+    end
+end
+for _, pair in ipairs({
+    {"__s110__d105__p91__f105__c200", "__p91__f105__c100"},
+    {"__d105__f87__c250", "__d105__p95__f95__c150"},
+    {"__h95__v105__d90__c200", "__h95__v110__c100"},
+    {"__h110__v90__d90__c200", "__h110__v95__c100"}
+}) do
+    local name, refund = WTO.migrateVehicle(vehicle .. pair[1] .. "__x200", 0)
+    assert(name == vehicle .. pair[2] .. "__x200" and refund == 100, pair[1])
+end
+assert(not WTO.migrateVehicle(vehicle .. "__h133__c200", 0))
 local man = { name = "us_pmc_01", mounts = { "inf_m16" } }
 WTO.infos.us_pmc_team_01 = { members = {man,man,man,man}, specialty = 0, cost = 180 }
 local base, state, other = WTO.parseName("us_pmc_team_01__h110__c60__b0__x200")

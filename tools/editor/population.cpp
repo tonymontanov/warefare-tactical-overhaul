@@ -219,6 +219,8 @@ int wmain(int argc,wchar_t** argv){
             if(!row.second.empty()&&row.second!="mesh")names.insert(row.second);
         for(auto [family,n]:groups)for(int i=1;i<=n;i++)names.erase(numbered(family,i));
         for(int i=1;i<=6;i++)names.erase(numbered("us_pmc",i));
+        // Отдельный генератор ranger_snipers.cpp, проверка в infantry_meshes.
+        names.erase("wt_snip_01");
         require(names.size()==populationSources.size()&&names.size()==80,"unexpected model inventory");
         map<string,Bytes> pending;
         map<string,string> expected;

@@ -81,6 +81,14 @@ struct Models {
         verify(rel/"wto_ak47.lbox",read(basis/rel/"ak74m.lbox"));
         verify(rel/"wto_pk.lbox",read(game/"basis"/rel/"pk.lbox"));
         verify(rel/"wto_rpk.lbox",read(basis/rel/"rpk74.lbox"));
+        // У обеих винтовок animations_rifle. В штатном magnum.lbox есть только точка выстрела.
+        auto magnum=read(game/"basis"/rel/"magnum.lbox");
+        auto m24=read(game/"basis"/rel/"m24.lbox");
+        const auto mount=find(m24,"attachment01\tattachment\tcustom\t");
+        const auto end=find(m24,"sight01\tsight\tpyramid\t");
+        require(mount<end && magnum.find("\tattachment\t")==string::npos,"Magnum attachment template");
+        magnum.insert(find(magnum,"sight01\tsight\tpyramid\t"),m24,mount,end-mount);
+        verify(rel/"wto_magnum.lbox",magnum);
         auto mp=read(game/"basis"/rel/"hk41.lbox");
         string sight="0.60788 0.00317742 0.126049";
         mp.replace(find(mp,sight),sight.size(),"0.421398 0.002568 0.126724");

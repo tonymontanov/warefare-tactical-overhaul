@@ -154,7 +154,10 @@ inline void checkLaunchers(const fs::path& root) {
             string other=family=="cia"?" inf_beretta9mm":"";
             string reserve=family=="cia"?" ammo_9mm:75":"";
             require(men.at(man)==gun+" inf_m16"+other+" inf_hg inf_sg",man+" loadout");
-            require(ammo.at(man)==rounds+" ammo_556:240"+reserve+" inf_hg:6 light_sg:3",man+" ammo");
+            string stock=rounds+" ammo_556:240";
+            if(family=="pmc" || family=="pmc_escort")
+                stock="inf_hand_gl:"+string(id=="mm1"?"102":id=="m79"?"20":"26")+" ammo_556:204";
+            require(ammo.at(man)==stock+reserve+" inf_hg:6 light_sg:3",man+" ammo");
             auto slots=[&](const string& key){const auto& m=men.at(key);return 1+count(m.begin(),m.end(),' ');};
             require(slots(man)<=5 && slots(man)==slots(prefix+"m72"),man+" mount count");
         }

@@ -413,7 +413,13 @@ local function weaponCard(text, ammo, range, spread, period, burst, optic, stock
 		.. "\nИнтервал " .. period .. " с" .. (elite and " у новичка" or (burst and " в очереди" or ""))
 	if elite then stats = stats .. "\nУ элиты " .. elite .. " с" end
 	if burst then stats = stats .. "\nОчередь " .. burst end
-	if stock then stats = stats .. "\nБоезапас " .. stock end
+	if stock then
+		stats = stats .. "\nБоезапас " .. stock
+		local rounds = tonumber(stock)
+		if rounds and rounds >= 20 and ammo ~= "9 мм" then
+			stats = stats .. " (ЧВК " .. math.floor(rounds * 0.85 + 0.5) .. ")"
+		end
+	end
 	return text .. stats
 end
 
@@ -475,7 +481,7 @@ WTO.SLOTS =
 		{ id = "inf_ak101", title = "АК-101", cost = 30, import = true, desc = weaponCard("Калашников, которому подходит патрон от M16. Из четырёх штурмовых винтовок эта кладёт пули кучнее всех.",
 			"5,56 мм", "до 80", "13", "0,07", "2–4", "10") },
 		{ id = "inf_mp5a2", title = "MP5A2", cost = 0, squad = "us_pmc_team_01", desc = weaponCard("В тесных переулках MP5A2 успевает выпустить очередь, пока противник перебегает от двери к двери. На открытом месте сказывается разброс. Оптический прицел не ставится.",
-			"9 мм", "до 80", "19", "0,04", "3–6", nil, "225") },
+			"9 мм", "до 80", "19", "0,04", "3–6", nil, "191") },
 	} },
 }
 
@@ -605,8 +611,8 @@ WTO.AUX =
 			"9 мм", "до 80", "15", "5", nil, nil, "75") },
 	{ id = "mp5", title = "Пистолет-пулемёт MP5K", cost = 30, mount = "inf_hkmp5", ammo = "ammo_9mm", count = 225, desc = weaponCard("На крыше работает винтовка, на лестнице выручает MP5K. Короткая очередь быстро заполняет дверной проём свинцом.",
 			"9 мм", "до 80", "24", "0,03", "3–6", nil, "225") },
-	{ id = "hk",  title = "Автомат HK", cost = 50, mount = "inf_hk41", ammo = "ammo_556", count = 120, desc = weaponCard("Если враг подобрался к снайперу, ему придётся иметь дело со штурмовой винтовкой. Стреляет кучнее MP5K, но патронов меньше.",
-			"5,56 мм", "до 80", "14", "0,05", "3–6", nil, "120") },
+	{ id = "mp5a2", title = "Пистолет-пулемёт MP5A2", cost = 50, mount = "inf_mp5a2", ammo = "ammo_9mm", count = 225, desc = weaponCard("На тесной лестнице длинная винтовка остаётся за спиной. У MP5A2 очередь длиннее, чем у MP5K, а разброс меньше.",
+			"9 мм", "до 80", "19", "0,04", "3–6", nil, "225") },
 }
 
 -------------------------------------------------------------------------
@@ -800,7 +806,7 @@ WTO.VEHICLE_FAMILIES =
 -- Equipment: three slots, one option in each. The effects are percent of the base value (100 = none):
 -- accuracy and rof work through the guns (scattering and periods are divided by them), detect is the
 -- distance at which the enemy notices the vehicle. `pct` is the price in percent of the price of the variant.
-WTO.VEHICLE_SLOTS =
+local previousVehicleSlots =
 {
 	{ id = "fire", title = "Огневая мощь", options = {
 		{ id = "none",   title = "Штатное", pct = 0, desc = "Штатные прицелы и механизм заряжания." },
@@ -817,6 +823,23 @@ WTO.VEHICLE_SLOTS =
 		{ id = "vent",  title = "Улучшенная вентиляция", pct = 15, accuracy = 105, rof = 105, detect = 105, desc = "+5% к точности и скорострельности, +5% к заметности машины." },
 		{ id = "turbo", title = "Турбонагнетатель", pct = 10, speed = 110, health = 95, desc = "+10% к скорости, -5% к прочности всех модулей машины." },
 		{ id = "liner", title = "Противокумулятивный подбой", pct = 10, health = 110, speed = 95, desc = "+10% к прочности всех модулей машины, -5% к скорости." },
+	} },
+}
+
+-- W2. Оставляем старые группы для чтения сохранений. У каждого предмета
+-- одна запись с ценой и эффектами, независимо от версии группировки.
+local oldFire, oldRecon, oldSurv = previousVehicleSlots[1].options, previousVehicleSlots[2].options, previousVehicleSlots[3].options
+WTO.VEHICLE_SLOTS = {
+	{ id = "fire", title = "Оптика", options = {
+		{ id = "none", title = "Штатное", pct = 0, desc = "Штатный прицел и приборы наблюдения." },
+		oldFire[2], oldRecon[2],
+	} },
+	{ id = "recon", title = "Оборудование", options = {
+		{ id = "none", title = "Штатное", pct = 0, desc = "Штатные механизмы заряжания и вентиляции." },
+		oldFire[3], oldSurv[2],
+	} },
+	{ id = "surv", title = "Живучесть", options = {
+		oldSurv[1], oldRecon[3], oldSurv[3], oldSurv[4],
 	} },
 }
 
@@ -865,6 +888,7 @@ local function listById(list, id)
 end
 
 local function auxByMount(mount)
+	if mount == "inf_hk41" then mount = "inf_mp5a2" end
 	for _, item in ipairs(WTO.AUX) do
 		if (item.mount == mount) then return item end
 	end
@@ -1101,6 +1125,8 @@ function WTO.parseName(sysname)
 		local nextIsTarget = (nextTag ~= nil and string.sub(nextTag, 1, 1) == "t")
 		if (skip) then
 			skip = false           -- the second tag of a pair, already used
+		elseif (tag == "ou1") then
+			-- Версия правил покупки, при сбросе до штатного состава не нужна.
 		elseif (kind == "r" and nextIsTarget and squad ~= nil and squad.aux ~= nil and rest == listById(WTO.AUX, squad.aux).mount
 		        and auxByMount(string.sub(nextTag, 2)) ~= nil) then
 			state.aux = auxByMount(string.sub(nextTag, 2)).id
@@ -1189,6 +1215,44 @@ function WTO.parseName(sysname)
 	return base, state, other
 end
 
+-- ОУ считаются по отличиям от штатного состава, независимо от цены в КО.
+function WTO.upgradeLimit(base, experience)
+	local info = baseInfo(base)
+	local thresholds = (info and info.thresholds) or {0, 50, 200, 600, 1200, 2000}
+	for i = 6, 2, -1 do
+		if (experience or 0) >= thresholds[i] then return i end
+	end
+	return 1
+end
+
+function WTO.upgradeUsed(base, state)
+	local used = 0
+	for _, slot in ipairs(WTO.SLOTS) do
+		if slotApplies(slot, base, state) and state[slot.id] ~= defaultOption(slot, base).id then
+			used = used + 1
+		end
+	end
+	local _, stock = WTO.parseName(base)
+	for _, role in ipairs(WTO.ROLES) do
+		for i, id in ipairs(state.comp[role.id]) do
+			local original = stock.comp[role.id][i]
+			if not original then used = used + 1 end
+			if id ~= (original or role.weapons[1].id) then used = used + 1 end
+		end
+	end
+	if state.aux ~= stock.aux then used = used + 1 end
+	for place, id in pairs(state.snw or {}) do
+		if id ~= stock.snw[place] then used = used + 1 end
+	end
+	return used
+end
+
+local function fitsSquad(base, state, limit)
+	return (state.vest == "std" or state.armor == "std")
+		and (state.optics == "std" or state.sight == "mech")
+		and WTO.upgradeUsed(base, state) <= limit
+end
+
 -- price of everything chosen in a state
 function WTO.priceOf(base, state)
 	local price = 0
@@ -1270,7 +1334,7 @@ function WTO.buildName(base, state, other)
 		if (target ~= default) then name = name .. "__r" .. default .. "__t" .. target end
 		if (target == "inf_mp5a2") then
 			-- Тег a меняет штатный патрон до замены, поэтому учитываем разгрузку и в k.
-			name = name .. "__k" .. math.floor(225 * ammo / 100) .. "_ammo_9mm"
+			name = name .. "__k" .. math.floor(191 * ammo / 100) .. "_ammo_9mm"
 		end
 	end
 	-- support fighters: machine gunners first, on the last places of the squad
@@ -1392,9 +1456,9 @@ local legacyVehicleOptions = {
 	vent = { accuracy = 105, rof = 105, vision = 105, detect = 95, speed = 105, health = 105 },
 	turbo = { speed = 110 }, liner = { health = 110 }
 }
-local function vehicleTagValues(state, legacy)
+local function vehicleTagValues(state, legacy, slots)
 	local accuracy, rof, vision, detect, speed, health = 100, 100, 100, 100, 100, 100
-	for _, slot in ipairs(WTO.VEHICLE_SLOTS) do
+	for _, slot in ipairs(slots or WTO.VEHICLE_SLOTS) do
 		local o = optionById(slot, state[slot.id])
 		if (legacy) then o = legacyVehicleOptions[o.id] or o end
 		accuracy = accuracy * (o.accuracy or 100) / 100
@@ -1434,7 +1498,7 @@ end
 function WTO.parseVehicleName(sysname, utype)
 	local base, tags = splitName(sysname)
 	local state = { variant = base, utype = utype, fire = "none", recon = "none", surv = "none" }
-	local other, found = {}, {}
+	local other, found, paid, conflict = {}, {}, 0, false
 	for _, tag in ipairs(tags) do
 		local kind = string.sub(tag, 1, 1)
 		local value = tonumber(string.sub(tag, 2))
@@ -1443,26 +1507,34 @@ function WTO.parseVehicleName(sysname, utype)
 			if (letter == kind) then known = true end
 		end
 		if (value ~= nil and kind == "c") then
-			-- derived
+			paid = value
 		elseif (value ~= nil and known) then
 			found[kind] = value
 		else
 			table.insert(other, tag)
 		end
 	end
-	local slots = WTO.VEHICLE_SLOTS
-	local function matchEquipment(legacy)
+	local function matchEquipment(slots, legacy)
 		for _, a in ipairs(slots[1].options) do
 			for _, b in ipairs(slots[2].options) do
 				for _, c in ipairs(slots[3].options) do
 					local try = { fire = a.id, recon = b.id, surv = c.id }
-					local values = vehicleTagValues(try, legacy)
+					local values = vehicleTagValues(try, legacy, slots)
 					local same = true
 					for _, letter in ipairs(VEHICLE_TAGS) do
 						if ((found[letter] or 100) ~= values[letter]) then same = false break end
 					end
 					if (same) then
-						state.fire, state.recon, state.surv = a.id, b.id, c.id
+						if slots == WTO.VEHICLE_SLOTS then
+							state.fire, state.recon, state.surv = a.id, b.id, c.id
+						else
+							conflict = (a.id == "sight" and b.id == "optics")
+								or (a.id == "rammer" and c.id == "vent")
+								or (b.id == "camo" and (c.id == "turbo" or c.id == "liner"))
+							state.fire = a.id == "sight" and a.id or b.id == "optics" and b.id or "none"
+							state.recon = c.id == "vent" and c.id or a.id == "rammer" and a.id or "none"
+							state.surv = (c.id == "turbo" or c.id == "liner") and c.id or b.id == "camo" and b.id or "none"
+						end
 						return true
 					end
 				end
@@ -1470,14 +1542,22 @@ function WTO.parseVehicleName(sysname, utype)
 		end
 		return false
 	end
-	local matched = matchEquipment(false) or matchEquipment(true)
+	local matched = matchEquipment(WTO.VEHICLE_SLOTS, false)
+		or matchEquipment(previousVehicleSlots, false) or matchEquipment(previousVehicleSlots, true)
 	if not(matched) then
 		-- tags written by something else: kept, the panel shows the standard equipment
 		for _, letter in ipairs(VEHICLE_TAGS) do
 			if (found[letter] ~= nil) then table.insert(other, letter .. found[letter]) end
 		end
 	end
-	return base, state, other
+	return base, state, other, conflict, paid
+end
+
+function WTO.migrateVehicle(name, utype)
+	if utype ~= 0 and utype ~= 1 and utype ~= 2 then return nil, 0 end
+	local base, state, other, conflict, paid = WTO.parseVehicleName(name, utype)
+	if not conflict or not vehicleInfo(base, utype) then return nil, 0 end
+	return WTO.buildVehicleName(base, state, other), math.max(0, paid - equipmentPrice(state))
 end
 
 -- canonical name: <variant>__h__v__s__d__p__f__c, then the tags not owned by the panel
@@ -1527,9 +1607,9 @@ function WTO.vehicleNameCheck()
 				end
 			end
 		end
-		local full = WTO.buildVehicleName(variant, { variant = variant, utype = utype, fire = "sight", recon = "optics", surv = "vent" }, {})
+		local full = WTO.buildVehicleName(variant, { variant = variant, utype = utype, fire = "sight", recon = "vent", surv = "liner" }, {})
 		WTO.log("vnamecheck " .. variant .. ": " .. count .. " combinations, " .. bad .. " failed; " .. full
-			.. " price " .. WTO.vehiclePrice(variant, { variant = variant, utype = utype, fire = "sight", recon = "optics", surv = "vent" })
+			.. " price " .. WTO.vehiclePrice(variant, { variant = variant, utype = utype, fire = "sight", recon = "vent", surv = "liner" })
 			.. ", accepted by the engine: " .. tostring(WTO.isPrototype(full, utype)))
 		WTO.logVehicle(variant, utype)
 		WTO.logVehicle(full, utype)
@@ -1725,7 +1805,7 @@ local function vehicleRows(unit)
 	for _, slot in ipairs(WTO.VEHICLE_SLOTS) do
 		local slotId = slot.id          -- own copies for the closures: Lua 5.0 shares loop variables
 		local chosen = optionById(slot, state[slot.id])
-		table.insert(rows, { header = "Оборудование: " .. slot.title })
+		table.insert(rows, { header = slot.title })
 		for _, option in ipairs(slot.options) do
 			local id = option.id
 			local desc = option.desc
@@ -1759,20 +1839,29 @@ local function panelRows(unit)
 		if (slot.tab == tab and slotApplies(slot, base, state)) then
 			local slotId = slot.id          -- own copies for the closures: Lua 5.0 shares loop variables
 			local chosen = optionById(slot, state[slot.id])
-			table.insert(rows, { header = slot.title })
-			for _, option in ipairs(slot.options) do
+			local pair = ({vest="armor", armor="vest", optics="sight", sight="optics"})[slotId]
+			local second = slotId == "armor" or slotId == "sight"
+			local group = (slotId == "vest" and "Экипировка") or (slotId == "optics" and "Оптика") or slot.title
+			if not second then table.insert(rows, { header = group }) end
+			for index, option in ipairs(slot.options) do
 				local id = option.id
 				-- engineers by the tables (sappers) already see mines farther than the demining kit;
 				-- W3: an imported rifle only for the PMC, or while the unit has it; the kit the squad has by
 				-- the tables (SEAL, `special` of WTO.SQUADS) stays in the list
-				if ((option.mines == nil or WTO.baseSpecialty(base) ~= 1 or option == chosen or id == baseSpecial(base))
+				if (not (second and index == 1) and (option.mines == nil or WTO.baseSpecialty(base) ~= 1 or option == chosen or id == baseSpecial(base))
 				    and (offered(option, base) or option.id == applied[slotId] or option == chosen)) then
+					local label = option.title
+					if pair and index == 1 then label = "Штатное"
+					elseif slotId == "vest" or slotId == "armor" then label = label .. (slotId == "vest" and " разгрузка" or " броня")
+					elseif slotId == "optics" then label = "Средства наблюдения"
+					elseif slotId == "sight" then label = "Оптические прицелы" end
 					table.insert(rows, {
-						text = option.title,
-						title = slot.title .. ": " .. option.title,
-						desc = option.desc,
-						chosen = (option == chosen),
+						text = label,
+						title = label,
+						desc = (pair and index == 1) and "Без дополнительного оснащения этой категории." or option.desc,
+						chosen = option == chosen and (not pair or index ~= 1 or state[pair] == (pair == "sight" and "mech" or "std")),
 						select = function(st)
+							if pair then st[pair] = pair == "sight" and "mech" or "std" end
 							st[slotId] = id
 							if (id == "inf_mp5a2") then st.sight = "mech" end
 						end,
@@ -1823,11 +1912,11 @@ local function panelRows(unit)
 		end
 	end
 
-	if (squad == nil or squad.fixed) then return rows end
+	local editableRoles = squad and not squad.fixed
 	local size = baseSize(base)
 
 	-- composition: how many fighters of every role
-	if (tab == "composition") then
+	if (editableRoles and tab == "composition") then
 		local _, included = stockFighters(base)
 		for _, role in ipairs(WTO.ROLES) do
 			local roleId = role.id
@@ -1868,7 +1957,7 @@ local function panelRows(unit)
 	end
 
 	-- weapons: one group per place of every role, inactive while the place is empty
-	if (tab == "weapons") then
+	if (editableRoles and tab == "weapons") then
 		for _, role in ipairs(WTO.ROLES) do
 			local roleId = role.id
 			local cap = math.max(squad.caps[role.id] or 0, table.getn(applied.comp[role.id]))
@@ -1891,6 +1980,32 @@ local function panelRows(unit)
 							select = function(st) st.comp[roleId][place] = id end,
 						})
 					end
+				end
+			end
+		end
+	end
+	if tab == "equipment" then
+		table.insert(rows, {header = "Комплектация отряда"})
+		table.insert(rows, {text = "Вернуть штатную", title = "Штатная комплектация",
+			desc = "Снять улучшения и вернуть их стоимость после нажатия «Применить». Опыт сохранится.",
+			chosen = WTO.buildName(base, state) == base,
+			select = function(st)
+				local _, stock = WTO.parseName(base)
+				st.glFirst = nil
+				for key, value in pairs(stock) do st[key] = value end
+			end})
+	end
+	if unit then
+		local limit = WTO.upgradeLimit(base, unit.exp)
+		for _, row in ipairs(rows) do
+			if row.select and not row.disabled and not row.chosen then
+				local nextState = copyState(state)
+				row.select(nextState)
+				local used = WTO.upgradeUsed(base, nextState)
+				row.desc = (row.desc or "") .. "\nОУ после выбора " .. used .. "/" .. limit
+				if not fitsSquad(base, nextState, limit) then
+					row.disabled, row.note = true, "нужно " .. used .. " ОУ"
+					row.desc = "Недостаточно ОУ. Снимите другое улучшение.\n" .. row.desc
 				end
 			end
 		end
@@ -2023,7 +2138,12 @@ function WTO.panelRender()
 	local points = wto.shopPoints()
 	if (points == nil) then WTO.panelClose() return end
 	local price = pendingPrice()
-	wto.uiText("wto_Title", appliedMarker(p) .. (p.vehicle and "Машина " or "Отряд ") .. unitTitle(unit) .. "    КО: " .. tostring(points))
+	local budget = ""
+	if not p.vehicle then
+		local limit = WTO.upgradeLimit(p.base, unit.exp)
+		budget = "   Ур. " .. (limit - 1) .. "   ОУ " .. WTO.upgradeUsed(p.base, p.state) .. "/" .. limit
+	end
+	wto.uiText("wto_Title", appliedMarker(p) .. (p.vehicle and "Машина " or "Отряд ") .. unitTitle(unit) .. budget .. "    КО: " .. tostring(points))
 	wto.uiShow("wto_TotalR", price > 0)
 	wto.uiShow("wto_TotalG", price < 0)
 	if (price > 0) then wto.uiText("wto_TotalR", "К оплате: " .. price .. " КО") end
@@ -2169,12 +2289,14 @@ function WTO.panelApply()
 	local unit = panelUnit()
 	if (not p.open or unit == nil or p.base == nil or not(pendingChanged())) then return end
 	if (unit.sysname ~= p.original or unit.callsign ~= p.callsign) then WTO.panelClose() return end
+	if not p.vehicle and not fitsSquad(p.base, p.state, WTO.upgradeLimit(p.base, unit.exp)) then return end
 	local price = pendingPrice()
 	local points = wto.shopPoints()
 	if (points == nil) then WTO.panelClose() return end
 	if (price > 0 and points < price) then return end
 
 	local newName = modelName(p.state)
+	if not p.vehicle and newName ~= p.base then newName = newName .. "__ou1" end
 	if (newName == unit.sysname) then return end
 	if not(WTO.isPrototype(newName, unit.type)) then
 		WTO.log("upgrade cancelled: the engine does not accept '" .. newName .. "'")
@@ -2321,9 +2443,143 @@ function WTO.applyDefaults()
 	end
 end
 
+-- Вложенные отряды тоже принадлежат игроку. Индекс -1 обозначает экипаж.
+local function visitArmy(pool, action)
+	for _, list in ipairs({"garrison", "vanguard"}) do
+		for i, unit in ipairs(pool[list] or {}) do
+			action(list, i, unit, 0)
+			if unit.crew then action(list, i, unit.crew, -1) end
+			for j, passenger in ipairs(unit.passengers or {}) do action(list, i, passenger, j) end
+		end
+	end
+end
+
+local startKits = {
+	us_pmc_team_01__v95__c160__b1__ginf_c4__m4__twto_pmc_m79 = true,
+	us_pmc_team_01__v95__c130__b1__ginf_c4__rinf_m16__tinf_ak101__m4__twto_pmc_m60 = true
+}
+
+-- Старые покупки сбрасываются один раз, до копирования армии в магазин.
+-- Сумма из сохранения может отличаться от текущего каталога.
+function WTO.migrateArmy()
+	if not (wto and wto.getPool and wto.setPrototype and wto.addCommandPoints) then return end
+	local pool = wto.getPool()
+	if not pool then return end
+	visitArmy(pool, function(list, index, unit, sub)
+		local name = unit.sysname
+		if not string.find(name, "__", 1, true) then return end
+		local target, refund
+		if unit.type == 3 then
+			-- Старая покупка HK у снайперов. Обычная штурмовая винтовка HK остаётся у стрелков.
+			if string.find(name, "__ou1$") then
+				local squad = WTO.SQUADS[splitName(name)]
+				if not (squad and squad.snipers and string.find(name, "__rinf_hkmp5__tinf_hk41__", 1, true)) then return end
+				target = string.gsub(name, "__rinf_hkmp5__tinf_hk41__k120_ammo_556", "__rinf_hkmp5__tinf_mp5a2")
+				target = string.gsub(target, "__rinf_hkmp5__tinf_hk41__", "__rinf_hkmp5__tinf_mp5a2__")
+			elseif not startKits[name] then
+				local base, state, other = WTO.parseName(name)
+				if not baseInfo(base) or WTO.buildName(base, state) == base and not string.find(name, "__c%d+") then return end
+				local _, stock = WTO.parseName(base)
+				target = WTO.buildName(base, stock, other)
+			end
+		else
+			target = WTO.migrateVehicle(name, unit.type)
+		end
+		if not target or target == name then return end
+		local before, after = prototypePrice(name, unit.type), prototypePrice(target, unit.type)
+		if not before or not after or before < after then return end
+		refund = before - after
+		if not wto.setPrototype(list, index, target, sub) then return end
+		if refund > 0 and not wto.addCommandPoints(refund) then
+			wto.setPrototype(list, index, name, sub)
+			return
+		end
+		WTO.log("balance migrate " .. name .. " -> " .. target .. " refund=" .. refund)
+	end)
+end
+
+-- У этих поставок и у трофеев встречается одна и та же модель.
+-- Метка своих бойцов переживает сохранение посреди операции.
+local sharedModels = {
+	missionN2 = {car_m817_gun=true},
+	mission_airport = {car_m817_passenger=true, car_m817_tanker=true, car_hummer_40mm_arm2=true, car_hummer_stinger=true},
+	mission_xxx = {car_m817_truck=true, car_m978_truck=true, tank_bradley_muss=true, tank_m113_arm2=true,
+		tank_m113_m240_arm2=true, tank_m113_missile=true}
+}
+if SCRIPTS_PATH then dofile(SCRIPTS_PATH .. "wto_trophies.lua") end
+
+local function markArmy(pool, entering)
+	visitArmy(pool, function(list, i, unit, sub)
+		if unit.type ~= 3 then return end
+		local name = unit.sysname
+		local stripped = string.gsub(name, "__own$", "")
+		local target = entering and (stripped .. "__own") or stripped
+		if target ~= name and wto.squadInfo(target) then wto.setPrototype(list, i, target, sub) end
+	end)
+end
+
+-- Пустой «Урал» может попасть в гарнизон вместе с пересевшим экипажем,
+-- даже если на карте для него указан reserve. Помечаем уже купленные машины
+-- перед выездом, чтобы распознать их и после загрузки боевого сохранения.
+local capturedTrucks = {car_ural=true, car_ural_cabin=true, car_ural_truck=true, car_ural_tanker=true}
+local function markTrucks(pool)
+	if not wto.recoverTrophy then return end
+	visitArmy(pool, function(list, index, unit)
+		if unit.type ~= 2 or not capturedTrucks[unit.sysname] then return end
+		local name = unit.sysname .. "__paid"
+		if vehicleInfo(name, 2) then wto.setPrototype(list, index, name) end
+	end)
+end
+
+local function recoverTrucks(pool, mission)
+	if not wto.recoverTrophy or not pool or not pool.garrison then return end
+	local trophies = WTO.TROPHIES and WTO.TROPHIES[mission]
+	local legacy = mission == nil
+	if legacy then
+		-- Старый итог «Пилигрима» узнаём по совместной выдаче охраны короля
+		-- и полиции. До этой правки у машин ещё не было метки покупки.
+		local guard, police = false, false
+		for _, unit in ipairs(pool.reserve or {}) do
+			if unit.sysname == "saudi_bodyguard_01" then guard = true end
+			if unit.sysname == "saudi_police" then police = true end
+		end
+		if not guard or not police then return end
+		trophies = {car_ural_truck=true}
+	end
+	if not trophies then return end
+	-- Удаление машины сдвигает только карточки справа от неё.
+	for i = table.getn(pool.garrison), 1, -1 do
+		local u = pool.garrison[i]
+		if u.type == 2 and capturedTrucks[u.sysname] and trophies[u.sysname]
+			and (not legacy or (u.crew and u.crew.sysname == "us_btr_crew_01")) then
+			local count, err = wto.recoverTrophy(i)
+			WTO.log("balance recovered " .. u.sysname .. " returned=" .. tostring(count or err))
+		end
+	end
+end
+
+function WTO.returnCrews(mission)
+	local trophies = WTO.TROPHIES and WTO.TROPHIES[mission]
+	if not (trophies and wto.unloadTrophy) then return end
+	local pool = wto.getPool()
+	if not pool then return end
+	local shared = sharedModels[mission]
+	for i, vehicle in ipairs(pool.reserve or {}) do
+		local base = splitName(vehicle.sysname)
+		if vehicle.type ~= 3 and trophies[base] and (vehicle.crew or (vehicle.passengers or {})[1]) then
+			local count, err = wto.unloadTrophy(i, shared and shared[base] or false)
+			WTO.log("balance trophy " .. base .. " returned=" .. tostring(count or err))
+		end
+	end
+	recoverTrucks(pool, mission)
+	if shared then markArmy(wto.getPool(), false) end
+end
+
 function WTO.after.addMissionReserve(missionName)
 	if isDisabledSideMission and isDisabledSideMission(missionName) then return end
 	WTO.runCommandFile()
+	if wto and wto.recoverTrophy then safeCall(recoverTrucks, "recoverTrucks", wto.getPool()) end
+	safeCall(WTO.migrateArmy, "migrateArmy")
 	local ok, err = pcall(WTO.applyDefaults)                               -- W3: default states of squads
 	if not(ok) then WTO.log("error in applyDefaults: " .. tostring(err)) end
 	if (WTO.USE_KITS) then WTO.offerKits() end
@@ -2338,6 +2594,7 @@ function WTO.beforeCampaignSave(victory, missionName)
 	if not (victory and Missions and wto and wto.getCommandPoints and wto.addCommandPoints) then return end
 	for _, name in ipairs(Missions) do
 		if name == missionName then
+			safeCall(WTO.returnCrews, "returnCrews", missionName)
 			local points = wto.getCommandPoints()
 			if points and points > WTO.CARRY_LIMIT then
 				local banked = wto.addCommandPoints(WTO.CARRY_LIMIT - points)
@@ -2363,6 +2620,13 @@ function WTO.before.mapOnOkButton(missionName)
 	WTO.panel.open = false
 	if (WTO.loadNative() and wto.uiWheel ~= nil) then wto.uiWheel(false) end
 	WTO.applyKits()
+	if wto and wto.getPool and wto.unloadTrophy then
+		local pool = wto.getPool()
+		if pool then
+			markTrucks(pool)
+			if sharedModels[missionName] then markArmy(pool, true) end
+		end
+	end
 	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "mission start: " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("mission start: " .. tostring(missionName)) end
 end

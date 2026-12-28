@@ -945,7 +945,7 @@
             <Param>tank_bmp1_ptur</Param>
             <Param>zone_spawn2</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1170">
@@ -973,7 +973,7 @@
             <Param>car_btr80_arm</Param>
             <Param>zone_spawn1</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1158">
@@ -1003,7 +1003,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>zone_spawn1</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1163">
@@ -1333,7 +1333,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>chinookdes</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_infantry_01</Param>
             <Param>zonehelidel</Param>
             <Param>royal_family</Param>
             <Param>reserve</Param>
@@ -1343,7 +1343,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>chinookdes</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_infantry_01</Param>
             <Param>zonehelidel</Param>
             <Param>royal_family</Param>
             <Param>reserve</Param>
@@ -1977,7 +1977,7 @@
             <Param>tank_t72_smoke</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_tank_crew_01</Param>
         </Action>
         <Action guid="1468">
@@ -2046,7 +2046,7 @@
             <Param>tank_shilka_base</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="1506">
@@ -2075,7 +2075,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="1482">
@@ -2119,7 +2119,7 @@
             <Param>car_brdm_missile</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="1480">
@@ -2129,7 +2129,7 @@
             <Param>car_toyota_40mm</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="1496">
@@ -2355,7 +2355,7 @@
             <Param>tank_bmp3</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_tank_crew_01</Param>
         </Action>
         <Action guid="1543">
@@ -2394,7 +2394,7 @@
             <Param>tank_bmp3</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_tank_crew_01</Param>
         </Action>
         <Action guid="1544">
@@ -2433,7 +2433,7 @@
             <Param>car_btr80_arm</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="1559">
@@ -2457,7 +2457,7 @@
             <Param>car_toyota_gun</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="1560">
@@ -2481,7 +2481,7 @@
             <Param>car_toyota_40mm</Param>
             <Param>spawnca</Param>
             <Param>terrorists</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="1561">

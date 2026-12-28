@@ -186,7 +186,7 @@ sub stealth {
     }
     my ($stay, $shoot) = map { $value{ $HCOL{$_} } } qw(detection_radius_stay detection_radius_shoot);
     for ($stay, $shoot) { die "detection radius '" . ($_ // '') . "' is not a number\n" unless defined($_) && /^\d+(?:\.\d+)?$/ }
-    my $new = int($stay + $k * ($shoot - $stay) + 0.5);
+    my $new = $stay + $k * ($shoot - $stay);
     ($col, my $done) = (0, 0);
     $row =~ s{(<Cell\b([^>]*?)(?:/>|>(.*?)</Cell>))}{
         my ($cell, $attr) = ($1, $2);
@@ -215,11 +215,13 @@ for my $fam (@FAMILIES) {
     my ($family, $rifleman, $squad, $models, undef, $opt) = @$fam;
     $opt ||= {};
     my $rifle = $opt->{rifle} || $RIFLE_MOUNT;
+    my $pmc = $family eq 'pmc' || $family eq 'pmc_escort';
+    my $rifle_ammo = $pmc ? 'ammo_556:204' : $RIFLE_AMMO;
     my $fighter_models = $opt->{fighter_models} || $models;
     my ($s, $len) = find_row(\$text, $rifleman);
     my $template = substr($text, $s, $len);
     index($template, ">$rifle ") >= 0       or die "$rifleman: main gun mount is not $rifle\n";
-    index($template, ">$RIFLE_AMMO ") >= 0  or die "$rifleman: main ammunition is not $RIFLE_AMMO\n";
+    index($template, ">$rifle_ammo ") >= 0  or die "$rifleman: main ammunition is not $rifle_ammo\n";
     $template =~ /scripts\/species\/animations_\w+\.txt/ or die "$rifleman: no animation set\n";
     index($template, ">$models->[0]</Data>") >= 0 or die "$rifleman: model is not $models->[0]\n";
     for my $model (@$models) {                          # the rows of the family's own riflemen must exist
@@ -245,7 +247,8 @@ for my $fam (@FAMILIES) {
         my ($ss, $slen) = find_row(\$text, $source);
         my ($anim) = substr($text, $ss, $slen) =~ /(scripts\/species\/animations_\w+\.txt)/
             or die "$source: no animation set\n";
-        ($mount, $ammo) = ("$mount $rifle", "$ammo $RIFLE_AMMO") if $wopt && $wopt->{rifle};    # W3: keeps his rifle
+        $ammo =~ s{\b((?:wto_|sw_)?ammo_\w+|inf_hand_gl):(\d+)}{$1 . ":" . int(($2 * 85 + 50) / 100)}ge if $pmc;
+        ($mount, $ammo) = ("$mount $rifle", "$ammo $rifle_ammo") if $wopt && $wopt->{rifle};    # W3: keeps his rifle
 
         my $model = $fighter_models->[$n++ % scalar @$fighter_models];
         # The PMC team keeps FAST on place 1. Its three roles need distinct models
@@ -259,7 +262,7 @@ for my $fam (@FAMILIES) {
         $row =~ s/>\Q$rifleman\E<\/Data>/>wto_${family}_$id<\/Data>/ or die "name of $rifleman\n";
         $row =~ s/>\Q$models->[0]\E<\/Data>/>$model<\/Data>/ or die "model of $rifleman\n";
         $row =~ s/>\Q$rifle\E />$mount / or die "mount in $rifleman\n";
-        $row =~ s/>\Q$RIFLE_AMMO\E />$ammo / or die "ammo in $rifleman\n";
+        $row =~ s/>\Q$rifle_ammo\E />$ammo / or die "ammo in $rifleman\n";
         $row =~ s/scripts\/species\/animations_\w+\.txt/$anim/ or die "animations in $rifleman\n";
         $row = stealth($row, $wopt->{stealth}) if $wopt && $wopt->{stealth};                  # W3
         push @rows, $row;
@@ -286,7 +289,7 @@ while ((my $s = index($text, '<Row', $pos)) >= 0) {
     # W3: a name with "__" is a fixed copy of a prototype with tags made by hand (the PMC squads on the map
     # "Nit sudby", tools\editor\spawn_squad_proto.pl), not a generated row: it stays
     # Сохраняем прототипы из старых сохранений, новые варианты этих бойцов не создаём.
-    if (defined $first && $first =~ /^wto_/ && $first !~ /^wto_(?:pmc)?fs_/ && index($first, '__') < 0) {
+    if (defined $first && $first =~ /^wto_/ && $first !~ /^wto_(?:(?:pmc)?fs|beng12)_/ && index($first, '__') < 0) {
         if (exists $pending{$first}) {
             my $new = delete $pending{$first};
             substr($text, $s, $e - $s) = $new;

@@ -1293,7 +1293,7 @@
             <Param>car_toyota_gun</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="346">
@@ -1303,7 +1303,7 @@
             <Param>car_toyota_gun</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="347">
@@ -1313,7 +1313,7 @@
             <Param>car_toyota_track</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="348">
@@ -2102,7 +2102,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="407">
@@ -2112,7 +2112,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5103">
@@ -2122,7 +2122,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="408">
@@ -2438,7 +2438,7 @@
             <Param>car_toyota_gun</Param>
             <Param>ar_car_spawn</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="491">
@@ -2448,7 +2448,7 @@
             <Param>car_brdm_missile</Param>
             <Param>ar_car_spawn</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="492">
@@ -2458,7 +2458,7 @@
             <Param>car_toyota_gun</Param>
             <Param>ar_car_spawn</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="493">
@@ -2468,7 +2468,7 @@
             <Param>car_brdm_missile</Param>
             <Param>ar_car_spawn</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>ar_btr_crew_01</Param>
         </Action>
         <Action guid="494">
@@ -2781,7 +2781,7 @@
             <Param>tank_bmp1_ptur</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="782">
@@ -2791,7 +2791,7 @@
             <Param>car_toyota_track</Param>
             <Param>escort_99</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="783">
@@ -3132,7 +3132,7 @@
             <Param>car_brdm</Param>
             <Param>ar_car_spawn</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="5119">
@@ -3142,7 +3142,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>ar_car_spawn</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="846">
@@ -3356,7 +3356,7 @@
             <Param>tank_bmp1_base</Param>
             <Param>ar_mojahed_spawn_041</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="874">
@@ -3404,7 +3404,7 @@
             <Param>tank_t55</Param>
             <Param>p_1</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="886">
@@ -3414,7 +3414,7 @@
             <Param>tank_t55</Param>
             <Param>p_1</Param>
             <Param>taliban</Param>
-            <Param>prm=?</Param>
+            <Param>reserve</Param>
             <Param>prm=?</Param>
         </Action>
         <Action guid="887">

@@ -13,7 +13,7 @@ end
 local fault, crew, passengers, callsign
 function wto.squadInfo(n) return { cost = 180 + (fault == "price" and 0 or extra(n)) } end
 function wto.shopPool()
-    return { garrison = {{sysname = name, type = kind, callsign = callsign, crew = crew, passengers = passengers}} }
+    return { garrison = {{sysname = name, type = kind, exp = 2000, callsign = callsign, crew = crew, passengers = passengers}} }
 end
 function wto.shopPoints(delta)
     if fault == "closed" or (delta and fault == "payment") then return nil end
@@ -89,7 +89,7 @@ local sniper = {name = "us_rangers_sniper_m21", mounts = {"inf_hkmp5"}}
 local squad = "us_rangers_sniper_01"
 WTO.infos[squad] = {members = {sniper, sniper}, specialty = 0, cost = 180}
 local function legacy(tags, first, second, aux, target)
-    name = squad .. "__h90__v89__a110__s110__c" .. tags ..
+    name = squad .. "__v89__a110__s110__c" .. tags ..
         "__rinf_hkmp5__tinf_hk41__k120_ammo_556__m1__tus_rangers_sniper_magnum__m2__tus_rangers_sniper_magnum"
     points = 500
     local old = extra(name)
@@ -101,9 +101,9 @@ local function legacy(tags, first, second, aux, target)
     assert(extra(name) == target, name)
     assert(points == 500 + old - target and points + WTO.panel.cardPrice == 680 + old)
 end
-legacy("260__b2", "qmf", "qmf", nil, 340)
-legacy("230__b1__e40__u0", "magnum", "m16lcu", nil, 280)
-legacy("230__b1__e40__u0", "m21", "m21", "mp5", 170)
+legacy("260__b2", "qmf", "qmf", nil, 290)
+legacy("230__b1__e40__u0", "magnum", "m16lcu", nil, 230)
+legacy("230__b1__e40__u0", "m21", "m21", "mp5", 120)
 
 -- B-18. Одинаковая специальность, но разные базовые комплекты.
 local function engineers(id, members, initial)
@@ -114,7 +114,7 @@ local function engineers(id, members, initial)
     WTO.panel.state.special = "c4"
     WTO.panelApply()
     if initial == "none" then
-        assert(points == 40 and name == id .. "__v95__c60__b1__ginf_c4", name)
+        assert(points == 40 and name == id .. "__v95__c60__b1__ginf_c4__ou1", name)
         WTO.panelOpen("garrison", 1)
         assert(WTO.panel.state.special == "c4")
         WTO.panel.state.special = "none"
@@ -148,5 +148,38 @@ for _, choice in ipairs({{"m79",nil,300},{"m79","smaw",380},{"m320","smaw",395},
     local _, saved = WTO.parseName(name)
     assert(saved.comp.mg[1] == "m60" and saved.comp.gr[1] == choice[1] and saved.comp.gl[1] == choice[2])
 end
-assert(name == rangers .. "__c30__m5__twto_us_rangers_mm1" and points == 640)
+assert(name == rangers .. "__c30__m5__twto_us_rangers_mm1__ou1" and points == 640)
+-- Старая покупка внутри машины. Ошибка начисления должна вернуть прежнюю запись.
+local passenger = {sysname = ready, type = 3, exp = 290, callsign = "Alpha"}
+local army = {garrison = {{sysname = name, type = 3}}, vanguard = {
+    {sysname = "tank_m113_m240", type = 0, passengers = {passenger}}
+}, reserve = {{sysname = ready, type = 3}}}
+function wto.getPool() return army end
+function wto.setPrototype(list, index, target, sub)
+    assert(list == "vanguard" and index == 1 and sub == 1)
+    passenger.sysname = target
+    return true
+end
+function wto.addCommandPoints(delta)
+    if not fault then points = points + delta return points end
+end
+fault = "refund"
+WTO.migrateArmy()
+assert(passenger.sysname == ready and points == 640)
+fault = nil
+WTO.migrateArmy()
+WTO.migrateArmy()
+assert(points == 810 and passenger.sysname == rangers)
+assert(passenger.exp == 290 and passenger.callsign == "Alpha")
+assert(army.garrison[1].sysname == name and army.reserve[1].sysname == ready)
+passenger.sysname = "us_rangers_sniper_01__c20__rinf_hkmp5__tinf_hk41__k120_ammo_556__ou1"
+WTO.migrateArmy()
+assert(passenger.sysname == "us_rangers_sniper_01__c20__rinf_hkmp5__tinf_mp5a2__ou1" and points == 810)
+dofile("basis/scripts/lua/wto_trophies.lua")
+army.garrison = {{type=2,sysname="car_ural_truck__paid"},{type=2,sysname="car_ural_truck"}}
+local recovered = 0
+function wto.unloadTrophy() error("unexpected reserve transfer") end
+function wto.recoverTrophy(i) assert(i==2) recovered = recovered + 1 return 1 end
+WTO.returnCrews("region1")
+assert(recovered == 1)
 print("WTO shop_price OK")

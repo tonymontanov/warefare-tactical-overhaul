@@ -84,10 +84,64 @@ static void checkOasis() {
     puts("Oasis: deployment and three reinforcement zones OK");
 }
 
+static void checkPilgrim() {
+    auto doc = xml("basis/spawns/region1.triggers");
+    vector<Strings> orders;
+    for (auto& t : doc.children) for (auto& a : t.children) if (a.name == "Action") {
+        auto c = a.cmd();
+        if (find(c.begin(),c.end(),"chinookdes") != c.end() ||
+            c == Strings({"a_unloadFromTransport","chinook"})) orders.push_back(c);
+    }
+    const Strings marines{"a_spawnGroupToZone","chinookdes","squad","us_infantry_01","zonehelidel","royal_family","reserve","prm=?"};
+    REQUIRE(orders == vector<Strings>({marines,marines,{"a_enterGroupToTech","chinookdes","chinook"},
+        {"a_unloadFromTransport","chinook"},{"a_changeGroupTeam","usa","chinookdes"}}));
+    puts("Pilgrim: two Marine squads in the evacuation Chinook OK");
+}
+
+static void checkCampaign() {
+    auto points = byid("scripts/species/spawns");
+    const vector<int> budget{1100,1000,2000,3000,2500,4500,1250,1750,2000,1750,1750,3500};
+    size_t index = 0, placed = 0, spawned = 0;
+    string lua = "WTO.TROPHIES = {\n";
+    for (auto mission : words("intro mission_camp a3_region mission3a region1 mission11a missionN2 mission_airport missionN3 mission3c mission3c2 mission_xxx")) {
+        for (int col : {5,6}) REQUIRE(points.at(mission).at(col) == to_string(budget.at(index)));
+        ++index;
+        set<string> ids;
+        auto trophy = [&](string team, string id, string pool) {
+            if (team != "abandoned" && team != "terrorists" && team != "enemy" && team != "taliban") return false;
+            if (id == "car_baggagetrolley" || id == "car_ural_trailer") return false;
+            if (pool != "reserve") throw runtime_error(mission + ": wrong pool for " + id);
+            ids.insert(id);
+            return true;
+        };
+        auto b = load("basis/spawns/" + mission + ".spawn");
+        for (auto& r : Dta{b}.parse())
+            if (r.kind == "cars" || r.kind == "tanks" || r.kind == "helicopters")
+                placed += trophy(r.str("team"),r.sys,r.text["reserve"]);
+        auto doc = xml("basis/spawns/" + mission + ".triggers");
+        for (auto& t : doc.children) for (auto& a : t.children) if (a.name == "Action") {
+            auto c = a.cmd();
+            if ((c[0] == "a_spawnUnitToZone" || c[0] == "a_spawnGroupToZone") && c.at(2) != "squad")
+                spawned += trophy(c.at(5),c.at(3),c.at(6));
+        }
+        if (mission == "region1") REQUIRE(ids.count("car_ural_truck"));
+        lua += "    " + mission + " = {\n";
+        for (auto& id : ids) lua += "        " + id + " = true,\n";
+        lua += "    },\n";
+    }
+    ifstream file("basis/scripts/lua/wto_trophies.lua");
+    ostringstream contents;
+    contents << file.rdbuf();
+    REQUIRE(words(contents.str()) == words(lua + "}"));
+    cout << "Campaign: 12 budgets, trophy pools for " << placed << " vehicles and " << spawned << " spawn actions OK\n";
+}
+
 int main() try {
+    checkCampaign();
     checkCamp();
     checkSnake();
     checkOasis();
+    checkPilgrim();
     auto doc = xml("basis/spawns/intro.triggers");
     auto bytes = load("basis/spawns/intro.spawn");
     map<string, Record> zones;
@@ -98,7 +152,10 @@ int main() try {
     auto holdPosition = [](const string& kind, const string& id) {
         return kind == "tanks" || kind == "helicopters" || (kind == "cars" && !starts(id, {"car_toyota_"}));
     };
+    int m60 = 0, teams = 0;
     for (auto& r : Dta{bytes}.parse()) {
+        if (r.sys == "wto_pmc_m60__v95__ginf_c4__rinf_m16__tinf_ak101") ++m60;
+        if (r.sys == "us_pmc_team_01__v95__c130__b1__ginf_c4__rinf_m16__tinf_ak101__m4__twto_pmc_m60") ++teams;
         if (r.kind == "trigger_zones") zones.emplace(r.str("name"), r);
         if (!holdPosition(r.kind, r.sys)) continue;
         auto name = r.text["name"], group = r.text["group_name"];
@@ -112,6 +169,7 @@ int main() try {
             REQUIRE(parking.emplace(name, group).second);
         }
     }
+    REQUIRE(m60 == 1 && teams == 1);
     REQUIRE(parking.size() == 5 && parking.count("wto_bmp3_105"));
     vector<Strings> actions;
     set<Strings> initialOrders;
