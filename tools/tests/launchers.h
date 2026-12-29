@@ -4,9 +4,9 @@
 #include <sstream>
 
 namespace mesh {
-// Луч через центр правой ладони должен пересекать обе стенки рукояти.
-// Сечения берутся из итоговой сетки с учётом полного базиса FRAM.
-inline void checkGrip(const Bytes& data,const string& id){
+// Координаты пересечений прямой, параллельной оси X или Y, с итоговой
+// сеткой в системе крепления. FRAM учитывается целиком.
+inline vector<double> weaponSection(const Bytes& data,int axis,Point origin){
     auto matrix=get<array<float,16>>(data,find(data,"FRAM")+16);
     auto p=find(data,"POST")+16,index=find(data,"INDX")+16;
     auto vertex=[&](size_t i){
@@ -15,17 +15,54 @@ inline void checkGrip(const Bytes& data,const string& id){
         for(int k=0;k<3;k++)q[k]=v[0]*matrix[k]+v[1]*matrix[k+4]+v[2]*matrix[k+8]+matrix[k+12];
         return q;
     };
-    bool left=false,right=false;
+    vector<double> hits;
+    int side=1-axis;
+    auto area=[&](Point a,Point b){
+        return (a[side]-origin[side])*(b[2]-origin[2])-(a[2]-origin[2])*(b[side]-origin[side]);
+    };
     for(size_t i=0;i<get(data,index-4);i+=3){
         auto a=vertex(i),b=vertex(i+1),c=vertex(i+2);
-        auto area=[](Point x,Point y){return x[0]*y[2]-x[2]*y[0];};
         auto u=area(b,c),v=area(c,a),w=area(a,b),sum=u+v+w;
         if(abs(sum)<1e-12||min({u/sum,v/sum,w/sum})<-.00001)continue;
-        double y=(u*a[1]+v*b[1]+w*c[1])/sum;
+        hits.push_back((u*a[axis]+v*b[axis]+w*c[axis])/sum);
+    }
+    return hits;
+}
+// Луч через центр правой ладони должен пересекать обе стенки рукояти.
+inline void checkGrip(const Bytes& data,const string& id){
+    bool left=false,right=false;
+    for(double y:weaponSection(data,1,{})){
         if(y>.006&&y<.036)left=true;
         if(y<-.006&&y>-.036)right=true;
     }
     require(left&&right,id+" grip misses hand origin");
+}
+inline void checkMiniFix(const Bytes& data){
+    // В проекции сбоку видны рамка приклада и просвет перед спуском.
+    require(weaponSection(data,1,{-.181,0,.048}).empty(),"Q Mini Fix stock opening");
+    require(weaponSection(data,1,{.059,0,.020}).empty(),"Q Mini Fix trigger guard opening");
+    // В каждом ряду цевья проверяем перемычку и соседнее сквозное окно.
+    for(Point rib:{Point{.292,0,.106},Point{.302,0,.088}}){
+        require(!weaponSection(data,1,rib).empty(),"Q Mini Fix handguard rib");
+        rib[0]+=.025;
+        require(weaponSection(data,1,rib).empty(),"Q Mini Fix handguard slot");
+    }
+    // По оси оптики обе линзы утоплены относительно краёв тубуса.
+    auto glass=weaponSection(data,0,{0,0,.159});
+    require(glass.size()>=2,"Q Mini Fix lenses");
+    auto [rear,front]=minmax_element(glass.begin(),glass.end());
+    require(abs(*rear+.045)<.004 && abs(*front-.248)<.004,"Q Mini Fix recessed lenses");
+    auto axis=weaponSection(data,0,{0,0,.097});
+    require(!axis.empty() && *max_element(axis.begin(),axis.end())<.721,"Q Mini Fix suppressor opening");
+    auto offset=get<V>(data,find(data,"FRAM")+64);
+    auto pos=find(data,"POST")+16;
+    double back=1,tip=-1;
+    for(size_t i=0;i<get(data,pos-4);i++){
+        double x=get<float>(data,pos+i*12)+offset[0];
+        back=min(back,x);
+        tip=max(tip,x);
+    }
+    require(abs(back+.302)<.002 && abs(tip-.722)<.002,"Q Mini Fix stock and muzzle");
 }
 // Внешняя привязка сохраняет хват штатного образца. Центр переднего
 // сечения проверяется по геометрии, независимо от параметров генератора.
@@ -39,9 +76,17 @@ inline void checkSupportBoxes(const fs::path& root,const fs::path& game) {
     }
     for(string id:{"gl","gl_smaw","igla","stinger","rpg29","rpoa"})
         checkGrip(read(root/"models/other"/(id+".mld")),id);
-    for(string id:{"wto_m60","wto_m79","wto_m320","wto_mm1","mp5a2"}){
-        string donor=id=="mp5a2"?"hk41":id=="wto_m60"?"minimi":"gl";
-        auto box=read(root/dir/(id+".lbox")),old=read(game/"basis"/dir/(donor+".lbox"));
+    // ВАЛ раньше использовал шаблон Q Mini Fix. При замене винтовки
+    // у ВАЛа и M4 должны сохраниться их собственные крепления и точки огня.
+    require(sha(read(root/dir/"ar_val_p.lbox"))=="a91293ab81e63d65921ee4f1dbd60ac09451657d2c1b7298d3b9c5d317c0d449",
+            "VAL original LBOX");
+    require(sha(read(root/dir/"m4.lbox"))=="12c8a186be195f6163f4c51390fbd4c809ed1e5eda1c12c2be61f6fe392e9c48",
+            "M4 original LBOX");
+    const map<string,string> donors={{"wto_m60","minimi"},{"wto_m79","gl"},{"wto_m320","gl"},
+        {"wto_mm1","gl"},{"mp5a2","hk41"},{"wto_qmf","m4"}};
+    for(auto& [id,donor]:donors){
+        auto box=read(root/dir/(id+".lbox"));
+        auto old=read((id=="wto_qmf"?root:game/"basis")/dir/(donor+".lbox"));
         string marker="sight01\tsight\tpyramid\t";
         auto at=find(box,marker);
         require(box.substr(0,at)==old.substr(0,find(old,marker)),id+" attachment");
@@ -49,6 +94,24 @@ inline void checkSupportBoxes(const fs::path& root,const fs::path& game) {
         auto base=read(root/"models/other"/(donor+".mld"));
         auto frame=find(data,"FRAM")+16;
         require(data.substr(frame,64)==base.substr(find(base,"FRAM")+16,64),id+" grip frame");
+        if(id=="wto_qmf"){
+            checkMiniFix(data);
+            require(grips.count(id) && muzzleBox(id,data,old)==box,"Q Mini Fix M4 attachment and sight");
+            // Начало ANTR и адреса массивов в FRAT зависят от размера сетки.
+            // Сравниваем треки целиком после пересчёта адресов от начала ANTR.
+            auto track=[](const Bytes& mld){
+                auto start=get(mld,60);
+                auto b=mld.substr(start);
+                auto row=get(b,24)-start+8;
+                put(b,24,row-8);
+                for(auto p=row+12;p<row+36;p+=4){
+                    auto offset=get(b,p);
+                    if(offset!=0xffffffff)put(b,p,offset-start);
+                }
+                return b;
+            };
+            require(track(data)==track(base),"Q Mini Fix M4 animation keys");
+        }
         auto offset=get<V>(data,frame+48);
         set<V> rim;
         auto pos=find(data,"POST")+16;
@@ -76,7 +139,7 @@ inline void checkLaunchers(const fs::path& root) {
         rifles.insert("wto_"+base+"_opt");
     }
     const set<string> balance={"inf_m60","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74",
-        "inf_m21","inf_m16lcu","inf_svdm","inf_osv96","inf_m24","inf_barret","ammo_762x51s",
+        "inf_m21","inf_m16lcu","inf_svdm","inf_osv96","inf_m24","inf_barret","ammo_762x51s","inf_qmf",
         "inf_mortar","inf_mortar_us","rl_shturmb","rl_falanx","gun_d10t2c","t55_main_gun",
         "tank_t55","sw_tank_t55_base","sw_tank_t55a","sw_tank_t55mv",
         "wto_m21","wto_sdmr","wto_svdm","wto_osv96","ammo_556","wto_ammo_m4","inf_m4lcu","wto_m4"};
@@ -93,6 +156,11 @@ inline void checkLaunchers(const fs::path& root) {
     auto mounts=column(species/"gun_mounts.xml",2),points=column(species/"gun_mounts.xml",4);
     auto guns=column(species/"guns.xml",18),burst=column(species/"guns.xml",5);
     auto period=column(species/"guns.xml",3),pause=column(species/"guns.xml",4);
+    const string qmf="inf_qmf";
+    require(mounts.at(qmf)==qmf && points.at(qmf)=="sight01" && period.at(qmf)=="inf_m24" &&
+            burst.at(qmf)=="1" && pause.at(qmf)=="0" && guns.at(qmf)=="wto_ammo_556_qmf:120" &&
+            column(species/"guns.xml",23).at(qmf)=="scripts/species/animations_asrifle.txt",
+            "Q Mini Fix mount, fire mode, ammunition and animation");
     require(period.at("wto_inf_m79")=="5" && pause.at("wto_inf_m79")=="0","M79 shot interval");
     require(burst.at("inf_m21")=="1" && pause.at("inf_m21")=="0" &&
             guns.at("inf_m21")=="ammo_762x51s:240" &&

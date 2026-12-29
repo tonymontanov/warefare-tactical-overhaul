@@ -18,7 +18,7 @@ const vector<WeaponSheet> sheets={
         {"wto_m21",L"М-21",L"Деревянная ложа"},
         {"m24",L"М-24",L"Складные сошки"},
         {"wto_magnum",L"Магнум",L".338 Lapua Magnum"},
-        {"wto_qmf",L"Q Mini Fix",L"Исходная модель"},
+        {"wto_qmf",L"Q Mini Fix",L"Оптика и глушитель"},
         {"wto_svd",L"СВД",L"ПСО-1"},
         {"svd",L"СВДМ",L"Модернизированная"},
         {"sv94",L"ОСВ-96",L"Крупнокалиберная"},
@@ -74,11 +74,8 @@ struct Model {
             for(auto a:{&p,&n})for(auto& v:*a)v={-v[0],v[2],-v[1]};
         }
         for(auto f:all)if(used.at(f[0]))faces.push_back(f);
-        if(item.id=="wto_qmf")material="../other/qmf";
-        else{
-            auto start=find(b,"people\\")+7;
-            material=b.substr(start,b.find(".tga",start)-start);
-        }
+        auto start=find(b,"people\\")+7;
+        material=b.substr(start,b.find(".tga",start)-start);
     }
 };
 
@@ -122,7 +119,9 @@ void project(Graphics& g,const Model& m,const Texture& tex,int x0,int y0,int w,i
         }
     }
     Bitmap part(width,height,width*4,PixelFormat32bppARGB,(BYTE*)rgba.data());
-    g.DrawImage(&part,x0,y0,w,h);
+    ImageAttributes edges;
+    edges.SetWrapMode(WrapModeTileFlipXY);
+    g.DrawImage(&part,Rect(x0,y0,w,h),0,0,width,height,UnitPixel,&edges);
 }
 
 void drawSheet(const WeaponSheet& s,int number,fs::path dest){
@@ -173,6 +172,8 @@ void drawSheet(const WeaponSheet& s,int number,fs::path dest){
 }
 }
 
+#include "qmf_sheet.h"
+
 int wmain(int argc,wchar_t**argv){
     using namespace mesh;
     GdiplusStartupInput input;
@@ -185,6 +186,7 @@ int wmain(int argc,wchar_t**argv){
         fs::create_directories(argv[3]);
         int number=0;
         for(auto& s:sheets)drawSheet(s,++number,argv[3]);
+        drawMiniFix(argv[3]);
     }catch(const exception& e){cerr<<e.what()<<"\n";result=1;}
     GdiplusShutdown(token);
     return result;

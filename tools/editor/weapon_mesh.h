@@ -264,11 +264,13 @@ struct Weapon {
         const bool wood=m21 || id=="wto_m79" || id=="wto_svd" || id=="aksu" ||
                         id=="wto_ak47" || id=="wto_pk" || id=="wto_rpk";
         string name=m21?"wto_m21_marksman_skin":id=="wto_colt_model_723"?"Colt Model 723":id=="wto_m16_acog"?id:"wto_"+id;
+        if(id=="wto_qmf")name="Q Mini Fix";
         name.resize(21,'_');
         U null=0xffffffff;
         write("MLMS",2,20,"STRT",68,"RFAR",2,"MSEX",40,56,"MGEO",161,269,333,
               "ANIM",0,null,"VLAR",85,"Anim-1",B(0),"BaseTexture",B(0),"Default Name",B(0),name,B(0),
               id=="wto_colt_model_723"?"people\\wto_delta93_camo001.tga":
+              id=="wto_qmf"?"people\\wto_qmf_finish_0001.tga":
               wood?"people\\wto_m21_woodgrain01.tga":"people\\wto_infantry_metal1.tga",B(0));
         require(out.size()==161);
         U n=vertices.size(),t=faces.size();

@@ -15,6 +15,7 @@ inline const map<string,GunSpec> firearms=[]{
     m["rpk74"]=m["wto_rpk74_opt"]={-205.7,867.5,89.25,36,{0,0,0},0};
     m["aksu"]={-258.7,258.7,74.35,-185,{.226685f,.000110f,.010706f},16};
     m["ar_val_p"]={-416.3,429.2,51.55,-88,{.115257f,.003603f,.017578f},0,1.106425f};
+    m["wto_qmf"]={-530,494,56,-212,{.222548f,.001396f,.040808f},47.84f};
     m["barret"]={-630.3,630.3,57.65,-263,{.30745f,-.000498f,.042576f},47.84f};
     m["sv94"]={-836.7,698.1,97.85,-482,{.521087f,0,-.008089f},0};
     m["hk41"]=m["wto_hk41_opt"]=m["mp5a2"]={-459.5,459.5,92.85,-127,{.156398f,.002568f,.033874f},16};
@@ -121,6 +122,7 @@ struct Firearm:Weapon {
 #include "sniper_heavy.h"
 #include "sniper_classic.h"
 #include "sniper_bolt.h"
+#include "mini_fix.h"
     Bytes make(const string& id,const GunSpec& spec){
         back=spec.rear-spec.grip;end=spec.tip-spec.grip;
         optic=id.find("_opt")!=string::npos;
@@ -133,6 +135,7 @@ struct Firearm:Weapon {
             hk(id=="mp5a2"||id=="hkmp5",id=="hkmp5");
         else if(id=="shotgun")shotgun();
         else if(id=="ar_val_p")quiet();
+        else if(id=="wto_qmf")miniFix();
         else if(id=="pk"||id=="wto_pkm_opt")belt();
         else if(id=="m24")remington24();
         else if(id=="svd")dragunov();
@@ -146,7 +149,7 @@ struct Firearm:Weapon {
             q[2]+=float(spec.axis*.001);
         }
         // Последняя компонента обоих ключей исходного кватерниона.
-        return serialize(id,spec.offset,spec.duration,spec.scale,.99999994f);
+        return serialize(id,spec.offset,spec.duration,spec.scale,id=="wto_qmf"?1.f:.99999994f);
     }
 };
 }

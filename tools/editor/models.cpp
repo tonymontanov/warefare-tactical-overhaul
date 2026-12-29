@@ -2,6 +2,7 @@
 #include "delta_helmet.h"
 #include "pmc_skin.h"
 #include "weapon_atlas.h"
+#include "mini_fix_atlas.h"
 #include "firearms.h"
 #include "ordnance.h"
 #include "support_variants.h"
@@ -39,12 +40,13 @@ struct Models {
     void firearmBox(const string& id,const Bytes& data) const {
         const fs::path rel="scripts/lboxes/models/other";
         static const map<string,string> donors={
-            {"ar_val_p","wto_qmf"},{"wto_ak47","ak74m"},{"wto_pk","pk"},{"wto_rpk","rpk74"},
+            {"wto_qmf","m4"},{"wto_ak47","ak74m"},{"wto_pk","pk"},{"wto_rpk","rpk74"},
             {"mp5a2","hk41"},{"shotgun","hkmp5"},{"wto_svd","svd"},
             {"wto_m21","wto_m16_acog"},{"wto_sdmr","wto_m16_acog"},{"wto_colt_model_723","m4"}
         };
         auto source=rel/((donors.count(id)?donors.at(id):id)+".lbox");
         auto box=read(fs::exists(basis/source)?basis/source:game/"basis"/source);
+        if(id=="ar_val_p")require(sha(box)=="a91293ab81e63d65921ee4f1dbd60ac09451657d2c1b7298d3b9c5d317c0d449","VAL mount");
         if(id=="wto_magnum"){
             box=read(game/"basis"/rel/"magnum.lbox");
             auto m24=read(game/"basis"/rel/"m24.lbox");
@@ -64,6 +66,7 @@ struct Models {
         for(auto id:weapons)if(sniper==(id=="wto_m21"))held(id,Weapon(sniper).encode(id));
         verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
         if(!sniper)verify("textures/people/wto_delta93_camo001.dds",atlas(false,true));
+        if(!sniper)verify("textures/people/wto_qmf_finish_0001.dds",miniFixAtlas());
     }
     void launchers() const {
         map<string,Bytes> generated;

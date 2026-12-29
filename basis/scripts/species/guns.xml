@@ -2652,7 +2652,7 @@
    </Row>
    <Row ss:StyleID="s103">
     <Cell ss:StyleID="s105"><Data ss:Type="String">inf_qmf</Data></Cell>
-    <Cell ss:StyleID="s106"><Data ss:Type="String">Снайперская винтовка Q Mini Fix 5,56 с глушителем (W3: точность M24, урон и дальность M-16; модель ВАЛ из Syrian Warfare)</Data></Cell>
+    <Cell ss:StyleID="s106"><Data ss:Type="String">Снайперская винтовка Q Mini Fix 5,56 с глушителем (W3, собственная модель Q Mini Fix с рамочным прикладом и оптикой)</Data></Cell>
     <Cell ss:StyleID="s105"><Data ss:Type="String">inf_m24</Data></Cell>
     <Cell ss:StyleID="s104"><Data ss:Type="Number">0</Data></Cell>
     <Cell ss:StyleID="s104"><Data ss:Type="Number">1</Data></Cell>

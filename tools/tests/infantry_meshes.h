@@ -54,17 +54,6 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     auto u=[&](size_t o){return size_t(get(b,o));};
     auto stem=path.stem().string();
     expect(b,0,"MLMS");
-    // У исходного импорта Q Mini Fix другая структура материалов и текстуры other.
-    // Эталон целиком закреплён на версии d35801e, генератор его не перезаписывает.
-    if(stem=="wto_qmf"){
-        require(sha(b)=="c3270ea544ad3b347ebe7b17dd62885819648caa0f6e3bd636290fbf0c34fd40","Q Mini Fix changed");
-        for(string name:{"qmf","qmf_s"}){
-            require(b.find("other\\"+name+".tga")!=string::npos,"Q Mini Fix material");
-            expect(read(root/"textures/other"/(name+".dds")),0,"DDS ");
-        }
-        cout<<"wto_qmf.mld  d35801e SHA-256 OK\n";
-        return;
-    }
     size_t textures=0;
     for(size_t p=0;(p=b.find("people\\",p))!=string::npos;) {
         p+=7;
@@ -77,7 +66,14 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
         auto texture=root/rel;
         if(!fs::exists(texture) && (name=="us_cia_01_high" || name=="us_infantry_01_high"))
             texture=game/"basis"/rel;
-        expect(read(texture),0,"DDS ");
+        auto dds=read(texture);
+        expect(dds,0,"DDS ");
+        if(stem=="wto_qmf"){
+            require(name=="wto_qmf_finish_0001","Q Mini Fix atlas");
+            expect(dds,84,"DXT1");
+            require(get(dds,12)==1024 && get(dds,16)==1024 && get(dds,28)==11 &&
+                    dds.size()==699192,"Q Mini Fix texture and mip levels");
+        }
     }
     require(textures==(stem=="us_sapper_03"?2:1),path.string()+" textures");
     require(u(4)==1 || u(4)==2);
@@ -114,6 +110,22 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     require(f && n);
     auto idx=arrayAt("INDX",3*f,2),mat=arrayAt("MTID",f,2);
     for(size_t i=0;i<3*f;i++) require(get<H>(b,idx+2*i)<n);
+    if(stem=="wto_qmf"){
+        // При смешении квадратов атласа через грань пройдёт полоса чужого материала.
+        auto tile=[&](size_t corner){
+            auto vertex=get<H>(b,idx+2*corner);
+            auto [x,y]=get<array<float,2>>(b,off["UV00"]+8*vertex);
+            require(x>=0 && x<1 && y>=0 && y<1,"Q Mini Fix UV bounds");
+            return int(x*4)+4*int(y*4);
+        };
+        set<int> used;
+        for(size_t i=0;i<3*f;i+=3){
+            int slot=tile(i);
+            require(tile(i+1)==slot && tile(i+2)==slot,"Q Mini Fix mixed atlas tiles");
+            used.insert(slot);
+        }
+        require(used.count(6) && used.count(8),"Q Mini Fix glass and grip textures");
+    }
     if(stem>="wt_delta_01" && stem<="wt_delta_04" && stem.size()==11) {
         // Руки и ноги разбиты на новые грани. У головы сохраняются даже
         // порядок обхода и индексы исходных треугольников.
@@ -215,7 +227,7 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     const set<string> fixed={"us_cia_op_01","wt_delta_01","wt_delta_04","wt_delta_05","wt_delta_06",
         "us_pmc_01","us_pmc_02","us_pmc_03","us_pmc_06"};
     const set<string> staticWeapons={"wto_ak47","wto_rpk","ak74m","wto_ak74m_opt","rpk74","wto_rpk74_opt","sv94","ar_val_p",
-        "wto_qmf","wto_rpg7","rpg29","metis","podnos","rpoa"};
+        "wto_rpg7","rpg29","metis","podnos","rpoa"};
     size_t count=!skin?!staticWeapons.count(stem):fixed.count(stem)?0:stem.rfind("uk_infantry_",0)==0||stem.rfind("us_sapper_",0)==0?21:29;
     if(!skin)require((count==0)==(u(anim+20)==0),stem+" duration");
     require(u(tracks+4)==count,path.string()+" tracks");
