@@ -197,7 +197,7 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Пока под ногами броня, этим троим по плечу целое отделение. Стоит танку загореться, и выясняется, что до своих ещё далеко, а бежать в танковом шлеме чертовски неудобно.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Пока под ногами броня, этой четвёрке по плечу целое отделение. Стоит танку загореться, и выясняется, что до своих ещё далеко, а бежать в танковом шлеме чертовски неудобно.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_btr_crew_01</Data></Cell>
@@ -333,8 +333,8 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">В королевских бронетанковых частях на каждую машину приходится трое — командир, механик-водитель и наводчик. Если придётся выбираться из боя на автомобиле, за руль сядет механик.</Data></Cell>
-    <Cell><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В королевских бронетанковых частях на каждую машину приходится четверо — командир, механик-водитель, наводчик и заряжающий. Если придётся выбираться из боя на автомобиле, за руль сядет механик.</Data></Cell>
+    <Cell><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of four men: commander, driver-mechanic, gunner and loader. If required, the crew can use cars and light vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_btr_crew_01</Data></Cell>
@@ -494,8 +494,8 @@
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Танковый экипаж</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Командир выбирает цель, наводчик ловит её в прицел, а механик-водитель уже присмотрел укрытие для отхода. Если танк потерян, вся тройка может пересесть на лёгкую технику.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of three men: commander, driver-mechanic and gunner. If required, the crew can use cars and light vehicles.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Командир выбирает цель, наводчик ловит её в прицел, заряжающий досылает снаряд, а механик-водитель уже присмотрел укрытие для отхода. Если танк потерян, вся четвёрка может пересесть на лёгкую технику.</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Crew of tanks and armored vehicles designed to fire from heavy artillery weaponry. It consists of four men: commander, driver-mechanic, gunner and loader. If required, the crew can use cars and light vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_heli_crew_01</Data></Cell>

@@ -76,6 +76,11 @@ static void check_map(const Node& doc,const vector<Record>& records){
     for(auto& p:fs::directory_iterator("basis/sounds/dialogs/Mission_Mog93"))if(p.path().extension()==".wav")sounds.insert(fs::canonical(p.path()));
     REQUIRE(files==sounds&&shown==resumed&&shown.size()==7&&rewards==words("us_delta_01 us_delta_sniper_01"));
     cout<<"mog93 OK: "<<triggers.size()<<" triggers, "<<files.size()<<" voices, 12 campaign missions\n";
+    for(string id:{"un1","un2"}){
+        REQUIRE(cmds.count({"a_spawnUnitToZone",id,"car","car_condor","mog107_stadium","royal_family","none","prm=?"}));
+        REQUIRE(cmds.count({"a_moveUnitToZone",id,"mog104_super61"}));
+        for(string team:{"usa","royal_family"})REQUIRE(cmds.count({"a_changeUnitTeam",team,id}));
+    }
     REQUIRE(hawks.size()==4);
     for(auto& h:hawks)REQUIRE(cmds.count({"a_changeUnitAiType","patrol",h})&&!cmds.count({"a_changeUnitTeam","usa",h})&&fuel.count(h));
     REQUIRE(cmds.count({"a_moveUnitToBuilding","eversmann","mog114_roof"})&&cmds.count({"a_moveUnitToBuilding","chalk2","mog115_roof"}));
@@ -93,7 +98,14 @@ static void check_map(const Node& doc,const vector<Record>& records){
         for(auto& r:records)if(r.kind=="humans"&&r.num("squad_id")==squad.num("squad_id"))actual.push_back(r.sys);
         for(int i=2;i<=13;++i)if(!squads[key][i].empty())want.push_back(squads[key][i]);
         REQUIRE(actual==want&&actual.size()==(name=="assault"?6:1));
-        for(auto& m:actual)REQUIRE(humans[m][4]=="mog93_vest"&&(name!="assault"||humans[m][14].find("wto_inf_m4_opt")!=string::npos));
+        for(auto& m:actual){
+            REQUIRE(humans[m][4]=="mog93_vest");
+            if(name=="gordon"||m=="mog93_delta_4"){
+                REQUIRE(humans[m][14]=="wto_inf_m4_d inf_hg inf_sg");
+                REQUIRE(humans[m][15]=="ammo_556:264 inf_hg:6 light_sg:3");
+                REQUIRE(humans[m][21]=="scripts/species/animations_asrifle.txt");
+            }else if(name=="assault")REQUIRE(humans[m][14]=="wto_inf_m4_opt inf_hg inf_sg");
+        }
     }
     REQUIRE(humans.at(squads.at("mog93_blackburn").at(2))[14].empty());
     REQUIRE(squads["mog93_rangers"][7]=="wto_us_rangers_m240"&&squads["mog93_mg"][2]=="wto_us_rangers_m240"&&squads["mog93_mg"][3]=="wto_us_rangers_m60");

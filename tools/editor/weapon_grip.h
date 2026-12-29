@@ -7,7 +7,7 @@ namespace mesh {
 // наклонного сечения ниже скобы. Учитываем смещение оптических версий.
 inline const map<string,array<double,2>> grips=[]{
     map<string,array<double,2>> g;
-    g["m4"]=g["m16"]={-228,-41};
+    g["wto_colt_model_723"]=g["m4"]=g["m16"]={-228,-41};
     g["m4lcu"]=g["wto_m16_acog"]=g["wto_sdmr"]={-228,-55};
     g["wto_m21"]={-278,-18};
     g["minimi"]=g["wto_m240_opt"]=g["wto_m249"]=g["wto_m249_opt"]={-318,-66};

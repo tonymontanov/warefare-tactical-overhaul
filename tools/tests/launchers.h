@@ -70,7 +70,7 @@ inline void checkSupportBoxes(const fs::path& root,const fs::path& game) {
 // запас оружия, боекомплект бойца и сохранение вспомогательного оружия ЧВК.
 inline void checkLaunchers(const fs::path& root) {
     auto species=root/"scripts/species";
-    set<string> rifles;
+    set<string> rifles={"wto_inf_m4_d"};
     for(string base:{"inf_m16","inf_m4","inf_hk41","inf_ak101"}){
         rifles.insert(base);
         rifles.insert("wto_"+base+"_opt");
@@ -83,7 +83,8 @@ inline void checkLaunchers(const fs::path& root) {
     auto column=[&](const fs::path& file,int index){
         map<string,string> values;
         for(auto& [key,value]:models(file,index)) {
-            if(balance.count(key) || rifles.count(key) || key.find("_m79")!=string::npos || key.find("_m320")!=string::npos || key=="inf_hand_gl" ||
+            if(balance.count(key) || rifles.count(key) || key.rfind("wto_inf_m4_d_",0)==0 ||
+               key.find("_m79")!=string::npos || key.find("_m320")!=string::npos || key=="inf_hand_gl" ||
                key.find("_mm1")!=string::npos || key.find("_m72")!=string::npos || key=="us_rangers_01_gl")
                 require(values.emplace(key,value).second,"duplicate "+key);
         }
@@ -116,6 +117,7 @@ inline void checkLaunchers(const fs::path& root) {
         require(xp.at("inf_m16")==standard[col-2] && xp.at("inf_m4")==standard[col-2] &&
                 xp.at("wto_m4")==carbine[col-2],"rifle pauses "+to_string(col-1));
         auto interval=[&](string id){return stod(xp.at(period.at(id)));};
+        require(interval("wto_inf_m4_d")==5,"Colt Model 723 level "+to_string(col-1));
         require(interval("inf_m21")>interval("inf_m16lcu") &&
                 interval("inf_svdm")<interval("inf_m24") &&
                 interval("inf_osv96")<interval("inf_barret"),"sniper intervals "+to_string(col-1));
@@ -123,6 +125,11 @@ inline void checkLaunchers(const fs::path& root) {
     require(period.at("wto_inf_m320")=="4" && pause.at("wto_inf_m320")=="0","M320 shot interval");
     for(string id:{"inf_m16","wto_inf_m16_opt"})
         require(period.at(id)=="0.075" && burst.at(id)=="1-3" && pause.at(id)=="inf_m16",id+" burst");
+    const string colt="wto_inf_m4_d";
+    require(mounts.at(colt)==colt && points.at(colt)=="sight01" && period.at(colt)==colt &&
+            burst.at(colt)=="1" && pause.at(colt)=="0" && guns.at(colt)=="ammo_556:240" &&
+            column(species/"guns.xml",11).at(colt)=="srifle_s" &&
+            column(species/"guns.xml",15).at(colt)=="1","Colt Model 723");
     for(string id:{"inf_m4","wto_inf_m4_opt"})
         require(period.at(id)=="0.06" && burst.at(id)=="2-5" && pause.at(id)=="wto_m4",id+" burst");
     for(string id:{"inf_ak101","wto_inf_ak101_opt","inf_m4lcu"})
@@ -131,6 +138,7 @@ inline void checkLaunchers(const fs::path& root) {
         auto spread=column(species/"guns.xml",index);
         require(spread.at("inf_m16")=="14" && spread.at("wto_inf_m16_opt")=="11" &&
                 spread.at("inf_m4")=="16" && spread.at("wto_inf_m4_opt")=="13" &&
+                spread.at(colt)=="0.5" &&
                 spread.at("inf_hk41")=="14" && stod(period.at("inf_hk41"))<stod(period.at("inf_m16")),
                 "rifle scattering column "+to_string(index));
         for(string id:{"inf_ak101","inf_minimi","inf_minimi_optics","inf_pkm","inf_rpkm74"}){
@@ -140,7 +148,27 @@ inline void checkLaunchers(const fs::path& root) {
         require(spread.at("wto_inf_m79")=="16" && spread.at("wto_inf_m320")=="8",
                 "M320 scattering column "+to_string(index));
     }
+    // В 10109470 движок выбирает первое оружие с ненулевым weapon_type.
+    const map<string,vector<string>> pickup={
+        {"bazooka",{"inf_bazooka","inf_rpg29","inf_m72","inf_atr","inf_metis","inf_rpg7","inf_rpo"}},
+        {"sniper_rifle",{"inf_m16lcu","inf_barret","inf_osv96","inf_m24","inf_magnum","inf_qmf",
+                         "wto_inf_m4_d","inf_svd","inf_svdm","inf_m21"}},
+        {"machinegun",{"inf_minimi","wto_inf_minimi_opt","inf_minimi_optics","wto_inf_minimi_optics_opt",
+                       "inf_pk","inf_pkm","wto_inf_pkm_opt","inf_rpkm74","wto_inf_rpkm74_opt","inf_rpk","inf_m60"}},
+        {"antiair_missile",{"inf_igla","inf_stinger"}},
+        {"hand_grenade_launcher",{"inf_hand_gl","inf_mortar","inf_mortar_us","wto_inf_m79","wto_inf_m320"}}
+    };
+    map<string,string> expected,actual,labels;
+    for(auto& [type,ids]:pickup)for(auto& id:ids)require(expected.emplace(id,type).second,id);
+    for(auto& [key,v]:models(species/"guns.xml",24))
+        if(!v.empty() && key!="sysname")require(actual.emplace(key,v).second,key);
+    require(expected==actual,"pickup inventory");
+    for(auto& [key,v]:models(root/"locale/guns.xml",2))labels[key]=v;
+    for(auto& [id,type]:expected)
+        for(string suffix:{"","_desc","_add"})require(!labels[id+suffix].empty(),id+suffix);
     auto names=column(root/"locale/guns.xml",2);
+    require(names.at(colt)=="Colt Model 723" && column(species/"ammunition.xml",13).at("ammo_556")=="0",
+            "Colt Model 723 name and minimum range");
     auto men=column(species/"humans.xml",14),ammo=column(species/"humans.xml",15);
     // У стрелков с M4 и снайпера с SDM-R общий боезапас. Старый ID оставлен для сохранений.
     auto distance=column(species/"ammunition.xml",14);
@@ -156,7 +184,7 @@ inline void checkLaunchers(const fs::path& root) {
     for(auto& [id,loadout]:models(species/"humans.xml",14)){
         string list=" "+loadout+" ";
         bool carbine=list.find(" inf_m4 ")!=string::npos || list.find(" wto_inf_m4_opt ")!=string::npos ||
-                     list.find(" inf_m4lcu ")!=string::npos;
+                     list.find(" inf_m4lcu ")!=string::npos || list.find(" wto_inf_m4_d ")!=string::npos;
         require(stock[id].find("wto_ammo_m4:")==string::npos,id+" legacy M4 stock");
         if(carbine || list.find(" inf_m16lcu ")!=string::npos)
             require((" "+stock[id]).find(" ammo_556:")!=string::npos,id+" shared ammunition");

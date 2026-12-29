@@ -25,6 +25,7 @@ const vector<WeaponSheet> sheets={
         {"barret",L"Barrett M99",L"Крупнокалиберная"}}},
     {"rifles",L"Автоматы и пистолеты-пулемёты",{
         {"m4",L"М-4",L"Открытый прицел"},{"m4lcu",L"М-4",L"ACOG"},
+        {"wto_colt_model_723",L"Colt Model 723",L"Вариант «Дельты»"},
         {"m16",L"М-16",L"Открытый прицел"},{"wto_m16_acog",L"М-16",L"ACOG"},
         {"hk41",L"HK 41",L"Открытый прицел"},{"wto_hk41_opt",L"HK 41",L"С оптикой"},
         {"wto_ak47",L"АК-47",L"Деревянный приклад"},
@@ -43,7 +44,7 @@ const vector<WeaponSheet> sheets={
         {"wto_m79",L"М-79",L"Гренадер"},{"wto_mm1",L"ММ-1",L"Гренадер"},
         {"wto_m320",L"М-320",L"Гренадер"},{"wto_m72",L"M72 LAW",L"Одноразовый"},
         {"gl_smaw",L"SMAW",L"Многоцелевой"},
-        {"ar_infantry_01_rpg",L"РПГ-7",L"Встроенная модель",920,1117},
+        {"wto_rpg7",L"РПГ-7",L"Гранатомёт"},
         {"rpg29",L"РПГ-29",L"Вампир"},{"rpoa",L"РПО-А",L"Огнемёт «Шмель»"}}}
 };
 
@@ -153,7 +154,7 @@ void drawSheet(const WeaponSheet& s,int number,fs::path dest){
         int y=head+i*rh;
         Color paper=i%2?white:light;
         if(i%2==0)g.FillRectangle(&tint,0,y,width,rh);
-        label(item.name,42,y+102,39,dark,true);
+        label(item.name,42,y+102,item.name.size()>12 ? 31 : 39,dark,true);
         label(item.detail,45,y+166,23,muted);
         Model model(item);
         Texture tex(model.material);

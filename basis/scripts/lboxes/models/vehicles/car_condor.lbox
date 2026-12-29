@@ -1,0 +1,22 @@
+version	1
+korpus.exhaust_broken_crew	exhaust_broken_module	pyramid	1.84097 0.40779 1.79379	0.0306065 -0.26497 0.243107 0.932606	0.352203 0.0781008 0.0710057
+korpus.exhaust_broken_turret	exhaust_broken_module	pyramid	-0.18 -0.12 2.6	-0.0934782 -0.186326 -0.873836 0.439268	0.352203 0.0781008 0.0710057
+korpus.exhaust_broken_engine	exhaust_broken_module	pyramid	1.55 -0.52 2.21	-0.368366 -0.0115654 -0.913448 -0.172587	0.352203 0.0781008 0.0710057
+korpus.bashnya.turret02.sight01	sight	pyramid	1.48 -0.14 2.44	0 0 0 1	0.352203 0.0781008 0.0710057
+korpus.crew_enter02	crew_enter	pyramid	-0.112845 -1.54153 0.913492	0 0 0.713863 0.700285	0.352203 0.0781008 0.0710057
+korpus.bashnya.turret	module	box	0 0 2.18	0 0 0 1	1.29 1.15 0.5
+korpus.crew_enter01	crew_enter	pyramid	-0.02638 1.53553 0.981373	0 0 -0.706825 0.707388	0.352203 0.0781008 0.0710057
+korpus.engine	module	box	1.94 -0.55 0.5	0 0 0 1	1.86 1.1 1.45
+korpus.crew	module	box	0.18 0 0.5	0 0 0 1	1.65 2.36 1.68
+korpus.tracks04	module	box	-1.6375 1 0	0 0 0 1	1.13 0.375 1.13
+korpus.tracks03	module	box	-1.6375 -1 0	0 0 0 1	1.13 0.375 1.13
+korpus.tracks02	module	box	1.6375 1 0	0 0 0 1	1.13 0.375 1.13
+korpus.tracks01	module	box	1.6375 -1 0	0 0 0 1	1.13 0.375 1.13
+korpus.exhaustsmoke02	exhaustsmoke	pyramid	-2.94362 0.800887 1.61416	0 0 1 -7.54979e-08	0.352203 0.0781008 0.0710057
+korpus.exhaustsmoke01	exhaustsmoke	pyramid	1.26 -0.57 2.22	0 0 1 -7.54979e-08	0.352203 0.0781008 0.0710057
+korpus.exhaust01	exhaust	pyramid	-1.65074 0.930355 1.11685	0 -0.197208 0.854567 0.480442	0.352203 0.0781008 0.0710057
+korpus.exhaust02	exhaust	pyramid	-1.65074 -0.986422 1.11685	0 -0.197208 0.854567 0.480442	0.352203 0.0781008 0.0710057
+korpus.bashnya.turret01.sight01	sight	pyramid	1.48 0.14 2.44	0 -2.01273e-09 0 1	0.352203 0.0781008 0.0710057
+korpus.shoot_target01	shoot_target	box	-0.0932793 0.0272762 1.0824	0 0 0 1	0.135321 0.135321 0.135321
+korpus.cargo	module	box	-1.8 0 0.5	0 0 0 1	2.3 2.36 1.68
+korpus.driver	module	box	1.94 0.55 0.5	0 0 0 1	1.86 1.1 1.45

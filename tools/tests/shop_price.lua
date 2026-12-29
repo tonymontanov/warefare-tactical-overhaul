@@ -102,6 +102,7 @@ local function legacy(tags, first, second, aux, target)
     assert(points == 500 + old - target and points + WTO.panel.cardPrice == 680 + old)
 end
 legacy("260__b2", "qmf", "qmf", nil, 290)
+legacy("260__b2", "colt723", "colt723", nil, 330)
 legacy("230__b1__e40__u0", "magnum", "m16lcu", nil, 230)
 legacy("230__b1__e40__u0", "m21", "m21", "mp5", 120)
 

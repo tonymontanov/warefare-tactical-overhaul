@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="103" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="104" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -201,6 +201,7 @@
     <Cell><Data ss:Type="String">talib_crew_03</Data></Cell>
     <Cell><Data ss:Type="String">talib_crew_02</Data></Cell>
     <Cell><Data ss:Type="String">talib_crew_03</Data></Cell>
+    <Cell><Data ss:Type="String">talib_crew_02</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s71"><Data ss:Type="String">ar_tank_crew</Data></Cell>
     <Cell><Data ss:Type="String">vehicle,tank</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -646,6 +647,7 @@
     <Cell ss:StyleID="s82"><Data ss:Type="String">saudi_crew_01</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">saudi_crew_02</Data></Cell>
     <Cell ss:StyleID="s82"><Data ss:Type="String">saudi_crew_03</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">saudi_crew_02</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s84"><Data ss:Type="String">saudi_guards</Data></Cell>
     <Cell><Data ss:Type="String">vehicle,tank</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1251,6 +1253,7 @@
     <Cell><Data ss:Type="String">us_crew_03</Data></Cell>
     <Cell><Data ss:Type="String">us_crew_02</Data></Cell>
     <Cell><Data ss:Type="String">us_crew_03</Data></Cell>
+    <Cell><Data ss:Type="String">us_crew_02</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_tank_crew</Data></Cell>
     <Cell><Data ss:Type="String">vehicle,tank</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -1615,6 +1618,21 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_delta_sniper_01__c80__m2__tus_delta_sniper_colt723</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_sniper_m21</Data></Cell>
+    <Cell><Data ss:Type="String">us_delta_sniper_colt723</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\rangers_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">380</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_delta_sniper_01__c140__m1__tus_delta_sniper_m24__m2__tus_delta_sniper_m99</Data></Cell>

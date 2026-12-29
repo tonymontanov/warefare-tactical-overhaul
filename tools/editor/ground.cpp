@@ -252,7 +252,6 @@ struct Ground {
     // Переносим центры вместе с двумя ключами покоя, чтобы колёса не ходили эксцентриком.
     static constexpr float gunnerX=.790f, trunnionX=1.413f, mountRadius=trunnionX-gunnerX;
     static void carrierFrames(Vehicle& v){
-        auto& b=v.src;
         auto world=locations(v);
         map<string,V> changes;
         // Поворот вокруг оси стрелка. Цапфы наклона остаются на переднем краю погона.
@@ -265,6 +264,10 @@ struct Ground {
             float x=m[12]>1?2.116f:m[12]>0?.742f:m[12]>-2?-.852f:-2.228f;
             changes[p.name]={x,copysignf(1.209f,m[13])-.5f*((*lo)[1]+(*hi)[1]),.576f};
         }
+        restFrames(v,changes);
+    }
+    static void restFrames(Vehicle& v,map<string,V> changes){
+        auto& b=v.src;
         for(U j=get(b,44)+8;b.compare(j,8,"FRAMSTRF")==0;j+=92){
             string id=v.labelAt(j+8);
             if(changes.count(id))put(b,j+16+48,changes.at(id));
@@ -807,6 +810,7 @@ struct Ground {
             p.p.push_back(pack(q));p.n.push_back(pack(unit(n)));
         }
     }
+    #include "condor.h"
     void rover(){
         string path="models/vehicles/car_landrover110";
         auto b=original(path+".mld");
@@ -900,17 +904,24 @@ struct Ground {
         int top=0;
         for(auto& row:rows){
             bool detail=row.first=="M134";
-            bool people=row.first=="crew",reverse=row.first=="rear",sgmb=row.first=="sgmb";
+            bool people=row.first=="crew",reverse=row.first=="rear"||row.first=="condor_rear",sgmb=row.first=="sgmb";
             bool hatch=row.first=="hatch";
             string id=detail?"car_hummer_m134":people?"car_landrover110":(reverse||sgmb||hatch)?"car_btr60":row.first;
+            if(row.first=="condor_rear"||row.first=="condor_guns"||row.first=="condor_cab")id="car_condor";
             string pathName="models/vehicles/"+id+".mld";
             Vehicle v(fs::exists(basis/pathName)?read(basis/pathName):original(pathName));
             for(auto& p:v.parts)if(p.name=="blade01"||p.name=="blade02"||p.name.find("dead_man")==0)p.clear();
             if(detail)v.parts={v.at("turret01")};
             if(people)v.parts={v.at("man01"),v.at("man02")};
-            if(sgmb)v.parts={v.at("bashnya"),v.at("turret01"),v.at("turret02")};
+            if(sgmb||row.first=="condor_guns")v.parts={v.at("bashnya"),v.at("turret01"),v.at("turret02")};
             g.FillRectangle(&strip,0,top,1620,48);
             g.DrawString(row.second.c_str(),-1,&font,PointF(26,float(top+6)),&ink);
+            if(row.first=="condor_cab"){
+                drawGround(g,v,0,top+53,810,374,pi-.83,.18);
+                drawGround(g,v,810,top+53,810,374,pi/2,.08);
+                top+=height;
+                continue;
+            }
             if(hatch){
                 auto closeup=[&](int left,double angle,double tilt,double scale,double centerX){
                     double offset=centerX*sin(angle),z=1.09;
@@ -949,6 +960,10 @@ struct Ground {
         GdiplusStartupInput input;
         ULONG_PTR token;
         require(GdiplusStartup(&token,&input,nullptr)==Ok,"GDI+");
+        sheet(dir/"condor.png",{{"car_condor",L"Condor 4×4   /   Могадишо"},
+            {"condor_cab",L"Рубка водителя и лобовой щит"},
+            {"condor_rear",L"Корма и крыша"},{"condor_guns",L"Башня и пулемёты"},
+            {"car_condor_burn",L"Остов"}});
         sheet(dir/"hmmwv_woodland_btr60.png",{{"car_hummer_woodland",L"HMMWV Woodland   /   M240"},
             {"car_btr60",L"БТР-60ПА   /   СГМБ 7,62 мм"},{"rear",L"БТР-60ПА   /   Корма и крыша"},
             {"hatch",L"БТР-60ПА   /   Люк стрелка и погон"},{"sgmb",L"СГМБ   /   Открытая установка"}});
@@ -967,6 +982,7 @@ struct Ground {
         GdiplusShutdown(token);
     }
     void run(){
+        condor();
         rover();
         emit("textures/people/wto_m134_1.dds",read(basis/"textures/people/wto_infantry_metal1.dds"));
         variant("car_hummer_woodland","car_hummer_m240");

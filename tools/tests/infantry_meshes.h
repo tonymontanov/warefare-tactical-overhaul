@@ -215,7 +215,7 @@ inline void validate(fs::path root,fs::path game,fs::path path,bool skin) {
     const set<string> fixed={"us_cia_op_01","wt_delta_01","wt_delta_04","wt_delta_05","wt_delta_06",
         "us_pmc_01","us_pmc_02","us_pmc_03","us_pmc_06"};
     const set<string> staticWeapons={"wto_ak47","wto_rpk","ak74m","wto_ak74m_opt","rpk74","wto_rpk74_opt","sv94","ar_val_p",
-        "wto_qmf","rpg29","metis","podnos","rpoa"};
+        "wto_qmf","wto_rpg7","rpg29","metis","podnos","rpoa"};
     size_t count=!skin?!staticWeapons.count(stem):fixed.count(stem)?0:stem.rfind("uk_infantry_",0)==0||stem.rfind("us_sapper_",0)==0?21:29;
     if(!skin)require((count==0)==(u(anim+20)==0),stem+" duration");
     require(u(tracks+4)==count,path.string()+" tracks");
@@ -281,11 +281,12 @@ inline void check(fs::path root,fs::path game) {
     map<string,string> guns;
     for(auto& row:models(species/"guns.xml",22)) guns[row.first]=row.second;
     const map<string,string> expected={{"inf_m4","m4"},{"wto_inf_m4_opt","m4lcu"},{"inf_m4lcu","m4lcu"},
+        {"wto_inf_m4_d","wto_colt_model_723"},
         {"inf_m16","m16"},{"wto_inf_m16_opt","wto_m16_acog"},{"inf_m16lcu","wto_sdmr"},{"inf_minimi","minimi"},
         {"wto_inf_minimi_opt","wto_m240_opt"},{"inf_minimi_optics","wto_m249"},
         {"wto_inf_minimi_optics_opt","wto_m249_opt"},{"inf_m60","wto_m60"},{"inf_m21","wto_m21"},
         {"wto_inf_m79","wto_m79"},{"wto_inf_m320","wto_m320"},
-        {"inf_bazooka","gl_smaw"},{"inf_rpg29","rpg29"},{"inf_m72","wto_m72"},{"inf_atr","javelin"},
+        {"inf_bazooka","gl_smaw"},{"inf_rpg7","wto_rpg7"},{"inf_rpg29","rpg29"},{"inf_m72","wto_m72"},{"inf_atr","javelin"},
         {"inf_metis","metis"},{"inf_igla","igla"},{"inf_stinger","stinger"},{"inf_hand_gl","wto_mm1"},
         {"inf_striker","gl"},{"inf_mortar","podnos"},{"inf_mortar_us","podnos"},{"inf_rpo","rpoa"},
         {"inf_barret","barret"},{"inf_osv96","sv94"},{"inf_hk41","hk41"},{"wto_inf_hk41_opt","wto_hk41_opt"},
@@ -301,7 +302,7 @@ inline void check(fs::path root,fs::path game) {
         weapons.insert(id);
     }
     cout<<"MLD / vertices / triangles / tracks\n";
-    require(weapons.size()==47 && expected.size()==49,"weapon inventory");
+    require(weapons.size()==49 && expected.size()==51,"weapon inventory");
     for(auto& id:weapons){
         validate(root,game,root/"models/other"/(id+".mld"),false);
         auto rel=fs::path("scripts/lboxes/models/other")/(id+".lbox");
@@ -332,6 +333,12 @@ inline void check(fs::path root,fs::path game) {
             checkStaffSkin(root/dir/(id+".mld"));
             checkStaffSkin(game/"basis"/dir/(id+"_lod1.mld"));
             staff.erase(key);
+            continue;
+        }
+        // The Saudi guard mesh is checked by the population model suite.
+        if(key=="wto_guard_colt723") {
+            require(id=="ar_guardian_04","Colt guard mesh");
+            expect(read(root/"animations/new/skin"/(id+".mld")),0,"MLMS");
             continue;
         }
         if(!key.rfind("us_",0)||!key.rfind("sw_",0)||!key.rfind("wto_",0)) skins.insert(id);

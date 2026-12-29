@@ -52,6 +52,17 @@ static void checkEnemies(const map<string, Row>& squads, const map<string, Row>&
 int main() try {
     auto squads = byid("scripts/species/squads");
     auto humans = byid("scripts/species/humans");
+    for (string prefix : {"wto_us_infantry_", "wto_us_rangers_", "wto_us_delta_", "wto_uk_", "wto_pmc_",
+                          "wto_pmc_escort_", "wto_cia_", "us_rangers_sniper_", "us_delta_sniper_", "us_seal_"}) {
+        auto& colt = humans.at(prefix + "colt723");
+        auto& sdm = humans.at(prefix + "m16lcu");
+        REQUIRE(colt[14] == "wto_inf_m4_d" + sdm[14].substr(string("inf_m16lcu").size()));
+        for (int col : {13,15,21}) REQUIRE(colt[col] == sdm[col]);
+    }
+    REQUIRE(humans.at("wto_guard_colt723").at(14)=="wto_inf_m4_d inf_hkmp5 inf_hg inf_sg");
+    REQUIRE(humans.at("wto_beret_colt723").at(15)=="ammo_556:360");
+    REQUIRE(humans.at("wto_assault_colt723").at(14)=="wto_inf_m4_d inf_mp5a2 inf_hg inf_sg");
+    REQUIRE(humans.at("mog93_ss_colt723").at(15)=="ammo_556:264 inf_hg:6 light_sg:3 ammo_9mm:225");
     int barrett = 0;
     for (const auto& [id, row] : humans) {
         if (id.rfind("us_delta_01_barret", 0) != 0) continue;

@@ -24,6 +24,7 @@ void writeLayer(fs::path p,const Layer& pixels){
 void card(string name,string model,fs::path out,bool portraitOnly=false){
     bool air=name.find("vertolet_")==0;
     bool t55=name=="sw_tank_t55a" || name=="sw_tank_t55mv";
+    bool condor=name=="car_condor";
     vector<GroundHit> hits;
     // Калибровка по внешнему контуру и колёсам оригинальных M240 каждого уровня.
     // Woodland использует базовое шасси. Камера не зависит от высоты крыши.
@@ -44,7 +45,7 @@ void card(string name,string model,fs::path out,bool portraitOnly=false){
         Layer raw{};
         Bitmap frame(width,height,width*4,PixelFormat32bppARGB,(BYTE*)raw.data());
         Graphics g(&frame);
-        drawGround(g,v,0,0,width,height,air?.55:.60,.29,.84,visible,camera,t55?&hits:nullptr);
+        drawGround(g,v,0,0,width,height,air?.55:.60,.29,.84,visible,camera,(t55||condor)?&hits:nullptr);
         g.Flush(FlushIntentionSync);
         return raw;
     };
@@ -85,10 +86,10 @@ void card(string name,string model,fs::path out,bool portraitOnly=false){
         }
     };
     if(air){overlay("ekipazh",raw);return;}
-    if(t55){
+    if(t55||condor){
         // Граница моторного отделения по передней стенке korpus.engine из LBOX.
         const double engineFront=name=="sw_tank_t55a"?-.97804:-1.139665;
-        const array<string,5> labels={"shassi","engine","ekipazh","bash","gun"};
+        const array<string,5> labels={"shassi","engine","ekipazh",condor?"gruz":"bash","gun"};
         vector<Layer> layers(labels.size());
         for(int y=0;y<height;y++)for(int x=0;x<width;x++){
             array<int,5> votes{};
@@ -96,7 +97,15 @@ void card(string name,string model,fs::path out,bool portraitOnly=false){
                 auto& hit=hits[(2*y+dy)*2*width+2*x+dx];
                 if(!hit.part)continue;
                 auto& part=hit.part->name;
-                if(part.rfind("track",0)==0 || part.rfind("st_wheel",0)==0)votes[0]++;
+                if(condor){
+                    auto [a,b,z]=hit.position;
+                    if(part.find("wheel")!=string::npos)votes[0]++;
+                    else if(part=="bashnya"||part.find("turret")==0)votes[4]++;
+                    else if(a<-.65)votes[3]++;
+                    else if(a>1&&b<0)votes[1]++;
+                    else votes[2]++;
+                }
+                else if(part.rfind("track",0)==0 || part.rfind("st_wheel",0)==0)votes[0]++;
                 else if(part=="korpus")votes[hit.position[0]<engineFront?1:2]++;
                 else if(part=="turret01" && hit.position[2]<2.2)votes[4]++;
                 else votes[3]++;
@@ -150,7 +159,7 @@ void card(string name,string model,fs::path out,bool portraitOnly=false){
     }else require(false,"unknown card "+name);
 }
 void preview(const fs::path& out){
-    Bitmap page(1240,1120);
+    Bitmap page(1240,1330);
     Graphics g(&page);
     g.Clear(Color(30,40,47));
     SolidBrush ink(Color(230,235,237));
@@ -177,7 +186,8 @@ void preview(const fs::path& out){
         {"car_hummer_m134_arm","car_hummer_m240_arm",L"Humvee M134 Мк.1"},
         {"car_hummer_m134_arm2","car_hummer_m240_arm2",L"Humvee M134 Мк.2"},
         {"car_hummer_woodland","car_hummer_m240",L"Humvee Woodland"},
-        {"car_landrover110","car_landrover110",L"Land Rover 110"}}){
+        {"car_landrover110","car_landrover110",L"Land Rover 110"},
+        {"car_condor","car_brdm",L"Condor 4×4"}}){
         g.DrawString(label.c_str(),-1,&text,PointF(24,float(y+90)),&ink);
         draw(220,stockLayer(fs::path("tech_pic")/(stock+".tga")));
         auto base=layer(fs::path("tech_pic")/(id+".tga"));
@@ -185,6 +195,7 @@ void preview(const fs::path& out){
         draw(900,base);
         for(string key:{"ekipazh","engine","shassi","gun"})
             draw(900,layer(fs::path("ots")/(id+"_"+key+".tga")));
+        if(id=="car_condor")draw(900,layer(fs::path("ots")/"car_condor_gruz.tga"));
         y+=210;
     }
     CLSID png={0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0,0,0xf8,0x1e,0xf3,0x2e}};
@@ -216,7 +227,7 @@ int run(int argc,char** argv){
     }
     for(string suffix:{"","_arm","_arm2"})for(string id:{"tank_m113_m134","car_hummer_m134"})
         card(id+suffix,id+suffix,out);
-    for(string id:{"car_landrover110","car_btr60","car_hummer_woodland"})card(id,id,out);
+    for(string id:{"car_landrover110","car_btr60","car_hummer_woodland","car_condor"})card(id,id,out);
     for(string id:{"sdmr","m249"})card("vertolet_kiowa_"+id,"wto_kiowa_"+id,out);
     for(string id:{"m61","m40"})card("vertolet_huey_"+id,"wto_uh1h_"+id,out);
     card("vertolet_oh6_base","wto_oh6_transport",out);

@@ -669,7 +669,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="cars">
-  <Table ss:ExpandedColumnCount="76" ss:ExpandedRowCount="104" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="76" ss:ExpandedRowCount="105" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s103" ss:Width="128.25"/>
    <Column ss:Width="31.5"/>
@@ -7955,7 +7955,91 @@
     <Cell><Data ss:Type="Number">20</Data></Cell>
     <Cell><Data ss:Type="Number">0.3</Data></Cell>
    </Row>
-   <Row ss:Index="101">
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell ss:StyleID="s123"><Data ss:Type="String">car_condor</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">12.4</Data></Cell>
+    <Cell><Data ss:Type="Number">1.5</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">15.833</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;95</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">0.38</Data><Comment
+      ss:Author="dieman"><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><B><Font
+         html:Face="Tahoma" x:CharSet="204" x:Family="Swiss" html:Size="8"
+         html:Color="#000000">dieman:</Font></B><Font html:Face="Tahoma"
+        x:CharSet="204" x:Family="Swiss" html:Size="8" html:Color="#000000">&#10;оч.высокая проходимость</Font></ss:Data></Comment></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">140</Data></Cell>
+    <Cell><Data ss:Type="String">round</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">75</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">140</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="Number">200</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s114"><Data ss:Type="String">medium</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s124"><Data ss:Type="Number">290</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s127"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">1000</Data></Cell>
+    <Cell ss:StyleID="s116"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s129"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">350</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">700</Data></Cell>
+    <Cell ss:StyleID="s130"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
+    <Cell ss:StyleID="s125"/>
+    <Cell ss:StyleID="s117"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">wto_condor_left,wto_condor_right</Data></Cell>
+    <Cell ss:StyleID="s124"><Data ss:Type="String">ammo_762x51:2000</Data></Cell>
+    <Cell ss:StyleID="s125"><Data ss:Type="String">brdm_tracks,brdm_turret,brdm_engine,wto_condor_base,btr70_cargo</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">military.usa</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">medium_vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">armored_transport</Data></Cell>
+    <Cell ss:StyleID="s117"><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">us_btr_crew_01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">models/vehicles/car_condor.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">btr70_voices</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="String">bmp</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.linkcar</Data></Cell>
+    <Cell ss:StyleID="s121"><Data ss:Type="String">yes</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaustsmoke01</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">korpus.exhaust01,korpus.exhaust02</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">tank_exhaust</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">dust_tank_medium</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.wheel01,korpus.wheel02</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.st_wheel01,korpus.st_wheel02</Data></Cell>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"/>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">animations/vehicles/car_brdm_open.mld</Data></Cell>
+    <Cell ss:StyleID="s115"><Data ss:Type="String">animations/vehicles/car_brdm_close.mld</Data></Cell>
+    <Cell><Data ss:Type="String">blast/destroy_sound/2</Data></Cell>
+    <Cell ss:StyleID="s122"><Data ss:Type="String">spots/Plague_spot_a</Data></Cell>
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s105"><Data ss:Type="Number">390</Data></Cell>
+    <Cell><Data ss:Type="String">2-5:he100</Data></Cell>
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:Index="71"><Data ss:Type="Number">0.4</Data></Cell>
+    <Cell ss:StyleID="s141"><Data ss:Type="String">tank_down_1</Data></Cell>
+    <Cell><Data ss:Type="Number">0.7</Data></Cell>
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="Number">0.3</Data></Cell>
+   </Row>
+   <Row ss:Index="102">
     <Cell ss:Index="65" ss:StyleID="s122"/>
    </Row>
    <Row>

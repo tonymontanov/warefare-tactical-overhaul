@@ -172,7 +172,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="gun_mounts">
-  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="272" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="46" ss:ExpandedRowCount="275" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="157.5"/>
    <Column ss:Width="157.5"/>
@@ -1754,6 +1754,12 @@
     <Cell><Data ss:Type="String">sight01</Data></Cell>
    </Row>
    <Row>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">wto_inf_m4_d</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">wto_inf_m4_d</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
+    <Cell><Data ss:Type="String">sight01</Data></Cell>
+   </Row>
+   <Row>
     <Cell ss:StyleID="s75"><Data ss:Type="String">wto_inf_m4_opt</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">wto_inf_m4_opt</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">none,none</Data></Cell>
@@ -2115,6 +2121,18 @@
     <Cell><Data ss:Type="String">wto_lb_rl_m261</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">apache_nurs_hor,apache_nurs_ver</Data></Cell>
     <Cell><Data ss:Type="String">korpus.sight11,korpus.sight12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_condor_left</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">mg_m240</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">brdm_machine_gun_hor,brdm_machine_gun_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret01.sight01</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">wto_condor_right</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">mg_m240</Data></Cell>
+    <Cell><Data ss:Type="String">brdm_machine_gun_hor,brdm_machine_gun_coaxial_ver</Data></Cell>
+    <Cell><Data ss:Type="String">korpus.bashnya.turret02.sight01</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

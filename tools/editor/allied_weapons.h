@@ -123,7 +123,17 @@
         }
         ring(a-6,a+2,67,29,BLACK);
     }
-    void rifle(bool compact, bool scope, bool sdm=false) {
+    void deltaSight(){
+        // Короткий коллиматор на мостике штатной рукоятки.
+        bar(-171,-53,142,12,6,DARK,0,-8);
+        bar(-145,-93,150,13,9,BLACK);
+        loft({{-193,172,18,18},{-184,172,18,18},{-178,172,16,16},
+              {-98,172,16,16},{-81,172,20,20},{-45,172,20,20}},METAL,16,0,GLASS,GLASS);
+        for(int x:{-191,-170,-116,-82,-53})ring(x,x+6,172,x<-90?19:21,BLACK);
+        bar(-175,-127,191,9,5,DARK);
+        for(double s:{-1.,1.})cheek(-150,s*16,172,9,5,DARK,12);
+    }
+    void rifle(bool compact, bool scope, bool sdm=false, bool delta=false) {
         double end=compact?372:512, a=end-204;
         if(compact && !sdm)carbineStock();
         else rifleStock(compact);
@@ -141,6 +151,7 @@
         bar(-104,-46,27,3,3,DARK,19);
         if(sdm) sdmScope();
         else {rifleSight(scope);rifleFurniture(compact);}
+        if(delta)deltaSight();
 
         if(sdm) sdmHandguard(a);
         else rifleHandguard(a,compact);
@@ -161,6 +172,15 @@
                 bar(a+10,a+16,42,2,7,DARK,s*6);
             }
             bar(a+10,a+16,36,7,2,BLACK);
+            if(delta){
+                // Игровая насадка вместо штатного дульного среза.
+                loft({{222,67,15,15},{237,67,19,19},{280,67,19,19},
+                      {285,67,22,22},{495,67,22,22},{498,67,20,20}},DARK,16,0,BLACK);
+                ring(228,235,67,20,BLACK);
+                ring(496,499,67,7,BLACK);
+                for(int x:{49,113})ring(x,x+22,67,40,KHAKI);
+                return;
+            }
             if(compact)ring(a+86,a+131,67,11,DARK);
             ring(end-1,end+1,67,8,BLACK);
         }

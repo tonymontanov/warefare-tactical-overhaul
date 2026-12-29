@@ -11,6 +11,8 @@ struct EmbeddedWeapon {
     vector<pair<U,U>> distant;
 };
 inline const map<string,EmbeddedWeapon> embeddedWeapons={
+    {"ar_infantry_01_rpg",{920,1118,"c0e92d79dc9f53628d0e48df98b41e5086eb9d976db098c0e959d1ca9ba948f1",{{259,365}}}},
+    {"ar_mojahed_04_rpg",{910,1108,"8044b0729b10e835cbb4503916229484983b01f57c847a66dc35e62ad5e3ed23",{{313,392}}}},
     {"ar_civil_man_01_ak",{833,1103,"0b975699fd660efa801a788c37a82cc21dbba6d3d232597ff5bc47b4c2a6c4b6",{{227,307}}}},
     {"ar_civil_man_02_ak",{833,1103,"c8d5d01a6ce72d492439e6f550d65a224eeb2fd32c0157b790ea2ca798c264f3",{{227,307}}}},
     {"ar_civil_man_03_ak",{833,1103,"6b328ff63f88768b3151bca8d3de032933075e5b6a4eadce9d65514a8f41cea5",{{227,307}}}},

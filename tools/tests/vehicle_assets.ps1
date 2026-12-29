@@ -27,7 +27,7 @@ function Get-ImageBounds([string]$Relative) {
 $tracked = 'sw_tank_t55_base','sw_tank_t55a','sw_tank_t55mv','tank_paladin',
     'tank_us_challenger2','tank_us_leclerc','tank_us_warrior','tank_us_warrior_ptur'
 $cars = 'sw_car_toyota_40mm','sw_car_toyota_gun','sw_car_toyota_guntruck','sw_car_toyota_track'
-$cars += 'car_landrover110','car_btr60','car_hummer_woodland','car_hummer_m134','car_hummer_m134_arm','car_hummer_m134_arm2',
+$cars += 'car_landrover110','car_btr60','car_condor','car_hummer_woodland','car_hummer_m134','car_hummer_m134_arm','car_hummer_m134_arm2',
     'tank_m113_m134','tank_m113_m134_arm','tank_m113_m134_arm2'
 $vehicles = $tracked + $cars + 'vertolet_uh1h' + 'vertolet_uh1v' +
     'vertolet_kiowa_sdmr','vertolet_kiowa_m249','vertolet_huey_m61','vertolet_huey_m40',
@@ -43,8 +43,8 @@ foreach ($id in $vehicles) {
     if ($id -in $tracked) {
         $layers += if ($id -in 'tank_us_warrior','tank_us_warrior_ptur') { 'gruz' } else { 'bash' }
     }
-    if ($id -eq 'car_btr60' -or $id -like 'tank_m113_m134*') { $layers += 'gruz' }
-    $renderedTank = $id -in 'sw_tank_t55a','sw_tank_t55mv'
+    if ($id -in 'car_btr60','car_condor' -or $id -like 'tank_m113_m134*') { $layers += 'gruz' }
+    $renderedTank = $id -in 'sw_tank_t55a','sw_tank_t55mv','car_condor'
     if ($renderedTank) {
         $portrait = [IO.File]::ReadAllBytes((Join-Path $ui "tech_pic\$id.tga"))
         $covered = [bool[]]::new(170*110)

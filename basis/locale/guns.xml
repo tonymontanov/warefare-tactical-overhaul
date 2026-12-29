@@ -154,7 +154,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="94" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="115" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:AutoFitWidth="0" ss:Width="160.5"/>
@@ -485,6 +485,18 @@
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
    </Row>
    <Row>
+    <Cell><Data ss:Type="String">wto_inf_m4_d</Data></Cell>
+    <Cell><Data ss:Type="String">Colt Model 723</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m4_d_desc</Data></Cell>
+    <Cell><Data ss:Type="String">Коллиматор на рукоятке помогает быстро перевести огонь с окна на соседнюю крышу.&#10;Для снайперов.&#10;5,56 мм / до 80 м / разброс 0,5&#10;Одиночный огонь с интервалом 5 с.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">wto_inf_m4_d_add</Data></Cell>
+    <Cell><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы приказать отряду подобрать оружие или пополнить боезапас.</Data></Cell>
+   </Row>
+   <Row>
     <Cell><Data ss:Type="String">inf_m21</Data></Cell>
     <Cell><Data ss:Type="String">Винтовка M21</Data></Cell>
    </Row>
@@ -543,6 +555,78 @@
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">inf_svd_add</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Кликните правой кнопкой мышки, чтобы приказать отряду подобрать оружие или пополнить амуницию.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_pk</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт ПК</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_pk_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Лента на 500 патронов калибра 7,62×54 мм. Стреляет с места.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_pk_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы подобрать оружие или пополнить боезапас.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_rpk</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт РПК-74</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_rpk_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Ручной пулемёт под патрон 5,45 мм. Полный боекомплект 360 патронов.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">inf_rpk_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы подобрать оружие или пополнить боезапас.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_minimi_opt</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт M240 с оптикой</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_minimi_opt_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Прицел уменьшает разброс при стрельбе очередями. Калибр 7,62×51 мм.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_minimi_opt_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы подобрать оружие или пополнить боезапас.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_minimi_optics_opt</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт M249 с оптикой</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_minimi_optics_opt_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Прицел уменьшает разброс при стрельбе очередями. Калибр 5,56 мм.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_minimi_optics_opt_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы подобрать оружие или пополнить боезапас.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_pkm_opt</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт ПКМ с оптикой</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_pkm_opt_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Прицел уменьшает разброс при стрельбе очередями. Калибр 7,62×54 мм.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_pkm_opt_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы подобрать оружие или пополнить боезапас.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_rpkm74_opt</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Пулемёт РПК-74М с оптикой</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_rpkm74_opt_desc</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Прицел уменьшает разброс при стрельбе очередями. Калибр 5,45 мм.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">wto_inf_rpkm74_opt_add</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Щёлкните правой кнопкой мыши, чтобы подобрать оружие или пополнить боезапас.</Data></Cell>
    </Row>
 </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

@@ -2770,8 +2770,8 @@
         <Action guid="2412">
             <Name>a_spawnUnitToZone</Name>
             <Param>un1</Param>
-            <Param>tank</Param>
-            <Param>tank_m113_base</Param>
+            <Param>car</Param>
+            <Param>car_condor</Param>
             <Param>mog107_stadium</Param>
             <Param>royal_family</Param>
             <Param>none</Param>
@@ -2785,8 +2785,8 @@
         <Action guid="2414">
             <Name>a_spawnUnitToZone</Name>
             <Param>un2</Param>
-            <Param>tank</Param>
-            <Param>tank_m113_base</Param>
+            <Param>car</Param>
+            <Param>car_condor</Param>
             <Param>mog107_stadium</Param>
             <Param>royal_family</Param>
             <Param>none</Param>

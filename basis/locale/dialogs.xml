@@ -438,7 +438,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Sheet1">
-  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="263" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="264" x:FullColumns="1"
    x:FullRows="1" ss:DefaultRowHeight="15">
    <Column ss:AutoFitWidth="0" ss:Width="183.75"/>
    <Column ss:AutoFitWidth="0" ss:Width="502.5"/>
@@ -849,6 +849,13 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">Продолжайте движение! Подкрепление уже на подходе!</Data></Cell>
     <Cell><Data ss:Type="String">База</Data></Cell>
     <Cell><Data ss:Type="String">dialogs\Mission_intro\m_intro_d15_063.wav</Data></Cell>
+    <Cell><Data ss:Type="String">base</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="19.5">
+    <Cell ss:StyleID="s68"><Data ss:Type="String">tank_ahead_1$4</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">Внимание, у поворота в ущелье бьют вражеские миномёты! Не задерживайтесь на дороге!</Data></Cell>
+    <Cell><Data ss:Type="String">База</Data></Cell>
+    <Cell><Data ss:Type="String">dialogs\Mission_intro\wto_intro_mortars.wav</Data></Cell>
     <Cell><Data ss:Type="String">base</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="16.5">

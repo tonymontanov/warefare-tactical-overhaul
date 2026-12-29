@@ -539,6 +539,8 @@ WTO.ROLES =
 			"7,62×51 мм", "40–120", "0,3", "7,5", nil, nil, "240", "5,8") },
 		{ id = "m16lcu", title = "SDM-R", cost = 20, desc = weaponCard("С этой винтовкой снайпер идёт рядом со стрелками. SDM-R достаёт до тех же целей, что M16, и годится даже в тесном переулке.",
 			"5,56 мм", "до 80", "0,15", "6,8", nil, nil, "240", "5,1") },
+		{ id = "colt723", title = "Colt Model 723", cost = 80, desc = weaponCard("Коллиматор на рукоятке помогает быстро перевести огонь с окна на соседнюю крышу. Карабин стреляет одиночными с любой дистанции до 80 м.",
+			"5,56 мм", "до 80", "0,5", "5", nil, nil, "240") },
 		{ id = "m24", title = "M24", cost = 40, desc = weaponCard("В узкой щели между мешками с песком мелькнула голова. На такой случай у M24 втрое меньший разброс, чем у M21.",
 			"7,62×51 мм", "40–120", "0,1", "8", nil, nil, "120", "6") },
 		{ id = "m99", title = "M99", cost = 100, desc = weaponCard("Один патрон в стволе, второй в подсумке. Когда на счету каждый выстрел, мощная пуля M99 стоит долгой перезарядки.",
@@ -567,7 +569,7 @@ WTO.OPTIC_MG =
 -- Squads that can take support fighters: the family of their men and the limit of every role.
 WTO.SQUADS =
 {
-	-- Снайпера из старого сохранения можно только снять.
+	-- У снайпера из старого сохранения можно сменить оружие. Новые места закрыты.
 	us_infantry_01 = { family = "us_infantry", caps = { mg = 2, gl = 1 } },
 	us_rangers_01  = { family = "us_rangers",  caps = { mg = 2, gr = 1, gl = 2 } },
 	-- W3: the PMC (decisions of the user, 2026-11-15). `imports = true`: the panel offers them the trophy and
@@ -578,11 +580,16 @@ WTO.SQUADS =
 	us_pmc_escort_01 = { family = "pmc_escort", caps = { mg = 1, gr = 1, sn = 1 }, imports = true },
 	-- «Расчёт ПТРК ЧВК»: two riflemen and a man with the ATGM "Metis"; only equipment and rifles
 	us_pmc_atgm_01 = { caps = {}, fixed = true, imports = true },
-	us_delta_01    = { family = "us_delta",    caps = { mg = 1, gl = 1, sn = 2 }, fixed = true },
+	-- W1. В фиксированном составе у снайпера остаётся его второе оружие.
+	us_delta_01    = { family = "us_delta", caps = { mg = 1, gl = 1, sn = 2 }, fixed = true,
+		snipers = "wto_assault_", stockSniper = "us_delta_01_barret" },
 	-- B-18. У этих двух отрядов есть специальность сапёра без штатных зарядов.
 	-- У отдельного us_green_berets_group они есть по таблице.
 	us_delta_01_engineer = { caps = {}, fixed = true, special = "none" },
-	us_green_berets = { caps = {}, fixed = true, special = "none" },
+	us_green_berets = { caps = {}, fixed = true, special = "none", snipers = "wto_beret_", stockSniper = "us_green_beret_sniper" },
+	saudi_guard_01 = { caps = {}, fixed = true, snipers = "wto_guard_", stockSniper = "saudi_guard_04" },
+	saudi_guard_sniper = { caps = {}, fixed = true, snipers = "wto_guard_", stockSniper = "saudi_guard_04" },
+	mog93_shughart = { caps = {}, fixed = true, snipers = "mog93_ss_", stockSniper = "mog93_ss_m21", stockGun = "m21" },
 	-- W3: «Оперативники ЦРУ» - three riflemen (us_cia_op_01); a sniper, a machine gunner and a grenadier, up to one
 	-- of each, replace riflemen; only the army weapons of the USA, no `imports` (decisions of the user, 2026-11-25)
 	-- W0, 2026-12-05 (user, "Hot reception"): no grenadier - a sniper and a machine gunner, up to one of each, the third
@@ -1011,7 +1018,9 @@ local function sniperDefaults(base)
 	if (squad == nil or squad.snipers == nil or info == nil) then return defaults end
 	local prefix = squad.snipers
 	for place, member in ipairs(info.members) do
-		if (string.sub(member.name, 1, string.len(prefix)) == prefix) then
+		if squad.stockSniper then
+			if member.name == squad.stockSniper then defaults[place] = squad.stockGun or "m99" end
+		elseif (string.sub(member.name, 1, string.len(prefix)) == prefix) then
 			local id = string.sub(member.name, string.len(prefix) + 1)
 			if (listById(roleById("sn").weapons, id) ~= nil) then defaults[place] = id end
 		end
@@ -1144,6 +1153,7 @@ function WTO.parseName(sysname)
 			skip = true
 		elseif (kind == "m" and value ~= nil and nextIsTarget and squad ~= nil and squad.snipers ~= nil and state.snw[value] ~= nil
 		        and string.sub(nextTag, 2, string.len(squad.snipers) + 1) == squad.snipers
+		        and (not squad.stockSniper or nextTag == "t" .. squad.snipers .. "colt723")
 		        and listById(roleById("sn").weapons, string.sub(nextTag, string.len(squad.snipers) + 2)) ~= nil) then
 			-- the rifle of a sniper
 			state.snw[value] = string.sub(nextTag, string.len(squad.snipers) + 2)
@@ -1279,8 +1289,12 @@ function WTO.priceOf(base, state)
 		local weapons = roleById("sn").weapons
 		local chosen, default = 0, 0
 		for place, id in pairs(sniperDefaults(base)) do
-			default = default + listById(weapons, id).cost
-			chosen = chosen + listById(weapons, state.snw[place] or id).cost
+			if squad.stockSniper then
+				if state.snw[place] == "colt723" then chosen = chosen + listById(weapons, "colt723").cost end
+			else
+				default = default + listById(weapons, id).cost
+				chosen = chosen + listById(weapons, state.snw[place] or id).cost
+			end
 		end
 		price = price + math.max(0, chosen - default)
 	end
@@ -1887,7 +1901,8 @@ local function panelRows(unit)
 				for _, weapon in ipairs(roleById("sn").weapons) do
 					local id = weapon.id
 					-- W3: trophy and imported rifles only for the PMC, or while this sniper has one (user, 2026-11-15)
-					if (offered(weapon, base) or id == defaults[place] or (applied.snw ~= nil and applied.snw[place] == id)) then
+					if (not squad.stockSniper or id == "colt723" or id == defaults[place]) and
+					   (offered(weapon, base) or id == defaults[place] or (applied.snw ~= nil and applied.snw[place] == id)) then
 						table.insert(rows, {
 							text = weapon.title,
 							title = group .. ": " .. weapon.title,

@@ -14,6 +14,7 @@ $frames = @{
     wto_airport_air1=132300
     wto_airport_air2=132300
     wto_intro_mines=132300
+    wto_intro_mortars=132300
     mog93_down1=128402
     mog93_down2=207381
     mog93_down3=141672

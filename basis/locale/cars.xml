@@ -219,7 +219,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="100" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="14" ss:ExpandedRowCount="101" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s63">
    <Column ss:StyleID="s64" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s63" ss:Width="130.5"/>
@@ -733,6 +733,11 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">car_hummer_m134_arm2</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">«Хамви», Мк.2 (M134)</Data></Cell>
     <Cell ss:StyleID="s72"><Data ss:Type="String">После второго усиления защиты «Хамви» заметно потяжелел. Командиры охотно ставят его во главе колонны, где особенно ценят возможность в первое же мгновение боя обрушить на противника шквал огня.</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15" ss:StyleID="s67">
+    <Cell ss:StyleID="s69"><Data ss:Type="String">car_condor</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">«Кондор»</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="String">В тесных переулках Могадишо белые борта малайзийского «Кондора» видны издалека. Пока восемь бойцов занимают места под бронёй, стрелок прикрывает посадку из двух пулемётов.</Data></Cell>
    </Row>
   </Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">

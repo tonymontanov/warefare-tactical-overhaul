@@ -180,7 +180,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="Лист1">
-  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="141" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="142" x:FullColumns="1"
    x:FullRows="1">
    <Column ss:AutoFitWidth="0" ss:Width="102"/>
    <Column ss:Width="183.75"/>
@@ -1408,6 +1408,16 @@
     <Cell ss:StyleID="s79"><Data ss:Type="String">1.5-3.1</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="String">1.3-2.6</Data></Cell>
     <Cell ss:StyleID="s79"><Data ss:Type="String">1-2</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">wto_inf_m4_d</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">5</Data></Cell>
     <Cell ss:StyleID="s71"/>
    </Row>
    <Row>

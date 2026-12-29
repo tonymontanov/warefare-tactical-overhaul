@@ -9,8 +9,9 @@ end
 local function check(base, role, id, label, expected, difference)
     local squad = WTO.SQUADS[base]
     local first = member("rifle")
-    if squad.snipers then first = member(squad.snipers .. "m21") end
-    WTO.infos[base] = { members = {first, first, first, first}, specialty = 0, cost = 200 }
+    if squad.snipers then first = member(squad.stockSniper or squad.snipers .. "m21") end
+    local otherMan = squad.stockSniper and member("rifle") or first
+    WTO.infos[base] = { members = {first, otherMan, otherMan, otherMan}, specialty = 0, cost = 200 }
     local _, state, other = WTO.parseName(base)
     local list = state.snw or state.comp[role]
     if not squad.snipers then
@@ -28,7 +29,14 @@ local function check(base, role, id, label, expected, difference)
 end
 for base, squad in pairs(WTO.SQUADS) do
     if squad.snipers then
+        check(base, "sn", "colt723", "Colt Model 723", squad.snipers .. "colt723", 80)
+    end
+    if squad.snipers and not squad.stockSniper then
         check(base, "sn", "m16lcu", "SDM-R", squad.snipers .. "m16lcu", 20)
+    end
+    if squad.family and not squad.fixed then
+        -- Включает снайперов из старых сохранений морпехов и рейнджеров.
+        check(base, "sn", "colt723", "Colt Model 723", "wto_" .. squad.family .. "_colt723", 60)
     end
     if squad.caps.sn and not squad.fixed then
         check(base, "sn", "m21", "M21", "wto_" .. squad.family .. "_m21", -20)

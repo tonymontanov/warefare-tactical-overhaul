@@ -164,6 +164,12 @@ for _, id in ipairs({"us_pmc_team_01","us_pmc_escort_01"}) do
     WTO.onClick("wto_Tab3")
     assert(WTO.panel.rows[rowIndex("M21")].chosen)
     assert(WTO.panel.state.comp.sn[1] == "m21" and WTO.priceOf(id, WTO.panel.state) == 80)
+    selectVisible(rowIndex("Colt Model 723"))
+    assert(WTO.panel.state.comp.sn[1] == "colt723" and WTO.priceOf(id, WTO.panel.state) == 160)
+    local card = WTO.panel.rows[rowIndex("Colt Model 723")].desc
+    for _, text in ipairs({"до 80 м", "Разброс 0,5", "Интервал 5 с", "Боезапас 240 (ЧВК 204)"}) do
+        assert(string.find(card, text, 1, true), card)
+    end
     WTO.panelClose()
 end
 for _, id in ipairs({"us_rangers_sniper_01","us_delta_sniper_01","us_seal_team_01"}) do
@@ -177,10 +183,17 @@ for _, id in ipairs({"us_rangers_sniper_01","us_delta_sniper_01","us_seal_team_0
         if row.text == "M21" and row.chosen then selected = selected + 1 end
     end
     assert(selected == 2 and WTO.priceOf(id, WTO.panel.state) == 0, id)
+    selectVisible(rowIndex("Colt Model 723"))
+    assert(WTO.priceOf(id, WTO.panel.state) == 80)
+    local colt = "__m1__t" .. WTO.SQUADS[id].snipers .. "colt723"
+    assert(WTO.buildName(id, WTO.panel.state) == id .. "__c80" .. colt)
     assert(not rowIndex("Автомат HK"))
     selectVisible(rowIndex("Пистолет-пулемёт MP5A2"))
     assert(string.find(WTO.buildName(id, WTO.panel.state), "__rinf_hkmp5__tinf_mp5a2", 1, true))
+    assert(string.find(WTO.buildName(id, WTO.panel.state), colt, 1, true))
     selectVisible(rowIndex("Пистолет-пулемёт MP5K"))
+    selectVisible(rowIndex("M21"))
+    assert(WTO.buildName(id, WTO.panel.state) == id)
     unit.exp = 0
     WTO.onClick("wto_Tab1")
     selectVisible(rowIndex("Тяжёлая броня"))
@@ -425,6 +438,7 @@ for i, mission in ipairs(Missions) do
             end
         end
         if id == "tank_us_leclerc" then assert(card.type == 0, mission) end
+        if id == "car_condor" then assert(card.type == 2, mission) end
         if card.type == 1 then air = air + 1 end
         if id == "tank_paladin" or id == "tank_crusader" or id == "tank_mlrs" then guns = guns + 1 end
         shop[id] = (shop[id] or 0) + 1
@@ -441,6 +455,7 @@ for i, mission in ipairs(Missions) do
     for id, n in pairs(special) do assert(shop[id] == (i >= 9 and n or nil), id) end
     assert(shop.car_arv_base == (i >= 5 and i ~= 7 and 1 or nil), mission)
     assert(shop.uk_infantry == (i >= 10 and 1 or nil), mission)
+    assert(shop.car_condor == (i >= 10 and 1 or nil), mission)
     assert(shop.us_infantry_01 == (i >= 5 and (i >= 10 and 1 or 2) or nil), mission)
     local leclerc = mission == "mission3c" or mission == "mission_xxx"
     assert(shop.tank_us_leclerc == (leclerc and 1 or nil) and not shop.tank_leclerc, mission)

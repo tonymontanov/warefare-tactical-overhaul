@@ -278,6 +278,32 @@ void checkVehicles(fs::path root) {
           joints(species/"joints.xml"),squads(species/"squads.xml"),modules(species/"modules.xml"),
           carNames(locale/"cars.xml"),tankNames(locale/"tanks.xml"),airNames(locale/"helicopters.xml"),
           ammoNames(locale/"ammunition.xml"),missiles(species/"missiles.xml");
+    Sheet humans(species/"humans.xml"),squadNames(locale/"squads.xml");
+    for(string crew:{"us_tank_crew_01","saudi_tank_crew_01","ar_tank_crew_01"}) {
+        squadNames(crew,3);
+        for(int col=2;col<=5;col++) humans(squads(crew,col),13);
+        for(int col=6;col<=13;col++) require(squads.rows.at(crew)[col].empty(),crew+" extra member");
+    }
+    for(string id:{"tank_abrams_base","tank_abrams_guidsys","tank_abrams_arm","tank_abrams_muss"}) {
+        auto slots=items(tanks(id,38)),stock=items(tanks(id,39));
+        require(tanks(id,46)=="us_tank_crew_01",id+" crew");
+        auto hatches=tanks(id,69);
+        for(string slot:{"1","2"}) {
+            string mount="abrams_machine_gun_"+slot;
+            require(count(slots.begin(),slots.end(),mount)==1,id+" "+mount);
+            auto gun=mounts(mount,2);
+            require(gun==(slot=="1"?"mg_browning_m2":"mg_m240"),mount+" weapon");
+            require(count(stock.begin(),stock.end(),items(guns(gun,18)).at(0)),id+" "+gun+" ammo");
+            for(string action:{"open","close"})
+                require(hatches.find("_hatch0"+slot+"_"+action+".mld")!=string::npos,id+" hatch "+slot);
+            for(auto& joint:items(mounts(mount,3)))
+                require(stod(joints(joint,4))<=0 && stod(joints(joint,5))>=0,joint+" forward fire");
+        }
+    }
+    for(int col:{4,5})
+        require(mounts("abrams_machine_gun_1",col)!=mounts("abrams_machine_gun_2",col),"Abrams shared gunner or muzzle");
+    for(string gun:{"mg_sgmt","mg_m60","mg_l7a2","cg_l94a1","mg_m240","mg_pkt"})
+        require(guns(gun,10)!=guns("mg_browning_m2",10),gun+" uses M2 sound");
     require(cars("car_scud",38)=="scud_gun" && cars("car_scud",39)=="wto_scud_he:1" &&
             mounts("scud_gun",2)=="rl_scud" && mounts("scud_gun",3)=="scud_gun_hor,scud_gun_ver" &&
             mounts("scud_gun",4)=="korpus.bashnya.turret01.sight01","SCUD mount");
@@ -344,6 +370,11 @@ void checkVehicles(fs::path root) {
             require(tanks(id,col)==tanks("tank_"+name,col),id+" donor "+to_string(col));
     }
     vehicle("car_btr60",8);
+    vehicle("car_condor",8);
+    require(cars("car_condor",38)=="wto_condor_left,wto_condor_right" &&
+        mounts("wto_condor_left",2)=="mg_m240" && mounts("wto_condor_right",2)=="mg_m240" &&
+        mounts("wto_condor_left",4)=="korpus.bashnya.turret01.sight01" &&
+        mounts("wto_condor_right",4)=="korpus.bashnya.turret02.sight01","Condor mounts");
     checkBtr60(root,mounts,joints);
     require(cars("car_btr60",38)=="wto_btr60_gun" && mounts("wto_btr60_gun",2)=="wto_mg_sgmb"
         && guns("wto_mg_sgmb",18)=="ammo_762x54:1200" && cars("car_btr60",39)==guns("wto_mg_sgmb",18)

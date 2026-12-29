@@ -119,8 +119,11 @@ struct Card {
         return result;
     }
 };
-void run(bool writeCards){
+void run(bool writeCards,string only){
+    bool found=false;
     auto card=[&](string id,initializer_list<Actor> group,double scale=52){
+        if(!only.empty()&&id!=only)return;
+        found=true;
         auto path=populationBasis/"textures/ui/pictures/tech_pic"/(id+".tga");
         Card c;c.scale=scale*ss;
         cout<<id<<endl;
@@ -159,18 +162,19 @@ void run(bool writeCards){
     card("ar_heli_crew_01",{{c2,move,"aksu",.8,101,98},{c2,sit,"aksu",2.76,69,105}});
     card("ar_btr_crew_01",{{c3,calm,"aksu",1.72,100,99},{c4,st,"aksu",2.47,68,104}});
     string d1="wt_delta_01",d2="wt_delta_02",d3="wt_delta_03",d4="wt_delta_04",r2="wt_rangers_02";
-    card("mog93_delta",{{d1,st,"m4lcu",2.63,65,96},{d2,move,"m4lcu",.83,108,98},{d3,sit,"m4lcu",.33,77,105}});
+    card("mog93_delta",{{d1,st,"m4lcu",2.63,65,96},{d2,move,"m4lcu",.83,108,98},{d4,sit,"wto_colt_model_723",.33,77,105}});
     card("mog93_rangers",{{r2,move,"m16",.49,92,95},{r2,sit,"m16",2.78,76,101},{r2,mg,"minimi",.56,71,106}});
     card("mog93_mg",{{r2,kneel,"minimi",.71,93,97},{r2,mg,"wto_m60",2.73,101,105}});
-    card("mog93_gordon",{{d4,sit,"m24",2.7,95,101}},68);
+    card("mog93_gordon",{{d4,sit,"wto_colt_model_723",2.7,95,101}},68);
     card("mog93_shughart",{{d1,sit,"wto_m21",.53,70,101}},68);
     card("mog93_blackburn",{{r2,"civil_sit_walk","",.7,85,101}},65);
+    require(found,"unknown squad card: "+only);
 
 }
 }
 int main(int argc,char** argv){
     try{
-        mesh::require(argc==2&&(std::string(argv[1])=="write"||std::string(argv[1])=="verify"),"squad_cards write|verify");
-        mesh::run(std::string(argv[1])=="write");
+        mesh::require((argc==2||argc==3)&&(std::string(argv[1])=="write"||std::string(argv[1])=="verify"),"squad_cards write|verify [id]");
+        mesh::run(std::string(argv[1])=="write",argc==3?argv[2]:"");
     }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 1;}
 }

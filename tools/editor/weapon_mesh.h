@@ -237,6 +237,9 @@ struct Weapon {
             dz=-.014f;
             offset={.210408f,-.000798f,.037809f};
             rifle(false,true,true);
+        } else if(id=="wto_colt_model_723"){
+            offset={.222548f,.001396f,.040808f};
+            rifle(true,false,false,true);
         } else if(id=="m4" || id=="m4lcu" || id=="m16" || id=="wto_m16_acog"){
             bool scope=id=="m4lcu" || id=="wto_m16_acog";
             dz=scope?-.014f:0;
@@ -260,11 +263,12 @@ struct Weapon {
         auto write=[&](auto... vs){(emit(vs),...);};
         const bool wood=m21 || id=="wto_m79" || id=="wto_svd" || id=="aksu" ||
                         id=="wto_ak47" || id=="wto_pk" || id=="wto_rpk";
-        string name=m21?"wto_m21_marksman_skin":id=="wto_m16_acog"?id:"wto_"+id;
+        string name=m21?"wto_m21_marksman_skin":id=="wto_colt_model_723"?"Colt Model 723":id=="wto_m16_acog"?id:"wto_"+id;
         name.resize(21,'_');
         U null=0xffffffff;
         write("MLMS",2,20,"STRT",68,"RFAR",2,"MSEX",40,56,"MGEO",161,269,333,
               "ANIM",0,null,"VLAR",85,"Anim-1",B(0),"BaseTexture",B(0),"Default Name",B(0),name,B(0),
+              id=="wto_colt_model_723"?"people\\wto_delta93_camo001.tga":
               wood?"people\\wto_m21_woodgrain01.tga":"people\\wto_infantry_metal1.tga",B(0));
         require(out.size()==161);
         U n=vertices.size(),t=faces.size();
@@ -312,5 +316,5 @@ struct Weapon {
         return out;
     }
 };
-inline const vector<string> weapons={"m4","m4lcu","m16","wto_m16_acog","minimi","wto_m240_opt","wto_m249","wto_m249_opt","wto_m21","wto_sdmr"};
+inline const vector<string> weapons={"m4","m4lcu","wto_colt_model_723","m16","wto_m16_acog","minimi","wto_m240_opt","wto_m249","wto_m249_opt","wto_m21","wto_sdmr"};
 }

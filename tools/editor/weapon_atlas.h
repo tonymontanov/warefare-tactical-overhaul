@@ -94,13 +94,24 @@ inline void dxt1(Bytes& out,const Image& img,int w,int h){
         append(out,high);append(out,low);append(out,indices);
     }
 }
-inline Bytes atlas(bool wood) {
+inline Bytes atlas(bool wood,bool delta=false) {
     Bytes out(128,0);
     out.replace(0,4,"DDS ");
     put(out,4,124);put(out,8,0xa1007);put(out,12,256);put(out,16,512);
     put(out,20,65536);put(out,28,10);put(out,76,32);put(out,80,4);
     out.replace(84,4,"DXT1");put(out,88,24);put(out,108,0x401008);
     auto src=grain(wood);
+    if(delta){
+        constexpr RGB patches[]={{44,39,33},{87,86,59},{158,133,91}};
+        for(int y=0;y<256;y++)for(int x=0;x<512;x++){
+            int band=y/32;
+            if(band==0||band==6)continue;
+            double v=sin(.139*x+.18*y)+.65*cos(.24*x-.13*y)+.41*sin(.37*x+.25*y);
+            RGB paint=patches[v<-.62?0:v>.32?2:1];
+            auto& px=src[y*512+x];
+            for(int i=0;i<3;i++)px[i]=(px[i]+paint[i]*(band==7?1:2))/(band==7?2:3);
+        }
+    }
     for(int level=0;level<10;level++){
         int w=512>>level,h=max(1,256>>level);
         auto pixels=resizeAxis(resizeAxis(src,512,w,256,false),256,h,w,true);

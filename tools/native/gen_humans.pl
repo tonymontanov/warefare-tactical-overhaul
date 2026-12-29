@@ -289,7 +289,7 @@ while ((my $s = index($text, '<Row', $pos)) >= 0) {
     # W3: a name with "__" is a fixed copy of a prototype with tags made by hand (the PMC squads on the map
     # "Nit sudby", tools\editor\spawn_squad_proto.pl), not a generated row: it stays
     # Сохраняем прототипы из старых сохранений, новые варианты этих бойцов не создаём.
-    if (defined $first && $first =~ /^wto_/ && $first !~ /^wto_(?:(?:pmc)?fs|beng12)_/ && index($first, '__') < 0) {
+    if (defined $first && $first =~ /^wto_/ && $first !~ /^wto_(?:(?:pmc)?fs|beng12)_/ && $first !~ /_colt723$/ && index($first, '__') < 0) {
         if (exists $pending{$first}) {
             my $new = delete $pending{$first};
             substr($text, $s, $e - $s) = $new;

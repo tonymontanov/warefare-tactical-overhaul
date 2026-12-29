@@ -98,6 +98,32 @@ static void checkPilgrim() {
     puts("Pilgrim: two Marine squads in the evacuation Chinook OK");
 }
 
+static void checkDeltaPairs(const string& mission, const vector<Record>& records) {
+    const string proto = "us_delta_sniper_01__c80__m2__tus_delta_sniper_colt723";
+    auto squad = byid("scripts/species/squads").at(proto);
+    auto humans = byid("scripts/species/humans");
+    REQUIRE(squad.at(2) == "us_delta_sniper_m21" && squad.at(3) == "us_delta_sniper_colt723");
+    REQUIRE(words(humans.at(squad.at(2)).at(14)).at(0) == "inf_m21");
+    REQUIRE(words(humans.at(squad.at(3)).at(14)).at(0) == "wto_inf_m4_d");
+    bool rain = mission == "mission11a";
+    set<string> names;
+    int pairs = 0;
+    for (auto& s : records) if (s.kind == "squads" && s.sys == proto) {
+        REQUIRE(s.str("group_name") == (rain ? "deltaheli1" : "scouts"));
+        REQUIRE(s.str("team") == (rain ? "abandoned" : "usa") && s.str("reserve") == "reserve");
+        REQUIRE(s.num("level") == (rain ? 6 : 0));
+        if (rain) names.insert(s.str("name"));
+        Strings men;
+        for (auto& r : records) if (r.kind == "humans" && r.num("squad_id") == s.num("squad_id"))
+            men.push_back(r.sys);
+        REQUIRE(men == Strings({squad.at(2),squad.at(3)}));
+        ++pairs;
+    }
+    REQUIRE(pairs == 2);
+    if (rain) REQUIRE(names == set<string>({"delta11","delta12"}));
+    cout << mission << ": two Delta pairs with M21 and Colt Model 723 OK\n";
+}
+
 static void checkCampaign() {
     auto points = byid("scripts/species/spawns");
     const vector<int> budget{1100,1000,2000,3000,2500,4500,1250,1750,2000,1750,1750,3500};
@@ -115,7 +141,9 @@ static void checkCampaign() {
             return true;
         };
         auto b = load("basis/spawns/" + mission + ".spawn");
-        for (auto& r : Dta{b}.parse())
+        auto records = Dta{b}.parse();
+        if (mission == "mission11a" || mission == "missionN2") checkDeltaPairs(mission,records);
+        for (auto& r : records)
             if (r.kind == "cars" || r.kind == "tanks" || r.kind == "helicopters")
                 placed += trophy(r.str("team"),r.sys,r.text["reserve"]);
         auto doc = xml("basis/spawns/" + mission + ".triggers");

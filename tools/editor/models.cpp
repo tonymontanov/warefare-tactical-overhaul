@@ -41,7 +41,7 @@ struct Models {
         static const map<string,string> donors={
             {"ar_val_p","wto_qmf"},{"wto_ak47","ak74m"},{"wto_pk","pk"},{"wto_rpk","rpk74"},
             {"mp5a2","hk41"},{"shotgun","hkmp5"},{"wto_svd","svd"},
-            {"wto_m21","wto_m16_acog"},{"wto_sdmr","wto_m16_acog"}
+            {"wto_m21","wto_m16_acog"},{"wto_sdmr","wto_m16_acog"},{"wto_colt_model_723","m4"}
         };
         auto source=rel/((donors.count(id)?donors.at(id):id)+".lbox");
         auto box=read(fs::exists(basis/source)?basis/source:game/"basis"/source);
@@ -63,6 +63,7 @@ struct Models {
         if(!sniper)for(auto& [id,spec]:firearms)held(id,Firearm().make(id,spec));
         for(auto id:weapons)if(sniper==(id=="wto_m21"))held(id,Weapon(sniper).encode(id));
         verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
+        if(!sniper)verify("textures/people/wto_delta93_camo001.dds",atlas(false,true));
     }
     void launchers() const {
         map<string,Bytes> generated;
