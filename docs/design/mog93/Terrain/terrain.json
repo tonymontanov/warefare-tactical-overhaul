@@ -1,0 +1,89 @@
+{
+  "title": "Mogadishu 1993 / proposed level",
+  "grid": "node",
+  "index_base": 0,
+  "origin": "NW",
+  "column_direction": "east",
+  "row_direction": "south",
+  "height_unit": "m",
+  "ocean_surface_m": 0,
+  "level": {
+    "file": "03_level_m.tif",
+    "dtype": "float32",
+    "width": 1025,
+    "height": 1025,
+    "step_m": 2.5,
+    "size_m": [
+      2560,
+      2560
+    ],
+    "water_mask": "03_level_water.png",
+    "xy_crs": "local non-linear",
+    "uncompressed_xy_m": [
+      800,
+      520,
+      1900,
+      1370
+    ],
+    "source_axes": "04_axes.csv",
+    "source_axes_epsg": 32638,
+    "coast_adjusted": true,
+    "terrain_adjusted": true
+  },
+  "region": {
+    "file": "02_region_m.tif",
+    "dtype": "float32",
+    "width": 1025,
+    "height": 1025,
+    "step_m": 8,
+    "size_m": [
+      8192,
+      8192
+    ],
+    "first_easting_northing": [
+      530400,
+      229600
+    ],
+    "last_easting_northing": [
+      538592,
+      221408
+    ],
+    "epsg": 32638,
+    "vertical_epsg": 3855,
+    "water_mask": "02_region_water.png",
+    "interpolated": true
+  },
+  "source_crop": {
+    "file": "01_GLO30_surface.tif",
+    "dtype": "float32",
+    "height": 400,
+    "width": 400,
+    "step_arcsec": 1,
+    "epsg": 4326,
+    "vertical_epsg": 3855,
+    "source": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N02_00_E045_00_DEM/Copernicus_DSM_COG_10_N02_00_E045_00_DEM.tif",
+    "water_source": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N02_00_E045_00_DEM/AUXFILES/Copernicus_DSM_COG_10_N02_00_E045_00_WBM.tif",
+    "tile_offset_col_row": [
+      920,
+      3200
+    ]
+  },
+  "encoded": {
+    "png_files": [
+      "03_level_u16.png",
+      "02_region_u16.png"
+    ],
+    "raw_file": "03_level_u16le.raw",
+    "raw_header_bytes": 0,
+    "raw_storage": "uint16 little-endian, row-major",
+    "min_code": 0,
+    "max_code": 65535,
+    "min_m": 0,
+    "max_m": 128,
+    "equation": "z_m = code * 128 / 65535",
+    "gamma": null
+  },
+  "sites": "05_sites.csv",
+  "routes": "06_paths.csv",
+  "credit": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30."
+}

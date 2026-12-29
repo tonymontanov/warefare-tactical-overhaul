@@ -1,0 +1,37 @@
+﻿id,type,domain,mission_places,anchor_or_loop,handover,assigned_groups,role_or_path
+H01,HMMWV сопровождения,ground,0,GUN_PARK,P02,,Санитарная тройка
+H02,HMMWV сопровождения,ground,0,GUN_PARK,P02,,Санитарная тройка
+H03,HMMWV грузовой,ground,4,GUN_PARK,P02,BB HT,Санитарная тройка
+H04,HMMWV сопровождения,ground,4,MC_DISMOUNT,P04,R09,Эскорт двух колонн
+H05,HMMWV сопровождения,ground,4,MC_DISMOUNT,P04,R10,Эскорт двух колонн
+H06,HMMWV сопровождения,ground,4,MC_FORM,AI,R05?,"Макнайт, ИИ до выхода"
+H07,HMMWV сопровождения,ground,0,MC_FORM,AI,,"Макнайт, ИИ до выхода"
+H08,HMMWV сопровождения,ground,0,MC_FORM,AI,,"Макнайт, ИИ до выхода"
+H09,HMMWV сопровождения,ground,0,MC_FORM,AI,,"Макнайт, ИИ до выхода"
+H10,HMMWV сопровождения,ground,4,RESERVE,P06,R11,Связь и резерв
+H11,HMMWV сопровождения,ground,4,RESERVE,P06,,Связь и резерв
+TR1,Пятитонный грузовик,ground,12,TARGET_YARD,AI,DET1,8 задержанных в каждом. Две машины могут принять по 12
+TR2,Пятитонный грузовик,ground,12,TARGET_YARD,AI,DET2,8 задержанных в каждом. Две машины могут принять по 12
+TR3,Пятитонный грузовик,ground,12,TARGET_YARD,AI,DET3,8 задержанных в каждом. Две машины могут принять по 12
+B01,Малайзийский Condor,ground,8,PORT_STAGE,ARRIVAL,L01,"ИИ из порта, передача у Super 61"
+B02,Малайзийский Condor,ground,8,PORT_STAGE,ARRIVAL,L02,"ИИ из порта, передача у Super 61"
+B03,Малайзийский Condor,ground,8,PORT_STAGE,ARRIVAL,,"ИИ из порта, передача у Super 61"
+B04,Малайзийский Condor,ground,8,PORT_STAGE,ARRIVAL,,"ИИ из порта, передача у Super 61"
+B05,Малайзийский Condor,ground,8,PORT_STAGE,ARRIVAL,,"ИИ из порта, передача у Super 61"
+B06,Малайзийский Condor,ground,8,PORT_STAGE,ARRIVAL,,"ИИ из порта, передача у Super 61"
+CH1,Challenger 2,ground,0,PORT_STAGE,AI,,Танковое сопровождение до TANK_STOP
+CH2,Challenger 2,ground,0,PORT_STAGE,AI,,Танковое сопровождение до TANK_STOP
+S61,MH-60 Black Hawk,air,10,POST_1,AI,R01 R02 G01,BH_IN
+S64,MH-60 Black Hawk,air,10,POST_2,AI,R03 R04 G02,BH_OUT
+S66,MH-60 Black Hawk,air,10,POST_3,AI,R05 R06 G03,BH_IN
+S67,MH-60 Black Hawk,air,11,ROOF4,AI,R07 R08 G04 BB,BH_OUT
+S62,MH-60 Black Hawk,air,2,PAIR_LZ,AI,GS,BH_OUT
+S68,MH-60 Black Hawk,air,4,CSAR_LZ,AI,CS,BH_OUT
+M1,MH-6 Little Bird,air,4,LB1,AI,D01,MH_EXIT
+A1,AH-6 Little Bird,air,0,AH_W,AI,,Непрерывное патрулирование
+M2,MH-6 Little Bird,air,4,LB2,AI,D02,MH_EXIT
+A2,AH-6 Little Bird,air,0,AH_W,AI,,Непрерывное патрулирование
+M3,MH-6 Little Bird,air,4,LB3,AI,D03,MH_EXIT
+A3,AH-6 Little Bird,air,0,AH_E,AI,,Непрерывное патрулирование
+M4,MH-6 Little Bird,air,4,LB4,AI,D04,MH_EXIT
+A4,AH-6 Little Bird,air,0,AH_E,AI,,Непрерывное патрулирование

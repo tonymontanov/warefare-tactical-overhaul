@@ -1,0 +1,22 @@
+{
+  "size_m": 1536,
+  "nodes": 1025,
+  "step_m": 1.5,
+  "epsg": 32634,
+  "source": "Copernicus GLO-30 N32 E020",
+  "origin_nw_utm": [
+    412776,
+    3548099
+  ],
+  "axes": [
+    "east",
+    "south"
+  ],
+  "vertical": "EGM2008, m / terrain approximation",
+  "min_m": 13.957806587219238,
+  "max_m": 19.586740493774414,
+  "water_nodes": 0,
+  "u16": "round(z_m*65535/128)",
+  "raw": "UInt16 little-endian, row-major, north to south, no header",
+  "reference": "approximate. House 114-848, pp. 4–5. Game geometry only."
+}

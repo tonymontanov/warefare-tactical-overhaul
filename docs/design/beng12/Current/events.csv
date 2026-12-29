@@ -1,0 +1,72 @@
+﻿"trigger_id","name","event","initial","activated_by","conditions","source","run_2026_12_27_s"
+"100","beng12_start","Старт, указатели к резиденции","1","","c_triggerTimeOut(0)","basis/spawns/beng12.triggers#beng12_start",
+"101","beng12_center","Радио в центре","0","100","c_teamInZone(bg12_center,usa,normal)","basis/spawns/beng12.triggers#beng12_center",
+"200","beng12_road","Выезд с базы, этап 2","0","100","c_variableOperations(road,equal,1)","basis/spawns/beng12.triggers#beng12_road",
+"212","beng12_pickets","Пять групп и гантрак у ворот","0","200","c_triggerTimeOut(0)","basis/spawns/beng12.triggers#beng12_pickets",
+"266","beng12_houses_road_center","Гарнизоны центра","0","200","c_teamInZone(bg12_center,usa,normal)","basis/spawns/beng12.triggers#beng12_houses_road_center",
+"201","beng12_smoke","Дым и брошенная машина","0","200","c_teamInZone(bg12_approach,usa,normal)","basis/spawns/beng12.triggers#beng12_smoke",
+"202","beng12_fire","Поджечь машину","0","201","c_triggerTimeOut(1)","basis/spawns/beng12.triggers#beng12_fire",
+"116","beng12_meet_a","Контакт пешей группы A","0","123 200","c_killedUnit(beng12_a,invert) AND c_variableOperations(riding_a,equal,0) AND c_unitInZone(bg12_inside,beng12_a,normal) AND c_variableOperations(road,equal,1)","basis/spawns/beng12.triggers#beng12_meet_a",
+"138","beng12_meet_b1","Контакт пешей группы B1","0","145 200","c_killedUnit(beng12_b1,invert) AND c_variableOperations(riding_b1,equal,0) AND c_unitInZone(bg12_inside,beng12_b1,normal) AND c_variableOperations(road,equal,1)","basis/spawns/beng12.triggers#beng12_meet_b1",
+"203","beng12_contact","Передать охрану, убрать указатели","0","200","c_variableOperations(contact,equal,1)","basis/spawns/beng12.triggers#beng12_contact",
+"213","beng12_ambush","Посты на востоке","0","203","c_triggerTimeOut(1)","basis/spawns/beng12.triggers#beng12_ambush",
+"214","beng12_outposts","Две западные засады","0","203","c_triggerTimeOut(1)","basis/spawns/beng12.triggers#beng12_outposts",
+"264","beng12_houses_contact_docks","Занять дома у доков","0","203","c_teamInZone(bg12_docks,usa,normal)","basis/spawns/beng12.triggers#beng12_houses_contact_docks",
+"265","beng12_houses_contact_hills","Занять дома на высоте","0","203","c_teamInZone(bg12_hills,usa,normal)","basis/spawns/beng12.triggers#beng12_houses_contact_hills",
+"216","beng12_hold","Оборонять резиденцию","0","203","c_triggerTimeOut(1)","basis/spawns/beng12.triggers#beng12_hold","266.8"
+"217","beng12_raid1","Выход трёх групп, шаг 3 с","0","216","c_triggerTimeOut(1)","basis/spawns/beng12.triggers#beng12_raid1",
+"237","beng12_raid2","Выход четырёх групп, шаг 3 с","0","217","c_triggerTimeOut(48)","basis/spawns/beng12.triggers#beng12_raid2",
+"236","beng12_raid1_end","Разгром первой волны","0","217","c_variableOperations(raid1_routed,equal,3)","basis/spawns/beng12.triggers#beng12_raid1_end",
+"262","beng12_raid2_end","Разгром второй волны","0","237","c_variableOperations(raid2_routed,equal,4)","basis/spawns/beng12.triggers#beng12_raid2_end",
+"263","beng12_retreat","Отход разрешён, отметить штаб","0","262","c_variableOperations(raid1_routed,equal,3) AND c_variableOperations(raid2_routed,equal,4)","basis/spawns/beng12.triggers#beng12_retreat","449.8"
+"204","beng12_departure","Выезд из квартала после посещения резиденции","0","263","c_variableOperations(departure,equal,1)","basis/spawns/beng12.triggers#beng12_departure",
+"215","beng12_bypass","Разовое предупреждение на прежней дороге","0","204","c_teamInZone(bg12_bypass,usa,normal)","basis/spawns/beng12.triggers#beng12_bypass","540"
+"205","beng12_home_all","Первый возврат посетителя резиденции, вызвать снайперов","0","204","c_variableOperations(home,equal,1)","basis/spawns/beng12.triggers#beng12_home_all",
+"206","beng12_d_arrived","Снайперы у ворот","0","205","c_unitInZone(bg12_gate,beng12_d,normal)","basis/spawns/beng12.triggers#beng12_d_arrived",
+"210","beng12_d_retry","Повтор приказа двигаться","0","205 210","c_triggerTimeOut(15)","basis/spawns/beng12.triggers#beng12_d_retry",
+"207","beng12_d_stuck","Резервная передача при задержке","0","205","c_triggerTimeOut(30)","basis/spawns/beng12.triggers#beng12_d_stuck",
+"208","beng12_ready","Передать живых снайперов","0","205","c_variableOperations(reinforcement,equal,1) AND c_killedUnit(beng12_d,invert)","basis/spawns/beng12.triggers#beng12_ready","680.2"
+"209","beng12_d_lost","Продолжить без погибших снайперов","0","205","c_killedUnit(beng12_d,normal)","basis/spawns/beng12.triggers#beng12_d_lost",
+"211","beng12_defend","Начать отсчёт обороны","0","205","c_variableOperations(ready,equal,1)","basis/spawns/beng12.triggers#beng12_defend",
+"267","beng12_night1","Первая атака штаба","0","211","c_triggerTimeOut(40)","basis/spawns/beng12.triggers#beng12_night1","720.3"
+"490","beng12_night1_end","Первая атака отбита","0","463","c_variableOperations(night1_routed,equal,30)","basis/spawns/beng12.triggers#beng12_night1_end","954.1"
+"1241","beng12_passing","Нейтральный микроавтобус","0","490","c_triggerTimeOut(4)","basis/spawns/beng12.triggers#beng12_passing",
+"1242","beng12_passing_near","Реплика при приближении","0","1241","c_unitInZone(bg12_near,beng12_van,normal)","basis/spawns/beng12.triggers#beng12_passing_near",
+"491","beng12_night2","Вторая атака штаба","0","490","c_triggerTimeOut(25)","basis/spawns/beng12.triggers#beng12_night2","979.1"
+"834","beng12_night2_end","Вторая атака отбита","0","795","c_variableOperations(night2_routed,equal,50)","basis/spawns/beng12.triggers#beng12_night2_end","1225.0"
+"835","beng12_mortar","Шесть миномётов открывают огонь","0","834","c_triggerTimeOut(15)","basis/spawns/beng12.triggers#beng12_mortar","1240"
+"837","beng12_night3","Третья атака штаба","0","835","c_triggerTimeOut(0)","basis/spawns/beng12.triggers#beng12_night3","1240.2"
+"836","beng12_cease","Прекратить огонь и отвести расчёты","0","835","c_triggerTimeOut(120)","basis/spawns/beng12.triggers#beng12_cease","1360"
+"1240","beng12_night3_end","Третья атака отбита","0","1195","c_variableOperations(night3_routed,equal,60)","basis/spawns/beng12.triggers#beng12_night3_end","1490.6"
+"1243","beng12_column","Четыре нейтральные машины колонны","0","1240","c_triggerTimeOut(12)","basis/spawns/beng12.triggers#beng12_column","1502.6"
+"1244","beng12_depart1","Приказ движения","0","1243","c_triggerTimeOut(2) AND c_killedUnit(beng12_truck1,invert) AND c_unitInZone(bg12_entry_e,beng12_truck1,normal)","basis/spawns/beng12.triggers#beng12_depart1",
+"1245","beng12_retry1","Повтор движения","0","1243","c_triggerTimeOut(26) AND c_killedUnit(beng12_truck1,invert) AND c_unitInZone(bg12_entry_e,beng12_truck1,normal)","basis/spawns/beng12.triggers#beng12_retry1",
+"1246","beng12_sighting1","Машина замечена","0","1243","c_unitInZone(bg12_near,beng12_truck1,normal)","basis/spawns/beng12.triggers#beng12_sighting1",
+"1247","beng12_park1","Машина у цели, зачесть прибытие","0","1243","c_unitInZone(bg12_end,beng12_truck1,normal)","basis/spawns/beng12.triggers#beng12_park1",
+"1248","beng12_close1","Зачесть прибытие вблизи ворот","0","1264","c_triggerTimeOut(5) AND c_unitInZone(bg12_near,beng12_truck1,normal) AND c_killedUnit(beng12_truck1,invert)","basis/spawns/beng12.triggers#beng12_close1",
+"1249","beng12_depart2","Приказ движения","0","1243","c_triggerTimeOut(2) AND c_killedUnit(beng12_truck2,invert) AND c_unitInZone(bg12_entry_e,beng12_truck2,normal)","basis/spawns/beng12.triggers#beng12_depart2",
+"1250","beng12_retry2","Повтор движения","0","1243","c_triggerTimeOut(26) AND c_killedUnit(beng12_truck2,invert) AND c_unitInZone(bg12_entry_e,beng12_truck2,normal)","basis/spawns/beng12.triggers#beng12_retry2",
+"1251","beng12_sighting2","Машина замечена","0","1243","c_unitInZone(bg12_near,beng12_truck2,normal)","basis/spawns/beng12.triggers#beng12_sighting2",
+"1252","beng12_park2","Машина у цели, зачесть прибытие","0","1243","c_unitInZone(bg12_end,beng12_truck2,normal)","basis/spawns/beng12.triggers#beng12_park2",
+"1253","beng12_close2","Зачесть прибытие вблизи ворот","0","1264","c_triggerTimeOut(5) AND c_unitInZone(bg12_near,beng12_truck2,normal) AND c_killedUnit(beng12_truck2,invert)","basis/spawns/beng12.triggers#beng12_close2",
+"1254","beng12_depart3","Приказ движения","0","1243","c_triggerTimeOut(2) AND c_killedUnit(beng12_truck3,invert) AND c_unitInZone(bg12_entry_e,beng12_truck3,normal)","basis/spawns/beng12.triggers#beng12_depart3",
+"1255","beng12_retry3","Повтор движения","0","1243","c_triggerTimeOut(26) AND c_killedUnit(beng12_truck3,invert) AND c_unitInZone(bg12_entry_e,beng12_truck3,normal)","basis/spawns/beng12.triggers#beng12_retry3",
+"1256","beng12_sighting3","Машина замечена","0","1243","c_unitInZone(bg12_near,beng12_truck3,normal)","basis/spawns/beng12.triggers#beng12_sighting3",
+"1257","beng12_park3","Машина у цели, зачесть прибытие","0","1243","c_unitInZone(bg12_end,beng12_truck3,normal)","basis/spawns/beng12.triggers#beng12_park3",
+"1258","beng12_close3","Зачесть прибытие вблизи ворот","0","1264","c_triggerTimeOut(5) AND c_unitInZone(bg12_near,beng12_truck3,normal) AND c_killedUnit(beng12_truck3,invert)","basis/spawns/beng12.triggers#beng12_close3",
+"1259","beng12_depart4","Приказ движения","0","1243","c_triggerTimeOut(2) AND c_killedUnit(beng12_truck4,invert) AND c_unitInZone(bg12_entry_e,beng12_truck4,normal)","basis/spawns/beng12.triggers#beng12_depart4",
+"1260","beng12_retry4","Повтор движения","0","1243","c_triggerTimeOut(26) AND c_killedUnit(beng12_truck4,invert) AND c_unitInZone(bg12_entry_e,beng12_truck4,normal)","basis/spawns/beng12.triggers#beng12_retry4",
+"1261","beng12_sighting4","Машина замечена","0","1243","c_unitInZone(bg12_near,beng12_truck4,normal)","basis/spawns/beng12.triggers#beng12_sighting4",
+"1262","beng12_park4","Машина у цели, зачесть прибытие","0","1243","c_unitInZone(bg12_end,beng12_truck4,normal)","basis/spawns/beng12.triggers#beng12_park4",
+"1263","beng12_close4","Зачесть прибытие вблизи ворот","0","1264","c_triggerTimeOut(5) AND c_unitInZone(bg12_near,beng12_truck4,normal) AND c_killedUnit(beng12_truck4,invert)","basis/spawns/beng12.triggers#beng12_close4",
+"1264","beng12_identified","Опознать колонну и сменить сторону","0","1243","c_variableOperations(seen,equal,1)","basis/spawns/beng12.triggers#beng12_identified","1517.6"
+"1265","beng12_convoy_lost","Потеря всех машин колонны","0","1243","c_killedUnit(beng12_truck1,normal) AND c_killedUnit(beng12_truck2,normal) AND c_killedUnit(beng12_truck3,normal) AND c_killedUnit(beng12_truck4,normal)","basis/spawns/beng12.triggers#beng12_convoy_lost",
+"1266","beng12_lost0","Потеря стартовых отрядов до встречи","0","100","c_killedUnit(beng12_a,normal) AND c_killedUnit(beng12_b1,normal)","basis/spawns/beng12.triggers#beng12_lost0",
+"1267","beng12_lost1","Потеря отрядов с охраной до передачи снайперов","0","203","c_killedUnit(beng12_a,normal) AND c_killedUnit(beng12_b1,normal) AND c_killedUnit(beng12_m,normal)","basis/spawns/beng12.triggers#beng12_lost1",
+"1268","beng12_lost2","Потеря всех четырёх отрядов","0","208","c_killedUnit(beng12_a,normal) AND c_killedUnit(beng12_b1,normal) AND c_killedUnit(beng12_m,normal) AND c_killedUnit(beng12_d,normal)","basis/spawns/beng12.triggers#beng12_lost2",
+"1269","beng12_fail","Поражение через 4 с","1","","c_variableOperations(failure,equal,1)","basis/spawns/beng12.triggers#beng12_fail",
+"1270","beng12_finish_a","Зачёт прибытия с A","0","1264","c_variableOperations(arrived,equal,1) AND c_killedUnit(beng12_a,invert)","basis/spawns/beng12.triggers#beng12_finish_a",
+"1271","beng12_finish_b1","Зачёт прибытия с B1","0","1264","c_variableOperations(arrived,equal,1) AND c_killedUnit(beng12_b1,invert)","basis/spawns/beng12.triggers#beng12_finish_b1",
+"1272","beng12_finish_m","Зачёт прибытия с охраной","0","1264","c_variableOperations(arrived,equal,1) AND c_killedUnit(beng12_m,invert)","basis/spawns/beng12.triggers#beng12_finish_m",
+"1273","beng12_finish_d","Зачёт прибытия со снайперами","0","1264","c_variableOperations(arrived,equal,1) AND c_killedUnit(beng12_d,invert)","basis/spawns/beng12.triggers#beng12_finish_d",
+"1274","beng12_win","Сообщение, через 5 с текст победы, ещё через 3 с завершение","0","1264","c_variableOperations(finish,equal,1)","basis/spawns/beng12.triggers#beng12_win","1522.9"

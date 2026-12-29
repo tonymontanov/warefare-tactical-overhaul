@@ -1,0 +1,10 @@
+﻿id,type,domain,mission_places,anchor_or_loop,handover,assigned_groups,role_or_path,prototype,people_capacity
+V1,Транспорт ЧВК,ground,7,PARK_A,P01,A,SHORT или RELIEF APPROACH → DS_OUT,car_hummer_truck,7
+V2,Транспорт ЧВК,ground,7,PARK_B,P01,B1,SHORT или RELIEF APPROACH → GRS_OUT,car_hummer_truck,7
+V3,Машина миссии,ground,3,VAN,P04,M,Резерв при потере транспорта,car_hummer_h2,3
+V4,Доставка пары,ground,2,E_IN,ИИ,D,TRIPOLI,car_minivan,8
+L1,Головной пикап,ground,0,LMI_IN,ИИ,,LMI или LMI_ALT,car_toyota_gun,0
+L2,Транспорт,ground,0,LMI_IN,ИИ,,LMI,car_toyota_track,8
+L3,Транспорт,ground,0,LMI_IN,ИИ,,LMI,car_toyota_track,8
+L4,Замыкающий,ground,0,LMI_IN,ИИ,,LMI,car_toyota_gun,0
+U1,Наблюдение · фон,air,0,ISR,Сценарий,,Текстовое сообщение,без модели,0

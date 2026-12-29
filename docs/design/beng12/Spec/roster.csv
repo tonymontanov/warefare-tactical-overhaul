@@ -1,0 +1,5 @@
+﻿id,side,type,people,weapons,arriving_in,anchor,handover,assignment
+A,usa,Отряд ЧВК · наблюдение,4,2 M4 + M249 + SDM-R,V1,PARK_A,P01,Выезд и прикрытие
+B1,usa,Отряд ЧВК · поддержка,4,2 M4 + M240 + M320 с M4,V2,PARK_B,P01,"Подход, поиск и возврат"
+M,abandoned→usa,Малый отряд ЧВК,2,2 MP5A2,пешком,B,P02 · CONTACT,Узел связи и сопровождение
+D,вне карты→usa,Снайперы «Дельты»,2,2 SDM-R,V4,E_IN,P05 · D_STEP,Подкрепление и оборона

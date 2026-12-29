@@ -1,0 +1,13 @@
+﻿id,slot,donor_squad,donor_human,loadout,target_guns,target_ammo,operation,proposed_squad
+A,1,us_pmc_team_01,us_pmc_02,M4,inf_m4,wto_ammo_m4:240,заменить inf_m16 и соответствующий боезапас,bg12_a
+A,2,us_pmc_team_01,us_pmc_01,M4,inf_m4,wto_ammo_m4:240,заменить inf_m16 и соответствующий боезапас,bg12_a
+A,3,us_pmc_team_01,wto_pmc_m249,M249,inf_minimi_optics,ammo_556:1000,сохранить,bg12_a
+A,4,us_pmc_team_01,wto_pmc_m16lcu,SDM-R,inf_m16lcu,ammo_556:240,сохранить,bg12_a
+B1,1,us_pmc_team_01,us_pmc_02,M4,inf_m4,wto_ammo_m4:240,заменить inf_m16 и соответствующий боезапас,bg12_b1
+B1,2,us_pmc_team_01,us_pmc_01,M4,inf_m4,wto_ammo_m4:240,заменить inf_m16 и соответствующий боезапас,bg12_b1
+B1,3,us_pmc_team_01,wto_pmc_m240,M240,inf_minimi,ammo_762x51:500,сохранить,bg12_b1
+B1,4,us_pmc_team_01,wto_pmc_m320,M320 + M4,wto_inf_m320 inf_m4,inf_hand_gl:30 wto_ammo_m4:240,заменить inf_m16 и соответствующий боезапас,bg12_b1
+M,1,us_pmc_team_01,us_pmc_01,MP5A2,inf_mp5a2,ammo_9mm:225,заменить inf_m16 и соответствующий боезапас,bg12_m
+M,2,us_pmc_team_01,us_pmc_02,MP5A2,inf_mp5a2,ammo_9mm:225,заменить inf_m16 и соответствующий боезапас,bg12_m
+D,1,us_delta_sniper_01,us_delta_sniper_m16lcu,SDM-R,inf_m16lcu,ammo_556:240,сохранить,bg12_d
+D,2,us_delta_sniper_01,us_delta_sniper_m16lcu,SDM-R,inf_m16lcu,ammo_556:240,сохранить,bg12_d
