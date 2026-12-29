@@ -1,4 +1,12 @@
-# Оружие пехоты · 23 декабря 2026
+# Оружие пехоты · 29 декабря 2026
+
+## Посадка оружия
+
+На [сравнении хвата](grip.png) сверху вниз показаны М-4 с оптикой, АК-47, М-21 и MP5K. Для всех четырёх пар взят один кадр `st_shoot_on_move_m16`. Сетки бойцов и оружия взяты из MLD. Это расчётная поза для сравнения со старой версией. Точка крепления принята в 85 мм по X и 18 мм по Y от правого запястья в системе кости `Bip01_R_Hand`, ствол направлен по горизонтали. Положение левой кисти задаёт только анимация. В игре движок рассчитывает внешнее крепление отдельно.
+
+В [weapon_grip.h](../../../tools/editor/weapon_grip.h) для 36 сеток отмечена середина рукояти или шейки ложи. При сборке сетка смещается с учётом масштаба и переноса FRAM. Например, у М-21 шейка сместилась на 68 мм вперёд, у MP5K рукоять опустилась на 55 мм. Координаты вспышек пересчитаны по дульным срезам, крепления и ключи движения сохранены. У «Иглы», «Стингера», РПГ-29, РПО-А и Striker смещены сами рукояти.
+
+Проверка `infantry_meshes` проводит поперечный луч через начало координат крепления и ищет обе стенки рукояти у 42 моделей, включая штатную SMAW. У Q Mini Fix, M72, Javelin, «Метиса» и «Подноса» сохранены прежние сетки. Для них и встроенного оружия этот тест не применяется. В бою отдельно проверить левую ладонь у короткого оружия, смену поз, переход между уровнями детализации и вспышку.
 
 [Автоматы и пистолеты-пулемёты](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/ca50cbc5d6049832f8f06eeebcef368a67c49d82/docs/framework/research/weapons/rifles.png) · [Пулемёты](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/ca50cbc5d6049832f8f06eeebcef368a67c49d82/docs/framework/research/weapons/machineguns.png) · [Снайперские винтовки](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/ca50cbc5d6049832f8f06eeebcef368a67c49d82/docs/framework/research/weapons/snipers.png) · [Гранатомёты](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/ca50cbc5d6049832f8f06eeebcef368a67c49d82/docs/framework/research/weapons/launchers.png)
 

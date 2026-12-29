@@ -7,6 +7,48 @@ struct Fighter {
     string base, weapons, ammo;
 };
 
+static void checkEnemies(const map<string, Row>& squads, const map<string, Row>& humans,
+                         const map<string, Row>& mounts) {
+    using Weapons = map<string, int>;
+    struct Squad { string id; int size; Weapons expected; };
+    const Squad teams[] = {
+        {"ar_infantry_01", 12, {{"inf_ak47",10}, {"inf_pk",2}}},
+        {"ar_infantry_light_01", 12, {{"inf_ak47",12}}},
+        {"ar_infantry_medium_01", 12, {{"inf_ak47",11}, {"inf_pk",1}}},
+        {"ar_infantry_heavy_01", 12, {{"inf_ak47",9}, {"inf_pk",2}, {"inf_svd",1}}},
+        {"ar_mojahed_01", 12, {{"inf_ak47",10}, {"inf_rpk",2}}},
+        {"ar_sniper_squad_01", 3, {{"inf_ak47",1}, {"inf_svd",2}}},
+        {"ar_mojahed_sniper", 2, {{"inf_svd",2}}},
+        {"ar_infantry_pk", 5, {{"inf_ak47",2}, {"inf_pk",3}}},
+        {"ar_mojahed_pk", 3, {{"inf_ak47",1}, {"inf_pk",2}}},
+        {"ar_infantry_rpg_squad_01", 6, {{"inf_ak47",2}, {"inf_rpg7",4}}},
+        {"ar_mojahed_rpg_squad_01", 6, {{"inf_ak47",2}, {"inf_rpg7",3}, {"inf_rpk",1}}},
+        {"ar_mercenary_01",7,{}}, {"ar_commando_01",7,{}}, {"ar_infantry_small_01",3,{}},
+        {"ar_merc_ptur_squad_01",3,{}}, {"ar_mortar_team_01",3,{}},
+        {"ar_mojahed_pzrk_squad_01",6,{}}, {"ar_merc_pzrk_squad_01",3,{}}
+    };
+    // Порядок бойцов и разные модели с одинаковым оружием не отличают отряды.
+    map<Weapons, string> seen;
+    for (const auto& [id, size, expected] : teams) {
+        const auto& row = squads.at(id);
+        Weapons weapons;
+        int members = 0;
+        for (int slot = 2; slot <= 13; ++slot) {
+            auto member = row.find(slot);
+            if (member == row.end() || member->second.empty()) continue;
+            string primary;
+            istringstream(humans.at(member->second).at(14)) >> primary;
+            ++weapons[mounts.at(primary).at(2)];
+            ++members;
+        }
+        if (members != size) throw runtime_error(id + ": unexpected squad size");
+        if (!expected.empty() && weapons != expected) throw runtime_error(id + ": unexpected primary weapons");
+        auto [it, unique] = seen.emplace(weapons, id);
+        if (!unique) throw runtime_error(id + ": same primary weapons as " + it->second);
+    }
+    cout << seen.size() << " enemy squad sizes and distinct loadouts OK\n";
+}
+
 int main() try {
     auto squads = byid("scripts/species/squads");
     auto humans = byid("scripts/species/humans");
@@ -36,6 +78,7 @@ int main() try {
     }
     REQUIRE(humans.at("us_pmc_metis").at(15) == "inf_atr:4 ammo_556:102");
     auto mounts = byid("scripts/species/gun_mounts");
+    checkEnemies(squads, humans, mounts);
     REQUIRE(mounts.at("inf_mp5a2").at(2) == "inf_mp5a2");
     auto check = [&](string name, int cost, string tags, initializer_list<Fighter> team) {
         REQUIRE(squads.count(name));

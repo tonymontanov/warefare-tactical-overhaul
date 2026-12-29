@@ -308,7 +308,12 @@ void checkVehicles(fs::path root) {
         require(table(id,heli?43:48)=="models/vehicles/"+model+".mld",id+" mesh");
         if(heli && model.find("wto_")==0) checkAircraft(root,model,table(id,33),mounts,joints,guns);
         string crew=table(id,heli?41:46);
-        require(crew==(heli?"us_heli_crew_01":id.find("tank_us_")==0?"saudi_tank_crew_01":"us_btr_crew_01"),id+" crew");
+        if(id=="tank_us_leclerc") {
+            require(crew=="us_tank_crew_01" && table(id,41)=="usa.tank",id+" allied crew");
+            require(names(id,2)=="«Леклерк» (союз.)",id+" allied name");
+        } else {
+            require(crew==(heli?"us_heli_crew_01":id.find("tank_us_")==0?"saudi_tank_crew_01":"us_btr_crew_01"),id+" crew");
+        }
         squads(crew,2);
         auto classes=items(squads(crew,15));
         auto driving=table(id,heli?40:45);

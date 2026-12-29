@@ -1,5 +1,6 @@
 #pragma once
 #include "mesh_io.h"
+#include "weapon_grip.h"
 namespace mesh {
 using Point=array<double,3>;
 using V=array<float,3>;
@@ -249,6 +250,7 @@ struct Weapon {
     }
     Bytes serialize(string id,V offset,float duration=47.84f,float scale=1.f,float qw=1.f) {
         checkAssembly(id);
+        if(grips.count(id))seatWeapon(id,vertices,offset,scale);
         Bytes out;
         auto emit=[&](auto v){
             if constexpr(is_same_v<decltype(v),int>) append(out,U(v));

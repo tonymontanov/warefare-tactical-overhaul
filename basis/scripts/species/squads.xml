@@ -269,11 +269,11 @@
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_pk</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_pk</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_ak</Data></Cell>
     <Cell><Data ss:Type="String">none</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -286,9 +286,9 @@
    <Row>
     <Cell><Data ss:Type="String">ar_mojahed_01</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_02_pk</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_04_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_03_svd</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_05_rpk</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_05_rpk</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
@@ -354,10 +354,10 @@
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">ar_commando_mm1</Data></Cell>
     <Cell><Data ss:Type="String">none</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -375,12 +375,12 @@
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_pk</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_pk</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">ar_mercenary_barret</Data></Cell>
     <Cell><Data ss:Type="String">none</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
@@ -398,11 +398,11 @@
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_pk</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_pk</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_rpg</Data></Cell>
-    <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
     <Cell><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">ar_mercenary_mm1</Data></Cell>
     <Cell><Data ss:Type="String">none</Data></Cell>
@@ -437,7 +437,7 @@
     <Cell><Data ss:Type="String">ar_mojahed_04_rpg</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_04_rpg</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_04_rpg_at</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_04_rpg_at</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_05_rpk</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_rpg</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
@@ -449,9 +449,9 @@
    <Cell><Data ss:Type="Number">1</Data></Cell></Row>
    <Row>
     <Cell ss:StyleID="s74"><Data ss:Type="String">ar_merc_ptur_squad_01</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mercenary_01</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_04_ptur</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mercenary_04</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_ptur</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">light_vehicle,medium_vehicle,tank,heavy_vehicle</Data></Cell>
@@ -483,7 +483,7 @@
     <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_05_rpk</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_pzrk</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">helicopter</Data></Cell>
@@ -496,8 +496,8 @@
    <Row>
     <Cell ss:StyleID="s74"><Data ss:Type="String">ar_merc_pzrk_squad_01</Data></Cell>
     <Cell><Data ss:Type="String">ar_mojahed_06_igla</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mercenary_01</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mercenary_04</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_pzrk</Data></Cell>
     <Cell><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">helicopter</Data></Cell>
@@ -532,7 +532,7 @@
     <Cell ss:StyleID="s78"><Data ss:Type="String">ar_sniper_squad_01</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
-    <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_01_ak</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_01_svd</Data></Cell>
     <Cell ss:Index="14"><Data ss:Type="String">ar_infantry_svd</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">infantry</Data></Cell>
@@ -561,7 +561,7 @@
    <Row>
     <Cell ss:StyleID="s78"><Data ss:Type="String">ar_mojahed_pk</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_mojahed_02_pk</Data></Cell>
-    <Cell ss:StyleID="s69"><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">ar_mojahed_02_pk</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_pk</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">vehicle</Data></Cell>
@@ -599,7 +599,7 @@
    <Row>
     <Cell ss:StyleID="s80"><Data ss:Type="String">ar_mojahed_sniper</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_mojahed_03_svd</Data></Cell>
-    <Cell><Data ss:Type="String">ar_mojahed_01_ak</Data></Cell>
+    <Cell><Data ss:Type="String">ar_mojahed_03_svd</Data></Cell>
     <Cell ss:Index="14" ss:StyleID="s75"><Data ss:Type="String">ar_mojahed_svd</Data></Cell>
     <Cell ss:StyleID="s69"><Data ss:Type="String">vehicle</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>

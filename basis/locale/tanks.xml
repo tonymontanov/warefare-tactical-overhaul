@@ -601,8 +601,8 @@
    </Row>
    <Row>
     <Cell ss:StyleID="s66"><Data ss:Type="String">tank_us_leclerc</Data></Cell>
-    <Cell ss:StyleID="s67"><Data ss:Type="String">«Леклерк» (сауд.)</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Французы избавили экипаж «Леклерка» от необходимости вручную заряжать орудие. Со всем прочим саудовским танкистам приходится разбираться самим. По скорости, точности и темпу огня они пока уступают штатному экипажу 15%.</Data></Cell>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">«Леклерк» (союз.)</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">В экипаже союзного «Леклерка» всего трое. Работу четвёртого взял на себя автомат заряжания. Даже к концу затяжного боя он подаёт снаряды так же проворно, как в начале.</Data></Cell>
     <Cell ss:StyleID="s69"/>
    </Row>
    <Row>

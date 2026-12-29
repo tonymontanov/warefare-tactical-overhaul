@@ -4263,12 +4263,12 @@
     <Cell ss:StyleID="s76"><Data ss:Type="String">leclerc_gun,leclerc_machine_gun_coaxial,leclerc_machine_gun,leclerc_grenade_launcher_1,leclerc_grenade_launcher_2</Data></Cell>
     <Cell ss:StyleID="s102"><Data ss:Type="String">shell_120heat:10,shell_120du_lec:15,shell_120hesh:15,ammo_50cal:800,ammo_762x51:2000,heavy_sg:18</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">leclerc_tracks,leclerc_turret,leclerc_gun,leclerc_engine,leclerc_base</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">ar.tank</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">usa.tank</Data></Cell>
     <Cell ss:StyleID="s87"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="Number">12</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">tank</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">tank</Data></Cell>
-    <Cell ss:StyleID="s76"><Data ss:Type="String">saudi_tank_crew_01</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">us_tank_crew_01</Data></Cell>
     <Cell ss:StyleID="s88"><Data ss:Type="String">UnitTypeIcon\vehicle_enemy</Data></Cell>
     <Cell ss:StyleID="s76"><Data ss:Type="String">models/vehicles/tank_leclerc.mld</Data></Cell>
     <Cell ss:StyleID="s73"><Data ss:Type="String">leclerc_voices</Data></Cell>

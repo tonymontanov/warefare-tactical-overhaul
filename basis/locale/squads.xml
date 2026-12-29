@@ -241,18 +241,18 @@
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_light_01</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Налегке это отделение ходит лишь по местным меркам. Пулемёты оставили в казарме, зато снайперов взяли сразу двух. Пока разыщете одного, второй успеет основательно испортить вам день.</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Лёгкая пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В оружейной этому отделению выдали дюжину одинаковых «калашниковых». На открытой местности солдаты охотно променяли бы пару автоматов на пулемёт. В тесных дворах их и так всё устраивает.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_medium_01</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">В штабе полагают, что отделению надо придать понемногу от каждого рода войск. До собственной авиации дело ещё не дошло, а вот пулемётчики, снайперы и гранатомётчики у пехоты уже свои.</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Стрелковое отделение</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Одиннадцать автоматчиков могут перебежать улицу под прикрытием пулемёта. А вот самому пулемётчику придётся пересекать её под дружные ободряющие крики товарищей.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_heavy_01</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Когда командованию велено удержать квартал любой ценой, сюда отправляют усиленную пехоту. У такого гарнизона найдётся чем встретить и передовой дозор, и бронетехнику, которую тот позовёт на помощь.</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Усиленная пехота</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">В этом квартале оба конца улицы простреливаются из пулемётов. Тем, кто решит осмотреть перекрёсток с крыши, стоит помнить, что у гарнизона есть ещё и снайпер.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_pk</Data></Cell>
@@ -262,7 +262,7 @@
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_infantry_rpg_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Противотанковый расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Один гранатомётчик в отделении — дань уставу. Четверо в одной группе — уже результат знакомства местной пехоты с американской бронетехникой. На промах первого стрелка особенно не рассчитывайте.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">После знакомства с американской бронетехникой местное командование свело четверых гранатомётчиков в одну группу. На промах первого стрелка особенно не рассчитывайте.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_rpg_squad_01</Data></Cell>
@@ -291,18 +291,18 @@
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s69"><Data ss:Type="String">ar_infantry_small_01</Data></Cell>
-    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехота</Data></Cell>
+    <Cell ss:StyleID="s68"><Data ss:Type="String">Пехотный дозор</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Троих солдат охотно оставляют присматривать за мостом, складом или развилкой дорог. С крупным отрядом им тягаться трудно, зато поднять тревогу они, как правило, успевают.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_sniper_squad_01</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Снайперский расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Армейскому снайперу придали двух автоматчиков. Теперь он может спокойно выбирать цель, пока товарищи выясняют, кто это так настойчиво ломится в дверь этажом ниже.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Двум армейским снайперам придали автоматчика. Теперь они могут спокойно выбирать цели, пока товарищ выясняет, кто это так настойчиво ломится в дверь этажом ниже.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">ar_mojahed_pk</Data></Cell>
     <Cell ss:StyleID="s68"><Data ss:Type="String">Пулемётный расчёт</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Для обороны узкой улочки талибам хватает одного пулемёта. Двое помощников носят ленты и следят, чтобы стрелка не застали врасплох.</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Оба пулемётчика охотно делятся с третьим бойцом своей ношей. С тех пор автоматчик знает вес пулемётной ленты с точностью до патрона.</Data></Cell>
    </Row>
    <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">saudi_coucil</Data></Cell>

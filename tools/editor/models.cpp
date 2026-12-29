@@ -36,17 +36,33 @@ struct Models {
         if(write && allow)save(path,data);
         require(read(path)==data,"mismatch: "+path.string());
     }
-    void arms(bool sniper) const {
-        if(!sniper)for(auto& [id,spec]:firearms)
-            verify("models/other/"+id+".mld",Firearm().make(id,spec));
-        for(auto id:weapons)if(sniper==(id=="wto_m21"))
-            verify("models/other/"+id+".mld",Weapon(sniper).encode(id));
-        verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
-        if(sniper)verify("scripts/lboxes/models/other/wto_m21.lbox",read(basis/"scripts/lboxes/models/other/wto_m16_acog.lbox"));
-        else {
-            verify("scripts/lboxes/models/other/wto_sdmr.lbox",read(basis/"scripts/lboxes/models/other/wto_m16_acog.lbox"));
-            verify("scripts/lboxes/models/other/wto_svd.lbox",read(game/"basis/scripts/lboxes/models/other/svd.lbox"));
+    void firearmBox(const string& id,const Bytes& data) const {
+        const fs::path rel="scripts/lboxes/models/other";
+        static const map<string,string> donors={
+            {"ar_val_p","wto_qmf"},{"wto_ak47","ak74m"},{"wto_pk","pk"},{"wto_rpk","rpk74"},
+            {"mp5a2","hk41"},{"shotgun","hkmp5"},{"wto_svd","svd"},
+            {"wto_m21","wto_m16_acog"},{"wto_sdmr","wto_m16_acog"}
+        };
+        auto source=rel/((donors.count(id)?donors.at(id):id)+".lbox");
+        auto box=read(fs::exists(basis/source)?basis/source:game/"basis"/source);
+        if(id=="wto_magnum"){
+            box=read(game/"basis"/rel/"magnum.lbox");
+            auto m24=read(game/"basis"/rel/"m24.lbox");
+            const auto mount=find(m24,"attachment01\tattachment\tcustom\t");
+            const auto end=find(m24,"sight01\tsight\tpyramid\t");
+            require(mount<end && box.find("\tattachment\t")==string::npos,"Magnum attachment template");
+            box.insert(find(box,"sight01\tsight\tpyramid\t"),m24,mount,end-mount);
         }
+        verify(rel/(id+".lbox"),muzzleBox(id,data,box));
+    }
+    void arms(bool sniper) const {
+        auto held=[&](const string& id,const Bytes& data){
+            firearmBox(id,data);
+            verify("models/other/"+id+".mld",data);
+        };
+        if(!sniper)for(auto& [id,spec]:firearms)held(id,Firearm().make(id,spec));
+        for(auto id:weapons)if(sniper==(id=="wto_m21"))held(id,Weapon(sniper).encode(id));
+        verify(sniper?"textures/people/wto_m21_woodgrain01.dds":"textures/people/wto_infantry_metal1.dds",atlas(sniper));
     }
     void launchers() const {
         map<string,Bytes> generated;
@@ -60,43 +76,16 @@ struct Models {
         for(string id:{"wto_m60","wto_m79","wto_m320","wto_mm1"}){
             const bool belt=id=="wto_m60";
             auto b=SupportVariant().build(id);
-            auto offset=get<V>(b,find(b,"FRAM")+64);
-            auto p=find(b,"POST")+16;
-            float front=-1;
-            for(U i=0;i<get(b,p-4);++i)front=max(front,get<float>(b,p+12*i));
             auto box=read(game/"basis"/rel/(belt?"minimi.lbox":"gl.lbox"));
-            string marker="sight01\tsight\tpyramid\t";
-            auto start=find(box,marker)+marker.size(),end=box.find('\t',start);
-            require(end!=string::npos && box.find("attachment01\t")!=string::npos,id+" template");
-            box.replace(start,end-start,to_string(front+offset[0])+" "+to_string(offset[1])+" "+
-                        to_string(offset[2]+(belt?.069f:.047f)));
-            generated[rel/(id+".lbox")]=box;
+            require(box.find("attachment01\t")!=string::npos,id+" template");
+            generated[rel/(id+".lbox")]=muzzleBox(id,b,box);
             generated["models/other/"+id+".mld"]=b;
         }
         for(auto& [path,b]:generated)verify(path,b);
     }
     void missingBoxes() const {
-        const fs::path rel="scripts/lboxes/models/other";
-        verify(rel/"ar_val_p.lbox",read(basis/rel/"wto_qmf.lbox"));
-        verify(rel/"wto_ak47.lbox",read(basis/rel/"ak74m.lbox"));
-        verify(rel/"wto_pk.lbox",read(game/"basis"/rel/"pk.lbox"));
-        verify(rel/"wto_rpk.lbox",read(basis/rel/"rpk74.lbox"));
-        // У обеих винтовок animations_rifle. В штатном magnum.lbox есть только точка выстрела.
-        auto magnum=read(game/"basis"/rel/"magnum.lbox");
-        auto m24=read(game/"basis"/rel/"m24.lbox");
-        const auto mount=find(m24,"attachment01\tattachment\tcustom\t");
-        const auto end=find(m24,"sight01\tsight\tpyramid\t");
-        require(mount<end && magnum.find("\tattachment\t")==string::npos,"Magnum attachment template");
-        magnum.insert(find(magnum,"sight01\tsight\tpyramid\t"),m24,mount,end-mount);
-        verify(rel/"wto_magnum.lbox",magnum);
-        auto mp=read(game/"basis"/rel/"hk41.lbox");
-        string sight="0.60788 0.00317742 0.126049";
-        mp.replace(find(mp,sight),sight.size(),"0.421398 0.002568 0.126724");
-        verify(rel/"mp5a2.lbox",mp);
-        auto box=read(game/"basis"/rel/"hkmp5.lbox");
-        string previous="0.296796 0.000918451 0.127753";
-        box.replace(find(box,previous),previous.size(),"0.297518 0.000628 0.155553");
-        verify(rel/"shotgun.lbox",box);
+        for(auto& [id,spec]:firearms)firearmBox(id,read(basis/"models/other"/(id+".mld")));
+        for(auto& id:weapons)firearmBox(id,read(basis/"models/other"/(id+".mld")));
     }
     void uniforms(bool pmc) const {
         map<string,Bytes> generated;

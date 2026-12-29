@@ -381,12 +381,12 @@ WTO.panelClose()
 console = {log = noop}
 dofile("basis/scripts/global_map.lua")
 local army = {
-    us_infantry_01 = 2, us_infantry_ptur_squad_01 = 1, us_infantry_pzrk_squad_01 = 1,
+    us_infantry_ptur_squad_01 = 1, us_infantry_pzrk_squad_01 = 1,
     us_mortar_team_01 = 1, us_engineer = 1, car_hummer_m240 = 1, car_m817_truck = 1,
     tank_m113_m240 = 1, tank_abrams_base = 1, tank_bradley_base = 1
 }
-local special = {us_rangers_01 = 2, us_rangers_sniper_01 = 1, car_arv_base = 1}
-local helicopters = {mission11a = 4, mission_airport = 2, missionN3 = 5, mission3c2 = 4, mission_xxx = 5}
+local special = {us_rangers_01 = 2, us_rangers_sniper_01 = 1}
+local helicopters = {mission11a = 4, mission_airport = 3, missionN3 = 5, mission3c2 = 4, mission_xxx = 5}
 local artillery = {mission11a = 3, missionN3 = 1, mission_xxx = 1}
 local pool
 wto.getPool = function() return pool end
@@ -424,6 +424,7 @@ for i, mission in ipairs(Missions) do
                 assert(id == basic.variants[1], id)
             end
         end
+        if id == "tank_us_leclerc" then assert(card.type == 0, mission) end
         if card.type == 1 then air = air + 1 end
         if id == "tank_paladin" or id == "tank_crusader" or id == "tank_mlrs" then guns = guns + 1 end
         shop[id] = (shop[id] or 0) + 1
@@ -432,12 +433,17 @@ for i, mission in ipairs(Missions) do
     if air > 0 then
         assert(shop.vertolet_blackhawk_base == 1, mission)
         assert(shop.vertolet_apache_base == (i ~= 11 and 1 or nil), mission)
-        assert(shop.vertolet_uh1h == (i == 6 and 1 or nil), mission)
+        assert(shop.vertolet_uh1h == ((i == 6 or i == 8) and 1 or nil), mission)
         assert(shop.vertolet_apache_longbow_base == (i ~= 8 and 1 or nil), mission)
         assert(shop.vertolet_oh6_base == (i >= 9 and 1 or nil), mission)
         assert(shop.vertolet_kiowa_base == (i >= 9 and 1 or nil), mission)
     end
     for id, n in pairs(special) do assert(shop[id] == (i >= 9 and n or nil), id) end
+    assert(shop.car_arv_base == (i >= 5 and i ~= 7 and 1 or nil), mission)
+    assert(shop.uk_infantry == (i >= 10 and 1 or nil), mission)
+    assert(shop.us_infantry_01 == (i >= 5 and (i >= 10 and 1 or 2) or nil), mission)
+    local leclerc = mission == "mission3c" or mission == "mission_xxx"
+    assert(shop.tank_us_leclerc == (leclerc and 1 or nil) and not shop.tank_leclerc, mission)
     if i <= 4 then
         assert(shop.car_landrover110 == (i == 3 and 2 or 1), mission)
         assert(shop.car_dpv == (i <= 3 and 1 or nil), mission)
@@ -451,7 +457,7 @@ for i, mission in ipairs(Missions) do
     else
         for id, n in pairs(army) do assert(shop[id] == n, id) end
         for id in pairs(shop) do
-            assert(not string.find(id, "^us_pmc_") and not string.find(id, "^tank_us_")
+            assert(not string.find(id, "^us_pmc_") and (id == "tank_us_leclerc" or not string.find(id, "^tank_us_"))
                 and id ~= "car_landrover110" and id ~= "car_dpv", id)
         end
     end

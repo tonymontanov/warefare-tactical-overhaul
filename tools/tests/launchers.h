@@ -4,10 +4,41 @@
 #include <sstream>
 
 namespace mesh {
+// Луч через центр правой ладони должен пересекать обе стенки рукояти.
+// Сечения берутся из итоговой сетки с учётом полного базиса FRAM.
+inline void checkGrip(const Bytes& data,const string& id){
+    auto matrix=get<array<float,16>>(data,find(data,"FRAM")+16);
+    auto p=find(data,"POST")+16,index=find(data,"INDX")+16;
+    auto vertex=[&](size_t i){
+        auto v=get<V>(data,p+12*get<H>(data,index+2*i));
+        Point q{};
+        for(int k=0;k<3;k++)q[k]=v[0]*matrix[k]+v[1]*matrix[k+4]+v[2]*matrix[k+8]+matrix[k+12];
+        return q;
+    };
+    bool left=false,right=false;
+    for(size_t i=0;i<get(data,index-4);i+=3){
+        auto a=vertex(i),b=vertex(i+1),c=vertex(i+2);
+        auto area=[](Point x,Point y){return x[0]*y[2]-x[2]*y[0];};
+        auto u=area(b,c),v=area(c,a),w=area(a,b),sum=u+v+w;
+        if(abs(sum)<1e-12||min({u/sum,v/sum,w/sum})<-.00001)continue;
+        double y=(u*a[1]+v*b[1]+w*c[1])/sum;
+        if(y>.006&&y<.036)left=true;
+        if(y<-.006&&y>-.036)right=true;
+    }
+    require(left&&right,id+" grip misses hand origin");
+}
 // Внешняя привязка сохраняет хват штатного образца. Центр переднего
 // сечения проверяется по геометрии, независимо от параметров генератора.
 inline void checkSupportBoxes(const fs::path& root,const fs::path& game) {
     auto dir=fs::path("scripts/lboxes/models/other");
+    for(auto& [id,anchor]:grips){
+        auto data=read(root/"models/other"/(id+".mld"));
+        checkGrip(data,id);
+        auto box=read(root/dir/(id+".lbox"));
+        require(muzzleBox(id,data,box)==box,id+" muzzle");
+    }
+    for(string id:{"gl","gl_smaw","igla","stinger","rpg29","rpoa"})
+        checkGrip(read(root/"models/other"/(id+".mld")),id);
     for(string id:{"wto_m60","wto_m79","wto_m320","wto_mm1","mp5a2"}){
         string donor=id=="mp5a2"?"hk41":id=="wto_m60"?"minimi":"gl";
         auto box=read(root/dir/(id+".lbox")),old=read(game/"basis"/dir/(donor+".lbox"));

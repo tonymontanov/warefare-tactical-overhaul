@@ -1,4 +1,5 @@
 # В таблицах LBOX разделители пустых полей в конце строки значимы.
+basis/scripts/lboxes/models/other/*.lbox -text whitespace=-blank-at-eol
 basis/scripts/lboxes/models/vehicles/wto_kiowa_*.lbox -text whitespace=-blank-at-eol
 basis/scripts/lboxes/models/vehicles/wto_uh1h_*.lbox -text whitespace=-blank-at-eol
 basis/scripts/lboxes/models/vehicles/wto_oh6_*.lbox -text whitespace=-blank-at-eol
