@@ -717,7 +717,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">none</Data></Cell>
     <Cell ss:Index="17"><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">spec_squad</Data></Cell>
-    <Cell ss:Index="20" ss:StyleID="s69"><Data ss:Type="String">UnitTypeIcon\cia</Data></Cell>
+    <Cell ss:Index="20" ss:StyleID="s69"><Data ss:Type="String">UnitTypeIcon\saudi_vip</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s81" />
     <Cell><Data ss:Type="Number">200</Data></Cell>
@@ -742,7 +742,7 @@
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">spec_squad</Data></Cell>
     <Cell ss:StyleID="Default" />
-    <Cell ss:StyleID="s69"><Data ss:Type="String">UnitTypeIcon\cia</Data></Cell>
+    <Cell ss:StyleID="s69"><Data ss:Type="String">UnitTypeIcon\saudi_vip</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s81" />
     <Cell ss:StyleID="Default"><Data ss:Type="Number">200</Data></Cell>
@@ -765,7 +765,7 @@
     <Cell ss:StyleID="s69"><Data ss:Type="String">none</Data></Cell>
     <Cell ss:Index="17"><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="String">spec_squad</Data></Cell>
-    <Cell ss:Index="20" ss:StyleID="s69"><Data ss:Type="String">UnitTypeIcon\cia</Data></Cell>
+    <Cell ss:Index="20" ss:StyleID="s69"><Data ss:Type="String">UnitTypeIcon\saudi_vip</Data></Cell>
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s81" />
     <Cell><Data ss:Type="Number">200</Data></Cell>

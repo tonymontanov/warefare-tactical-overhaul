@@ -91,7 +91,7 @@
         </Action>
         <Action guid="859">
             <Name>a_showUnitIcon</Name>
-            <Param>ui\pictures\tech_pic\unittypeicon\cia_preselected</Param>
+            <Param>ui\pictures\tech_pic\unittypeicon\saudi_vip_preselected</Param>
             <Param>consul</Param>
             <Param>mission_region1_flag_sheikh</Param>
         </Action>

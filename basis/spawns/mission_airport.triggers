@@ -8339,7 +8339,7 @@
         </Action>
         <Action guid="7220">
             <Name>a_showUnitIcon</Name>
-            <Param>ui\pictures\tech_pic\unittypeicon\cia_preselected</Param>
+            <Param>ui\pictures\tech_pic\unittypeicon\saudi_vip_preselected</Param>
             <Param>hammer</Param>
             <Param>prm=?</Param>
         </Action>
@@ -8457,7 +8457,7 @@
         </Action>
         <Action guid="7222">
             <Name>a_showUnitIcon</Name>
-            <Param>ui\pictures\tech_pic\unittypeicon\cia_preselected</Param>
+            <Param>ui\pictures\tech_pic\unittypeicon\saudi_vip_preselected</Param>
             <Param>king</Param>
             <Param>prm=?</Param>
         </Action>
@@ -8503,7 +8503,7 @@
         </Action>
         <Action guid="7224">
             <Name>a_showUnitIcon</Name>
-            <Param>ui\pictures\tech_pic\unittypeicon\cia_preselected</Param>
+            <Param>ui\pictures\tech_pic\unittypeicon\saudi_vip_preselected</Param>
             <Param>kinghummer4</Param>
             <Param>prm=?</Param>
         </Action>
@@ -8773,7 +8773,7 @@
         </Action>
         <Action guid="7226">
             <Name>a_showUnitIcon</Name>
-            <Param>ui\pictures\tech_pic\unittypeicon\cia_preselected</Param>
+            <Param>ui\pictures\tech_pic\unittypeicon\saudi_vip_preselected</Param>
             <Param>king</Param>
             <Param>prm=?</Param>
         </Action>
