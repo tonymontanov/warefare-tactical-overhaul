@@ -37,6 +37,25 @@ inline void checkGrip(const Bytes& data,const string& id){
     }
     require(left&&right,id+" grip misses hand origin");
 }
+inline void checkHawk(const Bytes& data){
+    // Лучи через открытые каморы должны уйти вглубь минимум на 15 мм.
+    // На верхней позиции вместо торца каморы виден срез ствола.
+    for(int i=0;i<12;i++){
+        double a=i*6.283185307179586/12;
+        Point p={0,.10263*sin(a),-.03207+.10263*cos(a)};
+        auto inner=weaponSection(data,0,p);
+        p[1]+=.022*sin(a);
+        p[2]+=.022*cos(a);
+        auto rim=weaponSection(data,0,p);
+        require(!inner.empty() && !rim.empty(),"Hawk chamber");
+        auto tip=*max_element(rim.begin(),rim.end());
+        require(abs(tip-(i ? .2726 : .5463))<.001 &&
+                *max_element(inner.begin(),inner.end())<tip-.015,"Hawk recessed bore");
+    }
+    require(weaponSection(data,1,{.330,0,0}).empty(),"Hawk foregrip opening");
+    require(!weaponSection(data,1,{.372,0,-.020}).empty(),"Hawk foregrip");
+    require(weaponSection(data,1,{.195,0,.1005}).empty(),"Hawk bridge opening");
+}
 inline void checkMiniFix(const Bytes& data){
     // В проекции сбоку видны рамка приклада и просвет перед спуском.
     require(weaponSection(data,1,{-.181,0,.048}).empty(),"Q Mini Fix stock opening");
@@ -94,6 +113,7 @@ inline void checkSupportBoxes(const fs::path& root,const fs::path& game) {
         auto base=read(root/"models/other"/(donor+".mld"));
         auto frame=find(data,"FRAM")+16;
         require(data.substr(frame,64)==base.substr(find(base,"FRAM")+16,64),id+" grip frame");
+        if(id=="wto_mm1")checkHawk(data);
         if(id=="wto_qmf"){
             checkMiniFix(data);
             require(grips.count(id) && muzzleBox(id,data,old)==box,"Q Mini Fix M4 attachment and sight");

@@ -186,7 +186,10 @@ int wmain(int argc,wchar_t**argv){
         fs::create_directories(argv[3]);
         int number=0;
         for(auto& s:sheets)drawSheet(s,++number,argv[3]);
-        drawMiniFix(argv[3]);
+        drawDetail(argv[3],{"wto_qmf",L"Q Mini Fix",L""},"q-mini-fix.png",
+                   L"СО СТОРОНЫ ЗАТВОРА",L"СО СТОРОНЫ ПРИКЛАДА");
+        drawDetail(argv[3],{"wto_mm1",L"Hawk ММ-1",L""},"mm1.png",
+                   L"СО СТОРОНЫ СТВОЛА",L"СО СТОРОНЫ КРЫШКИ БАРАБАНА");
     }catch(const exception& e){cerr<<e.what()<<"\n";result=1;}
     GdiplusShutdown(token);
     return result;

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('all','m21','infantry_models','ordnance','support_variants','weapon_boxes','pmc_skin','allied_skin','delta_helmet','infantry_meshes','population','crew_poses','weapon_sheets')]
+    [ValidateSet('all','m21','infantry_models','ordnance','support_variants','weapon_boxes','pmc_skin','pmc_fabric','allied_skin','delta_helmet','infantry_meshes','population','crew_poses','weapon_sheets')]
     [string]$Mode='all',
     [string]$Basis=(Join-Path $PSScriptRoot '..\..\basis'),
     [string]$GameDir='D:\Games\Warfare',
@@ -21,11 +21,18 @@ try {
         $dest = if ($Write) { 'docs/research/weapons' } else { $temp }
         & $exe $Basis $GameDir $dest
         if($LASTEXITCODE){throw 'Weapon sheet render failed'}
-    } elseif ($Mode -notin 'population','crew_poses') {
+    } elseif ($Mode -notin 'population','crew_poses','pmc_fabric') {
         & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'models.cpp') -municode -lshlwapi -lbcrypt -o $exe
         if($LASTEXITCODE){throw 'Model build failed'}
         & $exe $Mode.ToLowerInvariant() $Basis $GameDir $action
         if($LASTEXITCODE){throw "Model check failed ($Mode)"}
+    }
+    if ($Mode -in 'all','pmc_fabric') {
+        $fabric=Join-Path $temp 'pmc_fabric.exe'
+        & $Zig c++ -std=c++17 -O1 -ffp-contract=off -Wall (Join-Path $PSScriptRoot 'pmc_fabric.cpp') -municode -lshlwapi -lbcrypt -lgdiplus -lgdi32 -o $fabric
+        if($LASTEXITCODE){throw 'PMC fabric build failed'}
+        & $fabric $action $Basis $GameDir $temp
+        if($LASTEXITCODE){throw 'PMC fabric check failed'}
     }
     if ($Mode -in 'all','population','crew_poses') {
         $people=Join-Path $temp 'population.exe'
@@ -42,6 +49,12 @@ try {
     }
 } finally {
     Pop-Location
+    $sources=Join-Path $temp 'textures\people'
+    if(Test-Path -LiteralPath $sources){
+        Get-ChildItem -LiteralPath $sources -File -Filter 'wto_pmc_*.dds' | Remove-Item
+        [IO.Directory]::Delete($sources)
+        [IO.Directory]::Delete((Join-Path $temp 'textures'))
+    }
     Get-ChildItem -LiteralPath $temp -File | Remove-Item
     [IO.Directory]::Delete($temp)
 }

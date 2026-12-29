@@ -118,49 +118,155 @@ struct SupportVariant: Ordnance {
         for(int x=-22;x<89;x+=15)tube(x,x+6,126,14,DARK,-71);
     }
 
-    // У барабана Hawk видны отдельные трубки и промежутки между ними.
-    // Внешний диаметр и высота оси связаны с положением верхней трубки.
+    // Hawk MM-1. База пропорций — профиль без ремня. Ось верхней
+    // каморы совпадает со стволом, обе рукоятки наклонены назад.
     void mm1(){
-        constexpr double z=-49, radius=96;
-        tube(-213,-181,z,118,DARK);
-        tube(-206,-202,z,119,BLACK);
-        tube(-192,-183,z,120,METAL);
-        tube(-187,-23,z,30,METAL);
-        tube(-46,-29,z,74,DARK);
-        for(int j=0;j<12;j++){
-            double a=6.28318530718*j/12,y=radius*sin(a),h=z+radius*cos(a);
-            tube(-184,-21,h,23,DARK,y,BLACK);
-            tube(-34,-20,h,24,METAL,y,BLACK);
-            tube(-20.2,-19,h,20,BLACK,y);
-            tube(-216,-210,h,11,BLACK,y);
+        constexpr double scale=635./594.; // длина образца и длина на фотографии в пикселях
+        constexpr double turn=6.283185307179586, axis=-93, pitch=96, bore=axis+pitch;
+        // Кромка и внутренняя стенка, чтобы на косых видах за ближней
+        // кромкой оставалась видна противоположная стенка канала.
+        auto hollow=[&](double back,double front,double y,double z,int sides){
+            parts.push_back(faces.size());
+            auto ringAt=[&](double x,double r){
+                Ring points;
+                for(int i=0;i<sides;i++){
+                    double a=turn*i/sides;
+                    points.push_back({x,y+r*cos(a),z+r*sin(a)});
+                }
+                return points;
+            };
+            auto last=ringAt(back,23.7);
+            auto band=[&](double x,double r,int shade,int radial){
+                auto next=ringAt(x,r);
+                for(int i=0;i<sides;i++){
+                    int k=(i+1)%sides;
+                    auto n=vertices.size();
+                    panel({last[i],last[k],next[k],next[i]},shade);
+                    if(radial)for(int j:{i,k,k,i}){
+                        double a=turn*j/sides;
+                        normals[n++]={0,float(radial*cos(a)),float(radial*sin(a))};
+                    }
+                }
+                last=next;
+            };
+            band(front-1,23.7,DARK,1);
+            band(front,22.9,METAL,0);
+            band(front,20/scale,EDGE,0);
+            band(front-21,20/scale,BLACK,-1);
+            panel(last,BLACK);
+        };
+        // Широкая крышка с кольцевым швом и двенадцатью винтами по ободу.
+        auto cover=[&](double x,double end,double r,double s,int shade){
+            span({x,0,axis},{end,0,axis},r,s,shade,40);
+        };
+        cover(-230,-226,115,119,METAL);
+        cover(-226,-185,119,119,DARK);
+        cover(-185,-181,117.5,117.5,BLACK);
+        cover(-181,-152,119,119,DARK);
+        cover(-152,-149,119,117,DARK);
+        const auto coverEnd=vertices.size();
+        for(int i=0;i<12;i++){
+            double a=turn*i/12;
+            if(i)hollow(-151,-31,pitch*sin(a),axis+pitch*cos(a),16);
+            else tube(-151,-31,bore,23.7,DARK);
+            auto at=[&](double r){return P{-163,r*sin(a),axis+r*cos(a)};};
+            span(at(117),at(120),4,3.8,DARK,8,BLACK);
         }
-        tube(-22,323,47,24,METAL,0,BLACK);
-        tube(313,322,47,25,DARK);
-        caseAt(-212,96,0,77,13,9,DARK);
-        profile({{-209,61},{-157,65},{-168,95},{-196,96}},20,BLACK);
-        tube(-220,145,98,15,DARK,0,GLASS,GLASS);
-        tube(-222,-191,98,18,BLACK);
-        tube(131,146,98,17,BLACK,0,GLASS);
-        for(double x:{-156.,42.,96.}){
-            tube(x,x+15,98,19,METAL);
-            caseAt(x,x+15,0,77,18,15,METAL);
+        tube(-246,-226,axis,18,DARK);
+        span({-249,0,axis},{-245,0,axis},15,18,METAL,20);
+        tube(-151,-16,axis,18,DARK);
+        // У литой рамы закруглён переход в скос под стволом. Окно для
+        // пальцев открыто снизу, вверху его край переходит в свод.
+        hollow(-32,225,0,bore,24);
+        tube(-32,57,bore,28,DARK);
+        auto frame=[&](double x,double foot,double w){
+            Ring r;
+            for(auto [y,z]:vector<array<double,2>>{{w,-3},{w-4,9},{4-w,9},{-w,-3},
+                {-w,foot+5},{5-w,foot},{w-5,foot},{w,foot+5}})
+                r.push_back({x*.001,y*.001,z*.001});
+            return r;
+        };
+        vector<Ring> bridge;
+        for(auto [x,z,w]:vector<array<double,3>>{
+            {-32,-106,16},{-20,-94,16},{18,-43,17},{24,-37,18},
+            {30,-34,19},{37,-34,19},{44,-37,19},{50,-45,19},{54,-54,19}})
+            bridge.push_back(frame(x,z,w));
+        join(bridge,DARK,-1,-1);
+        profile({{48,-53},{91,-54},{93,-46},{58,17},{48,14}},16,DARK);
+        // Задняя коробка, спусковой крючок и накатанная головка.
+        profile({{-315,-14},{-294,-29},{-228,-29},{-228,22},{-315,22}},16,DARK);
+        caseAt(-317,-224,0,22,18,3,METAL);
+        tube(-337,-311,1,9,METAL);
+        span({-369,0,1},{-366,0,1},11,13,RUBBER,16);
+        tube(-366,-332,1,13,RUBBER);
+        for(int i=0;i<7;i++)tube(-365+5*i,-363+5*i,1,13.4,DARK);
+        rod({-246,0,-27},{-242,0,-38},4,BLACK);
+        rod({-243,0,-37},{-235,0,-48},3.5,BLACK);
+        rod({-236,0,-47},{-230,0,-50},3,BLACK);
+        // Плавно скруглённые накладки на общей тонкой рамке.
+        auto handle=[&](double x,double z,double rake){
+            vector<Ring> grip;
+            for(auto [h,w,d]:vector<array<double,3>>{
+                {-47,20,15},{-45,25,18},{-40,27,19},{27,24,19},
+                {35,22,19},{42,16,18},{47,8,15},{48,6,12}}){
+                Ring section;
+                for(auto [u,v]:vector<array<double,2>>{{5-w,-d},{w-5,-d},{w,-d+5},{w,d-5},
+                    {w-5,d},{5-w,d},{-w,d-5},{-w,5-d}})
+                    section.push_back({(x+h*rake+u)*.001,v*.001,(z+h)*.001});
+                grip.push_back(section);
+            }
+            join(grip,RUBBER,-1,-1);
+            for(double s:{-1.,1.}){
+                profile({{x-41*rake-19,z-41},{x-41*rake+18,z-41},
+                    {x+26*rake+17,z+26},{x+36*rake+11,z+36},
+                    {x+38*rake,z+38},{x+36*rake-11,z+36},{x+26*rake-17,z+26}},1.4,BLACK,s*19);
+                for(double h:{-34.,17.}){
+                    double u=x+rake*h;
+                    span({u,19*s,z+h},{u,22*s,z+h},5.6,4.7,METAL,10);
+                    rod({u-3,22*s,z+h+2},{u+3,22*s,z+h-2},1,BLACK,6);
+                }
+            }
+        };
+        handle(-286,-63,.27);
+        handle(62,-82,.30);
+        // Верхняя тяга проходит в двух направляющих, между ней и
+        // барабаном остаётся узкий сквозной просвет.
+        tube(-259,102,48,12,DARK);
+        caseAt(-233,-178,0,27,26,6,DARK);
+        caseAt(-233,-166,0,48,15,16,DARK);
+        tube(-35,50,48,17,DARK);
+        caseAt(-34,49,0,31,16,8,DARK);
+        tube(49,102,48,14,DARK);
+        tube(-260,-234,48,13,DARK);
+        rod({-255,-21,40},{-255,12,40},6,METAL);
+        for(double s:{-1.,1.}){
+            rod({-208,s*12,32},{-208,s*27,32},5,METAL);
+            for(double x:{-305.,-291.,-239.})
+                rod({x,s*15,12},{x,s*17,12},3,BLACK,8);
+            for(double x:{-25.,-6.,15.,37.})
+                rod({x,s*14,31},{x,s*17,31},3,BLACK,8);
         }
-        // Литая рамка и наклонные накладки на рукоятках.
-        for(double y:{-28.,28.}){
-            profile({{-22,-19},{18,-58},{49,-60},{106,26},{98,74},{-17,71}},4,DARK,y);
-            for(double x:{2.,76.})rod({x,y-6,43},{x,y+6,43},5,BLACK);
-        }
-        caseAt(-272,-201,0,14,20,23,DARK,15);
-        strip({{-302,0,-103,21,15},{-301,0,-94,25,17},{-278,0,-42,20,17},
-               {-270,0,-26,20,16},{-270,0,-14,21,15},{-252,0,17,32,19}},RUBBER,-.32);
-        guard(-268,0,-40);
-        caseAt(44,110,0,18,24,18,DARK);
-        strip({{100,0,-94,25,17},{101,0,-87,27,19},{80,0,-16,23,19},
-               {74,0,13,28,21}},RUBBER,.25);
-        for(double y:{-18.,18.}){
-            profile({{84,-81},{116,-74},{98,-12},{62,-18}},3,METAL,y);
-            for(auto [x,h]:vector<pair<double,double>>{{82,-28},{98,-68},{-288,-67},{-274,-29}})
-                rod({x,y-4,h},{x,y+4,h},5,BLACK);
+        // Непрерывная развёртка вдоль ствола. Не растягиваем один
+        // фрагмент атласа на всю длину каждой грани цилиндра.
+        auto anchor=grips.at("wto_mm1");
+        for(size_t i=0;i<vertices.size();i++){
+            auto [x,y,z]=vertices[i];
+            int shade=int(uv[i][1]*8);
+            double v=(uv[i][1]*8-shade-.5)*.62;
+            if(abs(normals[i][0])<.01 && abs(normals[i][1])<.99999)
+                v=-.31*normals[i][2];
+            double u=.58+.92*x+.49*y+.08*z;
+            if(i<coverEnd){
+                // На плоском торце нужна собственная проекция. На ободе
+                // координата вдоль оси не должна зависеть от нормали.
+                double height=z-axis*.001;
+                bool end=abs(normals[i][0])>.99;
+                u=.5+(end?y:height+.31*y)*1.62;
+                v=end?height*3.2:(x+.19)*8.4;
+            }
+            uv[i]={float(u),float((shade+.5+v)/8)};
+            vertices[i]={float(scale*x+(1-scale)*anchor[0]*.001),float(scale*y),
+                         float(scale*z+(1-scale)*anchor[1]*.001)};
         }
     }
 

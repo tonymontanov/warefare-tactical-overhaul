@@ -93,17 +93,18 @@ struct Models {
     }
     void uniforms(bool pmc) const {
         map<string,Bytes> generated;
+        const Bytes donor=pmc?source("us_pmc_03",game):Bytes{};
         auto create=[&](string group,int i){
             string id=numbered(group,i);
             string file=id+".mld",rel="animations/new/skin/"+file;
             auto raw=source(id,game);
             Bytes out;
             if(pmc){
-                Contractor model(raw,i);
+                Contractor model(raw,i,donor);
                 out=model.encode();
                 if(model.cap){
                     auto lod="animations/new/skin/"+id+"_lod1.mld";
-                    verify(lod,Contractor(raw,i,true).encode(),!write||read(basis/lod)==raw);
+                    verify(lod,Contractor(raw,i,donor,true).encode(),!write||read(basis/lod)==raw);
                 }
             }else if(group=="wt_delta"&&i>=5){
                 out=helmet(generated.at(numbered(group,i==5?4:1)),false);
