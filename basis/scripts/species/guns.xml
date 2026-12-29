@@ -3716,7 +3716,7 @@
     <Cell ss:StyleID="s76"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="s74"><Data ss:Type="String">5:15</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">no</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">wto_air_40mm:400</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">ammo_40mm:400</Data></Cell>
     <Cell ss:StyleID="s97"><Data ss:Type="String">move</Data></Cell>
     <Cell><Data ss:Type="String">0.3</Data></Cell>
    </Row>

@@ -132,6 +132,7 @@ struct Body {
         auto n=pack(normal(points[1]-points[0],points[2]-points[0]));
         H start=H(p.p.size());
         for(auto a:points){p.p.push_back(pack(a));p.n.push_back(n);p.uv.push_back(paint.tex.at(shade));}
+        if(deck){deckFace(points,shade,start);mat=3;}
         for(size_t i=2;i<points.size();i++){
             p.faces.push_back({start,H(start+i-1),H(start+i)});p.material.push_back(mat);
         }
@@ -336,72 +337,40 @@ struct Body {
         }
         sights.push_back(muzzle);
     }
+    #include "huey_cabin.h"
+    #include "huey_guns.h"
     void huey(bool cannon){
-        box({.5,-.51,1.88},{1.97,.10,1.59},0);
-        box({.46,-1.23,1.12},{1.3,1.0,.085},7);
-        box({.57,-1.57,1.22},{.47,.40,.16},8);
-        tube({.59,-1.57,1.21},{.59,-1.57,1.77},.09,2);
-        for(double x:{.05,1.1})tube({x,-1.1,1.14},{.59,-1.57,1.57},.046,7);
+        // Под сдвижной дверью исходный корпус закрыт четырьмя гранями.
+        int removed=0;
+        for(size_t j=p.faces.size();j-->0;){
+            auto f=p.faces[j];
+            if(!all_of(f.begin(),f.end(),[&](H i){
+                auto [x,y,z]=p.p[i];
+                return x>-.45&&x<1.47&&y<-1.11&&z>1.25&&z<2.56;
+            }))continue;
+            p.faces.erase(p.faces.begin()+j);
+            p.material.erase(p.material.begin()+j);
+            removed++;
+        }
+        require(removed==4,"UH-1H door aperture");
+        deck=true;
+        station(cannon);
         Point pivot={.59,-1.57,cannon?1.664:1.817};
         auto start=p.p.size();
         tube({.59,-1.57,1.52},pivot,.102,2,10);
         detach(start,pivot,false);
-        if(cannon){
-            Vehicle donor(read(game/(mld+"tank_m163_base.mld")));
-            const auto& gun=donor.at("turret01");
-            Weapon w(false);
-            w.vertices=gun.p;w.faces=gun.faces;w.normals=gun.n;w.uv=gun.uv;
-            Texture t("../vehicle/tank_m163");
-            Point origin={.41,-1.59,1.57},muzzle={};
-            int n=0;
-            for(size_t i=0;i<gun.p.size();i++){
-                auto q=origin+unpack(gun.p[i]);
-                if(gun.p[i][0]>1.75){muzzle=muzzle+q;n++;}
-                w.vertices[i]=pack(q);
-            }
-            transfer(w,t);require(n>2,"M163 muzzle");sights.push_back(muzzle*(1./n));
-            box({.07,-1.02,1.49},{.69,.55,.65},4);
-            tube({.12,-1.04,1.82},{.38,-1.55,1.75},.124,2);
-            box({.422,-1.92,1.756},{.486,.019,.205},7);
-            for(double z:{1.667,1.849})box({.422,-1.933,z},{.498,.021,.022},3);
-            for(int i=0;i<6;i++)box({.255+i*.063,-1.941,1.777},{.027,.013,.081},1);
-            for(double x:{.218,.622})for(double z:{1.679,1.838})
-                tube({x,-1.94,z},{x,-1.955,z},.014,2,6);
-            for(double y:{-1.727,-1.456}){
-                tube({.542,y,1.718},{.95,y,1.71},.068,7,10);
-                tube({.893,y,1.71},{.936,y,1.71},.071,3,10);
-            }
-        }else{
-            // М40: ствольная коробка, рукоятки, лоток подачи, прицел и дульная втулка.
-            box({.63,-1.57,1.81},{.61,.21,.23},7);
-            box({.63,-1.57,1.94},{.53,.22,.043},2);
-            for(double s:{-1.,1.}){
-                tube({.39,-1.57,1.83},{.26,-1.57+s*.13,1.83},.024,2);
-                tube({.26,-1.57+s*.13,1.73},{.26,-1.57+s*.13,1.91},.031,0);
-                box({.64,-1.57+s*.11,1.84},{.37,.018,.047},1);
-            }
-            tube({.91,-1.57,1.84},{1.33,-1.57,1.84},.044,1,12);
-            tube({1.27,-1.57,1.84},{1.39,-1.57,1.84},.06,2,12);
-            tube({1.39,-1.57,1.84},{1.393,-1.57,1.84},.041,0,12);
-            box({.53,-1.57,2.025},{.045,.073,.131},1);
-            box({.53,-1.57,2.092},{.054,.118,.024},2);
-            box({.891,-1.57,1.987},{.036,.025,.052},2);
-            box({.61,-1.692,1.839},{.232,.026,.076},1);
-            box({.587,-1.709,1.839},{.115,.018,.027},3);
-            for(double x:{.38,.476,.772,.855})for(double z:{1.742,1.892})
-                tube({x,-1.662,z},{x,-1.684,z},.014,3,6);
-            for(double x:{.934,.964,.994,1.024})tube({x,-1.57,1.84},{x+.014,-1.57,1.84},.052,2,10);
-            for(double y:{-1.71,-1.43}){
-                tube({.545,y,1.55},{.545,y,1.786},.025,7,6);
-                tube({.545,y,1.786},{.545,-1.571,1.786},.034,3,8);
-            }
-            tube({.59,-1.57,1.534},{.59,-1.57,1.615},.121,3,10);
-            box({.67,-1.30,1.73},{.42,.3,.33},4);
-            box({.67,-1.30,1.90},{.44,.32,.045},8);
-            for(int i=0;i<6;i++)box({.67,-1.30+i*.05,1.94},{.12,.04,.05},18);
-            sights.push_back({1.393,-1.57,1.84});
-        }
+        hueyGun(cannon);
         detach(start,pivot,true);
+        // Граница по Y на всём секторе. При повороте вправо внутрь может
+        // зайти казённая часть, при повороте влево — конец ствола (до 15°).
+        double limit=-.925;
+        for(size_t j=0;j<p.faces.size();j++)if(p.material[j]==3)
+            for(auto i:p.faces[j])if(p.uv[i][1]<.5)limit=min(limit,double(p.p[i][1]));
+        for(auto q:moving.back().p){
+            double rear=hypot(min(0.f,q[0]),q[2]),side=max(0.f,q[1]);
+            double reach=max(hypot(rear,side),side+sin(pi/12)*hypot(q[0],q[2]));
+            require(pivot[1]+reach<limit,"UH-1 operator clearance");
+        }
     }
     void rotor(){
         // Четыре лопасти в локальной системе land_blade01. Центр совпадает
@@ -941,6 +910,36 @@ Bytes installMounts(const Vehicle& source,const Body& body){
             shift(at);U pos=get(b,at);put(b,pos+4,pos+8);
         }
     }
+    if(body.deck){
+        // Четвёртый материал получает собственные Texture и SpecularMap.
+        // Маска, степень и сила блика остаются штатными.
+        auto name=[&](string path){
+            U pos=labelPtr;
+            b.replace(pos,path.size(),path);
+            labelPtr+=U(path.size())+1;
+            return pos;
+        };
+        U diffuse=name("vehicle\\wto_huey_station.tga");
+        U spec=name("vehicle\\wto_huey_station_spec.tga");
+        U old=get(src,52),table=(labelPtr+3)&~3u,added=table+8+24*3;
+        U shader=added+24,base=get(src,old+20),cursor=shader+56;
+        require(source.materialCount==3&&get(src,base+4)==3,"UH-1 material slots");
+        expect(src,base+8,"MSASSMPL");expect(src,base+40,"MSASSPMP");
+        b.replace(table,80,src,old,80);
+        put(b,52,table);put(b,table+4,U(4));
+        b.replace(added,24,src,old+8,24);put(b,added+12,shader);
+        b.replace(shader,56,src,base,56);
+        for(U offset:{20,52}){
+            U opt=get(src,base+offset),len=8+16*get(src,opt+4);
+            U value=get(src,opt+20);
+            expect(src,value,"STROSTRF");
+            require(cursor+len+12<=oldFrames+8+92*n,"UH-1 shader space");
+            b.replace(cursor,len,src,opt,len);put(b,shader+offset,cursor);
+            put(b,cursor+20,cursor+len);cursor+=len;
+            b.replace(cursor,12,src,value,12);put(b,cursor+8,offset==20?diffuse:spec);
+            cursor+=12;
+        }
+    }
     if(body.kiowaCrew){
         // На Kiowa заняты оба материала винтов. Копируем простой шейдер
         // неподвижной лопасти в пятый слот, сохраняя исходные 0..3.
@@ -1084,7 +1083,13 @@ void build(string id,int variant,const Paint& paint){
                 textures.push_back("people/us_tank_crew");
                 require(mesh::paint(Vehicle(b))==textures,"Kiowa materials");
             }
-            if(huey)moveFrame(b,"Object01",true);
+            if(huey){
+                moveFrame(b,"Object01",true);
+                material+="\r\nwto_huey_station simple/tex_color_mask_specular_map\r\n"
+                          "Texture = vehicle/wto_huey_station\r\nSpecularMap = vehicle/wto_huey_station_spec\r\n"
+                          "MaskColor={1,1,1,0}\r\nSpecularPower=40\r\nSpecularIntensity=1\r\n.\r\n";
+                require(mesh::paint(Vehicle(b)).at(3)=="vehicle/wto_huey_station","UH-1 material");
+            }
         }
         for(size_t i=0;i<body.sights.size();i++){
             auto a=body.sights[i];ostringstream line;
@@ -1188,10 +1193,14 @@ void orthographicOH6(){
     }
     sheet.write(fs::path("docs/research/vehicles/oh6-views.png"));
 }
-void run(){
+#include "huey_finish.h"
+void run(bool hueyOnly){
+    huey::finish();
     Paint kiowa("vertolet_kiowa"),huey("vertolet_uh1h"),oh("");
-    build("kiowa_sdmr",0,kiowa);build("kiowa_m249",1,kiowa);
+
     build("uh1h_m61",1,huey);build("uh1h_m40",0,huey);
+    if(hueyOnly)return;
+    build("kiowa_sdmr",0,kiowa);build("kiowa_m249",1,kiowa);
     emit("textures/vehicle/wto_oh6_livery.dds",livery(false));
     emit("textures/vehicle/wto_oh6_livery_burn.dds",livery(true));
     emit("textures/vehicle/wto_oh6_livery_spec.dds",livery(false,true));
@@ -1208,8 +1217,9 @@ int main(int argc,char** argv){
                 {"oh6_attack",L"OH-6 (пулемет, НУРС)"}});
             return 0;
         }
-        mesh::require(argc==2&&(std::string(argv[1])=="write"||std::string(argv[1])=="verify"),"aviation write|verify|preview");
+        bool hueyOnly=argc==3&&std::string(argv[2])=="huey";
+        mesh::require((argc==2||hueyOnly)&&(std::string(argv[1])=="write"||std::string(argv[1])=="verify"),"aviation write|verify [huey] | preview");
         mesh::air::writeFiles=std::string(argv[1])=="write";
-        mesh::air::run();return 0;
+        mesh::air::run(hueyOnly);return 0;
     }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 1;}
 }

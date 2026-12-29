@@ -1013,8 +1013,8 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s82"><Data ss:Type="String">wto_air_762</Data></Cell>
-    <Cell><Data ss:Type="String">7,62×51</Data></Cell>
-    <Cell><Data ss:Type="String">Патроны калибра 7,62 мм для бортовых пулемётов OH-6</Data></Cell>
+    <Cell><Data ss:Type="String">7.62x51</Data></Cell>
+    <Cell><Data ss:Type="String">Патроны калибра 7.62x51 </Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="String">Стандартные патроны.&#10;Эффективны против пехоты и лёгкой техники.</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Условный вес одной единицы: %s&#10;Нажми на кнопку, чтобы запретить использование данной амуниции.</Data></Cell>
    </Row>

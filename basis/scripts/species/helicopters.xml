@@ -2361,7 +2361,7 @@
     <Cell ss:StyleID="s70"><Data ss:Type="String">infantry,light_vehicle</Data></Cell>
     <Cell ss:StyleID="s70"/>
     <Cell><Data ss:Type="String">wto_huey_m40,uh1v_flare</Data></Cell>
-    <Cell ss:StyleID="s72"><Data ss:Type="String">wto_air_40mm:400,light_flare:60</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">ammo_40mm:400,light_flare:60</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">200</Data></Cell>
     <Cell ss:StyleID="s70"><Data ss:Type="Number">1300</Data></Cell>

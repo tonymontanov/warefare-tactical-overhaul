@@ -205,9 +205,16 @@ int run(int argc,char** argv){
     if(argc==2 && string(argv[1])=="preview"){preview("basis/textures/ui/pictures");return 0;}
     bool cars=argc==3 && string(argv[2])=="cars";
     bool t55=argc==3 && string(argv[2])=="t55";
-    require((argc==2 || cars || t55) && (string(argv[1])=="write" || string(argv[1])=="verify"),"vehicle_cards write|verify [cars|t55]");
+    bool huey=argc==3 && string(argv[2])=="huey";
+    require((argc==2 || cars || t55 || huey) && (string(argv[1])=="write" || string(argv[1])=="verify"),"vehicle_cards write|verify [cars|t55|huey]");
     writeCards=string(argv[1])=="write";
     fs::path out="basis/textures/ui/pictures";
+    auto hueyCards=[&](){
+        // У транспортных машин общая карточка и контур экипажа.
+        for(string id:{"uh1h","uh1v"})card("vertolet_"+id,"vertolet_uh1h",out);
+        for(string id:{"m61","m40"})card("vertolet_huey_"+id,"wto_uh1h_"+id,out);
+    };
+    if(huey){hueyCards();return 0;}
     if(!cars){
         for(string id:{"sw_tank_t55a","sw_tank_t55mv"})card(id,id,out);
         if(t55){cout<<"T-55 cards OK"<<endl;return 0;}
@@ -229,7 +236,7 @@ int run(int argc,char** argv){
         card(id+suffix,id+suffix,out);
     for(string id:{"car_landrover110","car_btr60","car_hummer_woodland","car_condor"})card(id,id,out);
     for(string id:{"sdmr","m249"})card("vertolet_kiowa_"+id,"wto_kiowa_"+id,out);
-    for(string id:{"m61","m40"})card("vertolet_huey_"+id,"wto_uh1h_"+id,out);
+    hueyCards();
     card("vertolet_oh6_base","wto_oh6_transport",out);
     card("vertolet_oh6_mg","wto_oh6_mg",out);
     card("vertolet_oh6_nurs","wto_oh6_attack",out);

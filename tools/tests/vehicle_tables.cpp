@@ -412,7 +412,8 @@ void checkVehicles(fs::path root) {
         require(abs(stod(air(id,23))-1.15*stod(air("vertolet_apache_"+mode,23)))<1e-6,id+" vision");
         for(auto& a:items(air(id,34))) if(a!="light_flare") {
             require(a.find("wto_lb_")==0 && abs(stod(ammo(a,14))-1.15*stod(ammo(a.substr(7),14)))<1e-6,id+" "+a);
-            ammoNames(a,2);
+            for(int col=2;col<=5;col++)
+                require(ammoNames(a,col)==ammoNames(a.substr(7),col),a+" stock text");
         }
     }
     for(auto [id,donor]:map<string,string>{{"wto_air_m134","wto_mg_m134"},{"wto_air_m40","gl_mk19"},
@@ -429,15 +430,22 @@ void checkVehicles(fs::path root) {
             {"wto_air_40mm","ammo_40mm"}}) {
         for(int col:{4,10,22,43,44,45,46,47,48})
             require(ammo(id,col)==ammo(donor,col),id+" damage/recharge");
-        for(int col:{2,3,4,5}) ammoNames(id,col);
+        for(int col:{2,3,4,5}) {
+            auto text=ammoNames(id,col);
+            if(id=="wto_air_762")require(text==ammoNames(donor,col),id+" stock text");
+        }
         if(id!="wto_air_40mm") {
             xp(ammo(id,4),2);
             auto range=ammo("missile_hydra70",14);
             require(ammo(id,13)=="5" && ammo(id,14)==range && ammo(id,21)=="line",id+" range");
         }
     }
-    require(ammo("wto_air_40mm",21)=="low_parabola" && ammo("wto_air_40mm",11)=="0" &&
-            ammo("wto_air_40mm",12)=="10","M40 trajectory");
+    // Прежний ID остаётся для сохранений. У нового борта и его оружия общий запас с Mk 19.
+    const string grenades=guns("gl_mk19",18);
+    require(grenades=="ammo_40mm:400" && guns("wto_air_m40",18)==grenades &&
+            air("vertolet_huey_m40",34)==grenades+",light_flare:60" &&
+            cars("car_hummer_40mm",39)==grenades+",heavy_sg:16" &&
+            tanks("tank_m113_40mm_base",39)==grenades+",heavy_sg:8","M40 shared ammunition");
     for(string id:{"kiowa_sdmr","kiowa_m249","oh6_mg","oh6_nurs","huey_m40","huey_m61"}) {
         auto heli="vertolet_"+id;
         bool kiowa=id.rfind("kiowa_",0)==0;
