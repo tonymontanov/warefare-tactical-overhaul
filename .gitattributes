@@ -22,3 +22,6 @@ basis/materials/models/buildings/beng12_greenhouse.mats -text whitespace=cr-at-e
 # Генераторы Бенгази записывают эти файлы с LF и сверяют результат с репозиторием.
 tools/editor/beng12_houses.inc text eol=lf
 basis/spawns/beng12.triggers text eol=lf
+
+# Конечные табуляции разделяют пустые столбцы таблицы меню.
+basis/scripts/ui/MainMenuCorner.txt text eol=crlf whitespace=-blank-at-eol

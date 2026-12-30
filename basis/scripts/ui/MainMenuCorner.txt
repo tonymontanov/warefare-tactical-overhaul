@@ -1,0 +1,125 @@
+name	type	region	link	tip	property	value
+		 444, 176, 801, 601	left|right|top|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+Background	animated_widget	 0, 0, 801, 601	left|right|top|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	mainmenu.bik
+					enabled	true
+WtoTitle	widget	 0, 0, 801, 601	left|right|top|bottom		
+					enabled	false
+					scaled	false
+					image	wto_menu_logo.tga
+MainMenu	widget	 444, 176, 801, 601	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	mainmenu\otkrivalka.tga
+Panelka	widget	 703, 176, 800, 601	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image	mainmenu\balka.tga
+GameCampaignButton	button	 444, 236, 740, 296	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\game_campaign_n.tga
+					image_selected	mainmenu\game_campaign_o.tga
+					image_pressed	mainmenu\game_campaign_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+GameSkirmisButton	button	 444, 296, 740, 356	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\game_skirmish_n.tga
+					image_selected	mainmenu\game_skirmish_o.tga
+					image_pressed	mainmenu\game_skirmish_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+CampaignContinueButton	button	 444, 236, 740, 296	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\campaign_continue_n.tga
+					image_selected	mainmenu\campaign_continue_o.tga
+					image_pressed	mainmenu\campaign_continue_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+CampaignNewButton	button	 444, 296, 740, 356	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\campaign_new_n.tga
+					image_selected	mainmenu\campaign_new_o.tga
+					image_pressed	mainmenu\campaign_new_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+CampaignLoadrButton	button	 444, 356, 740, 416	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\campaign_load_n.tga
+					image_selected	mainmenu\campaign_load_o.tga
+					image_pressed	mainmenu\campaign_load_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+BackButton	button	 444, 416, 740, 476	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\game_back_n.tga
+					image_selected	mainmenu\game_back_o.tga
+					image_pressed	mainmenu\game_back_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+MainCreditsButton	button	 444, 416, 740, 476	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\main_credits_n.tga
+					image_selected	mainmenu\main_credits_o.tga
+					image_pressed	mainmenu\main_credits_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+MainGameButton	button	 444, 236, 740, 296	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\main_game_n.tga
+					image_selected	mainmenu\main_game_o.tga
+					image_pressed	mainmenu\main_game_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+MainOptionsButton	button	 444, 296, 740, 356	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\main_options_n.tga
+					image_selected	mainmenu\main_options_o.tga
+					image_pressed	mainmenu\main_options_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
+MainProfileButton	button	 444, 356, 740, 416	right|bottom			
+					tooltip_type	simple
+					enabled	true
+					scaled	false
+					image_normal	mainmenu\main_profile_n.tga
+					image_selected	mainmenu\main_profile_o.tga
+					image_pressed	mainmenu\main_profile_p.tga
+					sound_selected	ui\over3.wav
+					sound_pressed	ui\click2.wav
+					mode	normal
