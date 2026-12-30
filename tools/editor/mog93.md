@@ -1,16 +1,18 @@
 # Сборка и проверка «Могадишо 93»
 
+Перед выполнением команд задайте [рабочие каталоги](../../AGENTS.md#рабочие-каталоги) в PowerShell из корня мода.
+
 Из корня мода выполните в Windows PowerShell одну из команд.
 
 ```powershell
 # Проверить сохранённые ресурсы, сценарий, озвучку и составы отрядов
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode Test
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode Test -Zig $Zig
 
 # Пересобрать в памяти и сравнить с каждым из 14 файлов в basis
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode Build
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode Build -Zig $Zig -Base $GameBasis
 
 # Сохранить результат в отдельную папку для просмотра
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode Build -Write -OutputRoot "$env:TEMP\mog93-review"
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode Build -Zig $Zig -Base $GameBasis -Write -OutputRoot "$env:TEMP\mog93-review"
 ```
 
 Сценарий компилирует C++17 через Zig 0.14 для Windows x64 в отдельной временной папке.
@@ -20,7 +22,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/mog93.ps1 -Mode
 Build читает из мода исходные карты region1, missionN2, mission_airport, mission11a,
 таблицы отрядов и бойцов и триггеры mog93. Параметр `-Base` указывает папку
 `basis` с рельефом region1 и mission11a, моделями lbox, травой и картой её тона.
-По умолчанию это `D:\Games\Warfare\basis`. Отсутствие нужных моделей может повлиять
+В примерах это `$GameBasis`. Отсутствие нужных моделей может повлиять
 на размещение домов и оценку количества укрытий.
 
 Без `-Write` отличия от файлов на диске завершают проверку с ошибкой. С `-Write`
@@ -49,7 +51,7 @@ Build читает из мода исходные карты region1, missionN2,
 ## Брифинг и схема высот
 
 Запустите tools/editor/map-art.ps1. Режим All сверяет карту брифинга TGA
-побайтно, обзор и схему высот PNG по каждому пикселю. Для записи укажите
+побайтно, а обзор и схему высот — по SHA-256 пикселей. Диагностические PNG записываются в `.wto-local/maps`. В текущей расстановке отсутствует mog100_base, поэтому доступна отдельная сверка рельефа через `-Mode Relief`. Для записи укажите
 -Write и -Root с путём к отдельной копии, содержащей basis/spawns/mog93.spawn
 и basis/mog93.land.vt. Параметр -Terrain меняет путь к поверхности относительно
 этой копии. Режимы -Mode Briefing и -Mode Relief доступны по отдельности.

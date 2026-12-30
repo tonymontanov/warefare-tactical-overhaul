@@ -182,7 +182,8 @@ void preview(fs::path basis,fs::path tmp){
         render(page,3,i,data,anim,1.21,2090,focus);
     }
     CLSID png={0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0,0,0xf8,0x1e,0xf3,0x2e}};
-    require(page.Save(L"docs/research/pmc.png",&png,nullptr)==Ok,"pmc.png");
+    fs::create_directories(".wto-local/people");
+    require(page.Save(L".wto-local/people/pmc.png",&png,nullptr)==Ok,"pmc.png");
 }
 }
 int wmain(int argc,wchar_t** argv){

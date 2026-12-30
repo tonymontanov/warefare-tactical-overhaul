@@ -5,7 +5,9 @@ description: Создание, доработка и визуальная про
 
 # Оружие пехоты Warfare
 
-Работай из корня проекта с учётом AGENTS.md. Используй C++17 для генераторов и тестов, PowerShell для сборки. Прочитай `tools/editor/MODELS.md`, `docs/research/weapons/README.md` и принципы в `docs/research/R12_allied_models.md`. Посмотри исходную модель на листе нужной группы.
+Перед выполнением команд задайте [рабочие каталоги](../../../AGENTS.md#рабочие-каталоги) в PowerShell из корня мода.
+
+Работай из корня проекта с учётом AGENTS.md. Используй C++17 для генераторов и тестов, PowerShell для сборки. Прочитай `tools/editor/MODELS.md`, `docs/gallery/README.md` и `docs/research/unit_catalog.md`. Посмотри исходную модель на листе нужной группы.
 
 ## 1. Определи, какая сетка появляется у бойца
 
@@ -32,11 +34,11 @@ description: Создание, доработка и визуальная про
 Перед записью проверь список всех файлов выбранного режима и изменения коллег. Для генерации добавляй `-Write` только к нужному режиму из MODELS.md. Например, для семейства Firearm используй `infantry_models`, для М-60 и отдельных гранатомётов — `support_variants`. Проверь LBOX отдельно в `weapon_boxes`, если он создаётся там.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/models.ps1 -Mode all
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/models.ps1 -Mode weapon_sheets -Write
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/models.ps1 -GameDir $GameDir -Zig $Zig -Mode all
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/models.ps1 -GameDir $GameDir -Zig $Zig -Mode weapon_sheets -Write
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/validate.ps1
 ```
 
-Открой изменённые PNG в `docs/research/weapons`. Сверь профиль и оба косых ракурса с фотографиями. Проверь отсутствие висящих деталей, пересечений, тёмных граней, пропавшего магазина и лишней оптики. При ошибке исправь генератор и повтори цикл. Сверь хеши защищённых ресурсов и проверь diff, включая новые файлы.
+Открой изменённые PNG в `docs/gallery/weapons`. Сверь профиль и оба косых ракурса с фотографиями. Проверь отсутствие висящих деталей, пересечений, тёмных граней, пропавшего магазина и лишней оптики. При ошибке исправь генератор и повтори цикл. Сверь хеши защищённых ресурсов и проверь diff, включая новые файлы.
 
-Установи принятые игровые правки по AGENTS.md через `play.ps1 -DryRun` и `-NoLaunch`. Повтори проверку с `-Basis D:\Games\Warfare\basis`. Передай автору листы и короткую проверку в игре. В движении и при стрельбе проверить обе ладони, положение у плеча, вспышку, смену оружия и LOD. Отдельно назови непроверенные ситуации. Визуальную приёмку подтверждает автор.
+Установи принятые игровые правки по AGENTS.md через `tools/native/play.ps1 -GameDir $GameDir -DryRun` и `-NoLaunch`. Повтори проверку с `-Basis $GameBasis`. Передай автору листы и короткую проверку в игре. В движении и при стрельбе проверить обе ладони, положение у плеча, вспышку, смену оружия и LOD. Отдельно назови непроверенные ситуации. Визуальную приёмку подтверждает автор.

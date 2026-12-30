@@ -173,7 +173,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="65" x:FullColumns="1"
+  <Table ss:ExpandedColumnCount="15" ss:ExpandedRowCount="63" x:FullColumns="1"
    x:FullRows="1" ss:StyleID="s62">
    <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="252"/>
    <Column ss:StyleID="s62" ss:Width="129"/>
@@ -412,12 +412,6 @@
     <Cell ss:StyleID="s77"><Data ss:Type="String">US Army Special Forces Green Berets — four operators: Javelin ATGM, MM-1 grenade launcher, M99 sniper rifle and M249. All except the machine gunner also carry M16. Maximum special forces skills. Can drive light ground vehicles.</Data></Cell>
    </Row>
    <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">wto_kit_rangers</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Комплект: школа рейнджеров</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">Комплект улучшения, а не боевой отряд. Перетащите его в боевую группу: при выходе в бой одно отделение морской пехоты из ваших сил станет рейнджерами, сохранив командира, позывной и опыт. Если подходящего отделения нет, командные очки вернутся.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">An upgrade kit, not a combat unit. Drag it into your battle group: when the mission starts, one marine infantry squad of yours becomes rangers, keeping its commander, callsign and experience. If there is no suitable squad, the command points are refunded.</Data></Cell>
-   </Row>
-   <Row ss:StyleID="s73">
     <Cell ss:StyleID="s74"><Data ss:Type="String">us_green_berets_group</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Группа зеленых беретов</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Небольшая группа «Зелёных беретов», специализирующаяся на глубинной разведке и диверсиях. Четыре бойца с бесшумными винтовками, пистолетами M9, зарядами C4, осколочными и дымовыми гранатами. Высокая маскировка и точность на средней дистанции. Могут управлять лёгкой наземной техникой.</Data></Cell>
@@ -474,12 +468,7 @@
     <Cell ss:StyleID="s71"><Data ss:Type="String">Полевые инженеры, сапёрный взвод. Главная сила - в обнаружении и обезвреживании вражеских минных заграждений, а также в установке собственных. Несут не только противопехотные и противотанковые мины, но и несколько зарядов Си-4 с радиодетонатором. Могут управлять лёгкой наземной техникой.</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="String">Field engineers make a sapper unit. It is the main force spotting and disarming enemy minefields, and also placing their own. Besides anti-personnel and anti-tank mines, they carry a number of C4 charges with remote detonator. They can drive light ground vehicles.</Data></Cell>
    </Row>
-   <Row ss:StyleID="s73">
-    <Cell ss:StyleID="s74"><Data ss:Type="String">us_bunker_team</Data></Cell>
-    <Cell ss:StyleID="s75"><Data ss:Type="String">Противобункерная команда</Data></Cell>
-    <Cell ss:StyleID="s71"><Data ss:Type="String">При виде укреплённого дома пехотный командир обычно интересуется, скоро ли подойдут танки. У этой команды другой вопрос — где ближайший вход? В тесных комнатах и коридорах её дробовики особенно убедительны.</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="String">Assault team for clearing fortifications and buildings. Three troopers with Striker shotguns, RPO rocket launchers, C4 charges, frag and smoke grenades. High survivability and melee skill, moderate speed. Can drive light vehicles.</Data></Cell>
-   </Row>   <Row ss:StyleID="s66">
+   <Row ss:StyleID="s66">
     <Cell ss:StyleID="s67"><Data ss:Type="String">us_delta_01_engineer</Data></Cell>
     <Cell ss:StyleID="s75"><Data ss:Type="String">Сапёры</Data></Cell>
     <Cell ss:StyleID="s71"><Data ss:Type="String">Первым к незнакомой двери в «Дельте» подходит сапёр. От его решения зависит, войдёт ли группа тихо или вместе с дверью. По дороге к объекту он заодно проверит, что неприятель оставил под ногами.</Data></Cell>

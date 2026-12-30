@@ -1,29 +1,9 @@
-# Резервные копии, созданные вручную (правила CLAUDE.md: в репозиторий не коммитить)
+# Резервные копии
 *.bak_*
 
-# Local copies of installers supplied with the user's game
+# Локальные установщики и рабочие файлы
 /Prerequisites/local/
 /wto_log.txt
 /notes.md
 /.wto-local/
-
-# Локальные листы сравнения из генераторов моделей
-/docs/research/humans/allies_*.png
-/docs/research/humans/enemies_*.png
-/docs/research/weapons/launchers.png
-/docs/research/weapons/machineguns.png
-/docs/research/weapons/rifles.png
-/docs/research/weapons/snipers.png
-/docs/research/vehicles/allies.png
-/docs/research/vehicles/car_hummer_m134.png
-/docs/research/vehicles/hmmwv_woodland_btr60.png
-/docs/research/vehicles/kiowa-huey.png
-/docs/research/vehicles/oh6.png
-/docs/research/vehicles/oh6-views.png
-/docs/research/vehicles/scud.png
-/docs/research/vehicles/tank_m113_m134.png
-/docs/research/vehicles/vehicle_cards.png
-/docs/research/population_civil.png
-/docs/research/population_combat.png
-/docs/research/population_detail.png
-/docs/research/population_grip.png
+/basis/userexec.lua

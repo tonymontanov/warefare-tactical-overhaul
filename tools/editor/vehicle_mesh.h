@@ -62,7 +62,7 @@ struct Vehicle {
         require(pos<src.size(),"name offset");
         return src.substr(pos,src.find('\0',pos)-pos);
     }
-    explicit Vehicle(const Bytes& data):src(data){
+    explicit Vehicle(const Bytes& data,bool omitHiddenCrew=false):src(data){
         expect(src,0,"MLMS");
         U dir=get(src,48);
         expect(src,dir,"VLAR");
@@ -72,6 +72,8 @@ struct Vehicle {
             expect(src,slot,"MSPCSTRF");expect(src,slot+12,"TRLT");
             Part v;
             v.slot=slot;v.name=labelAt(slot+8);
+            // В DPV у отключённых фигур остались массивы при нулевом числе вершин.
+            if(omitHiddenCrew&&v.name.rfind("dead_man",0)==0&&get(src,slot+16)==0)continue;
             auto tags=blocks(slot);
             auto pos=[&](string tag){return get(src,tags.at(tag));};
             v.p=arrayAt<V>(pos("POST"));v.n=arrayAt<V>(pos("VNRM"));

@@ -46,13 +46,14 @@ struct CardCamera {
 };
 struct GroundHit { const Part* part=nullptr; Point position{}; };
 inline void drawGround(Graphics& g,const Vehicle& v,int left,int top,int w,int h,double angle,double tilt,double margin=.94,
-                       const set<string>* visible=nullptr,const CardCamera* camera=nullptr,vector<GroundHit>* hits=nullptr) {
+                       const set<string>* visible=nullptr,const CardCamera* camera=nullptr,vector<GroundHit>* hits=nullptr,bool useSlots=false) {
     vector<Texture> tex;
     for(auto name:paint(v))tex.emplace_back("../"+name);
     // У Т-55 ствол пушки и пулемёт названы одинаково (turret01).
     map<U,Mat> slots;
-    auto world=locations(v,hits?&slots:nullptr);
-    auto matrix=[&](const Part& part){return hits?slots.at(part.slot):world.at(part.name);};
+    useSlots=useSlots||hits;
+    auto world=locations(v,useSlots?&slots:nullptr);
+    auto matrix=[&](const Part& part){return useSlots?slots.at(part.slot):world.at(part.name);};
     if(camera){angle=camera->yaw;tilt=camera->tilt;}
     double c=cos(angle),s=sin(angle),ct=cos(tilt),st=sin(tilt);
     double cr=camera?cos(camera->roll):1,sr=camera?sin(camera->roll):0;

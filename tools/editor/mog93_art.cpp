@@ -2,6 +2,7 @@
 #include "mog93_sizes.h"
 #include "raster.h"
 #include <gdiplus.h>
+#include <wincrypt.h>
 #include <iomanip>
 #include <tuple>
 
@@ -217,7 +218,7 @@ Image relief(const Bytes& data){
     }
     return im;
 }
-void png(Image im,fs::path path,bool write){
+void png(Image im,fs::path path,bool write,const char* expected){
     for(auto& c:im.pixels)c=rgb(c);
     using namespace Gdiplus;
     if(write){
@@ -226,6 +227,16 @@ void png(Image im,fs::path path,bool write){
         CLSID encoder={0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0,0,0xf8,0x1e,0xf3,0x2e}};
         REQUIRE(bm.Save(path.c_str(),&encoder,nullptr)==Ok);
     }
+    // Сверяем пиксели эталона независимо от кодировщика PNG и локальных превью.
+    REQUIRE(im.w==1024&&im.h==1024);
+    BYTE digest[32];
+    DWORD size=sizeof digest;
+    REQUIRE(CryptHashCertificate2(L"SHA256",0,nullptr,(const BYTE*)im.pixels.data(),
+                                 DWORD(im.pixels.size()*sizeof(Color)),digest,&size));
+    ostringstream hash;
+    for(DWORD i=0;i<size;++i)hash<<hex<<setw(2)<<setfill('0')<<int(digest[i]);
+    cout<<path.filename()<<" SHA256="<<hash.str()<<endl;
+    if(!write){REQUIRE(hash.str()==expected);return;}
     Bitmap ref(path.c_str());
     REQUIRE(ref.GetWidth()==im.w&&ref.GetHeight()==im.h);
     Rect rect(0,0,im.w,im.h);BitmapData b{};
@@ -260,10 +271,10 @@ void run(int argc,wchar_t**argv){
     readLabels(argv[1]);fs::current_path(argv[2]);
     auto terrain=load(argv[3]);
     wstring mode=argv[4];bool write=wstring(argv[5])==L"write";
-    if(mode!=L"Briefing")png(relief(terrain),"docs/research/maps/mog93_relief.png",write);
+    if(mode!=L"Briefing")png(relief(terrain),".wto-local/maps/mog93_relief.png",write,"230d328538b4230606316c6b37842b4b2964b2970e0bdf0df15f9036974cc67c");
     if(mode!=L"Relief"){
         auto records=spawn();
-        png(briefing(records,terrain,true),"docs/research/maps/mog93.png",write);
+        png(briefing(records,terrain,true),".wto-local/maps/mog93.png",write,"db626ae6bc1c77a48bc46fb4914426e61a9da960e5076b77688857dae35faf94");
         tga(briefing(records,terrain,false).resize(321,321),"basis/textures/ui/pictures/BriefingMaps/mog93.tga",write);
     }
 }

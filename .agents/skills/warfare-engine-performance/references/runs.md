@@ -1,5 +1,7 @@
 # Испытания и журналы
 
+Перед выполнением команд задайте [рабочие каталоги](../../../../AGENTS.md#рабочие-каталоги) в PowerShell из корня мода.
+
 Команды выполняй в PowerShell из корня проекта. Каждый блок содержит отдельные
 варианты. Запускай нужный вариант, проверяй результат до следующего шага.
 Сначала сверяй параметры с текущими скриптами в `tools/native`.
@@ -8,10 +10,10 @@
 
 ```powershell
 git status --short --branch
-Get-FileHash .\bin\outrelease\wto.dll, 'D:\Games\Warfare\bin\outrelease\wto.dll'
-.\tools\native\test-engine.ps1 -ReportOnly -Battle
-.\tools\native\test-engine.ps1 -ReportOnly
-.\tools\native\test-engine.ps1 -PacingAndPhases
+Get-FileHash -LiteralPath '.\bin\outrelease\wto.dll', (Join-Path $GameDir 'bin\outrelease\wto.dll')
+.\tools\native\test-engine.ps1 -GameDir $GameDir -Zig $Zig -ReportOnly -Battle
+.\tools\native\test-engine.ps1 -GameDir $GameDir -Zig $Zig -ReportOnly
+.\tools\native\test-engine.ps1 -GameDir $GameDir -Zig $Zig -PacingAndPhases
 ```
 
 Первая команда отчёта выбирает обычный сеанс, вторая проверяет маршрут автотеста.
@@ -37,10 +39,10 @@ Get-FileHash .\bin\outrelease\wto.dll, 'D:\Games\Warfare\bin\outrelease\wto.dll'
 Сборка моделей может читать исходные ресурсы из истории.
 
 ```powershell
-.\tools\native\build.ps1
-.\tools\check.ps1
-.\tools\native\play.ps1 -DryRun
-.\tools\native\play.ps1 -NoLaunch
+.\tools\native\build.ps1 -GameDir $GameDir -Zig $Zig -Tcc $Tcc
+.\tools\check.ps1 -GameDir $GameDir -LuaHost $LuaHost
+.\tools\native\play.ps1 -GameDir $GameDir -DryRun
+.\tools\native\play.ps1 -GameDir $GameDir -NoLaunch
 ```
 
 При изменении нативной части пересобери 32-битную DLL. При ошибке исключи
@@ -54,14 +56,14 @@ Get-FileHash .\bin\outrelease\wto.dll, 'D:\Games\Warfare\bin\outrelease\wto.dll'
 
 | Цель | Команда из корня |
 |---|---|
-| Статика с обычной графикой | `tools\native\play.ps1 -Benchmark -BenchLight` |
-| Тот же бой с движением камеры | `tools\native\play.ps1 -Benchmark -BenchLight -Motion` |
-| Вложенные замеры | `tools\native\play.ps1 -Benchmark` |
-| Проверка другой карты | `tools\native\play.ps1 -Benchmark -BenchLight -ArchiveSave 8_09` |
-| Повторная загрузка | `tools\native\play.ps1 -Benchmark -BenchLight -ArchiveSave 4_10 -Reload` |
-| Отдельная проверка влияния графики | `tools\native\play.ps1 -Benchmark -BenchLight -Graphics Battle` |
-| Все шесть маршрутов | `tools\native\test-engine.ps1 -RunBenchmarks` |
-| Те же маршруты с наблюдателем потоков | `tools\native\test-engine.ps1 -RunBenchmarks -ProfileThreads` |
+| Статика с обычной графикой | `tools\native\play.ps1 -GameDir $GameDir -Benchmark -BenchLight` |
+| Тот же бой с движением камеры | `tools\native\play.ps1 -GameDir $GameDir -Benchmark -BenchLight -Motion` |
+| Вложенные замеры | `tools\native\play.ps1 -GameDir $GameDir -Benchmark` |
+| Проверка другой карты | `tools\native\play.ps1 -GameDir $GameDir -Benchmark -BenchLight -ArchiveSave 8_09` |
+| Повторная загрузка | `tools\native\play.ps1 -GameDir $GameDir -Benchmark -BenchLight -ArchiveSave 4_10 -Reload` |
+| Отдельная проверка влияния графики | `tools\native\play.ps1 -GameDir $GameDir -Benchmark -BenchLight -Graphics Battle` |
+| Все шесть маршрутов | `tools\native\test-engine.ps1 -GameDir $GameDir -Zig $Zig -RunBenchmarks` |
+| Те же маршруты с наблюдателем потоков | `tools\native\test-engine.ps1 -GameDir $GameDir -Zig $Zig -RunBenchmarks -ProfileThreads` |
 
 `-BenchLight` уменьшает объём диагностики. Только `-Graphics` выбирает профиль
 графики. Верни Default после отдельного опыта. Проверяй отсутствие незавершённой
@@ -96,7 +98,7 @@ Get-FileHash .\bin\outrelease\wto.dll, 'D:\Games\Warfare\bin\outrelease\wto.dll'
 
 Для одной гипотезы чередуй варианты на одном маршруте. Используй существующий
 переключатель, если он проверен для этой версии, или две проверенные DLL через
-`play.ps1 -Benchmark -BenchmarkDll <путь>`. После ручной серии восстанови штатную
+`tools/native/play.ps1 -GameDir $GameDir -Benchmark -BenchmarkDll <путь>`. После ручной серии восстанови штатную
 сборку через проверку плана и `-NoLaunch`, даже при ошибке. Если файлы изменил
 кто-то ещё, сначала выясни происхождение изменений.
 

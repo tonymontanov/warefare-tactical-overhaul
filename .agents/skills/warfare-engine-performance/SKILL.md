@@ -6,8 +6,8 @@ description: Диагностика просадок FPS, длинных кад�
 # Оптимизация движка Warfare
 
 Работай из корня репозитория по [AGENTS.md](../../../AGENTS.md). Сохрани написание
-`Warefare` в пути мода. История измерений находится в [PERFORMANCE.md](../../../docs/research/PERFORMANCE.md),
-проверенные границы функций и ограничения замеров — в [R6](../../../docs/research/R6_engine_notes.md).
+`Warefare` в названии репозитория. История измерений находится в [PERFORMANCE.md](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/b187e87d2dbd6358fa25c6e85e57ee2ebdedcb1d/docs/research/PERFORMANCE.md),
+проверенные границы функций и ограничения замеров — в [R6](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/b187e87d2dbd6358fa25c6e85e57ee2ebdedcb1d/docs/research/R6_engine_notes.md).
 Цикл 0.101–0.110 закрыт. Новое исследование начинается с поручения пользователя.
 
 ## Определи границу задачи

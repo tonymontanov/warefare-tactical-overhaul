@@ -285,6 +285,7 @@ int wmain(int argc,wchar_t** argv){
             require(read(path)==bytes,"write verification "+key);
         }
         if(mode=="sample"||mode=="preview"){
+            fs::create_directories(".wto-local/people");
             for(int civ=0;civ<2;civ++){
                 Sheet sheet(2);
                 for(int i=0;i<2;i++){
@@ -292,7 +293,7 @@ int wmain(int argc,wchar_t** argv){
                     auto src=original(id);
                     sheet.row(i,src,Figure(src,id).encode(),animation(id,i),i?1.12:.45);
                 }
-                sheet.write(fs::path("docs/research")/(civ?"population_civil.png":"population_combat.png"));
+                sheet.write(fs::path(".wto-local/people")/(civ?"population_civil.png":"population_combat.png"));
             }
             Sheet details(2);
             for(int i=0;i<2;i++){
@@ -301,7 +302,7 @@ int wmain(int argc,wchar_t** argv){
                 for(int c=0;c<2;c++)render(*details.image,c,i,c?out:src,clip,i?1.6:1.55,
                     i?1400:1120,i?mesh::Point{-.028,-.23,1.56}:mesh::Point{.7,-.089,1.38});
             }
-            details.write("docs/research/population_detail.png");
+            details.write(".wto-local/people/population_detail.png");
             // Обе версии центрируем по исходной кисти, сохраняя смещение в кадре.
             Sheet grip(2);
             id="ar_mojahed_01_ak";
@@ -324,7 +325,7 @@ int wmain(int argc,wchar_t** argv){
                 centre=centre*(1./count)-mesh::Point{root[12],root[13],-.02};
                 for(int c=0;c<2;c++)render(*grip.image,c,i,c?out:src,clip,i?.05:1.55,1450,centre);
             }
-            grip.write("docs/research/population_grip.png");
+            grip.write(".wto-local/people/population_grip.png");
         }
     }catch(const exception& e){cerr<<id<<" "<<e.what()<<endl;return 1;}
     return 0;

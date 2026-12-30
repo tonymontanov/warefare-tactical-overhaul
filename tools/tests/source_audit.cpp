@@ -36,6 +36,8 @@ bool forbidden(const fs::directory_entry& entry){
     do{
         in.read(buf,sizeof buf);
         string chunk(buf,in.gcount());
+        // PDF streams can contain accidental source markers in encoded image data.
+        if(tail.empty() && ext==".pdf" && chunk.rfind("%PDF-",0)==0)return false;
         if(chunk.find('\0')!=string::npos){
             if(tail.empty()&&chunk.size()>=2&&((unsigned char)chunk[0]==255||(unsigned char)chunk[0]==254)){
                 chunk.erase(remove(chunk.begin(),chunk.end(),'\0'),chunk.end());

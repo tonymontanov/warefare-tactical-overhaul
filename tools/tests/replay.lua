@@ -146,11 +146,9 @@ assert(points == 2000)
 mapOnStart()
 mapOnStartMissionSpecific("")
 -- Сохранённая метка и уже открытый брифинг не дают запустить карту.
-local defaults, kits = 0, 0
+local defaults = 0
 WTO.runCommandFile = noop
 WTO.applyDefaults = function() defaults = defaults + 1 end
-WTO.applyKits = function() kits = kits + 1 end
-WTO.USE_KITS = false
 WTO.loadNative = function() return false end
 WTO.panel.open = true
 WTO.installHooks()
@@ -171,7 +169,7 @@ for _, callback in ipairs({mapOnMouseLeftUp, addMissionReserve, mapOnOkButton}) 
     end
 end
 assert(launches == 0 and cameraMoves == moves)
-assert(defaults == 0 and kits == 0 and WTO.panel.open)
+assert(defaults == 0 and WTO.panel.open)
 Reserves[BENG12_MISSION] = originalReserve
 staleMarker()
 mapOnLeaveTacticalMap(false, BENG12_MISSION)
@@ -189,7 +187,7 @@ checkProgress(1)
 addMissionReserve(BENG12_MISSION)
 mapOnOkButton(BENG12_MISSION)
 assert(launches == 1)
-assert(defaults == 1 and kits == 1 and not WTO.panel.open)
+assert(defaults == 1 and not WTO.panel.open)
 mapOnLeaveTacticalMap(false, BENG12_MISSION)
 checkProgress(1)
 mapOnLeaveTacticalMap(true, BENG12_MISSION)

@@ -7,9 +7,20 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-if (!$GameDir) {
+# The repository also contains lua.dll. Only an actual game has both engine libraries.
+function Test-WarfareRoot([string]$Path) {
+    (Test-Path -LiteralPath "$Path\basis" -PathType Container) -and
+    (Test-Path -LiteralPath "$Path\bin\outrelease\game.dll" -PathType Leaf) -and
+    (Test-Path -LiteralPath "$Path\bin\outrelease\logic.dll" -PathType Leaf)
+}
+$nested=$false
+if (Test-WarfareRoot $root) {
+    # Never deploy or restore from a source tree already merged with the game.
+    $GameDir=$root
+} elseif (!$GameDir) {
     $GameDir=Split-Path -Parent $root
-    if (!(Test-Path -LiteralPath (Join-Path $GameDir 'bin\outrelease\lua.dll'))) {
+    $nested=Test-WarfareRoot $GameDir
+    if (!$nested) {
         Add-Type -AssemblyName System.Windows.Forms
         $picker=New-Object Windows.Forms.FolderBrowserDialog
         $picker.Description='Выберите папку Warfare с подпапками basis и bin'
@@ -21,8 +32,10 @@ if (!$GameDir) {
     }
 }
 $GameDir=(Get-Item -LiteralPath $GameDir).FullName
-if ($GameDir -eq $root -or !(Test-Path -LiteralPath "$GameDir\basis" -PathType Container)) {
-    throw 'Распакуйте мод в отдельную подпапку Warfare. Выберите папку самой игры.'
+if (!(Test-WarfareRoot $GameDir)) { throw 'Выберите папку установленной игры Warfare с каталогами basis и bin.' }
+$direct=$GameDir -eq $root
+if ($direct -and $Action -eq 'Uninstall') {
+    throw 'Файлы мода скопированы в папку игры. Автоматический откат недоступен. Восстановите свою копию или переустановите игру в пустой каталог.'
 }
 if (Get-Process warfare,warfare_editor -ErrorAction SilentlyContinue) { throw 'Сначала закройте игру и редактор.' }
 $bin=Join-Path $GameDir 'bin\outrelease'
@@ -78,15 +91,28 @@ foreach ($file in $known.Keys) {
     if ((Get-FileHash -LiteralPath "$bin\$file" -Algorithm MD5).Hash -ne $known[$file]) { throw "Неподдерживаемая версия $file" }
 }
 if (!(Test-Path -LiteralPath "$bin\warfare.exe" -PathType Leaf)) { throw 'Не найден warfare.exe.' }
-if ((Test-Path -LiteralPath "$bin\wto.dll") -and !(Test-Path -LiteralPath "$GameDir\_wto_native\lua.dll.orig")) {
-    throw 'Найдена неизвестная установка wto.dll без оригинала Lua. Проверьте копию игры.'
+if (!$direct -and (Test-Path -LiteralPath "$bin\wto.dll") -and !(Test-Path -LiteralPath "$GameDir\_wto_native\lua.dll.orig")) {
+    throw 'Установка без резервной копии Lua. Для запуска используйте Play_Tactical_Overhaul.cmd в корне игры. Для установки с откатом нужна чистая копия Warfare.'
 }
-if ($Action -eq 'Install') {
-    foreach ($asset in 'basis\scripts\lua\wto.lua','basis\scripts\species\voices.xml','basis\scripts\species\squads.xml','bin\outrelease\warfare.exe') {
+if ($direct -or $Action -eq 'Install') {
+    foreach ($asset in 'basis\scripts\lua\wto.lua','basis\scripts\species\voices.xml','basis\scripts\species\squads.xml','bin\outrelease\warfare.exe','bin\outrelease\wto.dll') {
         if (!(Test-Path -LiteralPath "$root\$asset" -PathType Leaf)) { throw "Неполная распаковка. Нет файла $asset" }
     }
 }
+if ($direct) {
+    if ((Get-FileHash -LiteralPath "$bin\lua.dll" -Algorithm MD5).Hash -ne '91d015d88d5513f90cfe751efb055400') {
+        throw 'Скопируйте bin\outrelease\lua.dll из архива мода с заменой.'
+    }
+    Write-Host 'Мод уже скопирован в корень игры. Запуск через Play_Tactical_Overhaul.cmd. Автоматический откат недоступен.'
+    if ($Action -eq 'Install') { return }
+}
 $play=Join-Path $PSScriptRoot 'native\play.ps1'
+if ($Action -eq 'Play' -and $nested -and !(Test-Path -LiteralPath "$bin\wto.dll")) {
+    # GitHub ZIP extracted intact into Warfare. Run the normal installer once.
+    Write-Host 'Первый запуск из подпапки Warfare. Устанавливаю мод с резервным копированием.'
+    & $PSCommandPath -Action Install -GameDir $GameDir -DryRun:$DryRun
+    if ($DryRun) { return }
+}
 if ($Action -eq 'Play') {
     if (!(Test-Path -LiteralPath "$bin\wto.dll") -or
         (Get-FileHash -LiteralPath "$bin\lua.dll" -Algorithm MD5).Hash -ne '91d015d88d5513f90cfe751efb055400') {
@@ -107,4 +133,4 @@ $warnings=@($plan | Where-Object { $_ -is [Management.Automation.WarningRecord] 
 if ($warnings.Count) { $warnings | ForEach-Object { Write-Warning $_ }; throw 'Установка остановлена до замены файлов. Проверьте предупреждения.' }
 if ($DryRun) { $plan; return }
 & $play -GameDir $GameDir -NoLaunch
-Write-Host 'Мод установлен. Запустите Play.cmd.'
+Write-Host 'Мод установлен. Запустите Play_Tactical_Overhaul.cmd.'

@@ -13,7 +13,7 @@
    оставалось истинным при живой замене. В 0.49 разделили первую выдачу
    и ожидание гибели последней группы, сохранив параметры всех 425 действий
    создания. Проверь повторяемость приказов, задержки и блокировку зон.
-   Сверь [R13](../../../../docs/research/R13_mission_loops.md)
+   Сверь [R13](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/b187e87d2dbd6358fa25c6e85e57ee2ebdedcb1d/docs/research/R13_mission_loops.md)
    и `tools/tests/finale.ps1`. На других картах ищи такую же логику,
    не переноси исправление только по совпадению имени триггера.
 3. Пропущенное окно подкреплений проверяй от начала миссии. В 0.54 общая
@@ -80,4 +80,4 @@
   не приписывая разницу одному модулю без изолированного теста.
 
 Подробные таблицы и условия находятся в
-[PERFORMANCE.md](../../../../docs/research/PERFORMANCE.md).
+[PERFORMANCE.md](https://github.com/tonymontanov/warefare-tactical-overhaul/blob/b187e87d2dbd6358fa25c6e85e57ee2ebdedcb1d/docs/research/PERFORMANCE.md).

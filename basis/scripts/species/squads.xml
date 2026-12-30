@@ -134,7 +134,7 @@
   </Style>
  </Styles>
  <Worksheet ss:Name="tanks">
-  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="104" x:FullColumns="1" x:FullRows="1">
+  <Table ss:ExpandedColumnCount="60" ss:ExpandedRowCount="103" x:FullColumns="1" x:FullRows="1">
    <Column ss:StyleID="s64" ss:Width="123.75" />
    <Column ss:Width="200.25" ss:Span="4" />
    <Column ss:Index="7" ss:Width="103.5" />
@@ -1160,20 +1160,6 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">200</Data></Cell>
    </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">wto_kit_rangers</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry_01_m16</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_infantry_voices</Data></Cell>
-    <Cell><Data ss:Type="String">none</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">us_infantry</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">bomber</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\rangers</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">100</Data></Cell>
-   </Row>
       <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_green_berets</Data></Cell>
     <Cell><Data ss:Type="String">us_green_beret_ptur</Data></Cell>
@@ -1295,7 +1281,7 @@
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">300</Data></Cell>
    </Row>
-   <Row ss:Index="66">
+   <Row ss:Index="65">
     <Cell ss:Index="14" ss:StyleID="s87" />
    </Row>
    <Row>
@@ -1306,22 +1292,6 @@
    </Row>
    <Row>
     <Cell ss:Index="14" ss:StyleID="s85" />
-   </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="15">
-    <Cell><Data ss:Type="String">us_bunker_team</Data></Cell>
-    <Cell><Data ss:Type="String">us_bunker_trooper_01</Data></Cell>
-    <Cell><Data ss:Type="String">us_bunker_trooper_02</Data></Cell>
-    <Cell><Data ss:Type="String">us_bunker_trooper_03</Data></Cell>
-    <Cell ss:Index="14" ss:StyleID="s87"><Data ss:Type="String">us_engineer</Data></Cell>
-    <Cell><Data ss:Type="String">vehicle</Data></Cell>
-    <Cell><Data ss:Type="String">infantry</Data></Cell>
-    <Cell><Data ss:Type="String">commando</Data></Cell>
-    <Cell><Data ss:Type="String">us_commando</Data></Cell>
-    <Cell><Data ss:Type="String">engineer</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\sapper</Data></Cell>
-    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
-    <Cell><Data ss:Type="Number">350</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="15">
     <Cell><Data ss:Type="String">us_pmc_team_01__v95__c240__b1__ginf_c4__m3__twto_pmc_m16lcu__m4__twto_pmc_m240</Data></Cell>
@@ -1884,6 +1854,21 @@
     <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
     <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
     <Cell><Data ss:Type="Number">310</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15">
+    <Cell><Data ss:Type="String">us_rangers_sniper_01__v95__c200__b2__m1__tus_rangers_sniper_qmf__m2__tus_rangers_sniper_qmf</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_qmf__v95</Data></Cell>
+    <Cell><Data ss:Type="String">us_rangers_sniper_qmf__v95</Data></Cell>
+    <Cell ss:Index="14" ss:StyleID="s85"><Data ss:Type="String">us_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">vehicle</Data></Cell>
+    <Cell><Data ss:Type="String">infantry</Data></Cell>
+    <Cell><Data ss:Type="String">commando</Data></Cell>
+    <Cell><Data ss:Type="String">spec_squad</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">bomber</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\rangers_sniper</Data></Cell>
+    <Cell><Data ss:Type="String">UnitTypeIcon\infantry_enemy</Data></Cell>
+    <Cell ss:StyleID="s86"><Data ss:Type="String">usa</Data></Cell>
+    <Cell><Data ss:Type="Number">500</Data></Cell>
    </Row></Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup>

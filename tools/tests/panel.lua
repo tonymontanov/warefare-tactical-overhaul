@@ -175,6 +175,13 @@ end
 for _, id in ipairs({"us_rangers_sniper_01","us_delta_sniper_01","us_seal_team_01"}) do
     local sniper = {name = WTO.SQUADS[id].snipers .. "m21", mounts = {"inf_m21","inf_hkmp5"}}
     WTO.infos[id] = {members = {sniper, sniper}, specialty = 0, cost = 180}
+    if id == "us_rangers_sniper_01" then
+        local lamp = id .. "__v95__c200__b2__m1__tus_rangers_sniper_qmf__m2__tus_rangers_sniper_qmf"
+        local base, state = WTO.parseName(lamp)
+        assert(base == id and state.special == "radio" and state.snw[1] == "qmf" and state.snw[2] == "qmf")
+        assert(WTO.upgradeUsed(base, state) == 3 and WTO.priceOf(base, state) == 200)
+        assert(WTO.buildName(base, state) == lamp)
+    end
     unit.sysname = id
     openPanel()
     WTO.onClick("wto_Tab3")

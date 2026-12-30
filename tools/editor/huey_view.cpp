@@ -266,7 +266,8 @@ int wmain(int argc,wchar_t** argv){
         if(guns){--argc;++argv;}
         require(argc>=2&&argc<=5,"huey_view [guns] <previous basis> [current basis] [game] [png]");
         if(argc>3)populationGame=argv[3];
-        auto output=guns?L"docs/research/vehicles/huey-guns.png":L"docs/research/vehicles/huey.png";
+        if(argc<=4)fs::create_directories(".wto-local/vehicles");
+        auto output=guns?L".wto-local/vehicles/huey-guns.png":L".wto-local/vehicles/huey.png";
         huey::gallery(argv[1],argc>2?argv[2]:L"basis",argc>4?argv[4]:output,guns);
     }catch(const exception& e){cerr<<e.what()<<endl;return 1;}
 }

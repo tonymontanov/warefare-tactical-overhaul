@@ -124,6 +124,31 @@ static void checkDeltaPairs(const string& mission, const vector<Record>& records
     cout << mission << ": two Delta pairs with M21 and Colt Model 723 OK\n";
 }
 
+static void checkLampSnipers(const vector<Record>& records) {
+    const string proto = "us_rangers_sniper_01__v95__c200__b2__m1__tus_rangers_sniper_qmf__m2__tus_rangers_sniper_qmf";
+    const string man = "us_rangers_sniper_qmf__v95";
+    auto squad = byid("scripts/species/squads").at(proto);
+    REQUIRE(squad.at(2) == man && squad.at(3) == man);
+    REQUIRE(squad.at(19) == "bomber" && squad.at(23) == "500");
+    auto human = byid("scripts/species/humans").at(man);
+    REQUIRE(words(human.at(14)).at(0) == "inf_qmf");
+    REQUIRE(words(human.at(15)).at(0) == "wto_ammo_556_qmf:120");
+    int pairs = 0;
+    for (auto& s : records) {
+        REQUIRE(s.sys.find("us_seal_") == string::npos);
+        if (s.kind != "squads" || s.sys != proto) continue;
+        REQUIRE(s.str("team") == "usa" && s.str("reserve") == "reserve");
+        REQUIRE(s.str("group_name") == "scouts" && s.num("level") == 3); // Ур. 2 в игре
+        Strings men;
+        for (auto& r : records) if (r.kind == "humans" && r.num("squad_id") == s.num("squad_id"))
+            men.push_back(r.sys);
+        REQUIRE(men == Strings({man,man}));
+        ++pairs;
+    }
+    REQUIRE(pairs == 2);
+    puts("Lamp: two level 2 sniper pairs with Q Mini Fix and radios OK");
+}
+
 static void checkCampaign() {
     auto points = byid("scripts/species/spawns");
     const vector<int> budget{1100,1000,2000,3000,2500,4500,1250,1750,2000,1750,1750,3500};
@@ -143,6 +168,7 @@ static void checkCampaign() {
         auto b = load("basis/spawns/" + mission + ".spawn");
         auto records = Dta{b}.parse();
         if (mission == "mission11a" || mission == "missionN2") checkDeltaPairs(mission,records);
+        if (mission == "missionN3") checkLampSnipers(records);
         for (auto& r : records)
             if (r.kind == "cars" || r.kind == "tanks" || r.kind == "helicopters")
                 placed += trophy(r.str("team"),r.sys,r.text["reserve"]);

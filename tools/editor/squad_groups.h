@@ -42,7 +42,6 @@
     card("us_infantry_pzrk_squad_01",{{rifleman,st,m16,.64,111,97},{marine,rocket,"stinger",2.71,68,105}});
     const string sapper="us_sapper_02";
     card("us_engineer",{{"us_sapper_01",calm,m16,1.44,83,97},{sapper,move,m16,.51,114,100},{"us_sapper_03",sit,m16,2.62,65,105}});
-    card("wto_kit_rangers",{{rifleman,sit,m16,.45,72,103}},66);
     const string beret="us_green_beret_01",val="ar_val_p";
     card("us_green_berets",{{"us_green_beret_03",st,mm1,.61,118,97},{beret,"st_shoot_ptur","javelin",2.77,53,96},{"us_green_beret_02",support,m60,.46,87,106}});
     card("us_green_berets_group",{{beret,st,val,2.56,68,96},{beret,move,val,.5,108,98},{beret,sit,val,2.91,80,105}});
@@ -52,6 +51,5 @@
     card("us_tank_crew_01",{{t3,calm,mp5,1.43,83,96},{t2,st,mp5,2.64,53,99},{t3,sit,mp5,.4,108,105}});
     card("us_btr_crew_01",{{t1,move,mp5,.62,100,98},{t4,sit,mp5,2.7,69,105}});
     card("us_heli_crew_01",{{t3,st,mp5,2.62,65,98},{t2,calm,mp5,1.23,103,103}});
-    card("us_bunker_team",{{sapper,move,"gl",.56,105,98},{sapper,rocket,"rpoa",2.74,62,105}});
     card("us_delta_sniper_01",{{d1,sit,m21,.63,102,91},{d1,lay,m21,2.88,101,105}},52);
 }

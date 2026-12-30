@@ -1,5 +1,7 @@
 # Карта «Бенгази»
 
+Перед выполнением команд задайте [рабочие каталоги](../../AGENTS.md#рабочие-каталоги) в PowerShell из корня мода.
+
 Генератор на C++17 собирает ландшафт, физику, поселения, дороги, стены, траву, юниты, зоны, миникарты и схему брифинга. Триггеры собирает [отдельный инструмент](../tests/beng12.cpp). Для запуска игры генераторы и исходные материалы не нужны.
 
 ## Сборка
@@ -7,15 +9,15 @@
 Из корня репозитория в PowerShell выполните проверку без записи.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/beng12.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/beng12.ps1 -Base $GameBasis -Zig $Zig
 ```
 
-По умолчанию используются Zig из `D:\Games\_wto_tools\zig14\ziglang`, исходные ресурсы игры из `D:\Games\Warfare\basis` и [сетка высот](beng12_height.bin) из репозитория. Файлы должны совпасть побайтно. Параметры `-Zig` и `-Base` позволяют задать другие пути. Для схемы брифинга требуется Arial.
+Для сборки нужны Zig 0.14, исходные ресурсы игры из `$GameBasis` и [сетка высот](beng12_height.bin) из репозитория. Файлы должны совпасть побайтно. Параметры `-Zig` и `-Base` позволяют задать другие пути. Для схемы брифинга требуется Arial.
 
 Ключ `-Write` перезапишет результаты, включая ручные изменения в `beng12.spawn`. Чтобы проверить сборку отдельно от рабочей карты, задайте другой каталог вывода.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/beng12.ps1 -Write -OutputRoot "$env:TEMP\beng12"
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/editor/beng12.ps1 -Base $GameBasis -Zig $Zig -Write -OutputRoot "$env:TEMP\beng12"
 ```
 
 Для повторного импорта исходного рельефа добавьте `-Source` с путём к каталогу `Benghazi`. В нём должны быть `Terrain/03_level_m.tif`, `Terrain/03_level_u16.png` и `Terrain/03_level_u16le.raw`. Изображения сверяются по всем 1 050 625 отсчётам. Максимальное расхождение с TIFF в комплекте проекта составляет 0,000977 м. Местоположения объектов и дорог заданы в исходном коде по проектным таблицам. Их изменение в CSV не меняет карту автоматически.

@@ -1,7 +1,7 @@
 # Warfare Tactical Overhaul — инструкции для Codex
 
 Мод для RTS Warfare (2008). Общайся с пользователем и веди документацию на русском.
-Объясняй изменения простым языком. Сохраняй написание `Warefare` в пути репозитория.
+Объясняй изменения простым языком. В ссылках на репозиторий сохраняй написание `Warefare`. Локальную папку определяй по фактическому пути.
 
 ## Языки проекта
 
@@ -48,17 +48,32 @@
 
 ## Рабочие каталоги
 
-| Путь | Назначение |
+Корень мода (`.`) — каталог с `AGENTS.md`, `basis` и `tools`. Запускай команды из него. Имя каталога и буква диска могут быть любыми. В тексте пути внутри проекта отсчитываются от корня мода. Ссылки Markdown отсчитываются от файла, в котором они записаны.
+
+Для разработки держи игру и исходники раздельно. Перед запуском команд в PowerShell задай пути к нужным ресурсам. Пример для соседних папок игры, мода и инструментов.
+
+```powershell
+$GameDir = (Resolve-Path -LiteralPath '..\Warfare').Path
+$GameBasis = Join-Path $GameDir 'basis'
+$ToolsDir = Join-Path $PWD '..\_wto_tools'
+$Zig = Join-Path $ToolsDir 'zig14\ziglang\zig.exe'
+$Tcc = Join-Path $ToolsDir 'tcc\tcc.exe'
+$LuaHost = Join-Path $ToolsDir 'luahost\host.exe'
+```
+
+Если мод лежит внутри Warfare, замени `..\Warfare` на `..`. При другой структуре укажи свои пути от корня мода. Для ресурсов на другом диске можешь передать их расположение через переменные окружения текущего сеанса. Проверь наличие `$GameDir\bin\outrelease\game.dll` и `logic.dll`. Передавай пути явно через поддерживаемые параметры. В отдельных инструментах остались локальные значения по умолчанию.
+
+| Путь от корня мода или переменная | Назначение |
 |---|---|
-| `D:\Games\Warefare Tactical Overhaul` | Основная копия мода. Правки делай здесь, кроме описанного ниже цикла работы с картами. |
-| `D:\Games\Warfare` | Игра для тестов. Обновляй через `tools\native\play.ps1 -NoLaunch`. Для установки редактора используй `tools\editor\install_editor.ps1`. |
-| `D:\Games\Pacs from Gostomel` | Распакованные данные «Гостомельских Богатырей», только чтение. |
-| `D:\Games\Pacs from Syrian Warefare` | Распакованные данные Syrian Warfare, только чтение. |
-| `D:\VK Play\Гостомельские богатыри` | Установленная игра и архивы, только чтение. |
+| `.` | Основная копия мода. Правки делай здесь, кроме описанного ниже цикла работы с картами. |
+| `$GameDir` | Игра для тестов. Обновляй через `tools\native\play.ps1 -GameDir $GameDir -NoLaunch`. Для установки редактора используй `tools\editor\install_editor.ps1 -GameDir $GameDir`. |
+| `..\Pacs from Gostomel` | Пример расположения распакованных данных «Гостомельских Богатырей», только чтение. |
+| `..\Pacs from Syrian Warefare` | Пример расположения распакованных данных Syrian Warfare, только чтение. |
+| `..\..\VK Play\Гостомельские богатыри` | Пример расположения установленной игры и архивов, только чтение. |
 
 Не создавай копии `*.bak_*` и «— оригинал». Используй историю Git. До первого деплоя
 эталоном служит чистая игра, затем исходные заменённые файлы хранятся в
-`D:\Games\Warfare\_wto_vanilla\`, оригинальная `lua.dll` — в `_wto_native\lua.dll.orig`.
+`$GameDir\_wto_vanilla\`, оригинальная `lua.dll` — в `$GameDir\_wto_native\lua.dll.orig`.
 
 ## Правки и совместимость
 
@@ -82,13 +97,13 @@
 
 ## Карты и защита правок в игре
 
-1. Пользователь редактирует карты в `D:\Games\Warfare\basis\spawns\` и проверяет их в игре.
+1. Пользователь редактирует карты в `$GameBasis\spawns\` и проверяет их в игре.
    При поручении изменить расстановку через `tools/editor/spawn_squad_proto.pl` также работай
    с игровой копией. Перед записью убедись, что игра и редактор закрыты.
 2. Текстовые изменения `.triggers` обычно вноси в репозиторий. Перед этим проверь,
    не изменён ли тот же файл в игре. Если версии разошлись, сохрани обе и согласуй перенос.
 3. Переноси проверенные карты из игры в репозиторий только по просьбе пользователя.
-   Сначала выполни `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy.ps1 -Pull -DryRun`.
+   Сначала выполни `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy.ps1 -GameDir $GameDir -Pull -DryRun`.
    Ключ `-Pull` охватывает все обнаруженные изменения в игре, включая файлы вне карт.
    Повторяй команду без `-DryRun` только если весь список входит в поручение и перенос
    не затрёт независимые правки в репозитории. Не удаляй игровые копии для обхода защиты.
@@ -100,14 +115,14 @@
 - Проверь `git diff --stat`, `git diff --check`, содержимое изменений и `git status --short`.
   Отдельно проверь новые файлы. Для анализа и правок одной документации деплой не нужен.
 - После изменения нативного кода пересобери 32-битную `bin\outrelease\wto.dll` через
-  `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\native\build.ps1`.
+  `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\native\build.ps1 -GameDir $GameDir -Tcc $Tcc -Zig $Zig`.
   При ошибке сборки не устанавливай устаревшую DLL как результат новой сборки.
 - После правок игровых файлов в `basis\`, `bin\` или нативной части обнови установленную игру.
   Сначала проверь план, затем выполни установку без запуска игры.
 
   ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\native\play.ps1 -DryRun
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\native\play.ps1 -NoLaunch
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\native\play.ps1 -GameDir $GameDir -DryRun
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\native\play.ps1 -GameDir $GameDir -NoLaunch
   ```
 
   Скрипт вызывает `deploy.ps1 -WithExe` и `native/install.ps1`. Если игра запущена,
@@ -116,7 +131,7 @@
   запускает нужную сборку, проводит тесты в игре, изучает журналы, исправляет
   выявленные проблемы и повторяет проверки. Пользователь принимает результат.
   Для серии 0.95 используй
-  `powershell -NoProfile -ExecutionPolicy Bypass -File tools/native/test-engine.ps1 -RunBenchmarks -ProfileThreads`.
+  `powershell -NoProfile -ExecutionPolicy Bypass -File tools/native/test-engine.ps1 -GameDir $GameDir -Zig $Zig -RunBenchmarks -ProfileThreads`.
   Для других задач выбирай подходящий сценарий. Сохраняй защиту игровых
   файлов и сохранений. Разрешение запускать тесты не расширяет ранее
   согласованные границы управления мышью и клавиатурой.

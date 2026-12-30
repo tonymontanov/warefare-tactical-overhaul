@@ -199,7 +199,8 @@ void preview(const fs::path& out){
         y+=210;
     }
     CLSID png={0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0,0,0xf8,0x1e,0xf3,0x2e}};
-    require(page.Save(L"docs/research/vehicles/vehicle_cards.png",&png,nullptr)==Ok,"preview");
+    fs::create_directories(".wto-local/vehicles");
+    require(page.Save(L".wto-local/vehicles/vehicle_cards.png",&png,nullptr)==Ok,"preview");
 }
 int run(int argc,char** argv){
     if(argc==2 && string(argv[1])=="preview"){preview("basis/textures/ui/pictures");return 0;}

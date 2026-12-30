@@ -71,7 +71,7 @@ my @WEAPONS = (
     [ m99   => 'inf_barret',        'ammo_50cal_s:100',            'us_rangers_sniper_m99'  ],
     [ smaw  => 'inf_bazooka',       'inf_bazooka:6 inf_bazooka2:6', 'us_infantry_01_bazooka' ],
     [ mm1   => 'inf_hand_gl',       'inf_hand_gl:120',              'us_rangers_01_gl',       { rifle => 1 } ],
-    [ rpo   => 'inf_rpo',           'inf_rpo:4',                    'us_bunker_trooper_01'   ],
+    [ rpo   => 'inf_rpo',           'inf_rpo:4',                    'us_infantry_01_m16'     ],
     [ jav   => 'inf_atr',           'inf_atr:4',                    'us_infantry_01_ptur'    ],
     [ sting => 'inf_stinger',       'inf_aam:4',                    'us_infantry_01_pzrk'    ],
     # weapons of W3 (2026-11-14): PKM, SVDM, M16 with a laser designator

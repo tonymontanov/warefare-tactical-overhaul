@@ -172,10 +172,9 @@ function WTO.runCommandFile()
 	os.rename(WTO.CMD_FILE, "wto_cmd.done.txt")
 	if not(WTO.loadNative()) then return end
 	for _, line in ipairs(lines) do
-		-- test commands: "add <list> <sysname> <type>", "applykits", "points <delta>"
+		-- test commands: "add <list> <sysname> <type>", "points <delta>"
 		local _, _, aList, aName, aType = string.find(line, "^add%s+(%a+)%s+(%S+)%s+(%d)")
 		if (aList ~= nil) then WTO.log("add " .. aList .. " " .. aName .. ": " .. tostring(wto.debugAddUnit(aList, aName, tonumber(aType)))) end
-		if (string.find(line, "^applykits") ~= nil) then WTO.applyKits() end
 		-- research: "appendsquad <new> <base>" and "isproto <sysname> <type>"
 		local _, _, nNew, nBase = string.find(line, "^appendsquad%s+(%S+)%s+(%S+)")
 		if (nNew ~= nil) then
@@ -282,97 +281,6 @@ function WTO.runCommandFile()
 				local ok, err = WTO.setPrototype(listName, index, sysname)
 				if not(ok) then WTO.log("command '" .. line .. "' failed: " .. tostring(err)) end
 			end
-		end
-	end
-end
-
--------------------------------------------------------------------------
--- upgrade kits (stage C)
---
--- A kit is a cheap dummy squad sold in the mission shop. The player drags it into the battle
--- group (or own forces); when "to battle" is pressed, the kit is taken out of the pool and one
--- matching unit of the player gets a new prototype. The engine has already charged the kit's
--- cost by then; if no unit matches, the cost is given back.
---
---   kit   - sysname of the kit card (squads.xml), cost must repeat its cost column
---   from  - prototype that can be upgraded
---   to    - prototype it becomes (same unit type)
--------------------------------------------------------------------------
-
-WTO.KITS =
-{
-	{ kit = "wto_kit_rangers", from = "us_infantry_01", to = "us_rangers_01", cost = 100 },
-}
-
-local PLAYER_LISTS = { "vanguard", "garrison" }
-
-local function kitByName(sysname)
-	for _, k in ipairs(WTO.KITS) do
-		if (k.kit == sysname) then return k end
-	end
-	return nil
-end
-
--- shop opening: offer every kit that has something to upgrade
-function WTO.offerKits()
-	if not(WTO.loadNative()) then return end
-	local pool = wto.getPool()
-	if (pool == nil) then return end
-	for _, k in ipairs(WTO.KITS) do
-		local found = false
-		for _, listName in ipairs(PLAYER_LISTS) do
-			for _, unit in ipairs(pool[listName]) do
-				if (unit.sysname == k.from) then found = true end
-			end
-		end
-		if (found) then
-			game.addSquadReserve(k.kit)
-			WTO.log("kit offered: " .. k.kit)
-		end
-	end
-end
-
--- "to battle": apply and remove every kit the player has taken
-function WTO.applyKits()
-	if not(WTO.loadNative()) then return end
-	local guard = 0
-	while (guard < 50) do
-		guard = guard + 1
-		local pool = wto.getPool()
-		if (pool == nil) then return end
-
-		-- first kit still sitting in the player's lists
-		local kitList, kitIndex, k
-		for _, listName in ipairs(PLAYER_LISTS) do
-			for i, unit in ipairs(pool[listName]) do
-				if (k == nil and kitByName(unit.sysname) ~= nil) then
-					kitList, kitIndex, k = listName, i, kitByName(unit.sysname)
-				end
-			end
-		end
-		if (k == nil) then return end
-
-		-- target: battle group first, then the rest of own forces
-		local tList, tIndex
-		for _, listName in ipairs(PLAYER_LISTS) do
-			for i, unit in ipairs(pool[listName]) do
-				if (tList == nil and unit.sysname == k.from) then tList, tIndex = listName, i end
-			end
-		end
-
-		local applied = false
-		if (tList ~= nil) then
-			local ok, err = WTO.setPrototype(tList, tIndex, k.to)
-			applied = ok
-			if not(ok) then WTO.log("kit " .. k.kit .. " failed: " .. tostring(err)) end
-		else
-			WTO.log("kit " .. k.kit .. ": no unit to upgrade")
-		end
-
-		wto.removeUnit(kitList, kitIndex)
-		if not(applied) then
-			wto.addCommandPoints(k.cost)
-			WTO.log("kit " .. k.kit .. ": " .. k.cost .. " command points refunded")
 		end
 	end
 end
@@ -849,8 +757,6 @@ WTO.VEHICLE_SLOTS = {
 		oldSurv[1], oldRecon[3], oldSurv[3], oldSurv[4],
 	} },
 }
-
-WTO.USE_KITS = false      -- kit cards in the reserve (the older way to buy an upgrade)
 
 WTO.panel = WTO.panel or { open = false, tab = 1, scroll = 0 }
 
@@ -2597,7 +2503,6 @@ function WTO.after.addMissionReserve(missionName)
 	safeCall(WTO.migrateArmy, "migrateArmy")
 	local ok, err = pcall(WTO.applyDefaults)                               -- W3: default states of squads
 	if not(ok) then WTO.log("error in applyDefaults: " .. tostring(err)) end
-	if (WTO.USE_KITS) then WTO.offerKits() end
 	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "shop opened: " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end
 	if (WTO.DUMP_POOL) then WTO.dumpPool("shop opened: " .. tostring(missionName)) end
 end
@@ -2634,7 +2539,6 @@ function WTO.before.mapOnOkButton(missionName)
 	if isDisabledSideMission and isDisabledSideMission(missionName) then return end
 	WTO.panel.open = false
 	if (WTO.loadNative() and wto.uiWheel ~= nil) then wto.uiWheel(false) end
-	WTO.applyKits()
 	if wto and wto.getPool and wto.unloadTrophy then
 		local pool = wto.getPool()
 		if pool then

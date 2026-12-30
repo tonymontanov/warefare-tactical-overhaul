@@ -1,9 +1,11 @@
 # Проверка сценария «До рассвета»
 
+Перед выполнением команд задайте [рабочие каталоги](../../AGENTS.md#рабочие-каталоги) в PowerShell из корня мода.
+
 Из корня репозитория запустите проверку на C++17.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/tests/beng12.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/tests/beng12.ps1 -Zig $Zig
 ```
 
 [Сборщик](beng12.cpp) сверяет триггеры в `basis/spawns/beng12.triggers` и четыре WAV в `basis/sounds/radio`. Ключ `-Write` заново создаёт эти файлы, затем проверяет их. При этом ручные изменения будут потеряны. Для выбора компилятора есть параметр `-Zig`. Карта и стартовые войска собираются [отдельно](../editor/beng12.md).

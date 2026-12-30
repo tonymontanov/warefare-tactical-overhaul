@@ -893,9 +893,9 @@ struct Ground {
             emit("models/vehicles/"+id+suffix,bytes);
         }
     }
-    void sheet(const fs::path& path,vector<pair<string,wstring>> rows){
-        int height=432;
-        Bitmap page(1620,int(rows.size())*height);
+    void sheet(const fs::path& path,vector<pair<string,wstring>> rows,bool single=false){
+        int height=single?616:432,width=single?1080:1620;
+        Bitmap page(width,int(rows.size())*height);
         Graphics g(&page);
         g.Clear(Color(237,241,243));
         g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
@@ -904,38 +904,32 @@ struct Ground {
         int top=0;
         for(auto& row:rows){
             bool detail=row.first=="M134";
-            bool people=row.first=="crew",reverse=row.first=="rear"||row.first=="condor_rear",sgmb=row.first=="sgmb";
-            bool hatch=row.first=="hatch";
-            string id=detail?"car_hummer_m134":people?"car_landrover110":(reverse||sgmb||hatch)?"car_btr60":row.first;
+            bool reverse=row.first=="condor_rear";
+            string id=detail?"car_hummer_m134":row.first;
             if(row.first=="condor_rear"||row.first=="condor_guns"||row.first=="condor_cab")id="car_condor";
             string pathName="models/vehicles/"+id+".mld";
-            Vehicle v(fs::exists(basis/pathName)?read(basis/pathName):original(pathName));
+            Vehicle v(fs::exists(basis/pathName)?read(basis/pathName):original(pathName),id=="car_dpv");
             for(auto& p:v.parts)if(p.name=="blade01"||p.name=="blade02"||p.name.find("dead_man")==0)p.clear();
             if(detail)v.parts={v.at("turret01")};
-            if(people)v.parts={v.at("man01"),v.at("man02")};
-            if(sgmb||row.first=="condor_guns")v.parts={v.at("bashnya"),v.at("turret01"),v.at("turret02")};
-            g.FillRectangle(&strip,0,top,1620,48);
+            if(row.first=="condor_guns")v.parts={v.at("bashnya"),v.at("turret01"),v.at("turret02")};
+            g.FillRectangle(&strip,0,top,width,48);
             g.DrawString(row.second.c_str(),-1,&font,PointF(26,float(top+6)),&ink);
+            // Одинаковые имена узлов встречаются у нескольких орудий одной машины.
+            auto view=[&](int left,double angle,double tilt){
+                drawGround(g,v,left,top+53,single?width:810,height-58,angle,tilt,.94,nullptr,nullptr,nullptr,true);
+            };
+            if(single){
+                view(0,.69,.32);
+                top+=height;
+                continue;
+            }
             if(row.first=="condor_cab"){
-                drawGround(g,v,0,top+53,810,374,pi-.83,.18);
-                drawGround(g,v,810,top+53,810,374,pi/2,.08);
+                view(0,pi-.83,.18);
+                view(810,pi/2,.08);
                 top+=height;
                 continue;
             }
-            if(hatch){
-                auto closeup=[&](int left,double angle,double tilt,double scale,double centerX){
-                    double offset=centerX*sin(angle),z=1.09;
-                    double k=scale/(1-.018*(offset*cos(tilt)+z*sin(tilt)));
-                    CardCamera camera{angle,tilt,0,405-k*centerX*cos(angle),
-                        187+k*(z*cos(tilt)-offset*sin(tilt)),scale,.018};
-                    drawGround(g,v,left,top+53,810,374,0,0,.94,nullptr,&camera);
-                };
-                closeup(0,.15,.68,301,.89);
-                closeup(810,pi+.06,1.31,255,.66);
-                top+=height;
-                continue;
-            }
-            drawGround(g,v,0,top+53,810,374,reverse?-2.36:sgmb?pi:0,reverse?.41:.03);
+            view(0,reverse?-2.36:0,reverse?.41:.03);
             if(id=="car_scud"){
                 // Проверочная поза 60° вокруг оси Y направляющей с дочерней ракетой.
                 auto& b=v.src;
@@ -949,7 +943,7 @@ struct Ground {
                 }
                 require(raised,"SCUD rail");
             }
-            drawGround(g,v,810,top+53,810,374,detail?1.12:reverse?-.25:people?1.04:.84,reverse?1.24:.36);
+            view(810,detail?1.12:reverse?-.25:.84,reverse?1.24:.36);
             top+=height;
         }
         CLSID png={0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0,0,0xf8,0x1e,0xf3,0x2e}};
@@ -964,9 +958,9 @@ struct Ground {
             {"condor_cab",L"Рубка водителя и лобовой щит"},
             {"condor_rear",L"Корма и крыша"},{"condor_guns",L"Башня и пулемёты"},
             {"car_condor_burn",L"Остов"}});
-        sheet(dir/"hmmwv_woodland_btr60.png",{{"car_hummer_woodland",L"HMMWV Woodland   /   M240"},
-            {"car_btr60",L"БТР-60ПА   /   СГМБ 7,62 мм"},{"rear",L"БТР-60ПА   /   Корма и крыша"},
-            {"hatch",L"БТР-60ПА   /   Люк стрелка и погон"},{"sgmb",L"СГМБ   /   Открытая установка"}});
+        sheet(dir/"dpv_hmmwv_btr60.png",{{"car_dpv",L"DPV"},
+            {"car_hummer_woodland",L"HMMWV Woodland   /   M240"},
+            {"car_btr60",L"БТР-60ПА   /   СГМБ 7,62 мм"}},true);
         for(string root:{"car_hummer_m134","tank_m113_m134"}){
             wstring title=root[0]=='c'?L"HMMWV":L"M113";
             vector<pair<string,wstring>> rows={{root,title+L"   /   M134"},
@@ -976,7 +970,7 @@ struct Ground {
         }
         sheet(dir/"scud.png",{{"car_scud",L"СКАД   /   Походное положение и проверочный подъём на 60°"},
             {"ammo/wto_scud",L"СКАД   /   Ракета в полёте"}});
-        sheet(dir/"allies.png",{{"car_landrover110",L"Land Rover 110"},{"crew",L"Land Rover 110   /   Водитель и стрелок"},
+        sheet(dir/"allies.png",{{"car_landrover110",L"Land Rover 110"},{"car_condor",L"Condor 4×4"},
             {"tank_leclerc",L"Leclerc"},{"tank_challenger2",L"Challenger 2"},
             {"tank_warrior",L"Desert Warrior"},{"vertolet_apache_longbow_nurs",L"Apache Longbow"}});
         GdiplusShutdown(token);
