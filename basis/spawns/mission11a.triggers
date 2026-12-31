@@ -4540,7 +4540,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>laheli1team</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -4664,7 +4664,7 @@
             <Name>a_spawnUnitToZone</Name>
             <Param>latankteam</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_spawnroyal</Param>
             <Param>usa</Param>
             <Param>reserve</Param>

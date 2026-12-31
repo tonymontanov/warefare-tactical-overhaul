@@ -1508,7 +1508,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>usbtr1crew</Param>
             <Param>squad</Param>
-            <Param>us_rangers_01</Param>
+            <Param>us_infantry_01</Param>
             <Param>zone_house4</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
