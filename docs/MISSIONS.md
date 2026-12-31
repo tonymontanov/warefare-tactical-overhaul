@@ -1,6 +1,6 @@
 # Кампания
 
-[Резервы](../basis/scripts/lua/reserves.lua) · [Брифинги и рекомендации разведки](../basis/locale/global_map_missions.xml) · [Карты и сценарии](../basis/spawns)
+[Резервы](../basis/scripts/lua/reserves.lua) · [Брифинги и рекомендации](../basis/locale/global_map_missions.xml) · [Карты и сценарии](../basis/spawns)
 
 | № | Операция | Файл без расширения |
 |---|---|---|
