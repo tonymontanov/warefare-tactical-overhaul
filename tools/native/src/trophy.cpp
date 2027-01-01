@@ -47,6 +47,12 @@ static bool valid(Ref r, Read read) {
 static void pop(List &v, Drop drop) {
     drop(--v.end);
 }
+static void erase(List &v, int index, Drop drop) {
+    Ref *slot = v.begin + index-1;
+    drop(slot);
+    --v.end;
+    for (; slot < v.end; ++slot) *slot = slot[1];
+}
 }
 
 extern "C" int unload_trophy(void *pool, void *reserve, void *garrison, int index,
@@ -57,10 +63,18 @@ extern "C" int unload_trophy(void *pool, void *reserve, void *garrison, int inde
     auto &home = *static_cast<List *>(garrison);
     const int n = size(stock,read), base = size(home,read);
     auto &source = fromHome ? home : stock;
-    if ((fromHome && marked) || n < 0 || base < 0 || n >= 4096 ||
+    if (n < 0 || base < 0 || n >= 4096 ||
         index < 1 || index > (fromHome ? base : n) ||
         !valid(source.begin[index-1],read)) return -1;
     auto &vehicle = *reinterpret_cast<Unit *>(source.begin[index-1].unit);
+    // Бесплатный отряд переносим целиком, с его опытом и позывным.
+    if (vehicle.type == 3 && fromHome && marked) {
+        if (owned(source.begin[index-1],marked)) return -1;
+        push(&stock,source.begin+index-1);
+        if (size(stock,read) != n+1) return -2;
+        erase(home,index,drop);
+        return 0;
+    }
     if (vehicle.type < 0 || vehicle.type > 2) return -1;
     const int count = size(vehicle.passengers,read);
     if (count < 0 || count > 64 || base+count+1 > 4096) return -1;
@@ -84,7 +98,8 @@ extern "C" int unload_trophy(void *pool, void *reserve, void *garrison, int inde
     // У машины дублируются имя и опыт экипажа. Движок создаёт новую
     // карточку той же модели со штатным экипажем за полную цену.
     // add может переместить массив, поэтому индекс извлекается заново.
-    if (changeCrew || fromHome) {
+    const bool replace = changeCrew || (fromHome && !vehicle.crew.unit);
+    if (replace) {
         add(pool, vehicle.name, vehicle.type);
         if (size(stock,read) != n+1) return -2;
         auto *fresh = reinterpret_cast<Unit *>(stock.begin[n].unit);
@@ -95,6 +110,10 @@ extern "C" int unload_trophy(void *pool, void *reserve, void *garrison, int inde
             pop(stock,drop);
             return -2;
         }
+    } else if (fromHome) {
+        // Штатный экипаж подкрепления остаётся в машине в резерве.
+        push(&stock,home.begin+index-1);
+        if (size(stock,read) != n+1) return -2;
     }
     // push_back движка копирует shared_ptr, включая увеличение счётчика.
     // До последней успешной вставки старый транспорт не трогаем.
@@ -106,16 +125,6 @@ extern "C" int unload_trophy(void *pool, void *reserve, void *garrison, int inde
             return -3;
         }
     }
-    if (fromHome) {
-        // При захвате движок иногда выбирает пул экипажа. Все ссылки на
-        // людей уже добавлены. Вектор мог переместиться при push_back.
-        // Удаляем ровно одну машину, без перестановки остальных записей.
-        Ref *slot = home.begin + index-1;
-        drop(slot);
-        --home.end;
-        for (; slot < home.end; ++slot) *slot = slot[1];
-        return total;
-    }
     // Сохраняем исходную последовательность остальных пассажиров.
     auto &list = vehicle.passengers;
     Ref *dest = list.begin;
@@ -124,11 +133,16 @@ extern "C" int unload_trophy(void *pool, void *reserve, void *garrison, int inde
         else *dest++ = list.begin[i];
     }
     list.end = dest;
-    if (changeCrew) {
+    if (replace) {
         auto &fresh = *reinterpret_cast<Unit *>(stock.begin[n].unit);
         List empty = fresh.passengers;
         fresh.passengers = list;
         list = empty;
+    }
+    if (fromHome) {
+        // После push_back адрес записи в гарнизоне мог измениться.
+        erase(home,index,drop);
+    } else if (changeCrew) {
         Ref old = stock.begin[index-1];
         stock.begin[index-1] = stock.begin[n];
         stock.begin[n] = old;

@@ -448,7 +448,7 @@ WTO.ROLES =
 			"7,62×51 мм", "40–120", "0,3", "7,5", nil, nil, "240", "5,8") },
 		{ id = "m16lcu", title = "SDM-R", cost = 20, desc = weaponCard("С этой винтовкой снайпер идёт рядом со стрелками. SDM-R достаёт до тех же целей, что M16, и годится даже в тесном переулке.",
 			"5,56 мм", "до 80", "0,15", "6,8", nil, nil, "240", "5,1") },
-		{ id = "colt723", title = "Colt Model 723", cost = 80, desc = weaponCard("Коллиматор на рукоятке помогает быстро перевести огонь с окна на соседнюю крышу. Карабин стреляет одиночными с любой дистанции до 80 м.",
+		{ id = "colt723", title = "Colt Model 723", cost = 80, desc = weaponCard("С этим карабином можно стрелять на ходу и в упор. Глушитель снижает заметность выстрела. На дальнем конце улицы Q Mini Fix точнее.",
 			"5,56 мм", "до 80", "0,5", "5", nil, nil, "240") },
 		{ id = "m24", title = "M24", cost = 40, desc = weaponCard("В узкой щели между мешками с песком мелькнула голова. На такой случай у M24 втрое меньший разброс, чем у M21.",
 			"7,62×51 мм", "40–120", "0,1", "8", nil, nil, "120", "6") },
@@ -2431,46 +2431,47 @@ function WTO.migrateArmy()
 	end)
 end
 
--- У этих поставок и у трофеев встречается одна и та же модель.
--- Метка своих бойцов переживает сохранение посреди операции.
-local sharedModels = {
-	missionN2 = {car_m817_gun=true},
-	mission_airport = {car_m817_passenger=true, car_m817_tanker=true, car_hummer_40mm_arm2=true, car_hummer_stinger=true},
-	mission_xxx = {car_m817_truck=true, car_m978_truck=true, tank_bradley_muss=true, tank_m113_arm2=true,
-		tank_m113_m240_arm2=true, tank_m113_missile=true}
-}
-if SCRIPTS_PATH then dofile(SCRIPTS_PATH .. "wto_trophies.lua") end
+-- W5. При пересадке движок иногда выбирает для машины пул водителя.
+-- Метки на купленной технике и бойцах сохраняются при загрузке боя.
+if SCRIPTS_PATH then
+	dofile(SCRIPTS_PATH .. "wto_trophies.lua")
+	dofile(SCRIPTS_PATH .. "wto_reinforcements.lua")
+end
+
+local function paid(unit)
+	return string.find(unit.sysname, unit.type == 3 and "__w5__own$" or "__w5paid$")
+end
 
 local function markArmy(pool, entering)
+	local ok = true
 	visitArmy(pool, function(list, i, unit, sub)
-		if unit.type ~= 3 then return end
 		local name = unit.sysname
-		local stripped = string.gsub(name, "__own$", "")
-		local target = entering and (stripped .. "__own") or stripped
-		if target ~= name and wto.squadInfo(target) then wto.setPrototype(list, i, target, sub) end
+		local suffix = unit.type == 3 and "__w5__own" or "__w5paid"
+		local stripped = string.gsub(name, suffix .. "$", "")
+		stripped = string.gsub(stripped, unit.type == 3 and "__own$" or "__paid$", "")
+		local target = entering and (stripped .. suffix) or stripped
+		-- Проверка старого «Пилигрима» при открытии магазина узнаёт __paid.
+		if not entering and stripped == "car_ural_truck" and name ~= stripped then
+			target = stripped .. "__paid"
+		end
+		if target == name then return end
+		local valid
+		if unit.type == 3 then valid = wto.squadInfo(target)
+		else valid = vehicleInfo(target, unit.type) end
+		if not valid or not wto.setPrototype(list, i, target, sub) then
+			WTO.log("balance cannot mark " .. name)
+			ok = false
+		end
 	end)
+	return ok
 end
 
--- Пустой «Урал» может попасть в гарнизон вместе с пересевшим экипажем,
--- даже если на карте для него указан reserve. Помечаем уже купленные машины
--- перед выездом, чтобы распознать их и после загрузки боевого сохранения.
+-- До появления общей метки оплаченными помечались только «Уралы».
 local capturedTrucks = {car_ural=true, car_ural_cabin=true, car_ural_truck=true, car_ural_tanker=true}
-local function markTrucks(pool)
-	if not wto.recoverTrophy then return end
-	visitArmy(pool, function(list, index, unit)
-		if unit.type ~= 2 or not capturedTrucks[unit.sysname] then return end
-		local name = unit.sysname .. "__paid"
-		if vehicleInfo(name, 2) then wto.setPrototype(list, index, name) end
-	end)
-end
-
 local function recoverTrucks(pool, mission)
 	if not wto.recoverTrophy or not pool or not pool.garrison then return end
 	local trophies = WTO.TROPHIES and WTO.TROPHIES[mission]
-	local legacy = mission == nil
-	if legacy then
-		-- Старый итог «Пилигрима» узнаём по совместной выдаче охраны короля
-		-- и полиции. До этой правки у машин ещё не было метки покупки.
+	if not mission then
 		local guard, police = false, false
 		for _, unit in ipairs(pool.reserve or {}) do
 			if unit.sysname == "saudi_bodyguard_01" then guard = true end
@@ -2480,15 +2481,27 @@ local function recoverTrucks(pool, mission)
 		trophies = {car_ural_truck=true}
 	end
 	if not trophies then return end
-	-- Удаление машины сдвигает только карточки справа от неё.
 	for i = table.getn(pool.garrison), 1, -1 do
 		local u = pool.garrison[i]
 		if u.type == 2 and capturedTrucks[u.sysname] and trophies[u.sysname]
-			and (not legacy or (u.crew and u.crew.sysname == "us_btr_crew_01")) then
+			and (mission or (u.crew and u.crew.sysname == "us_btr_crew_01")) then
 			local count, err = wto.recoverTrophy(i)
 			WTO.log("balance recovered " .. u.sysname .. " returned=" .. tostring(count or err))
 		end
 	end
+end
+
+local markedMission
+local function hasMarks(pool, mission)
+	if markedMission ~= nil then return markedMission == mission end
+	-- После загрузки боевого сохранения метки могут остаться только в машине.
+	local found = false
+	local function check(list, i, u)
+		if paid(u) then found = true end
+	end
+	visitArmy(pool, check)
+	visitArmy({garrison=pool.reserve}, check)
+	return found
 end
 
 function WTO.returnCrews(mission)
@@ -2496,16 +2509,32 @@ function WTO.returnCrews(mission)
 	if not (trophies and wto.unloadTrophy) then return end
 	local pool = wto.getPool()
 	if not pool then return end
-	local shared = sharedModels[mission]
+	local free = WTO.REINFORCEMENTS and WTO.REINFORCEMENTS[mission] or {}
+	local marked = hasMarks(pool, mission)
+	markedMission = nil
 	for i, vehicle in ipairs(pool.reserve or {}) do
 		local base = splitName(vehicle.sysname)
-		if vehicle.type ~= 3 and trophies[base] and (vehicle.crew or (vehicle.passengers or {})[1]) then
-			local count, err = wto.unloadTrophy(i, shared and shared[base] or false)
+		if vehicle.type ~= 3 and (trophies[base] or marked and free[base])
+			and (vehicle.crew or (vehicle.passengers or {})[1]) then
+			local count, err = wto.unloadTrophy(i, marked or free[base] or false)
 			WTO.log("balance trophy " .. base .. " returned=" .. tostring(count or err))
 		end
 	end
-	recoverTrucks(pool, mission)
-	if shared then markArmy(wto.getPool(), false) end
+	if marked and wto.recoverTrophy then
+		-- Удаление сдвигает карточки справа, высаженные бойцы добавляются в конец.
+		for i = table.getn(pool.garrison or {}), 1, -1 do
+			local u = pool.garrison[i]
+			local base = splitName(u.sysname)
+			if not paid(u) and (trophies[base] or free[base]) then
+				local count, err = wto.recoverTrophy(i, true)
+				WTO.log("balance recovered " .. u.sysname .. " returned=" .. tostring(count or err))
+			end
+		end
+	else
+		-- Без меток в старом сохранении нельзя отличить покупку той же модели.
+		recoverTrucks(pool, mission)
+	end
+	markArmy(wto.getPool(), false)
 end
 
 function WTO.after.addMissionReserve(missionName)
@@ -2554,8 +2583,8 @@ function WTO.before.mapOnOkButton(missionName)
 	if wto and wto.getPool and wto.unloadTrophy then
 		local pool = wto.getPool()
 		if pool then
-			markTrucks(pool)
-			if sharedModels[missionName] then markArmy(pool, true) end
+			markedMission = markArmy(pool, true) and missionName or false
+			if not markedMission then markArmy(wto.getPool(), false) end
 		end
 	end
 	if (wto and wto.getCommandPoints) then WTO.log("balance " .. "mission start: " .. tostring(missionName) .. " pool=" .. tostring(wto.getCommandPoints())) end

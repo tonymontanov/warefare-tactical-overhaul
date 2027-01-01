@@ -52,6 +52,21 @@ static void checkEnemies(const map<string, Row>& squads, const map<string, Row>&
 int main() try {
     auto squads = byid("scripts/species/squads");
     auto humans = byid("scripts/species/humans");
+    const auto guns = byid("scripts/species/guns");
+    for (int col : {8, 9, 10})
+        REQUIRE(guns.at("wto_inf_m4_d").at(col) == guns.at("inf_qmf").at(col));
+    int suppressed = 0;
+    for (auto& [id, man] : humans) {
+        if (man[14].find("wto_inf_m4_d") == string::npos) continue;
+        const double stay = stod(man[28]);
+        // У вариантов без SDM-R берём исходный радиус штатного стрелка.
+        const auto sdm = humans.find(id.substr(0, id.rfind("colt723")) + "m16lcu");
+        const double loud = sdm != humans.end() ? stod(sdm->second.at(30)) :
+                            id == "mog93_delta_4" ? 100 : 120;
+        REQUIRE(abs(stod(man[30]) - (stay + 0.4 * (loud - stay))) < 0.001);
+        ++suppressed;
+    }
+    REQUIRE(suppressed == 16);
     for (string prefix : {"wto_us_infantry_", "wto_us_rangers_", "wto_us_delta_", "wto_uk_", "wto_pmc_",
                           "wto_pmc_escort_", "wto_cia_", "us_rangers_sniper_", "us_delta_sniper_", "us_seal_"}) {
         auto& colt = humans.at(prefix + "colt723");
@@ -81,7 +96,7 @@ int main() try {
     for (auto& [id, man] : humans) {
         if (id.rfind("us_pmc_",0) && id.rfind("wto_pmc_",0)) continue;
         const bool metis = id == "us_pmc_metis";
-        const bool quiet = man[14].find("inf_qmf") != string::npos;
+        const bool quiet = man[14].find("inf_qmf") != string::npos || man[14].find("wto_inf_m4_d") != string::npos;
         REQUIRE(man[2] == (metis ? "wto_health_metis" : "wto_health_pmc"));
         REQUIRE(man[27] == "120" && man[28] == (metis ? "69" : "57.5"));
         REQUIRE(man[29] == (metis ? "103.5" : "80.5"));

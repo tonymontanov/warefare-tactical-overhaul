@@ -177,10 +177,58 @@ passenger.sysname = "us_rangers_sniper_01__c20__rinf_hkmp5__tinf_hk41__k120_ammo
 WTO.migrateArmy()
 assert(passenger.sysname == "us_rangers_sniper_01__c20__rinf_hkmp5__tinf_mp5a2__ou1" and points == 810)
 dofile("basis/scripts/lua/wto_trophies.lua")
+dofile("basis/scripts/lua/wto_reinforcements.lua")
 army.garrison = {{type=2,sysname="car_ural_truck__paid"},{type=2,sysname="car_ural_truck"}}
 local recovered = 0
 function wto.unloadTrophy() error("unexpected reserve transfer") end
 function wto.recoverTrophy(i) assert(i==2) recovered = recovered + 1 return 1 end
 WTO.returnCrews("region1")
 assert(recovered == 1)
+
+-- W5. Купленная и трофейная БМП одной модели. Вторая управляется ЧВК.
+local kit = "us_pmc_team_01__c50__b0__ginf_sg__ou1"
+local carrier = "tank_bmp3__h110__c100"
+local driver = {type=3,sysname=kit,exp=310}
+local bought = {type=0,sysname=carrier,crew=driver}
+local paidSquad = {type=3,sysname="us_pmc_team_01"}
+army = {garrison={bought},vanguard={paidSquad},reserve={}}
+function wto.setPrototype(list,index,target,sub)
+    local u = army[list][index]
+    if sub == -1 then u = u.crew elseif sub > 0 then u = u.passengers[sub] end
+    u.sysname = target
+    return true
+end
+WTO.before.mapOnOkButton("mission_camp")
+assert(driver.sysname == kit .. "__w5__own" and bought.sysname == carrier .. "__w5paid")
+assert(paidSquad.sysname == "us_pmc_team_01__w5__own")
+bought.crew = nil
+army.garrison = {bought,{type=0,sysname="tank_bmp3",crew=driver},
+    {type=3,sysname="us_pmc_team_01"},paidSquad,{type=2,sysname="car_hummer_woodland"}}
+army.vanguard = {}
+army.reserve = {{type=2,sysname="car_landrover110",crew={type=3,sysname="us_btr_crew_01"}}}
+local seen = {}
+function wto.unloadTrophy(i,filtered)
+    assert(i==1 and filtered)
+    return 0
+end
+function wto.recoverTrophy(i,filtered)
+    assert(filtered)
+    table.insert(seen,i)
+    local u = table.remove(army.garrison,i)
+    if u.crew then table.insert(army.garrison,u.crew) end
+    return u.crew and 1 or 0
+end
+WTO.returnCrews("mission_camp")
+assert(table.concat(seen,",")=="5,3,2")
+assert(bought.sysname==carrier and paidSquad.sysname=="us_pmc_team_01")
+assert(army.garrison[3]==driver and driver.sysname==kit and driver.exp==310)
+assert(points==810)
+-- Без новых меток не забираем одноимённые покупки старого сохранения.
+army.reserve = {}
+WTO.returnCrews("mission_camp")
+assert(table.getn(seen)==3)
+-- Загрузка боя без запуска через текущее окно магазина.
+army.garrison = {{type=2,sysname="car_landrover110",crew={type=3,sysname=kit.."__w5__own"}}}
+WTO.returnCrews("mission_camp")
+assert(seen[4]==1 and army.garrison[1].sysname==kit)
 print("WTO shop_price OK")

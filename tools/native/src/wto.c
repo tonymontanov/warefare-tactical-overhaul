@@ -425,7 +425,7 @@ static int transfer_trophy(lua_State *L, int from_home)
         lua_pushnil(L); lua_pushstring(L,"unsupported unit pool"); return 2;
     }
     result = unload_trophy(pool, stock, home, index, readable, trophy_add, trophy_push, trophy_drop,
-                            !from_home && lua_gettop(L) >= 2 && lua_toboolean(L, 2) ? read_string : NULL, from_home);
+                            lua_gettop(L) >= 2 && lua_toboolean(L, 2) ? read_string : NULL, from_home);
     wto_logf("unloadTrophy: %s[%d] result=%d", from_home ? "garrison" : "reserve", index, result);
     if (result < 0) { lua_pushnil(L); lua_pushnumber(L,result); return 2; }
     lua_pushnumber(L,result); return 1;

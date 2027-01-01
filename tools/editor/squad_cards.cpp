@@ -136,7 +136,7 @@ void run(string mode,string only){
     card("ar_mojahed_rpg_squad_01",{{ma,move,rifle,.61,109,99},{mr,sr,tube,2.55,55,98},{mr,rocket,tube,2.5,89,105}});
     card("ar_mojahed_sniper",{{ms,sit,scope,.41,93,94},{ms,lay,scope,2.72,99,105}});
     card("ar_mojahed_pk",{{ma,st,rifle,2.73,64,95},{mp,st,machine,.54,105,98},{mp,mg,machine,.5,68,106}});
-    card("ar_merc_ptur_squad_01",{{"ar_mercenary_02",st,"m16",.51,105,98},{mo,"st_stay_ags","metis",2.79,79,105}});
+    card("ar_merc_ptur_squad_01",{{"ar_mercenary_02",st,"m16",.51,105,98},{"ar_mercenary_04","st_stay_ags","metis",2.79,79,105}});
     card("ar_mortar_team_01",{{ma,st,rifle,.52,105,98},{mo,"st_stay_mortar","podnos",2.77,85,104}},48);
     card("ar_merc_pzrk_squad_01",{{"ar_mercenary_04",ready,"hkmp5",.67,111,97},{mo,rocket,igla,2.78,72,104}});
     card("ar_mojahed_pzrk_squad_01",{{ma,st,rifle,2.58,60,95},{ma,st,rifle,.55,109,98},{mo,rocket,igla,2.78,84,105}});

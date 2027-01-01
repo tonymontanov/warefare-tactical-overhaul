@@ -482,7 +482,7 @@ static void *dyn_make_squad(void *repo, void *table, const char *full, void *ext
             *(int *)(copy + SQUAD_SPECIALTY) = tags[i][1] - '0';
             continue;
         }
-        if (!strcmp(tags[i], "ou1") || !strcmp(tags[i], "own")) continue;
+        if (!strcmp(tags[i], "ou1") || !strcmp(tags[i], "own") || !strcmp(tags[i], "w5")) continue;
         if (strlen(pass) + strlen(tags[i]) + 3 >= sizeof pass) return 0;
         strcat(pass, "__");
         strcat(pass, tags[i]);

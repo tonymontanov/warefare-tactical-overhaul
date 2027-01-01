@@ -76,6 +76,30 @@ int fromGarrison(int limit, int people) {
     if (people == 3 && (f.home[3].owner != &f.passenger || f.home[4].owner != &f.ally)) return 5;
     return 0;
 }
+int reinforcements(int type, bool paid, bool failure) {
+    Fixture f{};
+    f.reserve = {f.larger,f.larger+1,f.larger+2};
+    f.home[0] = f.vehicle.create(type,300,type==3 ? "infantry" : "vehicle");
+    f.garrison = {f.home,f.home+1,f.home+(failure ? 1 : 6)};
+    if (type != 3) {
+        f.vehicle.data.crew = f.crew.create(3,300,paid ? "squad__own" : "driver");
+        f.seats[0] = f.passenger.create(3,570,"squad__own");
+        f.seats[1] = f.ally.create(3,30,"support");
+        f.vehicle.data.passengers = {f.seats,f.seats+2,f.seats+2};
+    }
+    int n = unload_trophy(&f,&f.reserve,&f.garrison,1,read,add,push,drop,name,1);
+    if (failure) return n == -3 && size(f.reserve,read)==1 && size(f.garrison,read)==1 &&
+        f.vehicle.refs==1 && f.passenger.refs==1 && f.crew.refs==1 && !f.driver.refs ? 0 : 1;
+    if (size(f.reserve,read)!=2 || size(f.garrison,read)!=n) return 2;
+    if (type==3) return !n && f.larger[1].owner==&f.vehicle && f.vehicle.refs==1 ? 0 : 3;
+    if (n!=1+paid || f.home[paid].owner!=&f.passenger || f.passenger.refs!=1 ||
+        f.crew.refs!=1 || f.ally.refs!=1) return 4;
+    if (paid && (f.home[0].owner!=&f.crew || f.vehicle.refs || f.driver.refs!=1)) return 5;
+    auto &car = static_cast<Record *>(f.larger[1].owner)->data;
+    if (size(car.passengers,read)!=1 || car.passengers.begin->owner!=&f.ally ||
+        car.crew.owner!=(paid ? &f.driver : &f.crew)) return 6;
+    return 0;
+}
 int check(bool filtered, bool crew, bool failure) {
     Fixture f{};
     f.stock[0] = f.vehicle.create(0,320,"tank");
@@ -105,6 +129,11 @@ int check(bool filtered, bool crew, bool failure) {
 }
 
 extern "C" int main() {
+    if (reinforcements(3,false,false)) return 80;
+    for (int type=0; type<3; ++type) for (int i=0; i<4; ++i) {
+        int code = reinforcements(type,i%2,i>=2);
+        if (code) return 100+code;
+    }
     for (int i=0; i<4; ++i) {
         int code = check(i!=0, i>=2, i==3);
         if (code) return 10*i+code;

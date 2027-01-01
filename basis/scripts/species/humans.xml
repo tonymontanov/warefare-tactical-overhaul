@@ -1893,7 +1893,7 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
-    <Cell ss:Index="13"><Data ss:Type="String">ar_mojahed_01</Data></Cell>
+    <Cell ss:Index="13"><Data ss:Type="String">ar_mercenary_04</Data></Cell>
     <Cell><Data ss:Type="String">inf_metis inf_aksu74</Data></Cell>
     <Cell><Data ss:Type="String">inf_atr:4 ammo_545:120</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
@@ -11857,7 +11857,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="Number">40</Data></Cell>
     <Cell><Data ss:Type="Number">60</Data></Cell>
-    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="Number">64</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
@@ -11966,7 +11966,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="Number">20</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
-    <Cell><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="34"><Data ss:Type="String">us_sniper</Data></Cell>
@@ -13452,7 +13452,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="Number">80</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">78</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:Index="34" ss:StyleID="s76"><Data ss:Type="String">saudi_sniper</Data></Cell>
@@ -13479,7 +13479,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">72</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
@@ -13515,7 +13515,7 @@
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="Number">50</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">60</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -13557,7 +13557,7 @@
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="Number">50</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">60</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="Number">4</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">engineer</Data></Cell>
@@ -13591,7 +13591,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">72</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
@@ -13619,7 +13619,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s77"><Data ss:Type="Number">70</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">70</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">us_infantry_voices</Data></Cell>
@@ -13654,7 +13654,7 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">64</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13688,7 +13688,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">64</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
@@ -13716,7 +13716,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell><Data ss:Type="Number">70</Data></Cell>
-    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="Number">70</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:Index="34" ss:StyleID="s92"><Data ss:Type="String">uk_infantry_voices</Data></Cell>
@@ -13751,7 +13751,7 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13793,7 +13793,7 @@
     <Cell ss:StyleID="Default"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">57.5</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
-    <Cell ss:StyleID="s91"><Data ss:Type="Number">115</Data></Cell>
+    <Cell ss:StyleID="s91"><Data ss:Type="Number">80.5</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">2</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13827,7 +13827,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">40</Data></Cell>
     <Cell ss:StyleID="s91"><Data ss:Type="Number">60</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">100</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">64</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">2</Data></Cell>
     <Cell><Data ss:Type="String">engineer</Data></Cell>
@@ -13863,7 +13863,7 @@
     <Cell><Data ss:Type="Number">120</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="Number">20</Data></Cell>
     <Cell ss:StyleID="s95"><Data ss:Type="Number">50</Data></Cell>
-    <Cell ss:StyleID="s77"><Data ss:Type="Number">120</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">60</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="String">infantry</Data></Cell>
     <Cell ss:StyleID="s84"><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -13897,7 +13897,7 @@
     <Cell ss:Index="27"><Data ss:Type="Number">120</Data></Cell>
     <Cell><Data ss:Type="Number">20</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
-    <Cell><Data ss:Type="Number">120</Data></Cell>
+    <Cell><Data ss:Type="Number">60</Data></Cell>
     <Cell><Data ss:Type="String">infantry</Data></Cell>
     <Cell><Data ss:Type="Number">3</Data></Cell>
     <Cell ss:Index="34"><Data ss:Type="String">us_sniper</Data></Cell>

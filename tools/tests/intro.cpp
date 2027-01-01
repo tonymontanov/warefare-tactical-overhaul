@@ -156,10 +156,24 @@ static void checkCampaign() {
     const vector<int> budget{600,500,1500,2500,2000,4000,750,1250,1500,1250,1250,3000};
     size_t index = 0, placed = 0, spawned = 0;
     string lua = "WTO.TROPHIES = {\n";
+    string reinforcements = "WTO.REINFORCEMENTS = {\n";
     for (auto mission : words("intro mission_camp a3_region mission3a region1 mission11a missionN2 mission_airport missionN3 mission3c mission3c2 mission_xxx")) {
         for (int col : {5,6}) REQUIRE(points.at(mission).at(col) == to_string(budget.at(index)));
         ++index;
-        set<string> ids;
+        auto doc = xml("basis/spawns/" + mission + ".triggers");
+        set<string> ids, freeUnits, units, groups;
+        for (auto& t : doc.children) for (auto& a : t.children) if (a.name == "Action") {
+            auto c = a.cmd();
+            if (c[0] == "a_changeUnitTeam" && c.at(1) == "usa") units.insert(c.at(2));
+            if (c[0] == "a_changeGroupTeam" && c.at(1) == "usa") groups.insert(c.at(2));
+        }
+        // Стартовый гарнизон «Нити судьбы» остаётся у игрока. В «Спасти рядового Али»
+        // полиция из гарнизона переходит к игроку по команде сценария.
+        auto reinforcement = [&](string team, string id, string pool, bool squad, bool transferred) {
+            bool allied = team == "usa" || team == "royal_family" || (squad && team == "abandoned");
+            if ((pool == "reserve" && (allied || transferred)) || (pool == "garrison" && transferred))
+                freeUnits.insert(id.substr(0,id.find("__")));
+        };
         auto trophy = [&](string team, string id, string pool) {
             if (team != "abandoned" && team != "terrorists" && team != "enemy" && team != "taliban") return false;
             if (id == "car_baggagetrolley" || id == "car_ural_trailer") return false;
@@ -171,25 +185,37 @@ static void checkCampaign() {
         auto records = Dta{b}.parse();
         if (mission == "mission11a" || mission == "missionN2") checkDeltaPairs(mission,records);
         if (mission == "missionN3") checkLampSnipers(records);
-        for (auto& r : records)
-            if (r.kind == "cars" || r.kind == "tanks" || r.kind == "helicopters")
-                placed += trophy(r.str("team"),r.sys,r.text["reserve"]);
-        auto doc = xml("basis/spawns/" + mission + ".triggers");
+        for (auto& r : records) {
+            bool vehicle = r.kind == "cars" || r.kind == "tanks" || r.kind == "helicopters";
+            if (!vehicle && r.kind != "squads") continue;
+            if (vehicle) placed += trophy(r.str("team"),r.sys,r.text["reserve"]);
+            reinforcement(r.str("team"),r.sys,r.text["reserve"],!vehicle,
+                          units.count(r.text["name"]) || groups.count(r.text["group_name"]));
+        }
         for (auto& t : doc.children) for (auto& a : t.children) if (a.name == "Action") {
             auto c = a.cmd();
-            if ((c[0] == "a_spawnUnitToZone" || c[0] == "a_spawnGroupToZone") && c.at(2) != "squad")
-                spawned += trophy(c.at(5),c.at(3),c.at(6));
+            if (c[0] != "a_spawnUnitToZone" && c[0] != "a_spawnGroupToZone") continue;
+            if (c.at(2) != "squad") spawned += trophy(c.at(5),c.at(3),c.at(6));
+            reinforcement(c.at(5),c.at(3),c.at(6),c.at(2) == "squad",
+                          (c[0] == "a_spawnUnitToZone" ? units : groups).count(c.at(1)));
         }
         if (mission == "region1") REQUIRE(ids.count("car_ural_truck"));
         lua += "    " + mission + " = {\n";
         for (auto& id : ids) lua += "        " + id + " = true,\n";
         lua += "    },\n";
+        reinforcements += "    " + mission + " = {\n";
+        for (auto& id : freeUnits) reinforcements += "        " + id + " = true,\n";
+        reinforcements += "    },\n";
     }
     ifstream file("basis/scripts/lua/wto_trophies.lua");
     ostringstream contents;
     contents << file.rdbuf();
     REQUIRE(words(contents.str()) == words(lua + "}"));
-    cout << "Campaign: 12 budgets, trophy pools for " << placed << " vehicles and " << spawned << " spawn actions OK\n";
+    ifstream supplies("basis/scripts/lua/wto_reinforcements.lua");
+    ostringstream actual;
+    actual << supplies.rdbuf();
+    REQUIRE(words(actual.str()) == words(reinforcements + "}"));
+    cout << "Campaign: 12 budgets and reinforcement lists, trophy pools for " << placed << " vehicles and " << spawned << " spawn actions OK\n";
 }
 
 int main() try {
