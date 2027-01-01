@@ -284,8 +284,8 @@ inline void checkLaunchers(const fs::path& root) {
             }
     }
     require(mounts.at("inf_hand_gl")=="inf_hand_gl" && guns.at("inf_hand_gl")=="inf_hand_gl:120","MM-1");
-    require(men.at("us_rangers_01_gl")=="inf_hand_gl inf_m16 inf_hg inf_sg" &&
-            ammo.at("us_rangers_01_gl")=="inf_hand_gl:120 ammo_556:240 light_sg:3 inf_hg:3","ranger grenadier");
+    require(men.at("us_rangers_01_gl")=="inf_hand_gl inf_m16 inf_hg" &&
+            ammo.at("us_rangers_01_gl")=="inf_hand_gl:120 ammo_556:240 inf_hg:3","ranger grenadier");
     require(men.at("wto_us_rangers_mm1__v95")==men.at("wto_us_rangers_mm1") &&
             ammo.at("wto_us_rangers_mm1__v95")==ammo.at("wto_us_rangers_mm1"),"legacy ranger grenadier");
     for(string id:{"mm1","m79","m320"}) {
@@ -300,11 +300,12 @@ inline void checkLaunchers(const fs::path& root) {
             string prefix="wto_"+family+"_",man=prefix+id;
             string other=family=="cia"?" inf_beretta9mm":"";
             string reserve=family=="cia"?" ammo_9mm:75":"";
-            require(men.at(man)==gun+" inf_m16"+other+" inf_hg inf_sg",man+" loadout");
+            bool smoke=family=="us_delta" || family=="cia";
+            require(men.at(man)==gun+" inf_m16"+other+" inf_hg"+(smoke?" inf_sg":""),man+" loadout");
             string stock=rounds+" ammo_556:240";
             if(family=="pmc" || family=="pmc_escort")
                 stock="inf_hand_gl:"+string(id=="mm1"?"102":id=="m79"?"20":"26")+" ammo_556:204";
-            require(ammo.at(man)==stock+reserve+" inf_hg:6 light_sg:3",man+" ammo");
+            require(ammo.at(man)==stock+reserve+" inf_hg:6"+(smoke?" light_sg:3":""),man+" ammo");
             auto slots=[&](const string& key){const auto& m=men.at(key);return 1+count(m.begin(),m.end(),' ');};
             require(slots(man)<=5 && slots(man)==slots(prefix+"m72"),man+" mount count");
         }

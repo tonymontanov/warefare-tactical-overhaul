@@ -3,11 +3,14 @@
 io, loadlib = nil, nil
 local stock = "us_pmc_team_01"
 local upgraded = stock .. "__v90__a110__c30__ou1"
+local smoke = stock .. "__c50__b0__ginf_sg__ou1"
+local radio = stock .. "__v95__c80__b2__ou1"
+local prices = {[stock] = 180, [upgraded] = 210, [smoke] = 230, [radio] = 260}
 local unit = { sysname = stock, callsign = "Alpha", type = 3 }
 local points, writes, title = 100, 0, ""
 local function noop() end
 wto = {
-    squadInfo = function(name) return { cost = name == upgraded and 210 or 180 } end,
+    squadInfo = function(name) return { cost = prices[name] or 180 } end,
     vehicleInfo = function() return { cost = 1000 } end,
     uiShow = noop, uiCheck = noop, uiDisable = noop, shopRefresh = noop,
     uiText = function(id, value)
@@ -26,7 +29,7 @@ wto = {
 }
 dofile("basis/scripts/lua/wto.lua")
 WTO.isPrototype = function(name, kind)
-    return kind == 3 and (name == stock or name == upgraded)
+    return kind == 3 and prices[name] ~= nil
 end
 local member = { name = "us_pmc_01", mounts = { "inf_m16" } }
 WTO.infos[stock] = { members = {member, member, member, member}, specialty = 0, cost = 180 }
@@ -130,6 +133,31 @@ local function prepare(id, size)
         guys[size] = {name = "wto_us_infantry_m60", mounts = {"inf_m60"}}
     end
     WTO.infos[id] = {members = guys, specialty = 0, cost = 180}
+end
+
+-- W1. Покупка, повторное открытие и замена дыма другим спецсредством.
+prepare(stock, 4)
+unit.sysname = stock
+openPanel()
+selectVisible(rowIndex("Дымовые гранаты"))
+assert(WTO.panel.state.special == "smoke")
+WTO.panelApply()
+assert(unit.sysname == smoke and points == 50, unit.sysname)
+WTO.panelClose()
+openPanel()
+assert(WTO.panel.applied.special == "smoke")
+selectVisible(rowIndex("Радиостанция"))
+WTO.panelApply()
+assert(unit.sysname == radio and points == 20, unit.sysname)
+selectVisible(rowIndex("Нет"))
+WTO.panelApply()
+assert(unit.sysname == stock and points == 100)
+WTO.panelClose()
+for _, id in ipairs({"us_delta_01", "us_delta_sniper_01", "us_delta_01_engineer", "saudi_guard_01",
+                     "saudi_guard_sniper", "us_cia_team_01", "us_green_berets", "us_green_berets_group"}) do
+    prepare(id, 4)
+    local text = table.concat(WTO.debugRows(id, 1), "\n")
+    assert(string.find(text, "Радиостанция") and not string.find(text, "Дымовые гранаты"), id .. text)
 end
 
 -- Выбор через интерфейс должен сразу назначать M21, в том числе в ЧВК.

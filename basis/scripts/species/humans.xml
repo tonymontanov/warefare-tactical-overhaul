@@ -2743,8 +2743,8 @@
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="Default"/>
     <Cell><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -2770,8 +2770,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2797,8 +2797,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -2824,8 +2824,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -2905,8 +2905,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_mortar_us inf_beretta9mm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_mortar:30 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar_us inf_beretta9mm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar:30 ammo_9mm:75 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_mortar.txt</Data></Cell>
@@ -2932,8 +2932,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_mortar_us inf_beretta9mm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_mortar:30 ammo_9mm:75 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar_us inf_beretta9mm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_mortar:30 ammo_9mm:75 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_mortar.txt</Data></Cell>
@@ -2960,8 +2960,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s78"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 light_sg:3 inf_hg:3</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:3</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3002,8 +3002,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell ss:StyleID="s84"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:120 inf_hg:3 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:120 inf_hg:3</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3044,8 +3044,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3086,8 +3086,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3128,8 +3128,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3170,8 +3170,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3212,8 +3212,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3254,8 +3254,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3296,8 +3296,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3338,8 +3338,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -3407,8 +3407,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3449,8 +3449,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_barret inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_barret inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3485,8 +3485,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_svdm inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">sw_ammo_762x54s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_svdm inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">sw_ammo_762x54s:140 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3527,8 +3527,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3569,8 +3569,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_osv96 inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_osv96 inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3605,8 +3605,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_magnum inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_magnum inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3647,8 +3647,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3689,8 +3689,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3731,8 +3731,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3773,8 +3773,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3815,8 +3815,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_barret inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_barret inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3851,8 +3851,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3893,8 +3893,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_magnum inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_magnum inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3935,8 +3935,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -3977,8 +3977,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_delta_03</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -4012,8 +4012,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_delta_03</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 ammo_556_s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -4147,8 +4147,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_sapper_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_mine inf_at_mine inf_c4</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:4 light_sg:3 inf_mine:10 inf_at_mine:5 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_mine inf_at_mine inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:4 inf_mine:10 inf_at_mine:5 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -4175,8 +4175,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_sapper_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_mine inf_at_mine inf_c4</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:4 light_sg:3 inf_mine:10 inf_at_mine:5 inf_c4:1</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_mine inf_at_mine inf_c4</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:120 inf_hg:4 inf_mine:10 inf_at_mine:5 inf_c4:1</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -4344,8 +4344,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_sapper_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_mine inf_at_mine inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:120 inf_hg:4 light_sg:3 inf_mine:10 inf_at_mine:5 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_mine inf_at_mine inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:120 inf_hg:4 inf_mine:10 inf_at_mine:5 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4426,8 +4426,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -4453,8 +4453,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -4480,8 +4480,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -4508,8 +4508,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4550,8 +4550,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4592,8 +4592,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -4634,8 +4634,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -5151,8 +5151,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -5178,8 +5178,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5205,8 +5205,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5232,8 +5232,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5259,8 +5259,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5286,8 +5286,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -5313,8 +5313,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_barret inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -5340,8 +5340,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -5367,8 +5367,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -5394,8 +5394,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_rpo inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_rpo:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpo inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpo:4 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -5421,8 +5421,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_atr inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_atr:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -5448,8 +5448,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_stinger inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_aam:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_stinger inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_aam:4 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -5475,8 +5475,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5502,8 +5502,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5529,8 +5529,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_svdm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -5556,8 +5556,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -5583,8 +5583,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5610,8 +5610,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -5637,8 +5637,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_osv96 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -5664,8 +5664,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_magnum inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_ammo_338:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -5691,8 +5691,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_rpg29 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpg29 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -5718,8 +5718,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m72 inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -5745,8 +5745,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_qmf inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -5773,8 +5773,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -5815,8 +5815,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -5857,8 +5857,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -5899,8 +5899,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -5941,8 +5941,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -5983,8 +5983,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6025,8 +6025,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:120 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6067,8 +6067,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6109,8 +6109,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6151,8 +6151,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6193,8 +6193,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6235,8 +6235,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6277,8 +6277,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_stinger inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_aam:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_stinger inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_aam:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6319,8 +6319,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6361,8 +6361,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6403,8 +6403,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6445,8 +6445,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6487,8 +6487,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6529,8 +6529,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6571,8 +6571,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6613,8 +6613,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:120 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6655,8 +6655,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6697,8 +6697,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -6739,8 +6739,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -7480,8 +7480,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -7507,8 +7507,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -7534,8 +7534,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7561,8 +7561,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7588,8 +7588,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7615,8 +7615,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:1000 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7642,8 +7642,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -7669,8 +7669,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_barret inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -7696,8 +7696,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_bazooka inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -7723,8 +7723,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -7750,8 +7750,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpo inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_rpo:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpo inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_rpo:4 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -7777,8 +7777,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_atr inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_atr:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_atr inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_atr:4 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -7804,8 +7804,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_stinger inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_aam:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_stinger inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_aam:4 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -7831,8 +7831,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7858,8 +7858,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7885,8 +7885,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_svdm inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_762x54s:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -7912,8 +7912,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -7939,8 +7939,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7966,8 +7966,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_ammo_545_rpk:360 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -7993,8 +7993,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_osv96 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_50cal_s:100 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -8020,8 +8020,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_338:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_magnum inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_ammo_338:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_rifle.txt</Data></Cell>
@@ -8047,8 +8047,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpg29 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_rpg29 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -8074,8 +8074,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m72 inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_m72_heat:5 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_ptur.txt</Data></Cell>
@@ -8101,8 +8101,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_qmf inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -8129,8 +8129,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8171,8 +8171,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8213,8 +8213,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8255,8 +8255,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8297,8 +8297,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8339,8 +8339,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8381,8 +8381,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8423,8 +8423,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:102 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:102 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8465,8 +8465,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8507,8 +8507,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8549,8 +8549,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_stinger inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_aam:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_stinger inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_aam:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8591,8 +8591,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8633,8 +8633,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8675,8 +8675,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8717,8 +8717,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8759,8 +8759,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8801,8 +8801,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8843,8 +8843,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8885,8 +8885,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8927,8 +8927,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -8969,8 +8969,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9011,8 +9011,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9053,8 +9053,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9095,8 +9095,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9137,8 +9137,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9179,8 +9179,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9221,8 +9221,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9263,8 +9263,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9305,8 +9305,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m24 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9347,8 +9347,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_barret inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9389,8 +9389,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_bazooka:6 inf_bazooka2:6 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9431,8 +9431,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:102 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:102 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9473,8 +9473,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpo:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9515,8 +9515,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_atr:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9557,8 +9557,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_stinger inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_aam:4 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_stinger inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_aam:4 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9599,8 +9599,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9641,8 +9641,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_pkm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9683,8 +9683,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_svdm inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_762x54s:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9725,8 +9725,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9767,8 +9767,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9809,8 +9809,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9851,8 +9851,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_osv96 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_50cal_s:85 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9893,8 +9893,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_magnum inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_338:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9935,8 +9935,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpg29 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_inf_bazooka4:6 sw_inf_bazooka5:6 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -9977,8 +9977,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m72 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_m72_heat:5 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10019,8 +10019,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:102 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_qmf inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_ammo_556_qmf:102 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10677,8 +10677,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10719,8 +10719,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10761,8 +10761,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10803,8 +10803,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:120 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10845,8 +10845,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -10887,8 +10887,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_m24 inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_762x51s:140 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -11210,8 +11210,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m21 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11237,8 +11237,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m60 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -11265,8 +11265,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11307,8 +11307,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11404,8 +11404,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m21 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11431,8 +11431,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_02</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">inf_m60 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51:500 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_hmgun.txt</Data></Cell>
@@ -11459,8 +11459,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11501,8 +11501,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11543,8 +11543,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m21 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51s:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11585,8 +11585,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -11682,8 +11682,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m21 inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m21 inf_hkmp5 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -11736,8 +11736,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell><Data ss:Type="String">inf_m21 inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell><Data ss:Type="String">inf_m21 inf_hkmp5 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_762x51s:240 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -12011,8 +12011,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_02</Data></Cell>
-    <Cell><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -12038,8 +12038,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -12066,8 +12066,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12108,8 +12108,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12205,8 +12205,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:24 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -12232,8 +12232,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_01</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">inf_hand_gl:30 ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -12260,8 +12260,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12302,8 +12302,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:26 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:26 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12344,8 +12344,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12386,8 +12386,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:26 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 inf_m16 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:26 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12567,8 +12567,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12609,8 +12609,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m79 inf_m16 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:20 ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12651,8 +12651,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_rpkm74 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">sw_ammo_545_rpk:306 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12693,8 +12693,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12735,8 +12735,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12777,8 +12777,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_ak101 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12819,8 +12819,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12861,8 +12861,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12903,8 +12903,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12945,8 +12945,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_minimi_optics inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:850 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -12987,8 +12987,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13029,8 +13029,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_opt inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13071,8 +13071,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m16lcu inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:224 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13113,8 +13113,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 wto_inf_m4_opt inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:28 ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m320 wto_inf_m4_opt inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_hand_gl:28 ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13155,8 +13155,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_02</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13197,8 +13197,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_01</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13239,8 +13239,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13281,8 +13281,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_mp5a2 inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_9mm:191 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13402,8 +13402,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_06</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_sg inf_c4</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 light_sg:3 inf_c4:1</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">inf_m60 inf_hg inf_c4</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_762x51:425 inf_hg:6 inf_c4:1</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13499,8 +13499,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_inf_m4_d inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_inf_m4_d inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -13541,8 +13541,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">us_seal_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_inf_m4_d inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_inf_m4_d inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">ammo_556:240 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>
@@ -13610,8 +13610,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">us_infantry_01</Data></Cell>
-    <Cell><Data ss:Type="String">wto_inf_m4_d inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell><Data ss:Type="String">wto_inf_m4_d inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -13638,8 +13638,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">wt_rangers_03</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_d inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_d inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13707,8 +13707,8 @@
     <Cell><Data ss:Type="String">1.0</Data></Cell>
     <Cell><Data ss:Type="String">6</Data></Cell>
     <Cell ss:Index="13"><Data ss:Type="String">uk_infantry_03</Data></Cell>
-    <Cell ss:StyleID="s65"><Data ss:Type="String">wto_inf_m4_d inf_hg inf_sg</Data></Cell>
-    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">wto_inf_m4_d inf_hg</Data></Cell>
+    <Cell><Data ss:Type="String">ammo_556:240 inf_hg:6</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:Index="21"><Data ss:Type="String">scripts/species/animations_asrifle.txt</Data></Cell>
@@ -13735,8 +13735,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_04</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_d inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_d inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13777,8 +13777,8 @@
     <Cell ss:StyleID="s65"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s65"/>
     <Cell ss:StyleID="Default"><Data ss:Type="String">us_pmc_05</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_d inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6 light_sg:3</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">wto_inf_m4_d inf_hg</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">ammo_556:204 inf_hg:6</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="Default"/>
@@ -13916,8 +13916,8 @@
     <Cell ss:StyleID="s85"><Data ss:Type="String">6</Data></Cell>
     <Cell ss:StyleID="s85"/>
     <Cell><Data ss:Type="String">wt_snip_01</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg inf_sg</Data></Cell>
-    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 light_sg:3 ammo_9mm:225</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">inf_qmf inf_hkmp5 inf_hg</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">wto_ammo_556_qmf:120 inf_hg:6 ammo_9mm:225</Data></Cell>
     <Cell><Data ss:Type="Number">10</Data></Cell>
     <Cell><Data ss:Type="Number">50</Data></Cell>
     <Cell ss:StyleID="s84"/>

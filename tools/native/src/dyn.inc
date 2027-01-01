@@ -25,8 +25,7 @@
  *                    ammunition only the old gun fired goes too (W3, 0.38: an auxiliary MP5 replaced by an HK no
  *                    longer leaves its 9 mm); ammunition another gun of the human fires stays
  *     k<N>_<ammo>    add N rounds of ammunition <ammo> unless the human has it (comes after a pair r/t)
- *     g<mount>       give one more gun mount and one piece of ammunition of the same name (used for C-4:
- *                    mount inf_c4, ammunition inf_c4); nothing happens if the human already has the mount
+ *     g<mount>       add a missing mount with one matching round (inf_c4) or three light_sg (inf_sg)
  * Tags of a squad:
  *     c<N>   the price of the squad grows by N command points
  *     b<N>   specialty of the squad: 0 none, 1 engineer (C-4), 2 bomber (may call air support)
@@ -342,6 +341,8 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
         break;
     case 'g': {
         const char *wanted = tag + 1;
+        const int smoke = !strcmp(wanted, "inf_sg");
+        const char *ammo_name = smoke ? "light_sg" : wanted;
         char mount_name[96], *room;
         void *mount, *ammo;
         int count, has = 0;
@@ -354,15 +355,15 @@ static void dyn_human_tag(void *repo, char *h, const char *tag, const char *next
         }
         if (has) break;
         mount = dyn_lookup(repo, "scripts/species/gun_mounts.txt", wanted);
-        ammo  = dyn_lookup(repo, "scripts/species/ammunition.txt", wanted);
-        if (!mount || !dyn_is_named(mount, wanted) || !readable(ammo, 0x20)) { wto_logf("dyn: cannot give %s", wanted); break; }
+        ammo  = dyn_lookup(repo, "scripts/species/ammunition.txt", ammo_name);
+        if (!mount || !dyn_is_named(mount, wanted) || !readable(ammo, 0x20) || !dyn_is_named(ammo, ammo_name)) { wto_logf("dyn: cannot give %s", wanted); break; }
         room = dyn_grow_vector(h + HUMAN_MOUNTS, 4);
         if (!room) break;
         *(void **)room = mount;
         room = dyn_grow_vector(h + HUMAN_AMMO, 8);
         if (!room) break;
         *(void **)room = ammo;
-        *(int *)(room + 4) = 1;
+        *(int *)(room + 4) = smoke ? 3 : 1;
         break;
     }
     case 'k': {

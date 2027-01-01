@@ -1,10 +1,14 @@
 <Root>
+    <Variable name="badnewser" type="int" default="0" />
+    <Variable name="camint" type="int" default="0" />
     <Variable name="dialog" type="int" default="0" />
     <Variable name="dialog2" type="int" default="0" />
     <Variable name="police_counter" type="bool" default="true" />
     <Variable name="reinforcementgo" type="int" default="0" />
     <Variable name="reinforcmenetdialog" type="int" default="0" />
     <Variable name="school_counter" type="bool" default="true" />
+    <Variable name="testbtr" type="int" default="0" />
+    <Variable name="testheli" type="int" default="0" />
     <Variable name="tunguskadead" type="int" default="0" />
     <Variable name="vari1" type="int" default="0" />
     <Variable name="win_counter" type="int" default="0" />
@@ -1113,7 +1117,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp4</Param>
             <Param>car</Param>
-            <Param>car_hummer_pulemet</Param>
+            <Param>car_hummer_woodland</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>royal_family</Param>
             <Param>reserve</Param>
@@ -1143,7 +1147,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp4</Param>
             <Param>car</Param>
-            <Param>car_hummer_m240</Param>
+            <Param>car_landrover110</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>royal_family</Param>
             <Param>reserve</Param>
@@ -1235,7 +1239,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp4</Param>
             <Param>car</Param>
-            <Param>car_hummer_pulemet</Param>
+            <Param>car_hummer_woodland</Param>
             <Param>zone_spawnsupp34</Param>
             <Param>usa</Param>
             <Param>reserve</Param>
@@ -1265,7 +1269,7 @@
             <Name>a_spawnGroupToZone</Name>
             <Param>supp4</Param>
             <Param>car</Param>
-            <Param>car_hummer_m240</Param>
+            <Param>car_landrover110</Param>
             <Param>zone_spawnsupp3</Param>
             <Param>usa</Param>
             <Param>reserve</Param>

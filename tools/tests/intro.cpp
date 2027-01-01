@@ -20,6 +20,8 @@ static void checkCamp() {
         string team = id == 2439 ? "royal_family" : "usa";
         REQUIRE(branch.count({"a_spawnGroupToZone","supp3","squad","us_pmc_team_01","zone_spawnsupp34",team,"reserve","prm=?"}));
         REQUIRE(branch.count({"a_spawnGroupToZone","supp31","squad","us_pmc_team_01","zone_spawnsupp3",team,"reserve","prm=?"}));
+        REQUIRE(branch.count({"a_spawnGroupToZone","supp4","car","car_hummer_woodland","zone_spawnsupp34",team,"reserve","prm=?"}));
+        REQUIRE(branch.count({"a_spawnGroupToZone","supp4","car","car_landrover110","zone_spawnsupp3",team,"reserve","prm=?"}));
         REQUIRE(branch.count({"a_spawnUnitToZone","us_ammos","car","car_m817_truck","zone_spawnsupp3",team,"reserve","prm=?"}));
         REQUIRE(branch.count({"a_moveUnitToZone","us_ammos","zone_esc1"}));
         for (auto& c : branch) if (c[0] == "a_spawnGroupToZone") REQUIRE(c.at(3) != "us_pmc_atgm_01");
@@ -151,7 +153,7 @@ static void checkLampSnipers(const vector<Record>& records) {
 
 static void checkCampaign() {
     auto points = byid("scripts/species/spawns");
-    const vector<int> budget{1100,1000,2000,3000,2500,4500,1250,1750,2000,1750,1750,3500};
+    const vector<int> budget{600,500,1500,2500,2000,4000,750,1250,1500,1250,1250,3000};
     size_t index = 0, placed = 0, spawned = 0;
     string lua = "WTO.TROPHIES = {\n";
     for (auto mission : words("intro mission_camp a3_region mission3a region1 mission11a missionN2 mission_airport missionN3 mission3c mission3c2 mission_xxx")) {

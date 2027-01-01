@@ -1286,7 +1286,7 @@
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="38.25">
     <Cell ss:StyleID="s77"><Data ss:Type="String">smoke_trainings_1$2</Data></Cell>
-    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: Практически любая боевая техника и отряды пехоты могут ставить дымовые завесы. Эффективность огня противника значительно снижается, когда он ведёт огонь по объекту, скрытому дымовой завесой!</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Подсказка: Для дымовой завесы выберите дымовые гранаты в спецснаряжении пехоты. У «Дельты», гвардейцев, ЦРУ и «Зелёных беретов» дым остаётся в штатном комплекте. Техника с дымовыми гранатомётами тоже может поставить завесу.</Data></Cell>
     <Cell ss:StyleID="Default"><Data ss:Type="Number">10</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="51">

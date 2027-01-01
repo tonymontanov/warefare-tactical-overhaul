@@ -369,12 +369,13 @@ WTO.SLOTS =
 	-- It is not offered to squads that are engineers by the tables (sappers, green berets).
 	{ id = "special", tab = "equipment", title = "Спецснаряжение (одно на выбор)", special = true, options = {
 		{ id = "none",  title = "Нет", cost = 0, spec = 0, desc = "Отряд не несёт спецснаряжения." },
-		{ id = "radio", title = "Радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Не совмещается с зарядами C-4, комплектом разминирования и аптечкой." },
-		{ id = "c4",    title = "Заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Не совмещаются с радиостанцией, комплектом разминирования и аптечкой." },
-		{ id = "mines", title = "Комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Не совмещается с радиостанцией, зарядами C-4 и аптечкой." },
+		{ id = "radio", title = "Радиостанция", cost = 80, spec = 2, speed = 95, desc = "Отряд может вызывать авиаподдержку. -5% к скорости перемещения отряда. Другие спецсредства при этом недоступны." },
+		{ id = "c4",    title = "Заряды C-4", cost = 60, spec = 1, give = "inf_c4", speed = 95, desc = "Каждый боец несёт заряд C-4 для подрыва. -5% к скорости перемещения отряда. Другие спецсредства при этом недоступны." },
+		{ id = "mines", title = "Комплект разминирования", cost = 50, spec = 1, mines = 40, speed = 95, desc = "Бойцы замечают мины с 4 м (сапёры — с 10 м, остальная пехота — с 2 м) и могут снимать их: выделите отряд и щёлкните правой кнопкой по замеченной мине. -5% к скорости перемещения отряда. Другие спецсредства при этом недоступны." },
 		-- the medkit (decision of the user, 2026-11-29): `heal` - the tag x<N> of every fighter, wto.dll runs his
 		-- healing N/100 times faster (heal.inc: the wait before it and the healing itself); `health` as the armor
-		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, speed = 95, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. -5% к скорости отряда. Не совмещается с радиостанцией, зарядами C-4 и комплектом разминирования." },
+		{ id = "medkit", title = "Аптечка", cost = 60, spec = 0, heal = 200, health = 110, speed = 95, desc = "Раненые бойцы перевязываются вдвое быстрее и начинают перевязку вдвое раньше: через 5 с после остановки вместо 10. +10% к живучести бойцов. -5% к скорости отряда. Другие спецсредства при этом недоступны." },
+		{ id = "smoke", title = "Дымовые гранаты", cost = 50, spec = 0, give = "inf_sg", desc = "Каждый боец получает три дымовые гранаты для постановки завесы. Другие спецсредства при этом недоступны." },
 	} },
 	-- W1. Все штурмовые винтовки с оптикой и без неё используют общий запас ammo_556.
 	-- Варианты с оптикой wto_<mount>_opt создаёт tools\native\gen_guns.pl.
@@ -852,7 +853,16 @@ end
 -- W3: may the panel offer `item` (an option of a slot, a weapon of a role) to squad `base`?
 -- `legacy` - to nobody any more; `import` - only to the squads with `imports` in WTO.SQUADS (the PMC, decision of
 -- the user, 2026-11-15). What a unit already has stays visible anyway: the callers check that themselves.
+-- W1. Эти отряды сохраняют штатные дымовые гранаты вместе с другим оснащением.
+local stockSmoke = {
+	us_delta_01 = true, us_delta_01_engineer = true, us_delta_sniper_01 = true,
+	mog93_delta = true, mog93_gordon = true, mog93_shughart = true,
+	saudi_guard_01 = true, saudi_guard_small = true, saudi_guard_sniper = true,
+	us_cia_team_01 = true, us_green_berets = true, us_green_berets_group = true
+}
+
 local function offered(item, base)
+	if (item.id == "smoke") then return not stockSmoke[base] end
 	if (item.legacy) then return false end
 	if (item.squad) then return item.squad == base end
 	if (item.import) then
@@ -1081,6 +1091,8 @@ function WTO.parseName(sysname)
 				table.insert(other, nextTag)
 			end
 			skip = true
+		elseif (kind == "g" and rest == "inf_sg") then
+			state.special = "smoke"
 		elseif (kind == "g" and rest == "inf_c4") then
 			-- W6 B-18: legacy mission11a squads have the item tag without b1.
 			if (squad and squad.special == "none") then state.special = "c4" end

@@ -103,7 +103,7 @@ int main() try {
             REQUIRE(row[slot++] == id);
             auto& human = humans.at(id);
             REQUIRE(human[13] == humans.at(f.base).at(13));
-            REQUIRE(human[14] == f.weapons + " inf_hg inf_sg");
+            REQUIRE(human[14] == f.weapons + " inf_hg" + (f.base.find("us_delta_")==0 ? " inf_sg" : ""));
             REQUIRE(human[15] == f.ammo);
         }
         for (; slot <= 13; ++slot) REQUIRE(row[slot].empty());
@@ -111,7 +111,7 @@ int main() try {
     const string pmc = "us_pmc_team_01";
     const string mp5 = "__rinf_m16__tinf_mp5a2__k225_ammo_9mm";
     const string m4 = "__rinf_m16__twto_inf_m4_opt";
-    const string grenades = " inf_hg:6 light_sg:3";
+    const string grenades = " inf_hg:6";
     const string nine = "ammo_9mm:191" + grenades;
     const string rifle = "ammo_556:204" + grenades;
     const string heavy = "ammo_556:224" + grenades;
@@ -135,7 +135,7 @@ int main() try {
           505, "__v86__a110" + m4, {
         {"us_pmc_02", "wto_inf_m4_opt", heavy}, {"us_pmc_01", "wto_inf_m4_opt", heavy},
         {"wto_pmc_m16lcu", "inf_m16lcu", heavy}, {"wto_pmc_m320", "wto_inf_m320 wto_inf_m4_opt", "inf_hand_gl:28 " + rifle}});
-    const Fighter delta{"us_delta_sniper_m16lcu", "inf_m16lcu inf_hkmp5", "ammo_556:240" + grenades + " ammo_9mm:225"};
+    const Fighter delta{"us_delta_sniper_m16lcu", "inf_m16lcu inf_hkmp5", "ammo_556:240 inf_hg:6 light_sg:3 ammo_9mm:225"};
     check("us_delta_sniper_01__c40__m1__tus_delta_sniper_m16lcu__m2__tus_delta_sniper_m16lcu",
           340, "", {delta, delta});
     cout << "PMC and Delta loadouts OK\n";
